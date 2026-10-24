@@ -1440,7 +1440,7 @@ public class FakedTrackingVariable extends LocalDeclaration {
 			return;
 		}
 		if (this.recordedLocations == null)
-			this.recordedLocations = new HashMap<>();
+			this.recordedLocations = new java.util.LinkedHashMap<>(); // ecj upstream-patches 0001 (bugs/recorded-locations-identity-hash-order): was HashMap, iterated over identity-hashed keys
 		this.recordedLocations.put(location, Integer.valueOf(nullStatus));
 	}
 
