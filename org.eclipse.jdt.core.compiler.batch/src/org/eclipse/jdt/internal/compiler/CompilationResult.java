@@ -66,7 +66,7 @@ public class CompilationResult {
 	public boolean hasFunctionalTypes = false;
 	public int lineSeparatorPositions[];
 	public RecoveryScannerData recoveryScannerData;
-	public Map compiledTypes = new Hashtable(11);
+	public Map compiledTypes = Collections.synchronizedMap(new LinkedHashMap(11)); // ecj upstream-patches 0004 (bugs/compiled-types-identity-hash-order): was new Hashtable(11), iterated over identity-hashed char[] keys; synchronized as Hashtable
 	public int unitIndex, totalUnitsKnown;
 	public boolean hasBeenAccepted = false;
 	public char[] fileName;
@@ -440,7 +440,7 @@ public void record(char[] typeName, ClassFile classFile) {
     if (sourceType != null && !sourceType.isLocalType() && sourceType.isHierarchyInconsistent()) {
         this.hasInconsistentToplevelHierarchies = true;
     }
-	this.compiledTypes.put(typeName, classFile);
+	this.compiledTypes.put(Objects.requireNonNull(typeName), Objects.requireNonNull(classFile)); // ecj upstream-patches 0004: Hashtable.put threw NullPointerException on a null key or value
 }
 
 private void recordTask(CategorizedProblem newProblem) {
