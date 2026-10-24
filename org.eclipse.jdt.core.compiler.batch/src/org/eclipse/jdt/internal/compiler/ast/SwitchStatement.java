@@ -418,7 +418,7 @@ public class SwitchStatement extends Expression {
 	// Return the set of enumerations belonging to the selector enum type that are NOT listed in case statements.
 	private Set<FieldBinding> unenumeratedConstants(TypeBinding enumType, int constantCount) {
 		FieldBinding[] enumFields = enumType.erasure().fields();
-		Set<FieldBinding> unenumerated = new HashSet<>(Arrays.asList(enumFields));
+		Set<FieldBinding> unenumerated = new java.util.LinkedHashSet<>(Arrays.asList(enumFields)); // ecj upstream-patches 0003 (bugs/unenumerated-constants-identity-hash-order): was HashSet, iterated over identity-hashed fields
 		for (int i = 0, max = enumFields.length; i < max; i++) {
 			FieldBinding enumConstant = enumFields[i];
 			if ((enumConstant.modifiers & ClassFileConstants.AccEnum) == 0) {
