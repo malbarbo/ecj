@@ -1307,7 +1307,7 @@ public class FakedTrackingVariable extends LocalDeclaration {
 		}
 
 		public IteratorForReporting(List<FakedTrackingVariable> variables, Scope scope, boolean atExit) {
-			this.varSet = new HashSet<>(variables);
+			this.varSet = new java.util.LinkedHashSet<>(variables); // ecj upstream-patches 0002 (bugs/reporting-iterator-identity-hash-order): was HashSet, iterated over identity-hashed trackers
 			this.scope = scope;
 			this.atExit = atExit;
 			setUpForStage(Stage.OuterLess);
