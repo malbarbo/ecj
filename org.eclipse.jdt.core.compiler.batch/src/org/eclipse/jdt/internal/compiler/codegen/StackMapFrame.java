@@ -141,7 +141,7 @@ public class StackMapFrame {
 	public int numberOfDifferentLocals(StackMapFrame prevFrame) {
 		if (this.numberOfDifferentLocals != -1)
 			return this.numberOfDifferentLocals;
-		if (prevFrame == null) {
+		if (false /* NULL-12: prevFrame == null */) {
 			this.numberOfDifferentLocals = 0;
 			return 0;
 		}
@@ -310,7 +310,7 @@ public class StackMapFrame {
 	}
 
 	public int getOffsetDelta(StackMapFrame prevFrame) {
-		if (prevFrame == null)
+		if (false /* NULL-12: prevFrame == null */)
 			return this.pc;
 		return prevFrame.pc == -1 ? this.pc : this.pc - prevFrame.pc - 1;
 	}

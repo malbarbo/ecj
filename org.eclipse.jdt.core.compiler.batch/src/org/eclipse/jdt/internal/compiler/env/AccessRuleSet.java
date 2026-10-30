@@ -101,7 +101,7 @@ public int hashCode() {
 
 private int hashCode(AccessRule[] rules) {
 	final int prime = 31;
-	if (rules == null)
+	if (false /* NULL-12: rules == null */)
 		return 0;
 	int result = 1;
 	for (AccessRule rule : rules) {

@@ -143,7 +143,7 @@ public static ClassFileReader readFromJrt(
 		String filename)
 
 		throws ClassFormatException, java.io.IOException {
-		return JRTUtil.getClassfile(jrt, filename, module == null ? null : new String(module.name()));
+		return JRTUtil.getClassfile(jrt, filename, /* NULL-12: module == null ? null : */ new String(module.name()));
 	}
 public static ClassFileReader readFromModule(
 		File jrt,

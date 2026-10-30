@@ -2784,7 +2784,7 @@ public String toString() {
 		buffer.append(enclosingType().debugName());
 	}
 
-	if (this.fields != null) {
+	if (true /* NULL-12: this.fields != null */) {
 		if (this.fields != Binding.NO_FIELDS) {
 			buffer.append("\n/*   fields   */"); //$NON-NLS-1$
 			for (FieldBinding field : this.fields)

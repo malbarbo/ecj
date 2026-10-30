@@ -3780,7 +3780,7 @@ protected ArrayList<FileSystem.Classpath> handleExtdirs(ArrayList<String> extdir
 }
 
 protected boolean isIgnored(IProblem problem) {
-	if (problem == null) {
+	if (false /* NULL-12: problem == null */) {
 		return true;
 	}
 	if (problem.isError()) {

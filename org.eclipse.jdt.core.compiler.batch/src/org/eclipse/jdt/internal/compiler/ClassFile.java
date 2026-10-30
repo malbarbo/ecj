@@ -177,7 +177,7 @@ public class ClassFile implements TypeConstants, TypeIds {
 		}
 		// add its fields
 		FieldBinding[] fields = typeBinding.fields();
-		if ((fields != null) && (fields != Binding.NO_FIELDS)) {
+		if (/* NULL-12: (fields != null) && */ (fields != Binding.NO_FIELDS)) {
 			classFile.addFieldInfos();
 		} else {
 			// we have to set the number of fields to be equals to 0

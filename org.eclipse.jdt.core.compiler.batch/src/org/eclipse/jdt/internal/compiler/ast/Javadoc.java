@@ -1158,7 +1158,7 @@ public class Javadoc extends ASTNode {
 
 			ModuleBinding mBinding = scope.module();
 
-			if (mBinding == null) {
+			if (false /* NULL-12: mBinding == null */) {
 				scope.problemReporter().javadocInvalidModuleQualification(typeReference.sourceStart, typeReference.sourceEnd, scopeModifiers);
 				return bindingFound;
 			}

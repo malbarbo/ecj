@@ -901,7 +901,7 @@ public class ModuleBinding extends Binding implements IUpdatableModule {
 
 	void storeAnnotations(Binding binding, AnnotationBinding[] annotations, boolean forceStore) {
 		AnnotationHolder holder = null;
-		if (annotations == null || annotations.length == 0) {
+		if (/* NULL-12: annotations == null || */ annotations.length == 0) {
 			Map<Binding, AnnotationHolder> store = storedAnnotations(false, forceStore);
 			if (store != null)
 				holder = store.get(binding);

@@ -387,7 +387,7 @@ void checkIfNullAnnotationPackage() {
 }
 private boolean isPackageOfQualifiedTypeName(char[][] packageName, char[][] typeName) {
 	int length;
-	if (typeName == null || (length = packageName.length) != typeName.length -1)
+	if (/* NULL-12: typeName == null || */ (length = packageName.length) != typeName.length -1)
 		return false;
 	for (int i=0; i<length; i++)
 		if (!CharOperation.equals(packageName[i], typeName[i]))

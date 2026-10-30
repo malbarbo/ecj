@@ -220,8 +220,8 @@ public FlowInfo analyseCode(BlockScope currentScope, FlowContext flowContext, Fl
 		else if (TypeBinding.equalsEquals(TypeBinding.VOID, newType))
 			scope.problemReporter().varLocalInitializedToVoid(this);
 		// Perform upwards projection on type wrt mentioned type variables
-		TypeBinding[] mentionedTypeVariables = newType != null ? newType.syntheticTypeVariablesMentioned() : null;
-		if (mentionedTypeVariables != null && mentionedTypeVariables.length > 0) {
+		TypeBinding[] mentionedTypeVariables = newType != null ? newType.syntheticTypeVariablesMentioned() : Binding.NO_TYPES; // NULL-12: was null
+		if (/* NULL-12: mentionedTypeVariables != null && */ mentionedTypeVariables.length > 0) {
 			newType = newType.upwardsProjection(this.binding.declaringScope, mentionedTypeVariables);
 		}
 		this.type.resolvedType = newType;

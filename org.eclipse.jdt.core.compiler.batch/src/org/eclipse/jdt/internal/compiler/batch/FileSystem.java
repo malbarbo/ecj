@@ -556,7 +556,7 @@ public NameEnvironmentAnswer findType(char[][] compoundName, char[] moduleName) 
 }
 public char[][][] findTypeNames(char[][] packageName) {
 	char[][][] result = null;
-	if (packageName != null) {
+	if (true /* NULL-12: packageName != null */) {
 		String qualifiedPackageName = new String(CharOperation.concatWith(packageName, '/'));
 		String qualifiedPackageName2 = File.separatorChar == '/' ? qualifiedPackageName : qualifiedPackageName.replace('/', File.separatorChar);
 		if (qualifiedPackageName == qualifiedPackageName2) {

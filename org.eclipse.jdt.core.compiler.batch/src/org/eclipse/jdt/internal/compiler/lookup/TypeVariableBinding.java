@@ -229,7 +229,7 @@ public class TypeVariableBinding extends ReferenceBinding {
 							nullStatus = nullBoundCheck(scope, argumentType, substitutedSuperType, substitution, location, nullStatus);
 						}
 					}
-					if (nullStatus != null)
+					if (true /* NULL-12: nullStatus != null */)
 						return nullStatus;
 					break;
 
@@ -297,7 +297,7 @@ public class TypeVariableBinding extends ReferenceBinding {
 				nullStatus = BoundCheckStatus.NULL_PROBLEM;
 			}
 	    }
-	    return unchecked ? BoundCheckStatus.UNCHECKED : nullStatus != null ? nullStatus : BoundCheckStatus.OK;
+	    return unchecked ? BoundCheckStatus.UNCHECKED : /* NULL-12: nullStatus != null ? */ nullStatus /* : BoundCheckStatus.OK */;
 	}
 
 	private BoundCheckStatus nullBoundCheck(Scope scope, TypeBinding argumentType, TypeBinding substitutedSuperType, Substitution substitution, ASTNode location, BoundCheckStatus previousStatus) {
@@ -1066,7 +1066,7 @@ public class TypeVariableBinding extends ReferenceBinding {
 		this.firstBound = firstBound;
 		if ((this.tagBits & TagBits.HasAnnotatedVariants) != 0) {
 			TypeBinding [] annotatedTypes = getDerivedTypesForDeferredInitialization();
-			for (int i = 0, length = annotatedTypes == null ? 0 : annotatedTypes.length; i < length; i++) {
+			for (int i = 0, length = /* NULL-12: annotatedTypes == null ? 0 : */ annotatedTypes.length; i < length; i++) {
 				TypeVariableBinding annotatedType = (TypeVariableBinding) annotatedTypes[i];
 				annotatedType.firstBound = firstBound;
 				if (firstBound != null)
@@ -1088,7 +1088,7 @@ public class TypeVariableBinding extends ReferenceBinding {
 			this.tagBits |= superclass.tagBits & (TagBits.HasNullTypeAnnotation|TagBits.HasMissingType);
 		if ((this.tagBits & TagBits.HasAnnotatedVariants) != 0) {
 			TypeBinding [] annotatedTypes = getDerivedTypesForDeferredInitialization();
-			for (int i = 0, length = annotatedTypes == null ? 0 : annotatedTypes.length; i < length; i++) {
+			for (int i = 0, length = /* NULL-12: annotatedTypes == null ? 0 : */ annotatedTypes.length; i < length; i++) {
 				TypeVariableBinding annotatedType = (TypeVariableBinding) annotatedTypes[i];
 				annotatedType.superclass = superclass;
 				if (superclass != null)
@@ -1106,7 +1106,7 @@ public class TypeVariableBinding extends ReferenceBinding {
 		this.superInterfaces = superInterfaces;
 		if ((this.tagBits & TagBits.HasAnnotatedVariants) != 0) {
 			TypeBinding [] annotatedTypes = getDerivedTypesForDeferredInitialization();
-			for (int i = 0, length = annotatedTypes == null ? 0 : annotatedTypes.length; i < length; i++) {
+			for (int i = 0, length = /* NULL-12: annotatedTypes == null ? 0 : */ annotatedTypes.length; i < length; i++) {
 				TypeVariableBinding annotatedType = (TypeVariableBinding) annotatedTypes[i];
 				annotatedType.superInterfaces = superInterfaces;
 			}
