@@ -145,7 +145,7 @@ public void complainIfUnusedExceptionHandlers(AbstractMethodDeclaration method) 
 	if (scope.compilerOptions().
 				reportUnusedDeclaredThrownExceptionIncludeDocCommentReference &&
 			method.javadoc != null &&
-			method.javadoc.exceptionReferences != null &&
+			// NULL-11: exceptionReferences is non-null; the length test below covers it
 			(docCommentReferencesLength = method.javadoc.exceptionReferences.length) > 0) {
 		docCommentReferences = new TypeBinding[docCommentReferencesLength];
 		for (int i = 0; i < docCommentReferencesLength; i++) {

@@ -31,15 +31,15 @@ public class Javadoc extends ASTNode {
 
 	public JavadocSingleNameReference[] paramReferences; // @param
 	public JavadocSingleTypeReference[] paramTypeParameters; // @param
-	public TypeReference[] exceptionReferences; // @throws, @exception
+	public TypeReference[] exceptionReferences = new TypeReference[0]; // @throws, @exception // NULL-11
 	public JavadocReturnStatement returnStatement; // @return
-	public Expression[] seeReferences; // @see
-	public IJavadocTypeReference[] usesReferences; // @uses
-	public IJavadocTypeReference[] providesReferences; // @provides
+	public Expression[] seeReferences = new Expression[0]; // @see // NULL-11
+	public IJavadocTypeReference[] usesReferences = new IJavadocTypeReference[0]; // @uses // NULL-11
+	public IJavadocTypeReference[] providesReferences = new IJavadocTypeReference[0]; // @provides // NULL-11
 	public long[] inheritedPositions = null;
 	// bug https://bugs.eclipse.org/bugs/show_bug.cgi?id=51600
 	// Store param references for tag with invalid syntax
-	public JavadocSingleNameReference[] invalidParameters; // @param
+	public JavadocSingleNameReference[] invalidParameters = new JavadocSingleNameReference[0]; // @param // NULL-11
 	// bug https://bugs.eclipse.org/bugs/show_bug.cgi?id=153399
 	// Store value tag positions
 	public long valuePositions = -1;
@@ -88,7 +88,7 @@ public class Javadoc extends ASTNode {
 			}
 		}
 		// array of invalid syntax tags parameters
-		if (this.invalidParameters != null) {
+		if (this.invalidParameters.length > 0) { // NULL-11
 			length = this.invalidParameters.length;
 			for (int i=0; i<length; i++) {
 				JavadocSingleNameReference param = this.invalidParameters[i];
@@ -108,7 +108,7 @@ public class Javadoc extends ASTNode {
 			}
 		}
 		// thrown exception array
-		if (this.exceptionReferences != null) {
+		if (this.exceptionReferences.length > 0) { // NULL-11
 			length = this.exceptionReferences.length;
 			for (int i=0; i<length; i++) {
 				TypeReference typeRef = this.exceptionReferences[i];
@@ -118,7 +118,7 @@ public class Javadoc extends ASTNode {
 			}
 		}
 		// references array
-		if (this.seeReferences != null) {
+		if (this.seeReferences.length > 0) { // NULL-11
 			length = this.seeReferences.length;
 			for (int i=0; i<length; i++) {
 				org.eclipse.jdt.internal.compiler.ast.Expression expression = this.seeReferences[i];
@@ -197,13 +197,13 @@ public class Javadoc extends ASTNode {
 			printIndent(indent + 1, output).append(" * @"); //$NON-NLS-1$
 			this.returnStatement.print(indent, output).append('\n');
 		}
-		if (this.exceptionReferences != null) {
+		if (this.exceptionReferences.length > 0) { // NULL-11
 			for (TypeReference reference : this.exceptionReferences) {
 				printIndent(indent + 1, output).append(" * @throws "); //$NON-NLS-1$
 				reference.print(indent, output).append('\n');
 			}
 		}
-		if (this.seeReferences != null) {
+		if (this.seeReferences.length > 0) { // NULL-11
 			for (Expression reference : this.seeReferences) {
 				printIndent(indent + 1, output).append(" * @see "); //$NON-NLS-1$
 				reference.print(indent, output).append('\n');
@@ -251,7 +251,7 @@ public class Javadoc extends ASTNode {
 		}
 
 		// @throws/@exception tags
-		int throwsTagsLength = this.exceptionReferences == null ? 0 : this.exceptionReferences.length;
+		int throwsTagsLength = this.exceptionReferences.length; // NULL-11
 		for (int i = 0; i < throwsTagsLength; i++) {
 			TypeReference typeRef = this.exceptionReferences[i];
 			int start, end;
@@ -271,7 +271,7 @@ public class Javadoc extends ASTNode {
 		}
 
 		// @see tags
-		int seeTagsLength = this.seeReferences == null ? 0 : this.seeReferences.length;
+		int seeTagsLength = this.seeReferences.length; // NULL-11
 		for (int i = 0; i < seeTagsLength; i++) {
 			resolveReference(this.seeReferences[i], scope);
 		}
@@ -300,7 +300,7 @@ public class Javadoc extends ASTNode {
 		this.bits &= ~ASTNode.ResolveJavadoc;// avoid double resolution
 
 		// @see tags
-		int seeTagsLength = this.seeReferences == null ? 0 : this.seeReferences.length;
+		int seeTagsLength = this.seeReferences.length; // NULL-11
 		for (int i = 0; i < seeTagsLength; i++) {
 			// Resolve reference
 			resolveReference(this.seeReferences[i], moduleScope);
@@ -327,7 +327,7 @@ public class Javadoc extends ASTNode {
 			!methDecl.binding.isStatic() && ((methDecl.binding.modifiers & (ExtraCompilerModifiers.AccImplementing | ExtraCompilerModifiers.AccOverriding)) != 0);
 
 		// @see tags
-		int seeTagsLength = this.seeReferences == null ? 0 : this.seeReferences.length;
+		int seeTagsLength = this.seeReferences.length; // NULL-11
 		boolean superRef = false;
 		for (int i = 0; i < seeTagsLength; i++) {
 
@@ -423,7 +423,7 @@ public class Javadoc extends ASTNode {
 		resolveThrowsTags(methScope, reportMissing);
 
 		// Resolve param tags with invalid syntax
-		int length = this.invalidParameters == null ? 0 : this.invalidParameters.length;
+		int length = this.invalidParameters.length; // NULL-11
 		for (int i = 0; i < length; i++) {
 			this.invalidParameters[i].resolve(methScope, false, false);
 		}
@@ -676,7 +676,7 @@ public class Javadoc extends ASTNode {
 	 */
 	private void resolveUsesTags(BlockScope scope, boolean reportMissing) {
 		ModuleDeclaration moduleDecl = (ModuleDeclaration)scope.referenceContext();
-		int usesTagsSize = this.usesReferences == null ? 0 : this.usesReferences.length;
+		int usesTagsSize = this.usesReferences.length; // NULL-11
 
 		// If no referenced module then report a problem for each uses tag
 		if (moduleDecl == null) {
@@ -747,7 +747,7 @@ public class Javadoc extends ASTNode {
 	 */
 	private void resolveProvidesTags(BlockScope scope, boolean reportMissing) {
 		ModuleDeclaration moduleDecl = (ModuleDeclaration)scope.referenceContext();
-		int providesTagsSize = this.providesReferences == null ? 0 : this.providesReferences.length;
+		int providesTagsSize = this.providesReferences.length; // NULL-11
 
 		// If no referenced module then report a problem for each uses tag
 		if (moduleDecl == null) {
@@ -927,7 +927,7 @@ public class Javadoc extends ASTNode {
 	 */
 	private void resolveThrowsTags(MethodScope methScope, boolean reportMissing) {
 		AbstractMethodDeclaration md = methScope.referenceMethod();
-		int throwsTagsLength = this.exceptionReferences == null ? 0 : this.exceptionReferences.length;
+		int throwsTagsLength = this.exceptionReferences.length; // NULL-11
 
 		// If no referenced method (field initializer for example) then report a problem for each throws tag
 		if (md == null) {
@@ -1201,12 +1201,12 @@ public class Javadoc extends ASTNode {
 			if (this.returnStatement != null) {
 				this.returnStatement.traverse(visitor, scope);
 			}
-			if (this.exceptionReferences != null) {
+			if (this.exceptionReferences.length > 0) { // NULL-11
 				for (TypeReference exceptionReference : this.exceptionReferences) {
 					exceptionReference.traverse(visitor, scope);
 				}
 			}
-			if (this.seeReferences != null) {
+			if (this.seeReferences.length > 0) { // NULL-11
 				for (Expression seeReference : this.seeReferences) {
 					seeReference.traverse(visitor, scope);
 				}
@@ -1229,12 +1229,12 @@ public class Javadoc extends ASTNode {
 			if (this.returnStatement != null) {
 				this.returnStatement.traverse(visitor, scope);
 			}
-			if (this.exceptionReferences != null) {
+			if (this.exceptionReferences.length > 0) { // NULL-11
 				for (TypeReference exceptionReference : this.exceptionReferences) {
 					exceptionReference.traverse(visitor, scope);
 				}
 			}
-			if (this.seeReferences != null) {
+			if (this.seeReferences.length > 0) { // NULL-11
 				for (Expression seeReference : this.seeReferences) {
 					seeReference.traverse(visitor, scope);
 				}
