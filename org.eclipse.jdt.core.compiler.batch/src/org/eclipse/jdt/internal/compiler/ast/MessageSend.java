@@ -91,7 +91,7 @@ import org.eclipse.jdt.internal.compiler.problem.ProblemSeverities;
 public class MessageSend extends Expression implements IPolyExpression, Invocation {
 
 	public Expression receiver;
-	public char[] selector;
+	public char[] selector = CharOperation.NO_CHAR; // NARROW-3: was null; every producer writes it before a read
 	public Expression[] arguments;
 	public MethodBinding binding;							// exact binding resulting from lookup
 	public MethodBinding syntheticAccessor;						// synthetic accessor for inner-emulation

@@ -163,7 +163,7 @@ public class RecoveredAnnotation extends RecoveredElement {
 					break;
 			}
 
-			if (!needUpdateRParenPos) {
+			if (annot == null) { // NARROW-3: was !needUpdateRParenPos, set true exactly where annot is assigned (:141/:143, :159/:161)
 				if (pendingMemberValueName != null) {
 					NormalAnnotation normalAnnotation = new NormalAnnotation(typeReference, this.sourceStart);
 					normalAnnotation.memberValuePairs = new MemberValuePair[]{pendingMemberValueName};

@@ -62,7 +62,7 @@ public class TryStatement extends StatementWithFinallyBlock {
 	static final char[] SECRET_RETURN_VALUE_NAME = " returnValue".toCharArray(); //$NON-NLS-1$
 
 	public Statement[] resources = new Statement[0];
-	public Block tryBlock;
+	public Block tryBlock = new Block(0); // NARROW-3: was null; Parser.consumeStatementTry writes it before a read
 	public Block[] catchBlocks;
 
 	public Argument[] catchArguments;

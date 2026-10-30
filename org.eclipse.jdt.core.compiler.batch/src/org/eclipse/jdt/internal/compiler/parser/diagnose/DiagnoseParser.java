@@ -61,31 +61,31 @@ public class DiagnoseParser implements ParserBasicInformation, ConflictedParser 
 
 	private int stackLength;
 	private int stateStackTop;
-	private int[] stack;
+	private int[] stack = Util.EMPTY_INT_ARRAY; // NARROW-3: was null; reallocateStacks tests stackLength, not null
 
-	private int[] locationStack;
-	private int[] locationStartStack;
+	private int[] locationStack = Util.EMPTY_INT_ARRAY; // NARROW-3: was null; reallocateStacks tests stackLength, not null
+	private int[] locationStartStack = Util.EMPTY_INT_ARRAY; // NARROW-3: was null; reallocateStacks tests stackLength, not null
 
 	private int tempStackTop;
-	private int[] tempStack;
+	private int[] tempStack = Util.EMPTY_INT_ARRAY; // NARROW-3: was null; reallocateStacks tests stackLength, not null
 
 	private int prevStackTop;
-	private int[] prevStack;
+	private int[] prevStack = Util.EMPTY_INT_ARRAY; // NARROW-3: was null; reallocateStacks tests stackLength, not null
 	private int nextStackTop;
-	private int[] nextStack;
+	private int[] nextStack = Util.EMPTY_INT_ARRAY; // NARROW-3: was null; reallocateStacks tests stackLength, not null
 
 	private int scopeStackTop;
-    private int[] scopeIndex;
-    private int[] scopePosition;
+    private int[] scopeIndex = Util.EMPTY_INT_ARRAY; // NARROW-3: was null; reallocateStacks tests stackLength, not null
+    private int[] scopePosition = Util.EMPTY_INT_ARRAY; // NARROW-3: was null; reallocateStacks tests stackLength, not null
 
 	int[] list = new int[NUM_SYMBOLS + 1];
 	int[] buffer = new int[BUFF_SIZE];
 
 	private static final int NIL = -1;
-	int[] stateSeen;
+	int[] stateSeen = Util.EMPTY_INT_ARRAY; // NARROW-3: was null; read only after scopeTrial allocates it
 
 	int statePoolTop;
-	StateInfo[] statePool;
+	StateInfo[] statePool = new StateInfo[0]; // NARROW-3: was null; read only after scopeTrial allocates it
 
 	private final Parser parser;
 
@@ -1367,7 +1367,7 @@ public class DiagnoseParser implements ParserBasicInformation, ConflictedParser 
 
 	    scopeTrialCheck(stck, stack_top, repair, 0);
 
-	    this.stateSeen = null;
+	    /* NARROW-3: this.stateSeen = null; -- no read before scopeTrial reallocates it */
 	    this.statePoolTop = 0;
 
 	    repair.code = SCOPE_CODE;

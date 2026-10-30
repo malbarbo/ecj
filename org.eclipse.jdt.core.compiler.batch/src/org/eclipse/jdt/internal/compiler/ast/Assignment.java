@@ -74,7 +74,7 @@ public FlowInfo analyseCode(BlockScope currentScope, FlowContext flowContext, Fl
 	LocalVariableBinding local = this.lhs.localVariableBinding();
 	this.expression.checkNPEbyUnboxing(currentScope, flowContext, flowInfo);
 
-	FlowInfo preInitInfo = null;
+	FlowInfo preInitInfo = flowInfo; // NARROW-3: was null; overwritten at :90 under the shouldAnalyseResource && local != null that guards its only read (:102)
 	CompilerOptions compilerOptions = currentScope.compilerOptions();
 	boolean shouldAnalyseResource = false;
 	if (flowInfo.reachMode() == FlowInfo.REACHABLE

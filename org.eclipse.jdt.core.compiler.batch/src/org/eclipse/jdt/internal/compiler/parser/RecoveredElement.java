@@ -215,12 +215,12 @@ public RecoveredType enclosingType(){
 public Parser parser(){
 	RecoveredElement current = this;
 	while (current != null){
-		if (current.recoveringParser != null){
-			return current.recoveringParser;
+		Parser recoveringParser = current.recoveringParser; if (recoveringParser != null){ // NARROW-3: read once into a local
+			return recoveringParser;
 		}
 		current = current.parent;
 	}
-	return null;
+	throw new NullPointerException(); // NARROW-3: was return null; unreachable, every parent chain ends at a root built with the parser (Parser:979/995/1013)
 }
 /*
  * Answer the associated parsed structure
@@ -255,7 +255,7 @@ public void preserveEnclosingBlocks(){
 public int previousAvailableLineEnd(int position){
 
 	Parser parser = parser();
-	if (parser == null) return position;
+	/* NARROW-3: if (parser == null) return position; -- parser() never answers null */
 
 	Scanner scanner = parser.scanner;
 	// NULL-6: dead `if (scanner.lineEnds == null) return position;` removed (Scanner.lineEnds is never null)

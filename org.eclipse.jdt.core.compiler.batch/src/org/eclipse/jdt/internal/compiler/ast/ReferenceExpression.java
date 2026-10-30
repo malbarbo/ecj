@@ -77,9 +77,9 @@ public class ReferenceExpression extends FunctionalExpression implements IPolyEx
 	private static final char[] ImplicitArgName = " arg".toCharArray(); //$NON-NLS-1$
 	// secret variable for codegen
 	public LocalVariableBinding receiverVariable;
-	public Expression lhs;
+	public Expression lhs = ThisReference.implicitThis(); // NARROW-3: was null; initialize() writes it before a read
 	public TypeReference [] typeArguments;
-	public char [] selector;
+	public char [] selector = CharOperation.NO_CHAR; // NARROW-3: was null; initialize() writes it before a read
 
 	public int nameSourceStart;
 

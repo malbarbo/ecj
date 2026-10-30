@@ -440,7 +440,7 @@ void faultInImports() {
 
 	// collect the top level type names if a single type import exists
 	int numberOfStatements = this.referenceContext.imports.length;
-	HashtableOfType typesBySimpleNames = null;
+	HashtableOfType typesBySimpleNames = new HashtableOfType(0); // NARROW-3: was null; read only under a single-type import, whose presence makes :446 replace it
 	for (int i = 0; i < numberOfStatements; i++) {
 		if ((this.referenceContext.imports[i].bits & ASTNode.OnDemand) == 0) {
 			typesBySimpleNames = new HashtableOfType(this.topLevelTypes.length + numberOfStatements);

@@ -93,7 +93,7 @@ public BlockScope(BlockScope parent, int variableCount) {
 }
 
 protected BlockScope(int kind, Scope parent) {
-	super(kind, parent);
+	super(kind, parent); this.locals = new LocalVariableBinding[0]; // NARROW-3: was null (ModuleScope); every reader is bounded by localIndex (0)
 }
 
 /* Create the class scope & binding for the anonymous type.

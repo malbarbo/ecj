@@ -90,7 +90,7 @@ public FlowInfo analyseCode(BlockScope currentScope, FlowContext flowContext, Fl
 	}
 	this.initialization.checkNPEbyUnboxing(currentScope, flowContext, flowInfo);
 
-	FlowInfo preInitInfo = null;
+	FlowInfo preInitInfo = flowInfo; // NARROW-3: was null; overwritten at :100 under the shouldAnalyseResource that guards its only read (:112)
 	CompilerOptions compilerOptions = currentScope.compilerOptions();
 	boolean shouldAnalyseResource = this.binding != null
 			&& flowInfo.reachMode() == FlowInfo.REACHABLE

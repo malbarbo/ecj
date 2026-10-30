@@ -79,7 +79,7 @@ public class SwitchStatement extends Expression {
 
 
 	public int caseCount; // count of all cases *including* default
-	public CaseStatement[] cases; // all cases *including* default
+	public CaseStatement[] cases = new CaseStatement[0]; // NARROW-3: was null; preprocess() reallocates it before a slot write, readers loop i < caseCount - all cases *including* default
 	public CaseStatement defaultCase;
 	public CaseStatement nullCase; // convenience pointer for pattern switches
 	public CaseStatement unconditionalPatternCase;

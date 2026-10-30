@@ -23,7 +23,7 @@ public class RecoveryScanner extends Scanner {
 
 	private RecoveryScannerData data;
 
-	private TerminalToken[] pendingTokens;
+	private TerminalToken[] pendingTokens = new TerminalToken[0]; // NARROW-3: was null; read only under pendingTokensPtr > -1
 	private int pendingTokensPtr = -1;
 	private char[] fakeTokenSource = null;
 	private boolean isInserted = true;

@@ -66,7 +66,7 @@ public FlowInfo analyseCode(BlockScope currentScope, FlowContext flowContext, Fl
 		if (this.explicitDeclarations > 0) {
 			// cleanup assignment info for locals that are scoped to this block:
 			LocalVariableBinding[] locals = this.scope.locals;
-			if (locals != null) {
+			if (true /* NARROW-3: locals != null */) {
 				int numLocals = this.scope.localIndex;
 				for (int i = 0; i < numLocals; i++) {
 					flowInfo.resetAssignmentInfo(locals[i]);

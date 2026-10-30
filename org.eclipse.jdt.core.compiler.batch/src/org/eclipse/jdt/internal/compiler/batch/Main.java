@@ -4523,7 +4523,7 @@ private void handleErrorOrWarningToken(String token, boolean isEnabling, int sev
 			}
 			break;
 	}
-	String message = null;
+	String message = ""; // NARROW-3: was null; the switch assigns it for every severity the three callers pass //$NON-NLS-1$
 	switch(severity) {
 		case ProblemSeverities.Info:
 			message = this.bind("configure.invalidInfo", token); //$NON-NLS-1$
