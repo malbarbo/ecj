@@ -102,25 +102,8 @@ public class ModuleInfo extends ClassFileStruct implements IBinaryModule {
 		int name_index = this.constantPoolOffsets[u2At(moduleOffset)]; // NULL-3: name read here
 		int utf8Offset = this.constantPoolOffsets[u2At(name_index + 1)];
 		this.name = utf8At(utf8Offset + 3, u2At(utf8Offset + 1));
-		readModuleAttribute(moduleOffset); // NULL-6: moved from createModule, its only caller, which called it right after `new`
-	}
-
-	/**
-	 * @param classFileBytes bytes of the enclosing class file
-	 * @param offsets constant pool offsets
-	 * @param offset offset to the "Module" attribute
-	 * @return a module info initialized from the "Module" attribute, which was already detected by the caller
-	 */
-	public static ModuleInfo createModule(byte classFileBytes[], int offsets[], int offset) {
-
-		ModuleInfo module = new ModuleInfo(classFileBytes, offsets, 0, offset+6); // NULL-6: the constructor now reads the attribute
-
-		return module;
-	}
-
-	private void readModuleAttribute(int moduleOffset) {
-		int utf8Offset;
-		int name_index;
+		// NULL-9: readModuleAttribute (NULL-6 moved it from createModule) inlined, so the
+		// constructor writes requires / exports / opens / uses / provides
 		CharOperation.replace(this.name, '/', '.');
 		moduleOffset += 2;
 		this.flags = u2At(moduleOffset);
@@ -233,12 +216,11 @@ public class ModuleInfo extends ClassFileStruct implements IBinaryModule {
 			utf8Offset = this.constantPoolOffsets[u2At(classIndex + 1)];
 			char[] inf = utf8At(utf8Offset + 3, u2At(utf8Offset + 1));
 			CharOperation.replace(inf, '/', '.');
-			ServiceInfo service = this.new ServiceInfo(inf); // NULL-5
+			int implCount = u2At(moduleOffset + 2); // NULL-9: read before the ServiceInfo, whose constructor now takes `with`
+			ServiceInfo service = this.new ServiceInfo(inf, new char[implCount][]); // NULL-5, NULL-9
 			this.provides[i] = service;
 			moduleOffset += 2;
-			int implCount = u2At(moduleOffset);
 			moduleOffset += 2;
-			service.with = new char[implCount][];
 			if (implCount > 0) {
 				service.with = new char[implCount][];
 				for(int k = 0; k < implCount; k++) {
@@ -252,6 +234,20 @@ public class ModuleInfo extends ClassFileStruct implements IBinaryModule {
 			}
 		}
 	}
+
+	/**
+	 * @param classFileBytes bytes of the enclosing class file
+	 * @param offsets constant pool offsets
+	 * @param offset offset to the "Module" attribute
+	 * @return a module info initialized from the "Module" attribute, which was already detected by the caller
+	 */
+	public static ModuleInfo createModule(byte classFileBytes[], int offsets[], int offset) {
+
+		ModuleInfo module = new ModuleInfo(classFileBytes, offsets, 0, offset+6); // NULL-6: the constructor now reads the attribute
+
+		return module;
+	}
+
 	void setAnnotations(AnnotationInfo[] annotationInfos, long tagBits, boolean fullyInitialize) {
 		this.annotations = annotationInfos;
 		this.tagBits = tagBits;
@@ -335,8 +331,9 @@ public class ModuleInfo extends ClassFileStruct implements IBinaryModule {
 	}
 	class ServiceInfo implements IModule.IService {
 		char[] serviceName;
-		ServiceInfo(char[] serviceName) {
+		ServiceInfo(char[] serviceName, char[][] with) {
 			this.serviceName = serviceName; // NULL-5
+			this.with = with; // NULL-9
 		}
 		char[][] with;
 		@Override
