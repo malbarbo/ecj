@@ -42,7 +42,7 @@ public class JavadocArgumentExpression extends Expression {
 		if (this.resolvedType != null) // is a shared type reference which was already resolved
 			return this.resolvedType.isValidBinding() ? this.resolvedType : null; // already reported error
 
-		if (this.argument != null) {
+		{ // NULL-6
 			TypeReference typeRef = this.argument.type;
 			if (typeRef != null) {
 				this.resolvedType = typeRef.getTypeBinding(scope);
@@ -80,12 +80,7 @@ public class JavadocArgumentExpression extends Expression {
 
 	@Override
 	public StringBuilder printExpression(int indent, StringBuilder output) {
-		if (this.argument == null) {
-			if (this.token != null) {
-				output.append(this.token);
-			}
-		}
-		else {
+		{ // NULL-6: argument is never null (sole constructor), the token arm was dead
 			this.argument.print(indent, output);
 		}
 		return output;
@@ -93,7 +88,7 @@ public class JavadocArgumentExpression extends Expression {
 
 	@Override
 	public void resolve(BlockScope scope) {
-		if (this.argument != null) {
+		{ // NULL-6
 			this.argument.resolve(scope);
 		}
 	}
@@ -115,7 +110,7 @@ public class JavadocArgumentExpression extends Expression {
 	@Override
 	public void traverse(ASTVisitor visitor, BlockScope blockScope) {
 		if (visitor.visit(this, blockScope)) {
-			if (this.argument != null) {
+			{ // NULL-6
 				this.argument.traverse(visitor, blockScope);
 			}
 		}
@@ -124,7 +119,7 @@ public class JavadocArgumentExpression extends Expression {
 	@Override
 	public void traverse(ASTVisitor visitor, ClassScope blockScope) {
 		if (visitor.visit(this, blockScope)) {
-			if (this.argument != null) {
+			{ // NULL-6
 				this.argument.traverse(visitor, blockScope);
 			}
 		}

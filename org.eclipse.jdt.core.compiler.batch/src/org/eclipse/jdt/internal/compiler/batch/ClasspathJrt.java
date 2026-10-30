@@ -365,7 +365,7 @@ public class ClasspathJrt extends ClasspathLocation implements IMultiModuleEntry
 	}
 
 	public static void clearCache(String path, String releaseVersion) {
-		if (releaseVersion != null) {
+		{ // NULL-6: no caller in the fork
 			path += '|'+ CtSym.getReleaseCode(releaseVersion);
 		}
 		ModulesCache.remove(path);

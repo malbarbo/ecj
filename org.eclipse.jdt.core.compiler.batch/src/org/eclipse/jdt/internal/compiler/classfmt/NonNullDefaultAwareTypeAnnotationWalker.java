@@ -209,7 +209,7 @@ public class NonNullDefaultAwareTypeAnnotationWalker extends TypeAnnotationWalke
 				!(currentTypeId == -1) && // never apply default on type variable use or wildcard
 				!(this.atTypeBound && currentTypeId == TypeIds.T_JavaLangObject)) // for CLIMB-to-top consider a j.l.Object type bound as no explicit type bound
 		{
-			if (normalAnnotations == null || normalAnnotations.length == 0)
+			if (normalAnnotations.length == 0) // NULL-6
 				return new IBinaryAnnotation[] { this.nonNullAnnotation };
 			if (this.environment.containsNullTypeAnnotation(normalAnnotations)) {
 				// no default annotation if explicit annotation exists

@@ -244,7 +244,7 @@ public class AnnotationDiscoveryVisitor extends ASTVisitor {
 
 	private void resolveAnnotations(BlockScope scope, Annotation[] annotations, Binding currentBinding) {
 
-		int length = annotations == null ? 0 : annotations.length;
+		int length = annotations.length; // NULL-6
 		if (length == 0)
 			return;
 

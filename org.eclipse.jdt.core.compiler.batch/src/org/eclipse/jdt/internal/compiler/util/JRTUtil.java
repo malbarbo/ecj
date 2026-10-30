@@ -438,7 +438,7 @@ class Jdk {
 	public String toString() {
 		StringBuilder builder = new StringBuilder();
 		builder.append("Jdk ["); //$NON-NLS-1$
-		if (this.path != null) {
+		if (true) { // NULL-4
 			builder.append("path="); //$NON-NLS-1$
 			builder.append(this.path);
 			builder.append(", "); //$NON-NLS-1$

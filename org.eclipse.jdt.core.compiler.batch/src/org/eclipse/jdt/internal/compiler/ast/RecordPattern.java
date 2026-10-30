@@ -38,10 +38,12 @@ public class RecordPattern extends Pattern {
 	public Pattern[] patterns;
 	public TypeReference type;
 
-	public RecordPattern(TypeReference type, int sourceStart, int sourceEnd) {
+	// NULL-6: the parser passes the component patterns at construction
+	public RecordPattern(TypeReference type, int sourceStart, int sourceEnd, Pattern[] patterns) {
 		this.type = type;
 		this.sourceStart = sourceStart;
 		this.sourceEnd = sourceEnd;
+		this.patterns = patterns;
 	}
 
 	@Override
@@ -156,7 +158,7 @@ public class RecordPattern extends Pattern {
 			if (p1.isApplicable(componentType, scope, p1)) {
 				p1.isTotalTypeNode = p1.coversType(componentType, scope);
 				MethodBinding[] methods = this.resolvedType.getMethods(componentBinding.name);
-				if (methods != null && methods.length > 0) {
+				if (methods.length > 0) { // NULL-6
 					p1.accessorMethod = methods[0];
 				}
 			}

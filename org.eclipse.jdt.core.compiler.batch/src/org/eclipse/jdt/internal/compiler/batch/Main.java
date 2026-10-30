@@ -482,7 +482,7 @@ public class Main implements ProblemSeverities, SuffixConstants {
 			}
 		}
 		public void logClasspath(FileSystem.Classpath[] classpaths) {
-			if (classpaths == null) return;
+			// NULL-6: the dead 'classpaths == null' return deleted (sole caller :5247 passes a fresh array)
 			if ((this.tagBits & Logger.XML) != 0) {
 				final int length = classpaths.length;
 				if (length != 0) {
@@ -519,7 +519,7 @@ public class Main implements ProblemSeverities, SuffixConstants {
 		}
 
 		public void logCommandLineArguments(String[] commandLineArguments) {
-			if (commandLineArguments == null) return;
+			// NULL-6: the dead 'commandLineArguments == null' return deleted (sole caller :2956 passes configure's non-null newCommandLineArgs)
 			if ((this.tagBits & Logger.XML) != 0) {
 				final int length = commandLineArguments.length;
 				if (length != 0) {
@@ -1183,7 +1183,7 @@ public class Main implements ProblemSeverities, SuffixConstants {
 			if (this.log != null) {
 				((GenericXMLWriter) this.log).printTag(name, params, true, insertNewLine, closeTag);
 			}
-			if (params != null) params.clear();
+			params.clear(); // NULL-6
 		}
 
 		public void setEmacs() {
@@ -1246,7 +1246,7 @@ public class Main implements ProblemSeverities, SuffixConstants {
 				if (compilationUnit != null) {
     				char[] fileName = compilationUnit.getFileName();
     				File f = new File(new String(fileName));
-    				if (fileName != null) {
+    				if (true /* NULL-5 */) {
     					parameters.put(Logger.PATH, f.getAbsolutePath());
     				}
     				char[][] packageName = compilationResult.packageName;
@@ -1636,8 +1636,7 @@ public String bind(String id, String binding1, String binding2) {
  * substitution locations with the given string values.
  */
 public String bind(String id, String[] arguments) {
-	if (id == null)
-		return "No message available"; //$NON-NLS-1$
+	// NULL-6: the dead 'id == null' answer deleted (every bind call passes a literal id or a ternary of literals)
 	String message = null;
 	try {
 		message = this.bundle.getString(id);
@@ -3494,7 +3493,7 @@ protected void handlePatchModule() {
 protected ArrayList<FileSystem.Classpath> handleModulepath(String arg) {
 	ArrayList<String> modulePaths = processModulePathEntries(arg);
 	ArrayList<Classpath> result = new ArrayList<>();
-	if ((modulePaths != null && modulePaths.size() > 0)) {
+	if ((modulePaths.size() > 0)) { // NULL-6
 		for (String path : modulePaths) {
 			File file = new File(path);
 			if (file.isDirectory()) {
@@ -3513,8 +3512,7 @@ protected ArrayList<FileSystem.Classpath> handleModulepath(String arg) {
 protected ArrayList<FileSystem.Classpath> handleModuleSourcepath(String arg) {
 	ArrayList<String> modulePaths = processModulePathEntries(arg);
 	ArrayList<FileSystem.Classpath> result = new ArrayList<>();
-	if ((modulePaths != null)
-		&& (modulePaths.size() != 0)) {
+	if ((modulePaths.size() != 0)) { // NULL-6
 		if (this.destinationPath == null) {
 			addPendingErrors(this.bind("configure.missingDestinationPath"));//$NON-NLS-1$
 		}
@@ -3694,7 +3692,7 @@ protected ArrayList<FileSystem.Classpath> handleEndorseddirs(ArrayList<String> e
 		for (int i = 0; i < directoriesToCheck.length; i++)
 			directoriesToCheck[i] = new File(endorsedDirClasspaths.get(i));
 		File[][] endorsedDirsJars = getLibrariesFiles(directoriesToCheck);
-		if (endorsedDirsJars != null) {
+		{ // NULL-6
 			for (int i = 0, max = endorsedDirsJars.length; i < max; i++) {
 				File[] current = endorsedDirsJars[i];
 				if (current != null) {
@@ -3755,7 +3753,7 @@ protected ArrayList<FileSystem.Classpath> handleExtdirs(ArrayList<String> extdir
 		for (int i = 0; i < directoriesToCheck.length; i++)
 			directoriesToCheck[i] = new File(extdirsClasspaths.get(i));
 		File[][] extdirsJars = getLibrariesFiles(directoriesToCheck);
-		if (extdirsJars != null) {
+		{ // NULL-6
 			for (int i = 0, max = extdirsJars.length; i < max; i++) {
 				File[] current = extdirsJars[i];
 				if (current != null) {
@@ -4611,7 +4609,7 @@ private static boolean isParentOf(char[] folderName, char[] fileName) {
 // Dump classfiles onto disk for all compilation units that where successful
 // and do not carry a -d none spec, either directly or inherited from Main.
 public void outputClassFiles(CompilationResult unitResult) {
-	if (!((unitResult == null) || (unitResult.hasErrors() && !this.proceedOnError))) {
+	if (!(unitResult.hasErrors() && !this.proceedOnError)) { // NULL-6
 		ClassFile[] classFiles = unitResult.getClassFiles();
 		String currentDestinationPath = null;
 		boolean generateClasspathStructure = false;
@@ -5256,7 +5254,7 @@ protected void setPaths(ArrayList<String> bootclasspaths,
 	}
 }
 public final static boolean shouldIgnoreOptionalProblems(char[][] folderNames, char[] fileName) {
-	if (folderNames == null || fileName == null) {
+	if (folderNames == null) { // NULL-6
 		return false;
 	}
 	for (char[] folderName : folderNames) {
@@ -5268,7 +5266,7 @@ public final static boolean shouldIgnoreOptionalProblems(char[][] folderNames, c
 }
 protected long validateClasspathOptions(ArrayList<String> bootclasspaths, ArrayList<String> endorsedDirClasspaths, ArrayList<String> extdirsClasspaths) {
 	if (this.complianceLevel > ClassFileConstants.JDK1_8) {
-		if (bootclasspaths != null && bootclasspaths.size() > 0)
+		if (bootclasspaths.size() > 0) // NULL-6
 			throw new IllegalArgumentException(
 				this.bind("configure.unsupportedOption", "-bootclasspath")); //$NON-NLS-1$ //$NON-NLS-2$
 		if (extdirsClasspaths != null && extdirsClasspaths.size() > 0)

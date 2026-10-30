@@ -58,7 +58,7 @@ public class JavadocParser extends AbstractCommentParser {
 	public JavadocParser(Parser sourceParser) {
 		super(sourceParser);
 		this.kind = COMPIL_PARSER | TEXT_VERIF;
-		if (sourceParser != null && sourceParser.options != null) {
+		if (sourceParser.options != null) { // NULL-6
 			this.setJavadocPositions = sourceParser.options.processAnnotations;
 		}
 	}
@@ -281,14 +281,18 @@ public class JavadocParser extends AbstractCommentParser {
 			// Create node
 			if (arguments == null) {
 				if (isConstructor) {
-					JavadocAllocationExpression allocation = new JavadocAllocationExpression(this.identifierPositionStack[length-1]);
+					long pos = this.identifierPositionStack[length-1]; // NULL-6
+					char[][] qualification;
+					if (length == 1) {
+						qualification = new char[][] { this.identifierStack[0] };
+					} else {
+						System.arraycopy(this.identifierStack, 0, qualification = new char[length][], 0, length);
+					}
+					JavadocAllocationExpression allocation = new JavadocAllocationExpression(pos, qualification); // NULL-6
 					allocation.type = typeRef;
 					allocation.tagValue = this.tagValue;
 					allocation.sourceEnd = this.scanner.getCurrentTokenEndPosition();
-					if (length == 1) {
-						allocation.qualification = new char[][] { this.identifierStack[0] };
-					} else {
-						System.arraycopy(this.identifierStack, 0, allocation.qualification = new char[length][], 0, length);
+					if (length != 1) {
 						allocation.sourceStart = (int) (this.identifierPositionStack[0] >>> 32);
 					}
 					allocation.memberStart = this.memberStart;
@@ -304,15 +308,19 @@ public class JavadocParser extends AbstractCommentParser {
 				JavadocArgumentExpression[] expressions = new JavadocArgumentExpression[arguments.size()];
 				arguments.toArray(expressions);
 				if (isConstructor) {
-					JavadocAllocationExpression allocation = new JavadocAllocationExpression(this.identifierPositionStack[length-1]);
+					long pos = this.identifierPositionStack[length-1]; // NULL-6
+					char[][] qualification;
+					if (length == 1) {
+						qualification = new char[][] { this.identifierStack[0] };
+					} else {
+						System.arraycopy(this.identifierStack, 0, qualification = new char[length][], 0, length);
+					}
+					JavadocAllocationExpression allocation = new JavadocAllocationExpression(pos, qualification); // NULL-6
 					allocation.arguments = expressions;
 					allocation.type = typeRef;
 					allocation.tagValue = this.tagValue;
 					allocation.sourceEnd = this.scanner.getCurrentTokenEndPosition();
-					if (length == 1) {
-						allocation.qualification = new char[][] { this.identifierStack[0] };
-					} else {
-						System.arraycopy(this.identifierStack, 0, allocation.qualification = new char[length][], 0, length);
+					if (length != 1) {
 						allocation.sourceStart = (int) (this.identifierPositionStack[0] >>> 32);
 					}
 					allocation.memberStart = this.memberStart;
@@ -366,7 +374,7 @@ public class JavadocParser extends AbstractCommentParser {
 				this.regionNames.add(name);
 		}
 
-		if (tags != null && tags.size() > 0) {
+		if (tags.size() > 0) { // NULL-6
 			return tags.get(0);
 		}
 		return name;

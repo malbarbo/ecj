@@ -697,7 +697,7 @@ public int getCurrentTokenStartPosition(){
  */
 public final int getLineEnd(int lineNumber) {
 
-	if (this.lineEnds == null || this.linePtr == -1)
+	if (this.linePtr == -1) // NULL-6
 		return -1;
 	if (lineNumber > this.lineEnds.length+1)
 		return -1;
@@ -733,7 +733,7 @@ public final int[] getLineEnds() {
  */
 public final int getLineStart(int lineNumber) {
 
-	if (this.lineEnds == null || this.linePtr == -1)
+	if (this.linePtr == -1) // NULL-6
 		return -1;
 	if (lineNumber > this.lineEnds.length + 1)
 		return -1;

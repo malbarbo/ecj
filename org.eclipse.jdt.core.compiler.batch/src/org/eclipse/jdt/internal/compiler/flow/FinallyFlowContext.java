@@ -43,16 +43,16 @@ import org.eclipse.jdt.internal.compiler.lookup.VariableBinding;
  */
 public class FinallyFlowContext extends TryFlowContext {
 
-	Reference[] finalAssignments;
-	VariableBinding[] finalVariables;
+	Reference[] finalAssignments = new Reference[5]; // NULL-6: allocated up front; the first record*() reallocates it anyway and every read is under i < count
+	VariableBinding[] finalVariables = new VariableBinding[5]; // NULL-6
 	int assignCount;
 
 	// the following three arrays are in sync regarding their indices:
-	LocalVariableBinding[] nullLocals; // slots can be null for checkType == IN_UNBOXING
-	ASTNode[] nullReferences;	// Expressions for null checking, Statements for resource analysis
+	LocalVariableBinding[] nullLocals = new LocalVariableBinding[5]; // slots can be null for checkType == IN_UNBOXING // NULL-6
+	ASTNode[] nullReferences = new ASTNode[5];	// NULL-6; Expressions for null checking, Statements for resource analysis
 								// cast to Expression is safe if corresponding nullCheckType != EXIT_RESOURCE
-	int[] nullCheckTypes;
-	NullAnnotationMatching[] nullAnnotationStatuses;
+	int[] nullCheckTypes = new int[5]; // NULL-6
+	NullAnnotationMatching[] nullAnnotationStatuses = new NullAnnotationMatching[5]; // NULL-6
 	int nullCount;
 	// see also the related field FlowContext#expectedTypes
 

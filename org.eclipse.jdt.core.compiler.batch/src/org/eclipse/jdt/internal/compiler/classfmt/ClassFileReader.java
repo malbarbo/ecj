@@ -240,7 +240,7 @@ public ClassFileReader(byte[] classFileBytes, char[] fileName, boolean fullyInit
 	// by index are tweaked to have their value in inst vars, this minor cost at read-time makes
 	// all subsequent uses of the constant pool element faster.
 	super(classFileBytes, null, 0);
-	if (classFileBytes == null || classFileBytes.length == 0) {
+	if (classFileBytes.length == 0) { // NULL-6
 		throw new ClassFormatException(ClassFormatException.ErrBadMagic);
 	}
 
@@ -1337,8 +1337,8 @@ private boolean hasStructuralMethodChanges(MethodInfo currentMethodInfo, MethodI
 	char[][] currentThrownExceptions = currentMethodInfo.getExceptionTypeNames();
 	char[][] otherThrownExceptions = otherMethodInfo.getExceptionTypeNames();
 	if (currentThrownExceptions != otherThrownExceptions) { // TypeConstants.NoExceptions
-		int currentThrownExceptionsLength = currentThrownExceptions == null ? 0 : currentThrownExceptions.length;
-		int otherThrownExceptionsLength = otherThrownExceptions == null ? 0 : otherThrownExceptions.length;
+		int currentThrownExceptionsLength = currentThrownExceptions.length; // NULL-6
+		int otherThrownExceptionsLength = otherThrownExceptions.length; // NULL-6
 		if (currentThrownExceptionsLength != otherThrownExceptionsLength)
 			return true;
 		for (int k = 0; k < currentThrownExceptionsLength; k++)

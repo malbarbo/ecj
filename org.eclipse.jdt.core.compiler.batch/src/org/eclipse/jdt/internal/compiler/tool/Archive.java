@@ -70,8 +70,7 @@ public class Archive implements Closeable {
 	}
 
 	protected void cacheTypes(String packageName, String typeName) {
-		ArrayList<String[]> types = this.packagesCache.get(packageName);
-		if (typeName == null) return;
+		ArrayList<String[]> types = this.packagesCache.get(packageName); // NULL-6: the dead `typeName == null` return deleted (only caller initialize passes a substring)
 		if (types == null) {
 
 			types = new ArrayList<>();

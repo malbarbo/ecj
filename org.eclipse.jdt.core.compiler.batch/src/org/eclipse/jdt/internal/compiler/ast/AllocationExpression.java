@@ -661,7 +661,7 @@ public static MethodBinding inferDiamondConstructor(Scope scope, InvocationSite 
 			allocation.wasInferred = genericFactory.wasInferred;
 		SyntheticFactoryMethodBinding sfmb = (SyntheticFactoryMethodBinding) factory.original();
 		TypeVariableBinding[] constructorTypeVariables = sfmb.getConstructor().typeVariables();
-		TypeBinding [] constructorTypeArguments = constructorTypeVariables != null ? new TypeBinding[constructorTypeVariables.length] : Binding.NO_TYPES;
+		TypeBinding [] constructorTypeArguments = new TypeBinding[constructorTypeVariables.length]; // NULL-5
 		if (constructorTypeArguments.length > 0)
 			System.arraycopy(((ParameterizedGenericMethodBinding)factory).typeArguments, sfmb.typeVariables().length - constructorTypeArguments.length ,
 												constructorTypeArguments, 0, constructorTypeArguments.length);
@@ -832,7 +832,7 @@ public void registerInferenceContext(ParameterizedGenericMethodBinding method, I
 
 @Override
 public void registerResult(TypeBinding targetType, MethodBinding method) {
-	if (method != null && method.isConstructor()) { // ignore the factory.
+	if (method.isConstructor()) { // NULL-6 // ignore the factory.
 		if (this.solutionsPerTargetType == null)
 			this.solutionsPerTargetType = new HashMap<>();
 		this.solutionsPerTargetType.put(targetType, method);

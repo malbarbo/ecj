@@ -39,17 +39,17 @@ public class LongLiteral extends NumberLiteral {
 			case 19 :
 				// 0x8000000000000000L
 				if (CharOperation.equals(longReducedToken, HEXA_MIN_VALUE)) {
-					return new LongLiteralMinValue(token, longReducedToken != token ? longReducedToken : null, s, e);
+					return new LongLiteralMinValue(token, longReducedToken, s, e); // NULL-6
 				}
 				break;
 			case 24 :
 				// 01000000000000000000000L
 				if (CharOperation.equals(longReducedToken, OCTAL_MIN_VALUE)) {
-					return new LongLiteralMinValue(token, longReducedToken != token ? longReducedToken : null, s, e);
+					return new LongLiteralMinValue(token, longReducedToken, s, e); // NULL-6
 				}
 				break;
 		}
-		return new LongLiteral(token, longReducedToken != token ? longReducedToken : null, s, e);
+		return new LongLiteral(token, longReducedToken, s, e); // NULL-6
 	}
 
 LongLiteral(char[] token, char[] reducedForm, int start, int end) {
@@ -60,7 +60,7 @@ public LongLiteral convertToMinValue() {
 	if (((this.bits & ASTNode.ParenthesizedMASK) >> ASTNode.ParenthesizedSHIFT) != 0) {
 		return this;
 	}
-	char[] token = this.reducedForm != null ? this.reducedForm : this.source;
+	char[] token = this.reducedForm; // NULL-6
 	switch(token.length) {
 		case 20 :
 			// 9223372036854775808L
@@ -73,7 +73,7 @@ public LongLiteral convertToMinValue() {
 }
 @Override
 public void computeConstant() {
-	char[] token = this.reducedForm != null ? this.reducedForm : this.source;
+	char[] token = this.reducedForm; // NULL-6
 	int tokenLength = token.length;
 	int length = tokenLength - 1;
 	int radix = 10;

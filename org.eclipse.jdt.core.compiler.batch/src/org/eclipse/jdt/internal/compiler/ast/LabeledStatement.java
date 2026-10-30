@@ -54,7 +54,7 @@ public class LabeledStatement extends Statement {
 
 		// need to stack a context to store explicit label, answer inits in case of normal completion merged
 		// with those relative to the exit path from break statement occurring inside the labeled statement.
-		if (this.statement == null) {
+		if (false /* NULL-5 */) {
 			return flowInfo;
 		} else {
 			LabelFlowContext labelContext;
@@ -110,7 +110,7 @@ public class LabeledStatement extends Statement {
 		int pc = codeStream.position;
 		if (this.targetLabel != null) {
 			this.targetLabel.initialize(codeStream);
-			if (this.statement != null) {
+			if (true /* NULL-5 */) {
 				this.statement.generateCode(currentScope, codeStream);
 			}
 			this.targetLabel.place();
@@ -127,7 +127,7 @@ public class LabeledStatement extends Statement {
 	public StringBuilder printStatement(int tab, StringBuilder output) {
 
 		printIndent(tab, output).append(this.label).append(": "); //$NON-NLS-1$
-		if (this.statement == null)
+		if (false /* NULL-5 */)
 			output.append(';');
 		else
 			this.statement.printStatement(0, output);
@@ -137,7 +137,7 @@ public class LabeledStatement extends Statement {
 	@Override
 	public void resolve(BlockScope scope) {
 
-		if (this.statement != null) {
+		if (true /* NULL-5 */) {
 			this.statement.resolve(scope);
 		}
 	}
@@ -149,7 +149,7 @@ public class LabeledStatement extends Statement {
 		BlockScope blockScope) {
 
 		if (visitor.visit(this, blockScope)) {
-			if (this.statement != null) this.statement.traverse(visitor, blockScope);
+			this.statement.traverse(visitor, blockScope); // NULL-5
 		}
 		visitor.endVisit(this, blockScope);
 	}

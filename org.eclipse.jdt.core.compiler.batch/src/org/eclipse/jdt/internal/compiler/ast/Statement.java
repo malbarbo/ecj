@@ -538,7 +538,7 @@ public boolean containsPatternVariable(boolean includeUnnamedOnes) {
 
 		@Override
 		public boolean visit(TypePattern typePattern, BlockScope blockScope) {
-			 if (typePattern.local != null && (includeUnnamedOnes || (typePattern.local.name.length != 1 || typePattern.local.name[0] != '_')))
+			 if ((includeUnnamedOnes /* NULL-5 */ || (typePattern.local.name.length != 1 || typePattern.local.name[0] != '_')))
 				 this.declaresVariable = true;
 			 return !this.declaresVariable;
 		}

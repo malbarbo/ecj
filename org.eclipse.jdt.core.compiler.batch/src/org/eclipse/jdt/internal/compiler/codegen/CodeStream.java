@@ -117,6 +117,8 @@ public class CodeStream {
 
 public CodeStream(ClassFile givenClassFile) {
 	this.targetLevel = givenClassFile.targetJDK;
+	this.classFile = givenClassFile; // NULL-6: the value init(givenClassFile) writes before any read
+	this.constantPool = givenClassFile.constantPool; // NULL-6
 	this.generateAttributes = givenClassFile.produceAttributes;
 	if ((givenClassFile.produceAttributes & ClassFileConstants.ATTR_LINES) != 0) {
 		this.lineSeparatorPositions = givenClassFile.referenceBinding.scope.referenceCompilationUnit().compilationResult.getLineSeparatorPositions();
@@ -3140,7 +3142,7 @@ public void generateSyntheticBodyForRecordCanonicalConstructor(SyntheticMethodBi
 	invoke(Opcodes.OPC_invokespecial, superCons, superClass);
 	int resolvedPosition;
 	VariableBinding[] fields =  declaringClass.components();
-	int len = fields != null ? fields.length : 0;
+	int len = fields.length; // NULL-5
 	resolvedPosition = 1;
 	for (int i = 0;  i < len; ++i) {
 		VariableBinding field = fields[i];

@@ -1213,7 +1213,7 @@ public boolean isReadyForAnnotations() {
 	if ((this.extendedTagBits & ExtendedTagBits.AnnotationResolved) != 0)
 		return true;
 	TypeDeclaration type;
-	if (this.scope != null && (type = this.scope.referenceType()) != null) {
+	if (this.scope != null && ((type = this.scope.referenceType()) == type)) { // NULL-5: referenceType() non-null
 		if (type.annotations == null)
 			return true; // nothing here to resolve
 	}
@@ -1928,7 +1928,7 @@ nextMethod:
 
 		for (int j = 0; j < rcLength; j++) {
 			RecordComponentBinding rcb = rcbs[j];
-			if (CharOperation.equals(method.selector, rcb.name) && (method.parameterNames == null || method.parameterNames.length == 0)) {
+			if (CharOperation.equals(method.selector, rcb.name) && (method.parameterNames.length == 0) /* NULL-6 */) {
 				missingAccessors.remove(rcb);
 				method.modifiers |= ExtraCompilerModifiers.AccOverriding;
 				continue nextMethod;
@@ -2450,7 +2450,7 @@ public RecordComponentBinding[] setComponents(RecordComponentBinding[] component
 
 	if ((this.tagBits & TagBits.HasAnnotatedVariants) != 0) {
 		TypeBinding [] annotatedTypes = this.scope.environment().getAnnotatedTypes(this);
-		for (int i = 0, length = annotatedTypes == null ? 0 : annotatedTypes.length; i < length; i++) {
+		for (int i = 0, length = annotatedTypes.length; /* NULL-6 */ i < length; i++) {
 			SourceTypeBinding annotatedType = (SourceTypeBinding) annotatedTypes[i];
 			annotatedType.components = components;
 		}
@@ -2481,7 +2481,7 @@ public FieldBinding [] setFields(FieldBinding[] fields) {
 
 	if ((this.tagBits & TagBits.HasAnnotatedVariants) != 0) {
 		TypeBinding [] annotatedTypes = this.scope.environment().getAnnotatedTypes(this);
-		for (int i = 0, length = annotatedTypes == null ? 0 : annotatedTypes.length; i < length; i++) {
+		for (int i = 0, length = annotatedTypes.length; /* NULL-6 */ i < length; i++) {
 			SourceTypeBinding annotatedType = (SourceTypeBinding) annotatedTypes[i];
 			annotatedType.fields = fields;
 		}
@@ -2498,7 +2498,7 @@ public ReferenceBinding [] setMemberTypes(ReferenceBinding[] memberTypes) {
 	this.memberTypes = memberTypes;
 	if ((this.tagBits & TagBits.HasAnnotatedVariants) != 0) {
 		TypeBinding [] annotatedTypes = this.scope.environment().getAnnotatedTypes(this);
-		for (int i = 0, length = annotatedTypes == null ? 0 : annotatedTypes.length; i < length; i++) {
+		for (int i = 0, length = annotatedTypes.length; /* NULL-6 */ i < length; i++) {
 			SourceTypeBinding annotatedType = (SourceTypeBinding) annotatedTypes[i];
 			annotatedType.tagBits |= TagBits.HasUnresolvedMemberTypes;
 			annotatedType.memberTypes(); // recompute.
@@ -2516,7 +2516,7 @@ public MethodBinding [] setMethods(MethodBinding[] methods) {
 
 	if ((this.tagBits & TagBits.HasAnnotatedVariants) != 0) {
 		TypeBinding [] annotatedTypes = this.scope.environment().getAnnotatedTypes(this);
-		for (int i = 0, length = annotatedTypes == null ? 0 : annotatedTypes.length; i < length; i++) {
+		for (int i = 0, length = annotatedTypes.length; /* NULL-6 */ i < length; i++) {
 			SourceTypeBinding annotatedType = (SourceTypeBinding) annotatedTypes[i];
 			annotatedType.methods = methods;
 		}
@@ -2532,7 +2532,7 @@ public ReferenceBinding [] setPermittedTypes(ReferenceBinding [] permittedTypes)
 
 	if ((this.tagBits & TagBits.HasAnnotatedVariants) != 0) {
 		TypeBinding [] annotatedTypes = this.scope.environment().getAnnotatedTypes(this);
-		for (int i = 0, length = annotatedTypes == null ? 0 : annotatedTypes.length; i < length; i++) {
+		for (int i = 0, length = annotatedTypes.length; /* NULL-6 */ i < length; i++) {
 			SourceTypeBinding annotatedType = (SourceTypeBinding) annotatedTypes[i];
 			annotatedType.permittedTypes = permittedTypes;
 		}
@@ -2564,7 +2564,7 @@ public ReferenceBinding setSuperClass(ReferenceBinding superClass) {
 
 	if ((this.tagBits & TagBits.HasAnnotatedVariants) != 0) {
 		TypeBinding [] annotatedTypes = this.scope.environment().getAnnotatedTypes(this);
-		for (int i = 0, length = annotatedTypes == null ? 0 : annotatedTypes.length; i < length; i++) {
+		for (int i = 0, length = annotatedTypes.length; /* NULL-6 */ i < length; i++) {
 			SourceTypeBinding annotatedType = (SourceTypeBinding) annotatedTypes[i];
 			annotatedType.superclass = superClass;
 		}
@@ -2585,12 +2585,12 @@ public ReferenceBinding [] setSuperInterfaces(ReferenceBinding [] superInterface
 
 	if ((this.tagBits & TagBits.HasAnnotatedVariants) != 0) {
 		TypeBinding [] annotatedTypes = this.scope.environment().getAnnotatedTypes(this);
-		for (int i = 0, length = annotatedTypes == null ? 0 : annotatedTypes.length; i < length; i++) {
+		for (int i = 0, length = annotatedTypes.length; /* NULL-6 */ i < length; i++) {
 			SourceTypeBinding annotatedType = (SourceTypeBinding) annotatedTypes[i];
 			annotatedType.superInterfaces = superInterfaces;
 		}
 	}
-	for (int i = 0, length = superInterfaces == null ? 0 : superInterfaces.length; i < length; i++) {
+	for (int i = 0, length = superInterfaces.length; i < length; i++) { // NULL-6
 		ReferenceBinding superInterface = superInterfaces[i];
 		if (superInterface.actualType() instanceof SourceTypeBinding sourceSuperType && sourceSuperType.isSealed() && sourceSuperType.scope.referenceContext.permittedTypes == null) {
 			sourceSuperType.setImplicitPermittedType(this);
@@ -2607,7 +2607,7 @@ public TypeVariableBinding [] setTypeVariables(TypeVariableBinding [] typeVariab
 
 	if ((this.tagBits & TagBits.HasAnnotatedVariants) != 0) {
 		TypeBinding [] annotatedTypes = this.scope.environment().getAnnotatedTypes(this);
-		for (int i = 0, length = annotatedTypes == null ? 0 : annotatedTypes.length; i < length; i++) {
+		for (int i = 0, length = annotatedTypes.length; /* NULL-6 */ i < length; i++) {
 			SourceTypeBinding annotatedType = (SourceTypeBinding) annotatedTypes[i];
 			annotatedType.typeVariables = typeVariables;
 		}
@@ -2794,7 +2794,7 @@ public String toString() {
 		buffer.append("NULL FIELDS"); //$NON-NLS-1$
 	}
 
-	if (this.methods != null) {
+	if (true /* NULL-5 */) {
 		if (this.methods != Binding.NO_METHODS) {
 			buffer.append("\n/*   methods   */"); //$NON-NLS-1$
 			for (MethodBinding method : this.methods)

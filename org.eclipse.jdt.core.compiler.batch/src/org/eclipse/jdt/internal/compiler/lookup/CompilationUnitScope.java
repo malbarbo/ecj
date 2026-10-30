@@ -107,6 +107,7 @@ public CompilationUnitScope(CompilationUnitDeclaration unit, CompilerOptions com
 		this.referencedSuperTypes = null;
 	}
 	// client still needs to assign #environment
+	this.topLevelTypes = new SourceTypeBinding[0]; // NULL-6: buildTypeBindings() (always called next) starts with the same write
 }
 void buildFieldsAndMethods() {
 	for (SourceTypeBinding topLevelType : this.topLevelTypes)
@@ -198,8 +199,8 @@ void buildTypeBindings(AccessRestriction accessRestriction) {
 		SourceTypeBinding type = child.buildType(null, this.fPackage, accessRestriction);
 		if (firstIsSynthetic && i == 0)
 			type.modifiers |= ClassFileConstants.AccSynthetic;
-		if (type != null)
-			this.topLevelTypes[count++] = type;
+		// NULL-6: buildType() always returns the binding it created
+		this.topLevelTypes[count++] = type;
 	}
 
 	// shrink topLevelTypes... only happens if an error was reported
@@ -547,8 +548,8 @@ void faultInImports() {
 					if (!inJdtDebugCompileMode ) {
 						// re-get to find a possible split package:
 						importedPackage = (PackageBinding) findImport(importedPackage.compoundName, false, true);
-						if (importedPackage != null)
-							importedPackage = importedPackage.getVisibleFor(module(), true);
+						// NULL-6: findImport(..., true) never returns null
+						importedPackage = importedPackage.getVisibleFor(module(), true);
 						if (importedPackage instanceof SplitPackageBinding) {
 							SplitPackageBinding splitPackage = (SplitPackageBinding) importedPackage;
 							int sourceEnd = (int) importReference.sourcePositions[splitPackage.compoundName.length-1];

@@ -324,7 +324,7 @@ public TypeBinding upwardsProjection(Scope scope, TypeBinding[] mentionedTypeVar
 */
 public TypeBinding upwardsProjection(Scope scope) {
 	TypeBinding[] mentionedTypeVariables= syntheticTypeVariablesMentioned();
-	if (mentionedTypeVariables != null && mentionedTypeVariables.length > 0) {
+	if (mentionedTypeVariables.length > 0) { // NULL-6
 		return upwardsProjection(scope, mentionedTypeVariables);
 	}
 	return this;

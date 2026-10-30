@@ -2390,7 +2390,7 @@ public MethodBinding getSingleAbstractMethod(Scope scope, boolean replaceWildcar
 	MethodBinding[] methods = null;
 	try {
 		methods = getFunctionalInterfaceAbstractContracts(scope, replaceWildcards);
-		if (methods == null || methods.length == 0)
+		if (methods.length == 0) // NULL-6
 			return this.singleAbstractMethod[index] = samProblemBinding;
 		int contractParameterLength = 0;
 		char [] contractSelector = null;

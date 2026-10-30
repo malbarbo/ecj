@@ -68,10 +68,7 @@ public class MemberValuePair extends ASTNode {
 		if (this.binding != null && isMethodUseDeprecated(this.binding, scope, false, null))
 			scope.problemReporter().deprecatedMethod(this.binding, this);
 
-		if (this.value == null) {
-			this.compilerElementPair = new ElementValuePair(this.name, this.value, this.binding);
-			return;
-		}
+		// NULL-6: the dead `this.value == null` arm removed
 		if (requiredType == null) {
 			// fault tolerance: keep resolving
 			if (this.value instanceof ArrayInitializer) {
@@ -242,7 +239,7 @@ public class MemberValuePair extends ASTNode {
 	@Override
 	public void traverse(ASTVisitor visitor, BlockScope scope) {
 		if (visitor.visit(this, scope)) {
-			if (this.value != null) {
+			{ // NULL-6
 				this.value.traverse(visitor, scope);
 			}
 		}
@@ -250,7 +247,7 @@ public class MemberValuePair extends ASTNode {
 	}
 	public void traverse(ASTVisitor visitor, ClassScope scope) {
 		if (visitor.visit(this, scope)) {
-			if (this.value != null) {
+			{ // NULL-6
 				this.value.traverse(visitor, scope);
 			}
 		}

@@ -222,8 +222,7 @@ public class ModuleFinder {
 		while (tokenizer.hasMoreTokens()) {
 			targets.add(tokenizer.nextToken("=,")); //$NON-NLS-1$
 		}
-		PackageExportImpl export = new PackageExportImpl();
-		export.pack = pack.toCharArray();
+		PackageExportImpl export = new PackageExportImpl(pack.toCharArray()); // NULL-5
 		export.exportedTo = new char[targets.size()][];
 		for(int i = 0; i < export.exportedTo.length; i++) {
 			export.exportedTo[i] = targets.get(i).toCharArray();

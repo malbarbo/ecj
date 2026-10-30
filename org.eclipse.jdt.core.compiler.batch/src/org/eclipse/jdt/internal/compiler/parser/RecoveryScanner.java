@@ -42,7 +42,7 @@ public class RecoveryScanner extends Scanner {
 				scanner.taskPriorities,
 				scanner.isTaskCaseSensitive,
 				scanner.previewEnabled);
-		setData(data);
+		this.data = data == null ? new RecoveryScannerData() : data; // NULL-6: setData(data) inlined (no override)
 	}
 
 	public RecoveryScanner(
@@ -64,7 +64,7 @@ public class RecoveryScanner extends Scanner {
 				taskPriorities,
 				isTaskCaseSensitive,
 				isPreviewEnabled);
-		setData(data);
+		this.data = data == null ? new RecoveryScannerData() : data; // NULL-6: setData(data) inlined (no override)
 	}
 
 	public void insertToken(TerminalToken token, int completedToken, int position) {

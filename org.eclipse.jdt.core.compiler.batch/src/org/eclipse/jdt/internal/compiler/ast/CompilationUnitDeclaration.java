@@ -831,7 +831,7 @@ public ModuleBinding module(LookupEnvironment environment) {
 		if (binding != null)
 			return binding;
 	}
-	if (this.compilationResult != null) {
+	if (true) { // NULL-4
 		ICompilationUnit compilationUnit = this.compilationResult.compilationUnit;
 		if (compilationUnit != null) {
 			ModuleBinding module = compilationUnit.module(environment);

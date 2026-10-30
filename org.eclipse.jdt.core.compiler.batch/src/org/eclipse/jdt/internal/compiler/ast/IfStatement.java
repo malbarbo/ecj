@@ -112,7 +112,7 @@ public FlowInfo analyseCode(BlockScope currentScope, FlowContext flowContext, Fl
 		this.bits |= ASTNode.IsElseStatementUnreachable;
 	}
 	boolean reportDeadCodeForKnownPattern = !isKnowDeadCodePattern(this.condition) || options.reportDeadCodeInTrivialIfStatement;
-	if (this.thenStatement != null) {
+	{ // NULL-7
 		// Save info for code gen
 		this.thenInitStateIndex = currentScope.methodScope().recordInitializationStates(thenFlowInfo);
 		if (isConditionOptimizedFalse || ((this.bits & ASTNode.IsThenStatementUnreachable) != 0)) {
@@ -214,8 +214,7 @@ public void generateCode(BlockScope currentScope, CodeStream codeStream) {
 	boolean hasThenPart =
 		!(((cst = this.condition.optimizedBooleanConstant()) != Constant.NotAConstant
 				&& cst.booleanValue() == false)
-			|| this.thenStatement == null
-			|| this.thenStatement.isEmptyBlock());
+			|| this.thenStatement.isEmptyBlock()); // NULL-7
 	boolean hasElsePart =
 		!((cst != Constant.NotAConstant && cst.booleanValue() == true)
 			|| this.elseStatement == null
@@ -317,7 +316,7 @@ public StringBuilder printStatement(int indent, StringBuilder output) {
 public LocalVariableBinding[] bindingsWhenComplete() {
 	if (doesNotCompleteNormally())
 		return NO_VARIABLES;
-	if (this.thenStatement != null && this.thenStatement.doesNotCompleteNormally())
+	if (this.thenStatement.doesNotCompleteNormally()) // NULL-7
 		return this.condition.bindingsWhenFalse();
 	if (this.elseStatement != null && this.elseStatement.doesNotCompleteNormally())
 		return this.condition.bindingsWhenTrue();
@@ -328,9 +327,7 @@ public void resolve(BlockScope scope) {
 	TypeBinding type = this.condition.resolveTypeExpecting(scope, TypeBinding.BOOLEAN);
 	this.condition.computeConversion(scope, type, type);
 
-	if (this.thenStatement != null) {
-		this.thenStatement.resolveWithBindings(this.condition.bindingsWhenTrue(), scope);
-	}
+	this.thenStatement.resolveWithBindings(this.condition.bindingsWhenTrue(), scope); // NULL-7
 	if (this.elseStatement != null) {
 		this.elseStatement.resolveWithBindings(this.condition.bindingsWhenFalse(), scope);
 	}
@@ -340,8 +337,7 @@ public void resolve(BlockScope scope) {
 public void traverse(ASTVisitor visitor, BlockScope blockScope) {
 	if (visitor.visit(this, blockScope)) {
 		this.condition.traverse(visitor, blockScope);
-		if (this.thenStatement != null)
-			this.thenStatement.traverse(visitor, blockScope);
+		this.thenStatement.traverse(visitor, blockScope); // NULL-7
 		if (this.elseStatement != null)
 			this.elseStatement.traverse(visitor, blockScope);
 	}
@@ -350,10 +346,10 @@ public void traverse(ASTVisitor visitor, BlockScope blockScope) {
 
 @Override
 public boolean doesNotCompleteNormally() {
-	return this.thenStatement != null && this.thenStatement.doesNotCompleteNormally() && this.elseStatement != null && this.elseStatement.doesNotCompleteNormally();
+	return this.thenStatement.doesNotCompleteNormally() && this.elseStatement != null && this.elseStatement.doesNotCompleteNormally(); // NULL-7
 }
 @Override
 public boolean completesByContinue() {
-	return this.thenStatement != null && this.thenStatement.completesByContinue() || this.elseStatement != null && this.elseStatement.completesByContinue();
+	return this.thenStatement.completesByContinue() || this.elseStatement != null && this.elseStatement.completesByContinue(); // NULL-7
 }
 }

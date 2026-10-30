@@ -327,7 +327,7 @@ public abstract class FunctionalExpression extends Expression {
 					if (superInterface == null)
 						continue;
 					MethodBinding [] methods = superInterface.getMethods(this.selector);
-					for (int j = 0, count = methods == null ? 0 : methods.length; j < count; j++) {
+					for (int j = 0, count = methods.length; /* NULL-5 */ j < count; j++) {
 						MethodBinding inheritedMethod = methods[j];
 						if (inheritedMethod == null || this.method == inheritedMethod)  // descriptor declaring class may not be same functional interface target type.
 							continue;

@@ -24,10 +24,10 @@ public class MissingTypeBinding extends BinaryTypeBinding {
  * Special constructor for constructing proxies of missing types (114349)
  */
 public MissingTypeBinding(PackageBinding packageBinding, char[][] compoundName, LookupEnvironment environment) {
+	super(environment); // NULL-3
 	this.compoundName = compoundName;
 	computeId();
 	this.tagBits |= TagBits.IsBinaryBinding | TagBits.HierarchyHasProblems | TagBits.HasMissingType;
-	this.environment = environment;
 	this.fPackage = packageBinding;
 	this.fileName = CharOperation.concatWith(compoundName, '/');
 	this.sourceName = compoundName[compoundName.length - 1]; // [java][util][Map$Entry]

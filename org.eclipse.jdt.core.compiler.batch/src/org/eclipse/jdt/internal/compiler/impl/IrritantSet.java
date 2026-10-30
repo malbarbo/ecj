@@ -253,8 +253,7 @@ public class IrritantSet {
 	}
 
 	public void initialize(IrritantSet other) {
-		if (other == null)
-			return;
+		// NULL-6: the dead 'other == null' return deleted (sole caller, the copy constructor, gets a static constant or Annotation:843/:858's tested-non-null set)
 		System.arraycopy(other.bits, 0, this.bits = new int[GROUP_MAX], 0, GROUP_MAX);
 	}
 
@@ -262,8 +261,7 @@ public class IrritantSet {
 	 * Returns true if any of the irritants in given other set is positionned in receiver
 	 */
 	public boolean isAnySet(IrritantSet other) {
-		if (other == null)
-			return false;
+		// NULL-6: the dead 'other == null' answer deleted (callers pass a static IrritantSet constant or a tested-non-null token set)
 		for (int i = 0; i < GROUP_MAX; i++) {
 			if ((this.bits[i] & other.bits[i]) != 0)
 				return true;
@@ -276,8 +274,7 @@ public class IrritantSet {
 	 * @param irritantSet the given irritant set
 	 */
 	public boolean hasSameIrritants(IrritantSet irritantSet) {
-		if (irritantSet == null)
-			return false;
+		// NULL-6: the dead 'irritantSet == null' answer deleted (sole caller CompilationUnitDeclaration:577 forwards a non-null set)
 		for (int i = 0; i < GROUP_MAX; i++) {
 			if (this.bits[i] != irritantSet.bits[i])
 				return false;
@@ -302,8 +299,7 @@ public class IrritantSet {
 	 * Return updated irritantSet or null if it was a no-op
 	 */
 	public IrritantSet set(IrritantSet other) {
-		if (other == null)
-			return this;
+		// NULL-6: the dead 'other == null' answer deleted (sole caller Annotation:844 tests irritants != null first)
 		boolean wasNoOp = true;
 		for (int i = 0; i < GROUP_MAX; i++) {
 			int otherIrritant = other.bits[i] & ~GROUP_MASK; // erase the

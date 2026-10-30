@@ -71,7 +71,7 @@ public class TypeDeclaration extends Statement implements ProblemSeverities, Ref
 	public int modifiersSourceStart;
 	public int functionalExpressionsCount = 0;
 	public Annotation[] annotations;
-	public char[] name;
+	public char[] name = CharOperation.NO_CHAR; // NULL-3
 	public TypeReference superclass;
 	public TypeReference[] superInterfaces;
 	public FieldDeclaration[] fields;
@@ -500,7 +500,7 @@ public MethodBinding createDefaultConstructorWithBinding(MethodBinding inherited
  * Find the matching parse node, answers null if nothing found
  */
 public FieldDeclaration declarationOf(FieldBinding fieldBinding) {
-	if (fieldBinding != null && this.fields != null) {
+	if (this.fields != null) { // NULL-6
 		for (FieldDeclaration field : this.fields) {
 			FieldDeclaration fieldDecl;
 			if ((fieldDecl = field).binding == fieldBinding)
@@ -514,7 +514,7 @@ public FieldDeclaration declarationOf(FieldBinding fieldBinding) {
  * Find the matching parse node, answers null if nothing found
  */
 public TypeDeclaration declarationOf(MemberTypeBinding memberTypeBinding) {
-	if (memberTypeBinding != null && this.memberTypes != null) {
+	if (this.memberTypes != null) { // NULL-6
 		for (TypeDeclaration memberType : this.memberTypes) {
 			TypeDeclaration memberTypeDecl;
 			if (TypeBinding.equalsEquals((memberTypeDecl = memberType).binding, memberTypeBinding))
@@ -528,7 +528,7 @@ public TypeDeclaration declarationOf(MemberTypeBinding memberTypeBinding) {
  * Find the matching parse node, answers null if nothing found
  */
 public AbstractMethodDeclaration declarationOf(MethodBinding methodBinding) {
-	if (methodBinding != null && this.methods != null) {
+	if (this.methods != null) { // NULL-6
 		for (AbstractMethodDeclaration method : this.methods) {
 			AbstractMethodDeclaration methodDecl;
 

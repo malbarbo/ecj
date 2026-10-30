@@ -413,17 +413,17 @@ public class CompilerOptions {
 	 * Defaults defined at {@link IrritantSet#COMPILER_DEFAULT_ERRORS}
 	 * @see #resetDefaults()
 	 */
-	protected IrritantSet errorThreshold;
+	protected IrritantSet errorThreshold = new IrritantSet(IrritantSet.COMPILER_DEFAULT_ERRORS); // NULL-6: resetDefaults() writes the same
 	/**
 	 * Defaults defined at {@link IrritantSet#COMPILER_DEFAULT_WARNINGS}
 	 * @see #resetDefaults()
 	 */
-	protected IrritantSet warningThreshold;
+	protected IrritantSet warningThreshold = new IrritantSet(IrritantSet.COMPILER_DEFAULT_WARNINGS); // NULL-6: resetDefaults() writes the same
 	/**
 	 * Defaults defined at {@link IrritantSet#COMPILER_DEFAULT_INFOS}
 	 * @see #resetDefaults()
 	 */
-	protected IrritantSet infoThreshold;
+	protected IrritantSet infoThreshold = new IrritantSet(IrritantSet.COMPILER_DEFAULT_INFOS); // NULL-6: resetDefaults() writes the same
 
 	/**
 	 * Default settings are to be defined in {@link CompilerOptions#resetDefaults()}
@@ -503,7 +503,7 @@ public class CompilerOptions {
 	/** Specify if non visible javadoc ref is allowed */
 	public boolean reportInvalidJavadocTagsNotVisibleRef;
 	/** Specify when to report missing javadoc tag description */
-	public String reportMissingJavadocTagDescription;
+	public String reportMissingJavadocTagDescription = RETURN_TAG; // NULL-6: resetDefaults() writes the same
 	/** Only report missing javadoc tags above a given level of visibility of associated construct */
 	public int reportMissingJavadocTagsVisibility;
 	/** Specify if need to flag missing javadoc tags for overriding method */
@@ -547,11 +547,11 @@ public class CompilerOptions {
 	/** Master switch for null analysis based on annotations: */
 	public boolean isAnnotationBasedNullAnalysisEnabled;
 	/** Fully qualified name of annotation to use as marker for nullable types. */
-	public char[][] nullableAnnotationName;
+	public char[][] nullableAnnotationName = DEFAULT_NULLABLE_ANNOTATION_NAME; // NULL-4: resetDefaults() writes the same
 	/** Fully qualified name of annotation to use as marker for nonnull types. */
-	public char[][] nonNullAnnotationName;
+	public char[][] nonNullAnnotationName = DEFAULT_NONNULL_ANNOTATION_NAME; // NULL-4: resetDefaults() writes the same
 	/** Fully qualified name of annotation to use as marker for default nonnull. */
-	public char[][] nonNullByDefaultAnnotationName;
+	public char[][] nonNullByDefaultAnnotationName = DEFAULT_NONNULLBYDEFAULT_ANNOTATION_NAME; // NULL-4: resetDefaults() writes the same
 	/** Fully qualified names of secondary annotations to use as marker for nullable types. */
 	public String[] nullableAnnotationSecondaryNames = NO_STRINGS;
 	/** Fully qualified names of secondary annotations to use as marker for nonnull types. */
@@ -566,9 +566,9 @@ public class CompilerOptions {
 	/** Should an owning-annotation be evaluated for improved analysis of resource leaks? */
 	public boolean isAnnotationBasedResourceAnalysisEnabled;
 	/** Name of the annotation which the resource leak analysis will use as 'owning' */
-	public char[][] owningAnnotationName;
+	public char[][] owningAnnotationName = DEFAULT_OWNING_ANNOTATION_NAME; // NULL-4: resetDefaults() writes the same
 	/** Name of the annotation which the resource leak analysis will use as 'not-owning' */
-	public char[][] notOwningAnnotationName;
+	public char[][] notOwningAnnotationName = DEFAULT_NOTOWNING_ANNOTATION_NAME; // NULL-4: resetDefaults() writes the same
 
 	/** Should missing enum cases be reported even if a default case exists in the same switch? */
 	public boolean reportMissingEnumCaseDespiteDefault;
@@ -1247,7 +1247,7 @@ public class CompilerOptions {
 
 	public static IrritantSet warningTokenToIrritants(String warningToken) {
 		// keep in sync with warningTokens and warningTokenFromIrritant
-		if (warningToken == null || warningToken.length() == 0) return null;
+		if (warningToken.length() == 0) return null; // NULL-6
 		switch (warningToken.charAt(0)) {
 			case 'a' :
 				if ("all".equals(warningToken)) //$NON-NLS-1$
@@ -2281,7 +2281,7 @@ public class CompilerOptions {
 	}
 
 	String nameListToString(String[] names) {
-		if (names == null) return ""; //$NON-NLS-1$
+		// NULL-6: the dead 'names == null' answer deleted (the three callers pass *AnnotationSecondaryNames, initialized NO_STRINGS and written only with stringToNameList's split result)
 		return String.join(String.valueOf(','), names);
 	}
 

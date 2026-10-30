@@ -324,6 +324,7 @@ public class ParameterizedGenericMethodBinding extends ParameterizedMethodBindin
 	 * Only invoked for non-static generic methods of raw type
 	 */
 	public ParameterizedGenericMethodBinding(MethodBinding originalMethod, RawTypeBinding rawType, LookupEnvironment environment) {
+		super(originalMethod); // NULL-4
 		TypeVariableBinding[] originalVariables = originalMethod.typeVariables;
 		int length = originalVariables.length;
 		TypeBinding[] rawArguments = new TypeBinding[length];
@@ -338,7 +339,7 @@ public class ParameterizedGenericMethodBinding extends ParameterizedMethodBindin
 		this.declaringClass = rawType == null ? originalMethod.declaringClass : rawType;
 	    this.typeVariables = Binding.NO_TYPE_VARIABLES;
 	    this.typeArguments = rawArguments;
-	    this.originalMethod = originalMethod;
+	    // NULL-4: this.originalMethod written by super(originalMethod)
 		boolean ignoreRawTypeSubstitution = rawType == null || originalMethod.isStatic();
 	    this.parameters = Scope.substitute(this, ignoreRawTypeSubstitution
 	    									? originalMethod.parameters // no substitution if original was static
@@ -360,6 +361,7 @@ public class ParameterizedGenericMethodBinding extends ParameterizedMethodBindin
      * Create method of parameterized type, substituting original parameters with type arguments.
      */
 	public ParameterizedGenericMethodBinding(MethodBinding originalMethod, TypeBinding[] typeArguments, LookupEnvironment environment, boolean inferredWithUncheckConversion, boolean hasReturnProblem, TypeBinding targetType) {
+		super(originalMethod); // NULL-4
 	    this.environment = environment;
 		this.inferredWithUncheckedConversion = inferredWithUncheckConversion;
 		this.targetType = targetType;
@@ -373,7 +375,7 @@ public class ParameterizedGenericMethodBinding extends ParameterizedMethodBindin
 	    this.typeArguments = typeArguments;
 	    this.isRaw = false;
 	    this.tagBits = originalMethod.tagBits;
-	    this.originalMethod = originalMethod;
+	    // NULL-4: this.originalMethod written by super(originalMethod)
 	    this.parameters = Scope.substitute(this, originalMethod.parameters);
 	    // error case where exception type variable would have been substituted by a non-reference type (207573)
 	    if (inferredWithUncheckConversion) { // JSL 18.5.2: "If unchecked conversion was necessary..."

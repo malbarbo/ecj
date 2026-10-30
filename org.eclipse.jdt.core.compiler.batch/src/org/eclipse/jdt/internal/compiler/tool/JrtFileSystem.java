@@ -41,7 +41,7 @@ import org.eclipse.jdt.internal.compiler.util.JRTUtil;
 
 public class JrtFileSystem extends Archive {
 
-	Map<String, Path> modulePathMap;
+	Map<String, Path> modulePathMap = new HashMap<>(); // NULL-6: what initialize(), called by the only constructor, writes first anyway
 	Path modules;
 	private java.nio.file.FileSystem jrtfs;
 

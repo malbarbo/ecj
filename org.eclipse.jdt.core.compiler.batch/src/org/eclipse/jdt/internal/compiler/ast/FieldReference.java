@@ -78,7 +78,7 @@ public FlowInfo analyseAssignment(BlockScope currentScope, FlowContext flowConte
 
 	this.receiver.checkNPE(currentScope, flowContext, flowInfo);
 
-	if (assignment.expression != null) {
+	if (true) { // NULL-3
 		flowInfo =
 			assignment
 				.expression

@@ -34,9 +34,7 @@ public class SingleMemberAnnotation extends Annotation {
 		this.sourceEnd = type.sourceEnd;
 	}
 
-	public SingleMemberAnnotation() {
-		// for subclasses.
-	}
+
 
 	@Override
 	public ElementValuePair[] computeElementValuePairs() {
@@ -68,7 +66,7 @@ public class SingleMemberAnnotation extends Annotation {
 	@Override
 	public void traverse(ASTVisitor visitor, BlockScope scope) {
 		if (visitor.visit(this, scope)) {
-			if (this.type != null) {
+			{ // NULL-6
 				this.type.traverse(visitor, scope);
 			}
 			if (this.memberValue != null) {
@@ -81,7 +79,7 @@ public class SingleMemberAnnotation extends Annotation {
 	@Override
 	public void traverse(ASTVisitor visitor, ClassScope scope) {
 		if (visitor.visit(this, scope)) {
-			if (this.type != null) {
+			{ // NULL-6
 				this.type.traverse(visitor, scope);
 			}
 			if (this.memberValue != null) {

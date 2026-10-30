@@ -116,7 +116,7 @@ public class ForeachStatement extends Statement {
 			if ((this.kind == GENERIC_ITERABLE || this.kind == RAW_ITERABLE) && !currentScope.compilerOptions().usesNullTypeAnnotations()) {
 				// respect declaration annotation on Iterator.next():
 				ReferenceBinding iterator = currentScope.getJavaUtilIterator();
-				if (iterator != null) {
+				{ // NULL-6
 					MethodBinding next = iterator.getExactMethod(TypeConstants.NEXT, Binding.NO_TYPES, currentScope.compilationUnitScope);
 					ImplicitNullAnnotationVerifier.ensureNullnessIsKnown(next, currentScope);
 					if (next != null && ((next.tagBits & TagBits.AnnotationNullMASK) != 0)) {

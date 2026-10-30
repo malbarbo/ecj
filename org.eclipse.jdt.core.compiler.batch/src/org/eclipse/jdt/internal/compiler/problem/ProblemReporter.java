@@ -1920,7 +1920,7 @@ public void deprecatedType(TypeBinding type, ASTNode location) {
 // The argument 'index' makes sure that we demarcate partial types correctly while marking off
 // a deprecated type in a qualified reference (see bug 292510)
 public void deprecatedType(TypeBinding type, ASTNode location, int index) {
-	if (location == null) return; // 1G828DN - no type ref for synthetic arguments
+	// NULL-6: the dead `location == null` return deleted (every caller passes a dereferenced node)
 	final ReferenceBinding leafType = (ReferenceBinding) type.leafComponentType();
 	if (!leafType.isReadyForAnnotations() && scheduleProblemForContext(() -> deprecatedType(type, location, index)))
 		return;
@@ -1968,7 +1968,7 @@ public void deprecatedModule(ModuleReference moduleReference, ModuleBinding requ
 	}
 }
 String deprecatedSinceValue(Supplier<AnnotationBinding[]> annotations) {
-	if (this.options != null && this.options.complianceLevel >= ClassFileConstants.JDK9) {
+	if (this.options.complianceLevel >= ClassFileConstants.JDK9) { // NULL-6
 		ReferenceContext contextSave = this.referenceContext;
 		try {
 			for (AnnotationBinding annotationBinding : annotations.get()) {
@@ -2584,7 +2584,7 @@ public void forbiddenReference(MethodBinding method, InvocationSite location,
  * {@link AccessRestriction#LIBRARY}, {@link AccessRestriction#PROJECT} */
 public void forbiddenReference(TypeBinding type, ASTNode location,
 		byte classpathEntryType, String classpathEntryName, int problemId) {
-	if (location == null) return;
+	// NULL-6: the dead `location == null` return deleted (the only caller, ASTNode.java:610, passes `this`)
 	int severity = computeSeverity(problemId);
 	if (severity == ProblemSeverities.Ignore) return;
 	this.handle(
@@ -5096,7 +5096,7 @@ public void javadocDeprecatedType(TypeBinding type, ASTNode location, int modifi
 	javadocDeprecatedType(type, location, modifiers, Integer.MAX_VALUE);
 }
 public void javadocDeprecatedType(TypeBinding type, ASTNode location, int modifiers, int index) {
-	if (location == null) return; // 1G828DN - no type ref for synthetic arguments
+	// NULL-6: the dead `location == null` return deleted (every caller passes `this` or a dereferenced typeRef)
 	int severity = computeSeverity(IProblem.JavadocUsingDeprecatedType);
 	if (severity == ProblemSeverities.Ignore) return;
 	if (javadocVisibility(this.options.reportInvalidJavadocTagsVisibility, modifiers)) {
@@ -7414,16 +7414,7 @@ private String parameterBoundAsString(TypeVariableBinding typeVariable, boolean 
 	return nameBuffer.toString();
 }
 public void parameterizedMemberTypeMissingArguments(ASTNode location, TypeBinding type, int index) {
-	if (location == null) { // binary case
-	    this.handle(
-			IProblem.MissingArgumentsForParameterizedMemberType,
-			new String[] {new String(type.readableName())},
-			new String[] {new String(type.shortReadableName())},
-			ProblemSeverities.AbortCompilation | ProblemSeverities.Error | ProblemSeverities.Fatal,
-			0,
-			0);
-	    return;
-	}
+	// NULL-6: the dead binary-case `location == null` arm deleted (every caller passes `this`)
     this.handle(
 		IProblem.MissingArgumentsForParameterizedMemberType,
 		new String[] {new String(type.readableName())},
@@ -7736,16 +7727,7 @@ public void publicClassMustMatchFileName(CompilationUnitDeclaration compUnitDecl
 		compUnitDecl.compilationResult);
 }
 public void rawMemberTypeCannotBeParameterized(ASTNode location, ReferenceBinding type, TypeBinding[] argumentTypes) {
-	if (location == null) { // binary case
-	    this.handle(
-			IProblem.RawMemberTypeCannotBeParameterized,
-			new String[] {new String(type.readableName()), typesAsString(argumentTypes, false), new String(type.enclosingType().readableName())},
-			new String[] {new String(type.shortReadableName()), typesAsString(argumentTypes, true), new String(type.enclosingType().shortReadableName())},
-			ProblemSeverities.AbortCompilation | ProblemSeverities.Error | ProblemSeverities.Fatal,
-			0,
-			0);
-	    return;
-	}
+	// NULL-6: the dead binary-case `location == null` arm deleted (every caller passes `this`)
     this.handle(
 		IProblem.RawMemberTypeCannotBeParameterized,
 		new String[] {new String(type.readableName()), typesAsString(argumentTypes, false), new String(type.enclosingType().readableName())},
@@ -8171,16 +8153,7 @@ public void staticInheritedMethodConflicts(SourceTypeBinding type, MethodBinding
 		type.sourceEnd());
 }
 public void staticMemberOfParameterizedType(ASTNode location, ReferenceBinding type, ReferenceBinding qualifyingType, int index) {
-	if (location == null) { // binary case
-	    this.handle(
-			IProblem.StaticMemberOfParameterizedType,
-			new String[] {new String(type.readableName()), new String(type.enclosingType().readableName()), },
-			new String[] {new String(type.shortReadableName()), new String(type.enclosingType().shortReadableName()), },
-			ProblemSeverities.AbortCompilation | ProblemSeverities.Error | ProblemSeverities.Fatal,
-			0,
-			0);
-	    return;
-	}
+	// NULL-6: the dead binary-case `location == null` arm deleted (every caller passes `this`)
 	/*if (location instanceof ArrayTypeReference) {
 		ArrayTypeReference arrayTypeReference = (ArrayTypeReference) location;
 		if (arrayTypeReference.token != null && arrayTypeReference.token.length == 0) return;

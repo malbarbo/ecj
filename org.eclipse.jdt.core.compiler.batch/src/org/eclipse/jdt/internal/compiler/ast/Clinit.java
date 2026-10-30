@@ -116,7 +116,7 @@ public class Clinit extends AbstractMethodDeclaration {
 		int problemCount = 0;
 		if (classScope != null) {
 			TypeDeclaration referenceContext = classScope.referenceContext;
-			if (referenceContext != null) {
+			{ // NULL-3
 				unitResult = referenceContext.compilationResult();
 				problemCount = unitResult.problemCount;
 			}

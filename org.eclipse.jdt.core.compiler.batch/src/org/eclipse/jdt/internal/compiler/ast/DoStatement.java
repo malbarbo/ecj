@@ -79,7 +79,7 @@ public FlowInfo analyseCode(BlockScope currentScope, FlowContext flowContext, Fl
 	// we need to collect the contribution to nulls of the coming paths through the
 	// loop, be they falling through normally or branched to break, continue labels
 	// or catch blocks
-	if ((this.action != null) && !this.action.isEmptyBlock()) {
+	if (!this.action.isEmptyBlock()) { // NULL-7
 		actionInfo = this.action.
 			analyseCode(currentScope, loopingContext, actionInfo).
 			unconditionalInits();
@@ -111,9 +111,8 @@ public FlowInfo analyseCode(BlockScope currentScope, FlowContext flowContext, Fl
 			(condLoopContext =
 				new LoopingFlowContext(flowContext,	flowInfo, this, null,
 					null, currentScope, true)),
-			(this.action == null
-				? actionInfo
-				: (actionInfo.mergedWith(loopingContext.initsOnContinue))).copy());
+			// NULL-7
+			(actionInfo.mergedWith(loopingContext.initsOnContinue)).copy());
 	/* https://bugs.eclipse.org/bugs/show_bug.cgi?id=367023, we reach the condition at the bottom via two arcs,
 	   one by free fall and another by continuing... Merge initializations propagated through the two pathways,
 	   cf, while and for loops.
@@ -180,9 +179,7 @@ public void generateCode(BlockScope currentScope, CodeStream codeStream) {
 	}
 
 	// generate action
-	if (this.action != null) {
-		this.action.generateCode(currentScope, codeStream);
-	}
+	this.action.generateCode(currentScope, codeStream); // NULL-7
 	// continue label (135602)
 	if (hasContinueLabel) {
 		this.continueLabel.place();
@@ -220,9 +217,7 @@ public void generateCode(BlockScope currentScope, CodeStream codeStream) {
 @Override
 public StringBuilder printStatement(int indent, StringBuilder output) {
 	printIndent(indent, output).append("do"); //$NON-NLS-1$
-	if (this.action == null)
-		output.append(" ;\n"); //$NON-NLS-1$
-	else {
+	{ // NULL-7
 		output.append('\n');
 		this.action.printStatement(indent + 1, output).append('\n');
 	}
@@ -232,24 +227,20 @@ public StringBuilder printStatement(int indent, StringBuilder output) {
 
 @Override
 public LocalVariableBinding[] bindingsWhenComplete() {
-	return this.action != null && !this.action.breaksOut(null) ? this.condition.bindingsWhenFalse() : NO_VARIABLES;
+	return !this.action.breaksOut(null) ? this.condition.bindingsWhenFalse() : NO_VARIABLES; // NULL-7
 }
 
 @Override
 public void resolve(BlockScope scope) {
 	TypeBinding type = this.condition.resolveTypeExpecting(scope, TypeBinding.BOOLEAN);
 	this.condition.computeConversion(scope, type, type);
-	if (this.action != null) {
-		this.action.resolve(scope);
-	}
+	this.action.resolve(scope); // NULL-7
 }
 
 @Override
 public void traverse(ASTVisitor visitor, BlockScope scope) {
 	if (visitor.visit(this, scope)) {
-		if (this.action != null) {
-			this.action.traverse(visitor, scope);
-		}
+		this.action.traverse(visitor, scope); // NULL-7
 		this.condition.traverse(visitor, scope);
 	}
 	visitor.endVisit(this, scope);
@@ -263,8 +254,8 @@ public boolean doesNotCompleteNormally() {
 	boolean isConditionOptimizedTrue = cst == null ? true : cst != Constant.NotAConstant && cst.booleanValue() == true;
 
 	if (isConditionTrue || isConditionOptimizedTrue)
-		return this.action == null || !this.action.breaksOut(null);
-	if (this.action == null || this.action.breaksOut(null))
+		return !this.action.breaksOut(null); // NULL-7
+	if (this.action.breaksOut(null)) // NULL-7
 		return false;
 	return this.action.doesNotCompleteNormally() && !this.action.completesByContinue();
 }

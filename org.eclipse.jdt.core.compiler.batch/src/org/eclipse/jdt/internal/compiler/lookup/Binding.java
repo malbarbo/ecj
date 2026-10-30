@@ -184,7 +184,7 @@ public abstract class Binding {
 		return problemId() == ProblemReasons.NoError;
 	}
 	public static boolean isValid(/*@Nullable*/Binding binding) {
-		return binding != null && binding.isValidBinding();
+		return binding.isValidBinding(); // NULL-6: no caller passes null (no caller in the fork)
 	}
 	public boolean isVolatile() {
 		return false;

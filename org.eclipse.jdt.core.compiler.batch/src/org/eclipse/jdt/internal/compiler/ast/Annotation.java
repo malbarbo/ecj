@@ -604,7 +604,7 @@ public abstract class Annotation extends Expression {
 		ReferenceBinding repeatableAnnotationType = (ReferenceBinding) this.recipient; // know it to be an annotation type. On target miss we don't get here
 
 		MemberValuePair[] valuePairs = this.memberValuePairs();
-		if (valuePairs == null || valuePairs.length != 1)
+		if (valuePairs.length != 1) // NULL-6
 			return;
 
 		Object value = valuePairs[0].compilerElementPair.value;

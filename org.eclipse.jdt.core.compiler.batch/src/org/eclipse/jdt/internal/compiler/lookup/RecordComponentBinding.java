@@ -75,7 +75,7 @@ public class RecordComponentBinding extends VariableBinding {
 	public AnnotationBinding[] getAnnotations() {
 		RecordComponentBinding originalRecordComponentBinding = original();
 		ReferenceBinding declaringRecordBinding = originalRecordComponentBinding.declaringRecord;
-		if (declaringRecordBinding == null) {
+		if (false /* NULL-5 */) {
 			return Binding.NO_ANNOTATIONS;
 		}
 		return declaringRecordBinding.retrieveAnnotations(originalRecordComponentBinding);

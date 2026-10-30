@@ -72,7 +72,7 @@ public class BatchMessagerImpl extends BaseMessagerImpl implements Messager {
 			this._processingEnv.setErrorRaised(true);
 		}
 		CategorizedProblem problem = createProblem(kind, msg, e, a, v);
-		if (problem != null) {
+		{ // NULL-6
 			this._compiler.addExtraProblems(problem);
 		}
 	}

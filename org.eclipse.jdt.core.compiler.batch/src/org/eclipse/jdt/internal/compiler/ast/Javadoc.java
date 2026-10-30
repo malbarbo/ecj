@@ -497,7 +497,7 @@ public class Javadoc extends ASTNode {
 			JavadocModuleReference ref= (JavadocModuleReference)reference;
 			ref.resolve(scope);
 			ModuleReference mRef = ref.getModuleReference();
-			if (mRef != null) {
+			{ // NULL-6
 				ModuleBinding mType = mRef.resolve(scope);
 				if (mType != null && verifyModuleReference(reference, reference, scope, mType, mType.modifiers)) {
 					TypeReference tRef= ref.getTypeReference();
@@ -1153,7 +1153,7 @@ public class Javadoc extends ASTNode {
 
 	private boolean verifyModuleReference(Expression reference, Expression typeReference, Scope scope, ModuleBinding moduleType, int modifiers) {
 		boolean bindingFound = false;
-		if (moduleType!= null && moduleType.isValidBinding()) {
+		if (moduleType.isValidBinding()) { // NULL-6
 			int scopeModifiers = -1;
 
 			ModuleBinding mBinding = scope.module();

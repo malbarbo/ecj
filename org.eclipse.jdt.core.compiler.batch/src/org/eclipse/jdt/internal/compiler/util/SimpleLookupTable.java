@@ -90,7 +90,7 @@ public Object getKey(Object key) {
 }
 
 public Object keyForValue(Object valueToMatch) {
-	if (valueToMatch != null)
+	// NULL-6: the 'valueToMatch != null' guard deleted (no caller in the fork)
 		for (int i = 0, l = this.keyTable.length; i < l; i++)
 			if (this.keyTable[i] != null && valueToMatch.equals(this.valueTable[i]))
 				return this.keyTable[i];

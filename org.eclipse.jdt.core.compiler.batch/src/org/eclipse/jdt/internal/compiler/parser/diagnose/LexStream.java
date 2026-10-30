@@ -34,6 +34,11 @@ public class LexStream {
 		int line;
 		int flags;
 
+		Token(TerminalToken kind, char[] name) { // NULL-6: kind / name were written right after every `new Token()`
+			this.kind = kind;
+			this.name = name;
+		}
+
 		@Override
 		public String toString() {
 			StringBuilder buffer = new StringBuilder();
@@ -63,9 +68,7 @@ public class LexStream {
 		this.tokenCache = new Token[size];
 		this.tokenCacheIndex = 0;
 		this.tokenCacheEOFIndex = Integer.MAX_VALUE;
-		this.tokenCache[0] = new Token();
-		this.tokenCache[0].kind = firstToken;
-		this.tokenCache[0].name = CharOperation.NO_CHAR;
+		this.tokenCache[0] = new Token(firstToken, CharOperation.NO_CHAR); // NULL-6
 		this.tokenCache[0].start = init;
 		this.tokenCache[0].end = init;
 		this.tokenCache[0].line = 0;
@@ -98,9 +101,7 @@ public class LexStream {
 					if(this.intervalStartToSkip.length == 0 ||
 							nextInterval >= this.intervalStartToSkip.length ||
 							start < this.intervalStartToSkip[nextInterval]) {
-						Token token = new Token();
-						token.kind = tokenKind;
-						token.name = this.scanner.getCurrentTokenSource();
+						Token token = new Token(tokenKind, this.scanner.getCurrentTokenSource()); // NULL-6
 						token.start = start;
 						token.end = end;
 						token.line = Util.getLineNumber(end, this.scanner.lineEnds, 0, this.scanner.linePtr);
@@ -122,9 +123,7 @@ public class LexStream {
 				} else {
 					int start = this.scanner.getCurrentTokenStartPosition();
 					int end = this.scanner.getCurrentTokenEndPosition();
-					Token token = new Token();
-					token.kind = tokenKind;
-					token.name = CharOperation.NO_CHAR;
+					Token token = new Token(tokenKind, CharOperation.NO_CHAR); // NULL-6
 					token.start = start;
 					token.end = end;
 					token.line = Util.getLineNumber(end, this.scanner.lineEnds, 0, this.scanner.linePtr);
@@ -142,9 +141,7 @@ public class LexStream {
 
 	public Token token(int index) {
 		if(index < 0) {
-			Token eofToken = new Token();
-			eofToken.kind = TokenNameEOF;
-			eofToken.name = CharOperation.NO_CHAR;
+			Token eofToken = new Token(TokenNameEOF, CharOperation.NO_CHAR); // NULL-6
 			return eofToken;
 		}
 		if(this.tokenCacheEOFIndex >= 0 && index > this.tokenCacheEOFIndex) {

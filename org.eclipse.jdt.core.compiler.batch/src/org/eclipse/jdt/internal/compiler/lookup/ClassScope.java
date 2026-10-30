@@ -406,7 +406,7 @@ public class ClassScope extends Scope {
 				if (i != clinitIndex) {
 					MethodScope scope = new MethodScope(this, methods[i], false);
 					MethodBinding methodBinding = scope.createMethod(methods[i]);
-					if (methodBinding != null) { // is null if binding could not be created
+					{ // NULL-6: createMethod() always returns the binding it created (was: is null if binding could not be created)
 						methodBindings[count++] = methodBinding;
 						hasNativeMethods = hasNativeMethods || methodBinding.isNative();
 					}
@@ -418,7 +418,7 @@ public class ClassScope extends Scope {
 				if (i != clinitIndex) {
 					MethodScope scope = new MethodScope(this, methods[i], false);
 					MethodBinding methodBinding = scope.createMethod(methods[i]);
-					if (methodBinding != null) { // is null if binding could not be created
+					{ // NULL-6: createMethod() always returns the binding it created (was: is null if binding could not be created)
 						methodBindings[count++] = methodBinding;
 						hasAbstractMethods = hasAbstractMethods || methodBinding.isAbstract();
 						hasNativeMethods = hasNativeMethods || methodBinding.isNative();
@@ -596,7 +596,7 @@ public class ClassScope extends Scope {
 						}
 					}
 			    }
-			} else if (this.parent instanceof ClassScope classScope && classScope.referenceContext != null) {
+			} else if (this.parent instanceof ClassScope classScope) {
 				TypeDeclaration typeDecl = classScope.referenceContext;
 				if (TypeDeclaration.kind(typeDecl.modifiers) == TypeDeclaration.INTERFACE_DECL) {
 					// Sec 8.1.3 applies for local types as well
@@ -1705,7 +1705,7 @@ public class ClassScope extends Scope {
 
 	@Override
 	public String toString() {
-		if (this.referenceContext != null)
+		if (true) // NULL-4
 			return "--- Class Scope ---\n\n"  //$NON-NLS-1$
 							+ this.referenceContext.binding.toString();
 		return "--- Class Scope ---\n\n Binding not initialized" ; //$NON-NLS-1$

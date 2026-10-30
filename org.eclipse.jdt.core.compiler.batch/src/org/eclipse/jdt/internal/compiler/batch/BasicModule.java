@@ -39,6 +39,10 @@ public class BasicModule implements ISourceModule {
 	static class Service implements IModule.IService {
 		char[] provides;
 		char[][] with;
+		Service(char[] provides, char[][] with) { // NULL-6
+			this.provides = provides; // NULL-5
+			this.with = with;
+		}
 		@Override
 		public char[] name() {
 			return this.provides;
@@ -61,8 +65,7 @@ public class BasicModule implements ISourceModule {
 	}
 	private static PackageExportImpl createPackageExport(ExportsStatement[] refs, int i) {
 		ExportsStatement ref = refs[i];
-		PackageExportImpl exp = new PackageExportImpl();
-		exp.pack = ref.pkgName;
+		PackageExportImpl exp = new PackageExportImpl(ref.pkgName); // NULL-5
 		ModuleReference[] imp = ref.targets;
 		if (imp != null) {
 			exp.exportedTo = new char[imp.length][];
@@ -73,17 +76,14 @@ public class BasicModule implements ISourceModule {
 		return exp;
 	}
 	private static Service createService(TypeReference service, TypeReference[] with) {
-		Service ser = new Service();
-		ser.provides = CharOperation.concatWith(service.getTypeName(), '.');
-		ser.with = new char[with.length][];
+		Service ser = new Service(CharOperation.concatWith(service.getTypeName(), '.'), new char[with.length][]); // NULL-6
 		for (int i = 0; i < with.length; i++) {
 			ser.with[i] = CharOperation.concatWith(with[i].getTypeName(), '.');
 		}
 		return ser;
 	}
 	private static PackageExportImpl createPackageOpen(OpensStatement ref) {
-		PackageExportImpl exp = new PackageExportImpl();
-		exp.pack = ref.pkgName;
+		PackageExportImpl exp = new PackageExportImpl(ref.pkgName); // NULL-5
 		ModuleReference[] imp = ref.targets;
 		if (imp != null) {
 			exp.exportedTo = new char[imp.length][];
@@ -110,8 +110,7 @@ public class BasicModule implements ISourceModule {
 			RequiresStatement[] refs = descriptor.requires;
 			this.requires = new ModuleReferenceImpl[refs.length];
 			for (int i = 0; i < refs.length; i++) {
-				ModuleReferenceImpl ref = new ModuleReferenceImpl();
-				ref.name = CharOperation.concatWith(refs[i].module.tokens, '.');
+				ModuleReferenceImpl ref = new ModuleReferenceImpl(CharOperation.concatWith(refs[i].module.tokens, '.')); // NULL-5
 				ref.modifiers = refs[i].modifiers;
 				this.requires[i] = ref;
 			}
@@ -216,7 +215,7 @@ public class BasicModule implements ISourceModule {
 		buffer.append("\nmodule "); //$NON-NLS-1$
 		buffer.append(this.name).append(' ');
 		buffer.append('{').append('\n');
-		if (this.requires != null) {
+		if (true /* NULL-5 */) {
 			for (IModuleReference require : this.requires) {
 				buffer.append("\trequires "); //$NON-NLS-1$
 				if (require.isTransitive()) {
@@ -226,7 +225,7 @@ public class BasicModule implements ISourceModule {
 				buffer.append(';').append('\n');
 			}
 		}
-		if (this.exports != null) {
+		if (true /* NULL-5 */) {
 			buffer.append('\n');
 			for (IPackageExport export : this.exports) {
 				buffer.append("\texports "); //$NON-NLS-1$

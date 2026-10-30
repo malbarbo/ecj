@@ -367,7 +367,7 @@ public abstract class Scope {
 
 	// 5.1.10
 	public static ReferenceBinding[] greaterLowerBound(ReferenceBinding[] types) {
-		if (types == null) return null;
+		// NULL-6: dead `if (types == null) return null;` removed
 		types = filterValidTypes(types, ReferenceBinding[]::new);
 		int length = types.length;
 		if (length == 0) return null;
@@ -1067,7 +1067,7 @@ public abstract class Scope {
 						if (declaringElement instanceof SourceTypeBinding) {
 							SourceTypeBinding sourceTypeBinding = (SourceTypeBinding) declaringElement;
 							TypeDeclaration typeDeclaration = sourceTypeBinding.scope.referenceContext;
-							if (typeDeclaration != null) {
+							if (true) { // NULL-4
 								typeDeclaration.bits |= ASTNode.HasTypeAnnotations;
 							}
 						}
@@ -1666,7 +1666,7 @@ public abstract class Scope {
 		boolean multiplePrivateMethods = false;
 		while (currentType != null) {
 			unitScope.recordTypeReference(currentType);
-			currentType = (ReferenceBinding) currentType.capture(this, invocationSite == null ? 0 : invocationSite.sourceStart(), invocationSite == null ? 0 : invocationSite.sourceEnd());
+			currentType = (ReferenceBinding) currentType.capture(this, invocationSite.sourceStart(), invocationSite.sourceEnd()); // NULL-5
 			MethodBinding[] currentMethods = currentType.getMethods(selector, argumentTypes.length);
 			int currentLength = currentMethods.length;
 			if (currentLength > 0) {
@@ -1945,7 +1945,7 @@ public abstract class Scope {
 			int nextPosition = interfacesToVisit.length;
 			interfaces: for (int i = 0; i < nextPosition; i++) {
 				currentType = interfacesToVisit[i];
-				if (visitedTypes != null) {
+				{ // NULL-6
 					TypeBinding uncaptured = currentType.uncapture(this);
 					for (TypeBinding visited : visitedTypes) {
 						if (uncaptured.isEquivalentTo(visited))
@@ -1954,7 +1954,7 @@ public abstract class Scope {
 					visitedTypes.add(uncaptured);
 				}
 				compilationUnitScope().recordTypeReference(currentType);
-				currentType = (ReferenceBinding) currentType.capture(this, invocationSite == null ? 0 : invocationSite.sourceStart(), invocationSite == null ? 0 : invocationSite.sourceEnd());
+				currentType = (ReferenceBinding) currentType.capture(this, invocationSite.sourceStart(), invocationSite.sourceEnd()); // NULL-6
 				MethodBinding[] currentMethods = currentType.getMethods(selector);
 				if (currentMethods.length > 0) {
 					int foundSize = found.size;
@@ -3873,7 +3873,7 @@ public abstract class Scope {
 	 */
 	public final boolean isDefinedInSameEnclosingType(ReferenceBinding type) {
 		ClassScope outerMostClassScope = outerMostClassScope();
-		if (outerMostClassScope != null && outerMostClassScope.referenceContext != null)
+		if (outerMostClassScope != null) // NULL-4
 			return TypeBinding.equalsEquals(outerMostClassScope.referenceContext.binding, type.outermostEnclosingType());
 		return false;
 	}
@@ -5440,7 +5440,7 @@ public abstract class Scope {
 				ClassScope enclosingClassScope = methodScope.enclosingClassScope();
 				if (enclosingClassScope != null) {
 					TypeDeclaration type = enclosingClassScope.referenceContext;
-					if (type != null && type.binding != null && enclosingType != null && !type.binding.isCompatibleWith(enclosingType.original())) {
+					if (type.binding != null && enclosingType != null /* NULL-4 */ && !type.binding.isCompatibleWith(enclosingType.original())) {
 						methodScope = enclosingClassScope.enclosingMethodScope();
 						continue;
 					}
@@ -5576,7 +5576,7 @@ public abstract class Scope {
 
 	public void include(LocalVariableBinding[] bindings) {
 		// `this` is assumed to be populated with bindings.
-		if (bindings != null) {
+		{ // NULL-6
 			for (LocalVariableBinding binding : bindings) {
 				binding.modifiers &= ~ExtraCompilerModifiers.AccOutOfFlowScope;
 			}
@@ -5585,7 +5585,7 @@ public abstract class Scope {
 
 	public void exclude(LocalVariableBinding[] bindings) {
 		// `this` is assumed to be populated with bindings.
-		if (bindings != null) {
+		{ // NULL-6
 			for (LocalVariableBinding binding : bindings) {
 				binding.modifiers |= ExtraCompilerModifiers.AccOutOfFlowScope;
 			}

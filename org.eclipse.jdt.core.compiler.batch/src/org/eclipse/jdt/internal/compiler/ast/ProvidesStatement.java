@@ -33,6 +33,10 @@ public class ProvidesStatement extends ModuleStatement {
 	public TypeReference serviceInterface;
 	public TypeReference[] implementations;
 
+	public ProvidesStatement(TypeReference serviceInterface) {
+		this.serviceInterface = serviceInterface; // NULL-4
+	}
+
 	public boolean resolve(BlockScope scope) {
 		ModuleDeclaration module = scope.referenceCompilationUnit().moduleDeclaration;
 		ModuleBinding src = module.binding;

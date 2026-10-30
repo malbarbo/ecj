@@ -727,6 +727,6 @@ public class ElementsImpl implements Elements {
 	@Override
     public boolean isAutomaticModule(ModuleElement module) {
 		ModuleBinding binding = ((ModuleElementImpl) module).binding;
-		return binding != null ? binding.isAutomatic() : false;
+		return binding.isAutomatic(); // NULL-6
     }
 }

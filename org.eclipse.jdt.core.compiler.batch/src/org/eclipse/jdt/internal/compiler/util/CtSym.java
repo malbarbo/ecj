@@ -117,14 +117,11 @@ public class CtSym {
 	 */
 	private final Map<String, Map<String, Path>> allReleasesPaths = new ConcurrentHashMap<>();
 
+	@SuppressWarnings("resource") // FileSystem must not be closed
 	CtSym(Path jdkHome) throws IOException {
 		this.jdkHome = jdkHome;
 		this.ctSymFile = jdkHome.resolve("lib/ct.sym"); //$NON-NLS-1$
-		init();
-	}
-
-	@SuppressWarnings("resource") // FileSystem must not be closed
-	private void init() throws IOException {
+		// NULL-6: init() (private, its only caller) inlined; the null fst now throws before this.fs is written, which nothing can observe (the constructor throws and 'this' never escaped)
 		boolean exists = Files.exists(this.ctSymFile);
 		if (!exists) {
 			throw new FileNotFoundException("File " + this.ctSymFile + " does not exist"); //$NON-NLS-1$//$NON-NLS-2$
@@ -145,13 +142,12 @@ public class CtSym {
 				throw new IOException("Failed to create ct.sym file system for " + this.ctSymFile, e); //$NON-NLS-1$
 			}
 		}
-		this.fs = fst;
 		if (fst == null) {
 			throw new IOException("Failed to create ct.sym file system for " + this.ctSymFile); //$NON-NLS-1$
-		} else {
-			this.root = fst.getPath("/"); //$NON-NLS-1$
-			this.isJRE12Plus = isCurrentRelease12plus();
 		}
+		this.fs = fst; // NULL-6
+		this.root = fst.getPath("/"); //$NON-NLS-1$
+		this.isJRE12Plus = isCurrentRelease12plus();
 	}
 
 	/**
@@ -237,9 +233,7 @@ public class CtSym {
 				// Calculate file path
 				Path p = null;
 				if (isJRE12Plus()) {
-					if (moduleName == null) {
-						moduleName = getModuleInJre12plus(releaseCode, qualifiedSignatureFileName);
-					}
+					// NULL-6: the 'moduleName == null' lookup deleted (getFullPath has no caller in the fork)
 					p = rroot.resolve(moduleName + sep + qualifiedSignatureFileName);
 				} else {
 					p = rroot.resolve(qualifiedSignatureFileName);
@@ -260,7 +254,7 @@ public class CtSym {
 		}
 		Map<String, Path> releasePaths = getCachedReleasePaths(releaseCode);
 		Path path;
-		if(moduleName != null) {
+		{ // NULL-6: no caller in the fork
 			// Without this, org.eclipse.jdt.core.tests.model.ModuleBuilderTests.testConvertToModule() fails on 12+ JRE
 			path = releasePaths.get(moduleName + sep + qualifiedSignatureFileName);
 
@@ -268,8 +262,6 @@ public class CtSym {
 			if(path == null && !this.isJRE12Plus() && ("A".equals(releaseCode) || "9".equals(releaseCode))){ //$NON-NLS-1$ //$NON-NLS-2$
 				path = releasePaths.get(qualifiedSignatureFileName);
 			}
-		} else {
-			path = releasePaths.get(qualifiedSignatureFileName);
 		}
 		if (VERBOSE) {
 			if (path != null) {

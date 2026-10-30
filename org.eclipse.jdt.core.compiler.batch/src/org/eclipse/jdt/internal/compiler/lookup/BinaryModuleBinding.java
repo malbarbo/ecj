@@ -149,8 +149,7 @@ public class BinaryModuleBinding extends ModuleBinding {
 	private void scanForNullDefaultAnnotation(IBinaryModule binaryModule) {
 		// trimmed-down version of BinaryTypeBinding.scanForNullDefaultAnnotation()
 		char[][] nonNullByDefaultAnnotationName = this.environment.getNonNullByDefaultAnnotationName();
-		if (nonNullByDefaultAnnotationName == null)
-			return; // not well-configured to use null annotations
+		// NULL-6: getNonNullByDefaultAnnotationName() never returns null
 
 		IBinaryAnnotation[] annotations = binaryModule.getAnnotations();
 		if (annotations != null) {

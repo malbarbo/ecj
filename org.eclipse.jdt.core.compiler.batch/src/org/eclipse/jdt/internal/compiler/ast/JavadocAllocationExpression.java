@@ -24,13 +24,13 @@ public class JavadocAllocationExpression extends AllocationExpression {
 	public int tagValue, memberStart;
 	public char[][] qualification;
 
-	public JavadocAllocationExpression(int start, int end) {
-		this.sourceStart = start;
-		this.sourceEnd = end;
+
+	// NULL-6: qualification given at construction (two-phase write folded in)
+	public JavadocAllocationExpression(long pos, char[][] qualification) {
+		this.sourceStart = (int) (pos >>> 32);
+		this.sourceEnd = (int) pos;
 		this.bits |= InsideJavadoc;
-	}
-	public JavadocAllocationExpression(long pos) {
-		this((int) (pos >>> 32), (int) pos);
+		this.qualification = qualification;
 	}
 
 	TypeBinding internalResolveType(Scope scope) {

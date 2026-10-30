@@ -280,6 +280,7 @@ LookupEnvironment(LookupEnvironment rootEnv, ModuleBinding module) {
 	this.typeSystem = rootEnv.typeSystem;
 	// knownModules is unused in specific LookupEnvironments
 	this.useModuleSystem = rootEnv.useModuleSystem;
+	this.resolutionListeners = new IQualifiedTypeResolutionListener[0]; // NULL-6: ROOT_ONLY, every access goes through this.root
 }
 
 // NOTE: only for resolving!
@@ -372,9 +373,7 @@ public ReferenceBinding askForType(char[][] compoundName, /*@NonNull*/ModuleBind
 */
 ReferenceBinding askForType(PackageBinding packageBinding, char[] name, ModuleBinding clientModule) {
 	assert clientModule != null : "lookup needs a module"; //$NON-NLS-1$
-	if (packageBinding == null) {
-		packageBinding = this.defaultPackage;
-	}
+	// NULL-6: every caller passes a non-null packageBinding
 	NameEnvironmentAnswer[] answers = null;
 	if (this.useModuleSystem) {
 		IModuleAwareNameEnvironment moduleEnv = (IModuleAwareNameEnvironment) this.nameEnvironment;
@@ -1338,7 +1337,7 @@ public PolymorphicMethodBinding createPolymorphicMethod(MethodBinding originalPo
 	// cached info is array of already created polymorphic methods for this type
 	String key = new String(originalPolymorphicMethod.selector);
 	PolymorphicMethodBinding[] cachedInfo = (PolymorphicMethodBinding[]) this.uniquePolymorphicMethodBindings.get(key);
-	int parametersLength = parameters == null ? 0: parameters.length;
+	int parametersLength = parameters.length; // NULL-6
 	TypeBinding[] parametersTypeBinding = new TypeBinding[parametersLength];
 	for (int i = 0; i < parametersLength; i++) {
 		TypeBinding parameterTypeBinding = parameters[i];
@@ -1602,8 +1601,8 @@ private boolean flaggedJavaBaseTypeErrors(ReferenceBinding result, char[][] comp
 		ReferenceBinding type = getType(compoundName, javaBaseModule());
 		if (type != null && type.isValidBinding()) {
 			PackageBinding pack = type.getPackage();
-			char[] readableName = pack != null ? pack.readableName() : null;
-			if (readableName != null) {
+			if (pack != null) { // NULL-5: readableName() non-null
+				char[] readableName = pack.readableName();
 				// 7.4.3 : The packages java, java.lang, and java.io are always observable.
 				if (CharOperation.equals(readableName, TypeConstants.JAVA)
 						|| CharOperation.equals(readableName, CharOperation.concatWith(TypeConstants.JAVA_LANG, '.'))
@@ -2160,7 +2159,7 @@ private TypeBinding annotateType(TypeBinding binding, ITypeAnnotationWalker walk
 	AnnotationBinding [][] annotations = null;
 	for (int i = 0; i < depth; i++) {
 		AnnotationBinding[] annots = BinaryTypeBinding.createAnnotations(walker.getAnnotationsAtCursor(binding.id, i == depth - 1), this, missingTypeNames);
-		if (annots != null && annots.length > 0) {
+		if (annots.length > 0) { // NULL-4
 			if (annotations == null)
 				annotations = new AnnotationBinding[depth][];
 			annotations[i] = annots;
@@ -2314,7 +2313,7 @@ public TypeBinding getTypeFromTypeSignature(SignatureWrapper wrapper, TypeVariab
 
 private TypeBinding getTypeFromTypeVariable(TypeVariableBinding typeVariableBinding, int dimension, AnnotationBinding [][] annotationsOnDimensions, ITypeAnnotationWalker walker, char [][][] missingTypeNames) {
 	AnnotationBinding [] annotations = BinaryTypeBinding.createAnnotations(walker.getAnnotationsAtCursor(-1, false), this, missingTypeNames);
-	if (annotations != null && annotations != Binding.NO_ANNOTATIONS)
+	if (annotations != Binding.NO_ANNOTATIONS) // NULL-4
 		typeVariableBinding = (TypeVariableBinding) createAnnotatedType(typeVariableBinding, new AnnotationBinding [][] { annotations });
 
 	if (dimension == 0) {

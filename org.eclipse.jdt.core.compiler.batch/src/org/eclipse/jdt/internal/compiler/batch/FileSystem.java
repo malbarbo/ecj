@@ -220,7 +220,7 @@ protected FileSystem(String[] classpathNames, String[] initialFileNames, String 
 	if (counter != classpathSize) {
 		System.arraycopy(this.classpaths, 0, (this.classpaths = new Classpath[counter]), 0, counter);
 	}
-	initializeKnownFileNames(initialFileNames);
+	this.knownFileNames = initializeKnownFileNames(initialFileNames); // NULL-6
 }
 protected FileSystem(Classpath[] paths, String[] initialFileNames, boolean annotationsFromClasspath, Set<String> limitedModules) {
 	final int length = paths.length;
@@ -255,7 +255,7 @@ protected FileSystem(Classpath[] paths, String[] initialFileNames, boolean annot
 		System.arraycopy(this.classpaths, 0, (this.classpaths = new FileSystem.Classpath[counter]), 0, counter);
 	}
 	initializeModuleLocations(limitedModules);
-	initializeKnownFileNames(initialFileNames);
+	this.knownFileNames = initializeKnownFileNames(initialFileNames); // NULL-6
 	this.annotationsFromClasspath = annotationsFromClasspath;
 }
 private void initializeModuleLocations(Set<String> limitedModules) {
@@ -361,12 +361,11 @@ public static Classpath getClasspath(String classpathName, String encoding,
 	}
 	return result;
 }
-private void initializeKnownFileNames(String[] initialFileNames) {
+private Set<String> initializeKnownFileNames(String[] initialFileNames) { // NULL-6: answers the set the constructors store
 	if (initialFileNames == null) {
-		this.knownFileNames = new HashSet<>(0);
-		return;
+		return new HashSet<>(0);
 	}
-	this.knownFileNames = new HashSet<>(initialFileNames.length * 2);
+	Set<String> knownFileNames = new HashSet<>(initialFileNames.length * 2);
 	for (int i = initialFileNames.length; --i >= 0;) {
 		File compilationUnitFile = new File(initialFileNames[i]);
 		char[] fileName = null;
@@ -412,12 +411,13 @@ private void initializeKnownFileNames(String[] initialFileNames) {
 			}
 		}
 		if (matchingPathName == null) {
-			this.knownFileNames.add(new String(fileName)); // leave as is...
+			knownFileNames.add(new String(fileName)); // leave as is... // NULL-6
 		} else {
-			this.knownFileNames.add(new String(CharOperation.subarray(fileName, matchingPathName.length, fileName.length)));
+			knownFileNames.add(new String(CharOperation.subarray(fileName, matchingPathName.length, fileName.length))); // NULL-6
 		}
 		matchingPathName = null;
 	}
+	return knownFileNames; // NULL-6
 }
 /** TESTS ONLY */
 public void scanForModules(Parser parser) {

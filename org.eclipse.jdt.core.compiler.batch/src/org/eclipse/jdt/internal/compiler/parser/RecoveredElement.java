@@ -122,7 +122,7 @@ public RecoveredElement add(Statement statement, int bracketBalanceValue) {
 	if (this.parent == null) return this; // ignore
 	if (this instanceof RecoveredType) {
 		TypeDeclaration typeDeclaration = ((RecoveredType) this).typeDeclaration;
-		if (typeDeclaration != null && (typeDeclaration.bits & ASTNode.IsAnonymousType) != 0) {
+		if ((typeDeclaration.bits & ASTNode.IsAnonymousType) != 0) { // NULL-6
 			// https://bugs.eclipse.org/bugs/show_bug.cgi?id=291040, new X(<SelectOnMessageSend:zoo()>) { ???
 			if (statement.sourceStart > typeDeclaration.sourceStart && statement.sourceEnd < typeDeclaration.sourceEnd) {
 				return this;
@@ -258,7 +258,7 @@ public int previousAvailableLineEnd(int position){
 	if (parser == null) return position;
 
 	Scanner scanner = parser.scanner;
-	if (scanner.lineEnds == null) return position;
+	// NULL-6: dead `if (scanner.lineEnds == null) return position;` removed (Scanner.lineEnds is never null)
 
 	int index = Util.getLineNumber(position, scanner.lineEnds, 0, scanner.linePtr);
 	if (index < 2) return position;

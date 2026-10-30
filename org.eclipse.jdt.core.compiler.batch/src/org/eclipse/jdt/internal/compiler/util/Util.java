@@ -707,7 +707,7 @@ public class Util implements SuffixConstants {
 	 * implementation is not creating extra strings.
 	 */
 	public final static boolean isClassFileName(String name) {
-		int nameLength = name == null ? 0 : name.length();
+		int nameLength = name.length(); // NULL-6: no caller in the fork
 		int suffixLength = SUFFIX_CLASS.length;
 		if (nameLength < suffixLength) return false;
 
@@ -726,9 +726,9 @@ public class Util implements SuffixConstants {
 	 * @see IClasspathEntry#getExclusionPatterns
 	 */
 	public final static boolean isExcluded(char[] path, char[][] inclusionPatterns, char[][] exclusionPatterns, boolean isFolderPath) {
-		if (inclusionPatterns == null && exclusionPatterns == null) return false;
+		// NULL-6: the null-pattern tests deleted (isExcluded has no caller in the fork)
 
-		inclusionCheck: if (inclusionPatterns != null) {
+		inclusionCheck: {
 			for (int i = 0, length = inclusionPatterns.length; i < length; i++) {
 				char[] pattern = inclusionPatterns[i];
 				char[] folderPattern = pattern;
@@ -752,7 +752,7 @@ public class Util implements SuffixConstants {
 		if (isFolderPath) {
 			path = CharOperation.concat(path, new char[] {'*'}, '/');
 		}
-		if (exclusionPatterns != null) {
+		{ // NULL-6
 			for (char[] exclusionPattern : exclusionPatterns) {
 				if (CharOperation.pathMatch(exclusionPattern, path, true, '/')) {
 					return true;
@@ -767,7 +767,7 @@ public class Util implements SuffixConstants {
 	 * implementation is not creating extra strings.
 	 */
 	public final static boolean isJavaFileName(char[] name) {
-		int nameLength = name == null ? 0 : name.length;
+		int nameLength = name.length; // NULL-6: no caller in the fork
 		int suffixLength = SUFFIX_JAVA.length;
 		if (nameLength < suffixLength) return false;
 
@@ -783,7 +783,7 @@ public class Util implements SuffixConstants {
 	 * implementation is not creating extra strings.
 	 */
 	public final static boolean isJavaFileName(String name) {
-		int nameLength = name == null ? 0 : name.length();
+		int nameLength = name.length(); // NULL-6: no caller in the fork
 		int suffixLength = SUFFIX_JAVA.length;
 		if (nameLength < suffixLength) return false;
 
@@ -799,7 +799,7 @@ public class Util implements SuffixConstants {
 	 * @return true if name.endsWith("jrt-fs.jar")
 	 */
 	public final static boolean isJrt(String name) {
-		return name != null && name.endsWith(JRTUtil.JRT_FS_JAR);
+		return name.endsWith(JRTUtil.JRT_FS_JAR); // NULL-6
 	}
 
 	public static void reverseQuickSort(char[][] list, int left, int right) {
@@ -907,7 +907,7 @@ public class Util implements SuffixConstants {
 	 * Converts an array of Objects into String.
 	 */
 	public static String toString(Object[] objects, Displayable renderer) {
-		if (objects == null) return ""; //$NON-NLS-1$
+		// NULL-6: the dead 'objects == null' answer deleted (sole path DefaultProblemFactory:188 -> toString(Object[]) runs after 'problemArguments == null' returned at :161)
 		StringBuilder buffer = new StringBuilder(10);
 		for (int i = 0; i < objects.length; i++){
 			if (i > 0) buffer.append(", "); //$NON-NLS-1$
@@ -1092,7 +1092,7 @@ public class Util implements SuffixConstants {
 					};
 				}
 				File[][] systemLibrariesJars = Main.getLibrariesFiles(directoriesToCheck);
-				if (systemLibrariesJars != null) {
+				{ // NULL-6
 					for (File[] current : systemLibrariesJars) {
 						if (current != null) {
 							for (File file : current) {

@@ -226,7 +226,7 @@ public class AnnotatableTypeSystem extends TypeSystem {
 	@Override
 	public TypeBinding getAnnotatedType(TypeBinding type, AnnotationBinding[][] annotations) {
 
-		if (type == null || !type.isValidBinding() || annotations == null || annotations.length == 0)
+		if (type == null || !type.isValidBinding() || annotations.length == 0) // NULL-6
 			return type;
 
 		TypeBinding annotatedType = null;

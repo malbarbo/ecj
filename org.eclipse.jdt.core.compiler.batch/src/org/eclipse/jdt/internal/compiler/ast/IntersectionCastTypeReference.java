@@ -165,7 +165,7 @@ public class IntersectionCastTypeReference extends TypeReference {
 	@Override
 	public void traverse(ASTVisitor visitor, BlockScope scope) {
 		if (visitor.visit(this, scope)) {
-			int length = this.typeReferences == null ? 0 : this.typeReferences.length;
+			int length = this.typeReferences.length; // NULL-5
 			for (int i = 0; i < length; i++) {
 				this.typeReferences[i].traverse(visitor, scope);
 			}
@@ -180,7 +180,7 @@ public class IntersectionCastTypeReference extends TypeReference {
 
 	@Override
 	public StringBuilder printExpression(int indent, StringBuilder output) {
-		int length = this.typeReferences == null ? 0 : this.typeReferences.length;
+		int length = this.typeReferences.length; // NULL-5
 		printIndent(indent, output);
 		for (int i = 0; i < length; i++) {
 			this.typeReferences[i].printExpression(0, output);

@@ -237,7 +237,7 @@ public PackageBinding getPackage() {
 
 @Override
 public int hashCode() {
-	return this.leafComponentType == null ? super.hashCode() : this.leafComponentType.hashCode();
+	return this.leafComponentType.hashCode(); // NULL-6
 }
 
 /* Answer true if the receiver type can be assigned to the argument type (right)
@@ -484,7 +484,7 @@ public void swapUnresolved(UnresolvedReferenceBinding unresolvedType, ReferenceB
 }
 @Override
 public String toString() {
-	return this.leafComponentType != null ? debugName() : "NULL TYPE ARRAY"; //$NON-NLS-1$
+	return debugName(); // NULL-6
 }
 @Override
 public TypeBinding unannotated() {
@@ -510,8 +510,8 @@ public boolean acceptsNonNullDefault() {
 }
 @Override
 public long updateTagBits() {
-	if (this.leafComponentType != null)
-		this.tagBits |= this.leafComponentType.updateTagBits();
+	// NULL-6
+	this.tagBits |= this.leafComponentType.updateTagBits();
 	return super.updateTagBits();
 }
 

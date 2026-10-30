@@ -64,7 +64,7 @@ public class TypeAnnotationCodeStream extends StackMapFrameCodeStream {
 			TypeBinding typeBinding,
 			int dimensions,
 			ArrayAllocationExpression allocationExpression) {
-		if (typeReference != null && (typeReference.bits & ASTNode.HasTypeAnnotations) != 0) {
+		if ((typeReference.bits & ASTNode.HasTypeAnnotations) != 0) { // NULL-6
 			addAnnotationContext(typeReference, this.position, AnnotationTargetTypeConstants.NEW, allocationExpression);
 		}
 		super.multianewarray(typeReference, typeBinding, dimensions, allocationExpression);

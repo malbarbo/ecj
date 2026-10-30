@@ -34,7 +34,7 @@ public class JavadocSingleNameReference extends SingleNameReference {
 
 	public void resolve(ClassScope scope) {
 		TypeDeclaration type = scope.referenceContext;
-		if (type != null && type.isRecord()) {
+		if (type.isRecord()) {
 			FieldBinding field = type.binding.getField(this.token, false);
 			if (field != null && field.isValidBinding()) {
 				this.binding = field;

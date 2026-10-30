@@ -430,7 +430,7 @@ public void getAllAnnotationContexts(int targetType, int info, List<AnnotationCo
 public void getAllAnnotationContexts(int targetType, int info, List<AnnotationContext> allAnnotationContexts, Annotation[][] annotationsOnDimensions, int dimensions) {
 	AnnotationCollector collector = new AnnotationCollector(this, targetType, info, allAnnotationContexts, annotationsOnDimensions, dimensions);
 	this.traverse(collector, (BlockScope) null);
-	if (annotationsOnDimensions != null) {
+	if (true /* NULL-5 */) {
 		for (Annotation[] annotationsOnDimension : annotationsOnDimensions) {
 			if (annotationsOnDimension != null) {
 				for (Annotation annotation : annotationsOnDimension) {
@@ -776,7 +776,7 @@ protected void checkIllegalNullAnnotations(Scope scope, TypeReference[] typeArgu
 }
 /** Check whether this type reference conforms to the null constraints defined for the corresponding type variable. */
 protected void checkNullConstraints(Scope scope, Substitution substitution, TypeBinding[] variables, int rank) {
-	if (variables != null && variables.length > rank) {
+	if (variables.length > rank) { // NULL-6
 		TypeBinding variable = variables[rank];
 		if (variable.hasNullTypeAnnotations()) {
 			if (NullAnnotationMatching.analyse(variable, this.resolvedType, null, substitution, -1, null, CheckMode.BOUND_CHECK).isAnyMismatch())

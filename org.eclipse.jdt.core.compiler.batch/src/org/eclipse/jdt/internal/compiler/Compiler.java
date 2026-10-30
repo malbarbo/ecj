@@ -165,7 +165,7 @@ public class Compiler implements ITypeRequestor, ProblemSeverities {
 		this.lookupEnvironment = new LookupEnvironment(this, this.options, this.problemReporter, environment);
 		this.out = out == null ? new PrintWriter(System.out, true) : out;
 		this.stats = new CompilerStats();
-		initializeParser();
+		this.parser = new Parser(this.problemReporter, this.options.parseLiteralExpressionsAsConstants); // NULL-6: initializeParser() inlined (no override, no other caller)
 	}
 
 	/**
@@ -396,7 +396,7 @@ public class Compiler implements ITypeRequestor, ProblemSeverities {
 		for (int i = 0; i < this.totalUnits; i++) {
 			CompilationUnitDeclaration unitDecl = this.unitsToProcess[i];
 			CompilationResult result = unitDecl.compilationResult;
-			if (result != null && result.hasErrors()) {
+			if (result.hasErrors()) { // NULL-4
 				CategorizedProblem[] errors = result.getErrors();
 				for (CategorizedProblem problem : errors) {
 					if (problem.getCategoryID() == CategorizedProblem.CAT_UNSPECIFIED) {
@@ -442,7 +442,7 @@ public class Compiler implements ITypeRequestor, ProblemSeverities {
 				// process all units (some more could be injected in the loop by the lookup environment)
 				for (int i = startingIndex; i < this.totalUnits; i++) {
 					unit = this.unitsToProcess[i];
-					if (unit.compilationResult != null && unit.compilationResult.hasBeenAccepted)
+					if (unit.compilationResult.hasBeenAccepted) // NULL-4
 						continue;
 					reportProgress(Messages.bind(Messages.compilation_processing, new String(unit.getFileName())));
 					try {

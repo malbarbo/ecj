@@ -109,9 +109,7 @@ public class ClasspathJep247Jdk12 extends ClasspathJep247 {
 
 	@Override
 	public void initialize() throws IOException {
-		if (this.compliance == null) {
-			return;
-		}
+		// NULL-6: the dead 'compliance == null' return deleted (both FileSystem.getOlderSystemRelease callers pass a non-null release)
 		if (this.fs != null) {
 			super.initialize();
 			return;
@@ -229,8 +227,7 @@ public class ClasspathJep247Jdk12 extends ClasspathJep247 {
 		return null;
 	}
 	void acceptModule(String name, byte[] content, Map<String, IModule> cache) {
-		if (content == null)
-			return;
+		// NULL-6: the dead 'content == null' return deleted (the sole caller, :180, returns first on null)
 
 		if (cache.containsKey(name))
 			return;

@@ -52,7 +52,7 @@ public class AutomaticModuleNaming {
 	 * @return the derived module name or <code>null</code>
 	 */
 	public static char[] determineAutomaticModuleName(final String fileName, boolean isFile, Manifest manifest) {
-		if (manifest != null) {
+		{ // NULL-6: no caller in the fork
 			String automaticModuleName = manifest.getMainAttributes().getValue(AUTOMATIC_MODULE_NAME);
 			if (automaticModuleName != null) {
 				return automaticModuleName.toCharArray();

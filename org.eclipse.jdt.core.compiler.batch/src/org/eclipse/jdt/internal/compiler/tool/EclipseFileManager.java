@@ -1303,8 +1303,7 @@ public class EclipseFileManager implements StandardJavaFileManager {
 	 * substitution locations with the given string values.
 	 */
 	private String bind(String id, String[] arguments) {
-		if (id == null)
-			return "No message available"; //$NON-NLS-1$
+		// NULL-6: the dead `id == null` return deleted (every caller passes a string literal through bind(String, String))
 		String message = null;
 		try {
 			message = this.bundle.getString(id);
@@ -1533,10 +1532,9 @@ public class EclipseFileManager implements StandardJavaFileManager {
 	public Path asPath(FileObject file) {
 		validateFileObject(file);
 		EclipseFileObject eclFile = (EclipseFileObject) file;
-		if (eclFile.f != null) {
+		{ // NULL-6: EclipseFileObject.f is written once, `new File(this.uri)`, in its only constructor
 			return eclFile.f.toPath();
 		}
-		return null;
 	}
 	private void deriveOutputLocationForModules(String moduleName, Collection<? extends Path> paths) {
 		LocationWrapper wrapper = this.locationHandler.getLocation(StandardLocation.CLASS_OUTPUT, moduleName);

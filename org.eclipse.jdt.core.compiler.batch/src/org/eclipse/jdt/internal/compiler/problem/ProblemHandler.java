@@ -182,7 +182,7 @@ public void handle(
 			lineNumber,
 			columnNumber);
 
-	if (problem == null) return; // problem couldn't be created, ignore
+	// NULL-6: the dead `problem == null` return deleted (every IProblemFactory.createProblem answers a new DefaultProblem or its wrapper)
 
 	switch (severity & ProblemSeverities.Error) {
 		case ProblemSeverities.Error :

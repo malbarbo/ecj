@@ -222,12 +222,10 @@ public class InferenceContext18 {
 		if (this.currentBounds == null) {
 			this.currentBounds = new BoundSet();
 		}
-		if (typeParameters != null) {
-			InferenceVariable[] newInferenceVariables = addInitialTypeVariableSubstitutions(typeParameters);
-			this.currentBounds.addBoundsFromTypeParameters(this, typeParameters, newInferenceVariables);
-			return newInferenceVariables;
-		}
-		return Binding.NO_INFERENCE_VARIABLES;
+		// NULL-6: every caller passes a non-null typeParameters
+		InferenceVariable[] newInferenceVariables = addInitialTypeVariableSubstitutions(typeParameters);
+		this.currentBounds.addBoundsFromTypeParameters(this, typeParameters, newInferenceVariables);
+		return newInferenceVariables;
 	}
 
 	/**
@@ -670,7 +668,7 @@ public class InferenceContext18 {
 			if (t != null && (functionType = t.getSingleAbstractMethod(skope, true)) != null && (lambda = lambda.resolveExpressionExpecting(t, this.scope)) != null) {
 				TypeBinding r = functionType.returnType;
 				Expression[] resultExpressions = lambda.resultExpressions();
-				for (int i = 0, length = resultExpressions == null ? 0 : resultExpressions.length; i < length; i++) {
+				for (int i = 0, length = resultExpressions.length; i < length; i++) { // NULL-6
 					Expression resultExpression = resultExpressions[i];
 					if (!addConstraintsToC_OneExpr(resultExpression, c, r.original(), r, method))
 						return false;
@@ -2150,19 +2148,17 @@ public class InferenceContext18 {
 				instantiations,
 				r.enclosingType(),
 				r.getTypeAnnotations());
-		if (rA == null)
-			return null;
+		// NULL-4: createParameterizedType never answers null
 
 		TypeVariableBinding[] yTypeVariables = getFreshTypeVariables(instantiations);
-		if (yTypeVariables == null || yTypeVariables.length == 0)
+		if (yTypeVariables.length == 0) // NULL-7: getFreshTypeVariables answers toArray
 			return rA;
 
 		return rA.upwardsProjection(this.scope, yTypeVariables);
 	}
 
 	private TypeVariableBinding[] getFreshTypeVariables(TypeBinding[] instantiations) {
-		if (instantiations == null)
-			return null;
+		// NULL-6: the only caller passes a freshly allocated array
 		List<CaptureBinding> yTypeVariables = new ArrayList<>();
 		for (TypeBinding b : instantiations) {
 			// ...be any fresh type variables introduced by resolution. - how to get this condition?

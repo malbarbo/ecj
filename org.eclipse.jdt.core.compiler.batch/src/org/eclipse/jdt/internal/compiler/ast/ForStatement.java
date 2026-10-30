@@ -114,28 +114,7 @@ public class ForStatement extends Statement {
 		// process the action
 		LoopingFlowContext loopingContext;
 		UnconditionalFlowInfo actionInfo;
-		if (this.action == null) {
-			if (condLoopContext != null)
-				condLoopContext.complainOnDeferredFinalChecks(this.scope, condInfo);
-			if (isConditionTrue) {
-				if (condLoopContext != null) {
-					condLoopContext.complainOnDeferredNullChecks(currentScope,
-						condInfo);
-				}
-				return FlowInfo.DEAD_END;
-			} else {
-				if (isConditionFalse){
-					this.continueLabel = null; // for(;false;p());
-				}
-				actionInfo = condInfo.initsWhenTrue().unconditionalCopy();
-				loopingContext =
-					new LoopingFlowContext(flowContext, flowInfo, this,
-						this.breakLabel, this.continueLabel, this.scope, false);
-						// there is no action guarded by a preTest, so we use preTest=false
-						// to avoid pointless burdens of updating FlowContext.conditionalLevel
-			}
-		}
-		else {
+		{ // NULL-7: the dead action == null arm deleted
 			loopingContext =
 				new LoopingFlowContext(flowContext, flowInfo, this, this.breakLabel,
 					this.continueLabel, this.scope, true);
@@ -302,7 +281,7 @@ public class ForStatement extends Statement {
 			// jump over the actionBlock
 			if ((this.condition != null)
 				&& (this.condition.constant == Constant.NotAConstant)
-				&& !((this.action == null || this.action.isEmptyBlock()) && (this.increments == null))) {
+				&& !((this.action.isEmptyBlock()) && (this.increments == null))) { // NULL-7
 				int jumpPC = codeStream.position;
 				codeStream.goto_(conditionLabel);
 				codeStream.recordPositionsFrom(jumpPC, this.condition.sourceStart);
@@ -310,7 +289,7 @@ public class ForStatement extends Statement {
 		}
 
 		// generate the loop action
-		if (this.action != null) {
+		{ // NULL-7
 			// Required to fix 1PR0XVS: LFRE:WINNT - Compiler: variable table for method appears incorrect
 			if (this.condIfTrueInitStateIndex != -1) {
 				// insert all locals initialized inside the condition into the action generated prior to the condition
@@ -323,8 +302,6 @@ public class ForStatement extends Statement {
 			}
 			actionLabel.place();
 			this.action.generateCode(this.scope, codeStream);
-		} else {
-			actionLabel.place();
 		}
 		if (this.preIncrementsInitStateIndex != -1) {
 			codeStream.removeNotDefinitelyAssignedVariables(currentScope, this.preIncrementsInitStateIndex);
@@ -401,9 +378,7 @@ public class ForStatement extends Statement {
 		}
 		output.append(") "); //$NON-NLS-1$
 		//block
-		if (this.action == null)
-			output.append(';');
-		else {
+		{ // NULL-7
 			output.append('\n');
 			this.action.printStatement(tab + 1, output);
 		}
@@ -412,7 +387,7 @@ public class ForStatement extends Statement {
 
 	@Override
 	public LocalVariableBinding[] bindingsWhenComplete() {
-		return this.condition != null && this.action != null && !this.action.breaksOut(null) ?
+		return this.condition != null && !this.action.breaksOut(null) ? // NULL-7
 				this.condition.bindingsWhenFalse() : NO_VARIABLES;
 	}
 
@@ -442,9 +417,7 @@ public class ForStatement extends Statement {
 				increment.resolveWithBindings(patternVariablesInTrueScope, this.scope);
 			}
 
-		if (this.action != null) {
-			this.action.resolveWithBindings(patternVariablesInTrueScope, this.scope);
-		}
+		this.action.resolveWithBindings(patternVariablesInTrueScope, this.scope); // NULL-7
 	}
 
 	@Override
@@ -468,8 +441,7 @@ public class ForStatement extends Statement {
 					this.increments[i].traverse(visitor, this.scope);
 			}
 
-			if (this.action != null)
-				this.action.traverse(visitor, this.scope);
+			this.action.traverse(visitor, this.scope); // NULL-7
 		}
 		visitor.endVisit(this, blockScope);
 	}
@@ -481,7 +453,7 @@ public class ForStatement extends Statement {
 		cst = this.condition == null ? null : this.condition.optimizedBooleanConstant();
 		boolean isConditionOptimizedTrue = cst == null ? true : cst != Constant.NotAConstant && cst.booleanValue() == true;
 
-		return (isConditionTrue || isConditionOptimizedTrue) && (this.action == null || !this.action.breaksOut(null));
+		return (isConditionTrue || isConditionOptimizedTrue) && (!this.action.breaksOut(null)); // NULL-7
 	}
 
 	@Override

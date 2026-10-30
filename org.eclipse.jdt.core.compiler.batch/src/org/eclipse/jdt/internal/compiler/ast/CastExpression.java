@@ -322,7 +322,7 @@ private static void checkAlternateBinding(BlockScope scope, Expression receiver,
 			@Override
 			public InferenceContext18 freshInferenceContext(Scope someScope) {
 				InferenceContext18 fic = invocationSite.freshInferenceContext(someScope);
-				int argc = arguments == null ? 0 : arguments.length;
+				int argc = arguments.length; // NULL-6
 				Expression [] newArguments = new Expression[argc];
 				for (int i = 0; i < argc; i++)
 					newArguments[i] = arguments[i] instanceof CastExpression castExpression ? castExpression.expression : arguments[i];

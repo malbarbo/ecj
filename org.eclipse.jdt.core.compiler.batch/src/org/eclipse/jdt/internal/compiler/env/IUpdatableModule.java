@@ -71,7 +71,7 @@ public interface IUpdatableModule {
 		@Override
 		public int hashCode() {
 			int hash = CharOperation.hashCode(this.name);
-			if (this.targets != null) {
+			if (true /* NULL-5 */) {
 				for (char[] target : this.targets) {
 					hash += 17 * CharOperation.hashCode(target);
 				}

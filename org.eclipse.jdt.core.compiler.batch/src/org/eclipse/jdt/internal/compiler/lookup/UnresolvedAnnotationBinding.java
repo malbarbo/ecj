@@ -53,7 +53,7 @@ public ElementValuePair[] getElementValuePairs() {
 			ElementValuePair pair = this.pairs[i];
 			MethodBinding[] methods = this.type.getMethods(pair.getName());
 			// there should be exactly one since the type is an annotation type.
-			if (methods != null && methods.length == 1) {
+			if (methods.length == 1) { // NULL-5
 				pair.setMethodBinding(methods[0]);
 			} // else silently leave a null there
 			Object value = pair.getValue();

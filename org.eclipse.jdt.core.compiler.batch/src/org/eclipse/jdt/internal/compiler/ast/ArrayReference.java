@@ -45,9 +45,6 @@ public FlowInfo analyseAssignment(BlockScope currentScope, FlowContext flowConte
 	// TODO (maxime) optimization: unconditionalInits is applied to all existing calls
 	// account for potential ArrayIndexOutOfBoundsException:
 	flowContext.recordAbruptExit();
-	if (assignment.expression == null) {
-		return analyseCode(currentScope, flowContext, flowInfo);
-	}
 	flowInfo = assignment
 		.expression
 		.analyseCode(

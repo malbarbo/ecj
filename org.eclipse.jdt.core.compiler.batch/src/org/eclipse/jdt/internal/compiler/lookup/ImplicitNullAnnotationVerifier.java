@@ -331,7 +331,7 @@ public class ImplicitNullAnnotationVerifier {
 				if (useTypeAnnotations) {
 					TypeBinding substituteReturnType = null; // for TVB identity checks inside NullAnnotationMatching.analyze()
 					TypeVariableBinding[] typeVariables = inheritedMethod.original().typeVariables;
-					if (typeVariables != null && currentMethod.returnType.id != TypeIds.T_void) {
+					if (currentMethod.returnType.id != TypeIds.T_void) { // NULL-5
 						ParameterizedGenericMethodBinding substitute = this.environment.createParameterizedGenericMethod(currentMethod, typeVariables);
 						substituteReturnType = substitute.returnType;
 					}

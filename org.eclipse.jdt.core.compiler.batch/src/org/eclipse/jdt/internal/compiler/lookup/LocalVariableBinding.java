@@ -361,10 +361,10 @@ public class LocalVariableBinding extends VariableBinding {
 	}
 
 	public static LocalVariableBinding [] merge (LocalVariableBinding[] left, LocalVariableBinding [] right) {
-		if (left == null || left == ASTNode.NO_VARIABLES) {
-			return right == null ? ASTNode.NO_VARIABLES : right;
+		if (left == ASTNode.NO_VARIABLES) { // NULL-6
+			return right; // NULL-6
 		}
-		if (right == null || right == ASTNode.NO_VARIABLES) {
+		if (right == ASTNode.NO_VARIABLES) { // NULL-6
 			return left;
 		}
 

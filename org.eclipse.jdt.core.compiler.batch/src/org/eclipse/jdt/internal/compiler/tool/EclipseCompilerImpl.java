@@ -391,7 +391,7 @@ public class EclipseCompilerImpl extends Main {
 	// and do not carry a -d none spec, either directly or inherited from Main.
 	@Override
 	public void outputClassFiles(CompilationResult unitResult) {
-		if (!((unitResult == null) || (unitResult.hasErrors() && !this.proceedOnError))) {
+		if (!((unitResult.hasErrors() && !this.proceedOnError))) { // NULL-6
 			ClassFile[] classFiles = unitResult.getClassFiles();
 			boolean generateClasspathStructure = this.fileManager.hasLocation(StandardLocation.CLASS_OUTPUT);
 			File outputLocation = null;

@@ -130,7 +130,7 @@ public FlowInfo analyseAssignment(BlockScope currentScope, FlowContext flowConte
 		manageSyntheticAccessIfNecessary(currentScope, lastFieldBinding, otherBindingsCount, flowInfo);
 	}
 
-	if (assignment.expression != null) {
+	if (true) { // NULL-3
 		flowInfo =
 			assignment
 				.expression

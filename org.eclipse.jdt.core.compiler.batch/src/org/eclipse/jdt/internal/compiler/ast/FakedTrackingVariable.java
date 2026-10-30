@@ -347,11 +347,11 @@ public class FakedTrackingVariable extends LocalDeclaration {
 			scope.problemReporter().messageWithUnresolvedOwningAnnotation(messageSend, scope.environment());
 	}
 	static void checkParameterForMissingAnnotation(ASTNode location, MethodBinding method, int rank, Scope scope) {
-		if (method != null && method.parameterHasMissingOwningAnnotation(rank))
+		if (method.parameterHasMissingOwningAnnotation(rank)) // NULL-6
 			scope.problemReporter().parameterWithUnresolvedOwningAnnotation(location, method.original(), rank, scope.environment());
 	}
 	static void checkFieldForMissingAnnotation(ASTNode location, FieldBinding fieldBinding, Scope scope) {
-		if (fieldBinding != null && (fieldBinding.extendedTagBits & ExtendedTagBits.HasMissingOwningAnnotation) != 0)
+		if ((fieldBinding.extendedTagBits & ExtendedTagBits.HasMissingOwningAnnotation) != 0) // NULL-6
 			scope.problemReporter().fieldWithUnresolvedOwningAnnotation(location, fieldBinding, scope.environment());
 	}
 
@@ -919,27 +919,7 @@ public class FakedTrackingVariable extends LocalDeclaration {
 			}
 		}
 
-		if (local == null) {
-			FakedTrackingVariable tracker = null;
-			if (useAnnotations && (expression.bits & RestrictiveFlagMASK) == Binding.FIELD) {
-				// field read
-				FieldBinding fieldBinding = ((Reference) expression).lastFieldBinding();
-				checkFieldForMissingAnnotation(expression, fieldBinding, scope);
-				long owningBits = 0;
-				if (fieldBinding != null) {
-					owningBits = fieldBinding.getAnnotationTagBits() & TagBits.AnnotationOwningMASK;
-				}
-				int status = FlowInfo.UNKNOWN;
-				if (owningBits == TagBits.AnnotationOwning) {
-					status = FlowInfo.NON_NULL;
-				} else if (owningBits == TagBits.AnnotationNotOwning) {
-					status = FlowInfo.POTENTIALLY_NULL;
-				}
-				tracker = new FakedTrackingVariable(local, scope, location, flowInfo, flowContext, status, useAnnotations);
-				tracker.owningState = NOT_OWNED;
-			}
-			return tracker;
-		}
+		// NULL-6: the `local == null` arm deleted: both callers (handleResourceAssignment, after getRiskyCloseTrackerAt dereferenced it, and this method's recursion) pass a non-null local
 
 		// analyze by node type:
 		if (expression instanceof AllocationExpression) {
@@ -1310,7 +1290,8 @@ public class FakedTrackingVariable extends LocalDeclaration {
 			this.varSet = new java.util.LinkedHashSet<>(variables); // ecj upstream-patches 0002 (bugs/reporting-iterator-identity-hash-order): was HashSet, iterated over identity-hashed trackers
 			this.scope = scope;
 			this.atExit = atExit;
-			setUpForStage(Stage.OuterLess);
+			this.iterator = this.varSet.iterator(); // NULL-6: setUpForStage(Stage.OuterLess) inlined (private, same writes in the same order)
+			this.stage = Stage.OuterLess;
 		}
 		@Override
 		public boolean hasNext() {

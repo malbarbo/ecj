@@ -80,8 +80,8 @@ public class ElementsImpl9 extends ElementsImpl {
 	}
 
 	private TypeElement getTypeElement(final char[][] compoundName, ModuleBinding mBinding) {
-		LookupEnvironment le = mBinding == null ? this._env.getLookupEnvironment() : mBinding.environment;
-		ReferenceBinding binding = mBinding == null ? le.getType(compoundName) : le.getType(compoundName, mBinding);
+		LookupEnvironment le = mBinding.environment; // NULL-6
+		ReferenceBinding binding = le.getType(compoundName, mBinding); // NULL-6
 		// If we didn't find the binding, maybe it's a nested type;
 		// try finding the top-level type and then working downwards.
 		if (null == binding) {
@@ -167,7 +167,7 @@ public class ElementsImpl9 extends ElementsImpl {
 		LookupEnvironment lookup = this._env.getLookupEnvironment();
 		HashtableOfModule knownModules = lookup.knownModules;
 		ModuleBinding[] modules = knownModules.valueTable;
-		if (modules == null || modules.length == 0) {
+		if (modules.length == 0) { // NULL-6
 			return Collections.emptySet();
 		}
 		Set<ModuleElement> mods = new HashSet<>(modules.length);
@@ -187,10 +187,8 @@ public class ElementsImpl9 extends ElementsImpl {
 		ModuleBinding mBinding = ((ModuleElementImpl) module).binding;
 		final char[][] compoundName = CharOperation.splitOn('.', name.toString().toCharArray());
 		PackageBinding p = null;
-		if (mBinding != null) {
+		{ // NULL-6
 			p = mBinding.getVisiblePackage(compoundName);
-		} else {
-			p = this._env.getLookupEnvironment().createPackage(compoundName);
 		}
 		if (p == null || !p.isValidBinding())
 			return null;

@@ -46,15 +46,12 @@ import org.eclipse.jdt.internal.compiler.impl.CompilerOptions;
  */
 public class EclipseCompiler implements JavaCompiler {
 
-	private static Set<SourceVersion> SupportedSourceVersions;
-	static {
-		// Eclipse compiler supports all possible versions from version 0 to
-		// the latest supported by the VM
-		// we don't care about the order
-		EnumSet<SourceVersion> enumSet = EnumSet.range(SourceVersion.RELEASE_0, SourceVersion.latest());
-		// we don't want anybody to modify this list
-		EclipseCompiler.SupportedSourceVersions = Collections.unmodifiableSet(enumSet);
-	}
+	// Eclipse compiler supports all possible versions from version 0 to
+	// the latest supported by the VM
+	// we don't care about the order
+	// we don't want anybody to modify this list
+	// NULL-6: the static block's only statement made the field's initializer (same calls, same order)
+	private static Set<SourceVersion> SupportedSourceVersions = Collections.unmodifiableSet(EnumSet.range(SourceVersion.RELEASE_0, SourceVersion.latest()));
 
 	WeakHashMap<Thread, EclipseCompilerImpl> threadCache;
 	public DiagnosticListener<? super JavaFileObject> diagnosticListener;

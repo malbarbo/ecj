@@ -110,7 +110,7 @@ public class ParameterizedQualifiedTypeReference extends ArrayQualifiedTypeRefer
 		if (position == AnnotationPosition.ANY) {
 	    	if (this.resolvedType != null && !this.resolvedType.hasNullTypeAnnotations())
 	    		return false; // shortcut
-	    	if (this.typeArguments != null) {
+	    	if (true /* NULL-5 */) {
 	    		for (TypeReference[] arguments : this.typeArguments) {
 	    			if (arguments != null) {
 		    			for (TypeReference argument : arguments) {
@@ -203,7 +203,7 @@ public class ParameterizedQualifiedTypeReference extends ArrayQualifiedTypeRefer
 			this.resolvedType = ArrayTypeReference.maybeMarkArrayContentsNonNull(scope, this.resolvedType, this.sourceStart, this.dimensions, null);
 		}
 
-		if (this.typeArguments != null)
+		if (true /* NULL-5 */)
 			// relevant null annotations are on the inner most type:
 			checkIllegalNullAnnotations(scope, this.typeArguments[this.typeArguments.length-1]);
 		return type == null ? type : this.resolvedType;

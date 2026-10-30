@@ -16,6 +16,10 @@ package org.eclipse.jdt.internal.compiler.env;
 public class PackageExportImpl implements IModule.IPackageExport {
 	public char[] pack;
 	public char[][] exportedTo;
+
+	public PackageExportImpl(char[] pack) {
+		this.pack = pack; // NULL-5
+	}
 	@Override
 	public char[] name() {
 		return this.pack;

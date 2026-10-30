@@ -33,7 +33,7 @@ public ProblemMethodBinding(char[] selector, TypeBinding[] args, int problemReas
 }
 public ProblemMethodBinding(char[] selector, TypeBinding[] args, ReferenceBinding declaringClass, int problemReason) {
 	this.selector = selector;
-	this.parameters = (args == null || args.length == 0) ? Binding.NO_PARAMETERS : args;
+	this.parameters = (args.length == 0) ? Binding.NO_PARAMETERS : args; // NULL-6
 	this.declaringClass = declaringClass;
 	this.problemReason = problemReason;
 	this.thrownExceptions = Binding.NO_EXCEPTIONS;

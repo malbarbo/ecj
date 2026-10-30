@@ -177,7 +177,7 @@ public class ManifestAnalyzer {
 
 	// >>>>>>>>>>>>>>>> Method Extracted from analyzeManifestContents in the READING_JAR Block
 	private boolean addCurrentTokenJarWhenNecessary(StringBuilder currentJarToken) {
-		if (currentJarToken != null && currentJarToken.length() > 0) {
+		if (currentJarToken.length() > 0) { // NULL-6
 			if (this.calledFilesNames == null) {
 				this.calledFilesNames = new ArrayList<>();
 			}

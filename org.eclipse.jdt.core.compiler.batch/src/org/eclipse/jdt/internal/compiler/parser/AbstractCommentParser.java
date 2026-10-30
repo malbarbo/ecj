@@ -138,13 +138,13 @@ public abstract class AbstractCommentParser implements JavadocTagConstants {
 	protected AbstractCommentParser(Parser sourceParser) {
 		this.sourceParser = sourceParser;
 		this.scanner = new Scanner(false, false, false, CompilerOptions.getFirstSupportedJdkLevel(), null, null, true/*taskCaseSensitive*/,
-				sourceParser != null ? this.sourceParser.options.enablePreviewFeatures : false);
+				this.sourceParser.options.enablePreviewFeatures); // NULL-6
 		this.identifierStack = new char[20][];
 		this.identifierPositionStack = new long[20];
 		this.identifierLengthStack = new int[10];
 		this.astStack = new Object[30];
 		this.astLengthStack = new int[20];
-		this.reportProblems = sourceParser != null;
+		this.reportProblems = true; // NULL-6
 		setSourceComplianceLevel();
 	}
 
@@ -1269,7 +1269,7 @@ public abstract class AbstractCommentParser implements JavadocTagConstants {
 		TerminalToken curToken = TokenNameNotAToken;
 		int moduleRefTokenCount = 0;
 		boolean lookForModule = false;
-		boolean parsingJava15Plus = this.scanner != null ? this.scanner.sourceLevel >= ClassFileConstants.JDK15 : false;
+		boolean parsingJava15Plus = this.scanner.sourceLevel >= ClassFileConstants.JDK15; // NULL-5
 		boolean stop = false;
 		nextToken : for (int iToken = 0; ; iToken++) {
 			if (iToken == 0) {
@@ -1661,7 +1661,7 @@ public abstract class AbstractCommentParser implements JavadocTagConstants {
 		int previousPosition = -1;
 		int lastRBracePosition = -1;
 		int openBraces = 1;
-		boolean parsingJava18Plus = this.scanner != null ? this.scanner.sourceLevel >= ClassFileConstants.JDK18 : false;
+		boolean parsingJava18Plus = this.scanner.sourceLevel >= ClassFileConstants.JDK18; // NULL-5
 		boolean valid = true;
 		if (!parsingJava18Plus) {
 			throw Scanner.invalidInput();
@@ -1712,7 +1712,7 @@ public abstract class AbstractCommentParser implements JavadocTagConstants {
 									}
 								}
 							}
-							if (snippetTag != null) {
+							if (true) { // NULL-4
 								this.setSnippetIsValid(snippetTag, valid);
 							}
 							break;
@@ -1745,7 +1745,7 @@ public abstract class AbstractCommentParser implements JavadocTagConstants {
 									}
 								}
 							}
-							if (snippetTag != null) {
+							if (true) { // NULL-4
 								this.setSnippetIsValid(snippetTag, valid);
 							}
 							break;
@@ -1935,7 +1935,7 @@ public abstract class AbstractCommentParser implements JavadocTagConstants {
 			this.scanner.currentPosition = lastRBracePosition - 1;
 			this.index = lastRBracePosition - 1;
 		}
-		if (snippetTag != null) {
+		if (true) { // NULL-4
 			this.setSnippetIsValid(snippetTag, retVal);
 		}
 		return retVal;
@@ -2382,7 +2382,7 @@ public abstract class AbstractCommentParser implements JavadocTagConstants {
 					consumeToken();
 					if (key == null)
 						key = this.scanner.getCurrentTokenString();
-					if (lookForValue && key != null) {
+					if (lookForValue) { // NULL-4
 						String value = this.scanner.getCurrentTokenString();
 						snippetAttributes.put(key,
 								token == TerminalToken.TokenNameStringLiteral ? value.substring(1, value.length() - 1)
@@ -2449,7 +2449,7 @@ public abstract class AbstractCommentParser implements JavadocTagConstants {
 
 	private boolean handleCommentLineForCurrentLine(String tokenString) {
 		boolean handle = true;
-		if (tokenString != null) {
+		if (true) { // NULL-6
 			String processed= tokenString.trim();
 			if (processed.endsWith(":")) { //$NON-NLS-1$
 				handle = false;
@@ -2460,7 +2460,7 @@ public abstract class AbstractCommentParser implements JavadocTagConstants {
 
 
 	protected int getNumberOfSingleLineCommentInSnippetTag(String tokenString) {
-		if (tokenString != null) {
+		if (true) { // NULL-6
 			String tokenStringStripped = tokenString.stripLeading();
 			Scanner slScanner = new JavadocScanner(true, true, false/* nls */, this.scanner.sourceLevel,
 					this.scanner.complianceLevel, null/* taskTags */, null/* taskPriorities */,
@@ -2507,8 +2507,7 @@ public abstract class AbstractCommentParser implements JavadocTagConstants {
 			ignoreLink = true;
 		}
 		try {
-			if (tokenString != null
-					&& tokenString.length() > 2
+			if (tokenString.length() > 2 // NULL-6
 					&& tokenString.startsWith(SINGLE_LINE_COMMENT)) {
 				String tobeTokenized = tokenString.substring(2);
 				Scanner slScanner = new JavadocScanner(false, false, false/* nls */, sScanner.sourceLevel, sScanner.complianceLevel,
@@ -3032,7 +3031,7 @@ public abstract class AbstractCommentParser implements JavadocTagConstants {
 	}
 
 	private String stripQuotes(String str) {
-		if (str == null || str.length() <= 2) {
+		if (str.length() <= 2) { // NULL-5
 			return str;
 		}
 		String finalStr= str;
@@ -3099,8 +3098,7 @@ public abstract class AbstractCommentParser implements JavadocTagConstants {
 
 	private boolean containsNewLine(String str) {
 		boolean consider = false;
-		if(str != null
-				&& (str.contains(System.lineSeparator())
+		if((str.contains(System.lineSeparator()) // NULL-6
 						|| str.indexOf('\n') != -1)) {
 			consider = true;
 		}
@@ -3727,7 +3725,7 @@ public abstract class AbstractCommentParser implements JavadocTagConstants {
 	}
 
 	protected void setSourceComplianceLevel() {
-		if (this.sourceParser != null) {
+		if (true) { // NULL-6
 			this.checkDocComment = this.sourceParser.options.docCommentSupport;
 			this.sourceLevel = this.sourceParser.options.sourceLevel;
 			this.scanner.sourceLevel = this.sourceLevel;

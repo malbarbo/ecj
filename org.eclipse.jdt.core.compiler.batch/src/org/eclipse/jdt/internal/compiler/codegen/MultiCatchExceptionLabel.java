@@ -25,11 +25,9 @@ public class MultiCatchExceptionLabel extends ExceptionLabel {
 
 	ExceptionLabel[] exceptionLabels;
 
-	public MultiCatchExceptionLabel(CodeStream codeStream, TypeBinding exceptionType) {
+	// NULL-6: TryStatement's `new` + initialize(...) fused (nothing reads exceptionLabels between them)
+	public MultiCatchExceptionLabel(CodeStream codeStream, TypeBinding exceptionType, UnionTypeReference typeReference, Annotation [] annotations) {
 		super(codeStream, exceptionType);
-	}
-
-	public void initialize(UnionTypeReference typeReference, Annotation [] annotations) {
 		TypeReference[] typeReferences = typeReference.typeReferences;
 		int length = typeReferences.length;
 		this.exceptionLabels = new ExceptionLabel[length];
@@ -37,6 +35,7 @@ public class MultiCatchExceptionLabel extends ExceptionLabel {
 			this.exceptionLabels[i] = new ExceptionLabel(this.codeStream, typeReferences[i].resolvedType, typeReferences[i], i == 0 ? annotations : null);
 		}
 	}
+
 	@Override
 	public void place() {
 		for (ExceptionLabel exceptionLabel : this.exceptionLabels) {

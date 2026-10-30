@@ -426,10 +426,7 @@ public void record(CategorizedProblem newProblem, ReferenceContext referenceCont
 }
 
 ReferenceContext getContext(CategorizedProblem problem) {
-	if (problem != null) {
-		return this.problemsMap.get(problem);
-	}
-	return null;
+	return this.problemsMap.get(problem); // NULL-6
 }
 
 /**
@@ -472,7 +469,7 @@ public String toString(){
 	if (this.fileName != null){
 		buffer.append("Filename : ").append(this.fileName).append('\n'); //$NON-NLS-1$
 	}
-	if (this.compiledTypes != null){
+	{ // NULL-6
 		buffer.append("COMPILED type(s)	\n");  //$NON-NLS-1$
 		Iterator keys = this.compiledTypes.keySet().iterator();
 		while (keys.hasNext()) {
@@ -480,8 +477,6 @@ public String toString(){
 			buffer.append("\t - ").append(typeName).append('\n');   //$NON-NLS-1$
 
 		}
-	} else {
-		buffer.append("No COMPILED type\n");  //$NON-NLS-1$
 	}
 	if (this.problems != null){
 		buffer.append(this.problemCount).append(" PROBLEM(s) detected \n"); //$NON-NLS-1$

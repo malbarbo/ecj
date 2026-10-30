@@ -389,6 +389,7 @@ public class ConstantPool implements ClassFileConstants, TypeIds {
 		this.nameAndTypeCacheForFieldsAndMethods = new HashtableOfObject(NAMEANDTYPE_INITIAL_SIZE);
 		this.dynamicCache = new HashtableOfInteger(DYNAMIC_INITIAL_SIZE);
 		this.offsets = new int[5];
+		this.classFile = classFile; // NULL-6: the value initialize(classFile) writes (no override)
 		initialize(classFile);
 	}
 	public void initialize(ClassFile givenClassFile) {

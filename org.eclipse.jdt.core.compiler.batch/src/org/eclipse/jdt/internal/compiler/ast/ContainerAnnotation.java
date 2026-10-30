@@ -27,13 +27,8 @@ public class ContainerAnnotation extends SingleMemberAnnotation {
 	private ArrayInitializer memberValues;
 
 	public ContainerAnnotation(Annotation repeatingAnnotation, ReferenceBinding containerAnnotationType, BlockScope scope) {
-
-		char [][] containerTypeName = containerAnnotationType.compoundName;
-		if (containerTypeName.length == 1) {
-			this.type = new SingleTypeReference(containerTypeName[0], 0);
-		} else {
-			this.type = new QualifiedTypeReference(containerTypeName, new long [containerTypeName.length]);
-		}
+		// NULL-6: the type is handed to super (which also writes sourceStart / sourceEnd, overwritten below)
+		super(containerTypeReference(containerAnnotationType), 0);
 
 		this.sourceStart = repeatingAnnotation.sourceStart;
 		this.sourceEnd = repeatingAnnotation.sourceEnd;
@@ -45,12 +40,22 @@ public class ContainerAnnotation extends SingleMemberAnnotation {
 		addContainee(repeatingAnnotation);
 	}
 
+	// NULL-6: the type reference the constructor used to write after the implicit super()
+	private static TypeReference containerTypeReference(ReferenceBinding containerAnnotationType) {
+		char [][] containerTypeName = containerAnnotationType.compoundName;
+		if (containerTypeName.length == 1) {
+			return new SingleTypeReference(containerTypeName[0], 0);
+		} else {
+			return new QualifiedTypeReference(containerTypeName, new long [containerTypeName.length]);
+		}
+	}
+
 	private ArrayInitializer createInitializer(Annotation repeatingAnnotation) {
 		ArrayInitializer arrayInitializer = new ArrayInitializer();
 		// initialize positions suitable for problem reporting (e.g., deprecation)
 		MemberValuePair[] pairs = repeatingAnnotation.memberValuePairs();
 		arrayInitializer.sourceStart = this.sourceStart;
-		if (pairs != null && pairs.length > 0) {
+		if (pairs.length > 0) { // NULL-6
 			arrayInitializer.sourceEnd = pairs[pairs.length-1].sourceEnd;
 		} else {
 			arrayInitializer.sourceEnd = repeatingAnnotation.declarationSourceEnd;

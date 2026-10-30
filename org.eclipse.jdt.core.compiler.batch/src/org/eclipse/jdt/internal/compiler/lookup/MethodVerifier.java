@@ -111,7 +111,7 @@ boolean canSkipInheritedMethods(MethodBinding one, MethodBinding two) {
 void checkAbstractMethod(MethodBinding abstractMethod) {
 	if (mustImplementAbstractMethod(abstractMethod.declaringClass)) {
 		TypeDeclaration typeDeclaration = this.type.scope.referenceContext;
-		if (typeDeclaration != null) {
+		if (true) { // NULL-3
 			MethodDeclaration missingAbstractMethod = typeDeclaration.addMissingAbstractMethodFor(abstractMethod);
 			missingAbstractMethod.scope.problemReporter().abstractMethodMustBeImplemented(this.type, abstractMethod);
 		} else {
@@ -404,14 +404,14 @@ void checkInheritedMethods(MethodBinding[] methods, int length, boolean[] isOver
 			TypeDeclaration typeDeclaration = this.type.scope.referenceContext;
 			MethodBinding superclassAbstractMethod = methods[0];
 			if (superclassAbstractMethod == bestAbstractMethod || superclassAbstractMethod.declaringClass.isInterface()) {
-				if (typeDeclaration != null) {
+				if (true) { // NULL-3
 					MethodDeclaration missingAbstractMethod = typeDeclaration.addMissingAbstractMethodFor(bestAbstractMethod);
 					missingAbstractMethod.scope.problemReporter().abstractMethodMustBeImplemented(this.type, bestAbstractMethod);
 				} else {
 					problemReporter().abstractMethodMustBeImplemented(this.type, bestAbstractMethod);
 				}
 			} else {
-				if (typeDeclaration != null) {
+				if (true) { // NULL-3
 					MethodDeclaration missingAbstractMethod = typeDeclaration.addMissingAbstractMethodFor(bestAbstractMethod);
 					missingAbstractMethod.scope.problemReporter().abstractMethodMustBeImplemented(this.type, bestAbstractMethod, superclassAbstractMethod);
 				} else {

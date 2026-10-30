@@ -202,9 +202,7 @@ public class ParameterizedMethodBinding extends MethodBinding {
 			final TypeVariableBinding[] substitutedVariables = new TypeVariableBinding[length];
 			for (int i = 0; i < length; i++) { // copy original type variable to relocate
 				TypeVariableBinding originalVariable = originalVariables[i];
-				substitutedVariables[i] = new TypeVariableBinding(
-						alternateParamaterNames == null ?
-								originalVariable.sourceName :
+				substitutedVariables[i] = new TypeVariableBinding( // NULL-6
 								alternateParamaterNames[i],
 							this,
 							originalVariable.rank,
@@ -295,20 +293,20 @@ public class ParameterizedMethodBinding extends MethodBinding {
 		}
 	}
 
-	public ParameterizedMethodBinding() {
-		// no init
+	public ParameterizedMethodBinding(MethodBinding originalMethod) {
+		this.originalMethod = originalMethod; // NULL-4
 	}
 
 	/**
 	 * The type of x.getClass() is substituted from {@code 'Class<? extends Object>'} into: {@code 'Class<? extends raw(X)>}
 	 */
 	public static ParameterizedMethodBinding instantiateGetClass(TypeBinding receiverType, MethodBinding originalMethod, Scope scope) {
-		ParameterizedMethodBinding method = new ParameterizedMethodBinding();
+		ParameterizedMethodBinding method = new ParameterizedMethodBinding(originalMethod);
 		method.modifiers = originalMethod.modifiers;
 		method.selector = originalMethod.selector;
 		method.declaringClass = originalMethod.declaringClass;
 		method.typeVariables = Binding.NO_TYPE_VARIABLES;
-		method.originalMethod = originalMethod;
+		// NULL-4: method.originalMethod written by the constructor
 		method.parameters = originalMethod.parameters;
 		method.thrownExceptions = originalMethod.thrownExceptions;
 		method.tagBits = originalMethod.tagBits;

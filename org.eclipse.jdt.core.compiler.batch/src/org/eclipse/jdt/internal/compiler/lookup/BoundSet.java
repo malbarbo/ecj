@@ -1049,7 +1049,7 @@ class BoundSet {
 
 	// helper for 18.4
 	public boolean hasOnlyTrivialExceptionBounds(InferenceVariable variable, TypeBinding[] upperBounds) {
-		if (upperBounds != null) {
+		{ // NULL-6: upperBounds(variable, onlyProper) never returns null
 			for (TypeBinding upperBound : upperBounds) {
 				switch (upperBound.id) {
 					case TypeIds.T_JavaLangException:

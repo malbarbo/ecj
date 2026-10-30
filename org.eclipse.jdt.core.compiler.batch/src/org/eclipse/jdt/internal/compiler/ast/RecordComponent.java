@@ -37,7 +37,7 @@ public class RecordComponent extends AbstractVariableDeclaration {
 		this.declarationSourceEnd = (int) posNom;
 		this.modifiers = modifiers;
 		this.type = tr;
-		if (tr != null) {
+		{ // NULL-6
 			this.bits |= (tr.bits & ASTNode.HasTypeAnnotations);
 		}
 	}

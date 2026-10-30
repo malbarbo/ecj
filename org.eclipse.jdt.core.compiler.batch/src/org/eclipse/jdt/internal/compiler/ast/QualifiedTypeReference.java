@@ -187,7 +187,7 @@ public class QualifiedTypeReference extends TypeReference {
 	}
 
 	void recordResolution(LookupEnvironment env, TypeBinding typeFound) {
-		if (typeFound != null && typeFound.isValidBinding()) {
+		if (typeFound.isValidBinding()) { // NULL-6
 			synchronized (env.root) {
 				for (IQualifiedTypeResolutionListener resolutionListener : env.root.resolutionListeners) {
 					resolutionListener.recordResolution(this, typeFound);

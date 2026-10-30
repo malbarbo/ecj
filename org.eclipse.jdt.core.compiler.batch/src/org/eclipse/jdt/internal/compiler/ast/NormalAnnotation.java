@@ -70,7 +70,7 @@ public class NormalAnnotation extends Annotation {
 	@Override
 	public void traverse(ASTVisitor visitor, BlockScope scope) {
 		if (visitor.visit(this, scope)) {
-			if (this.type != null) {
+			{ // NULL-6
 				this.type.traverse(visitor, scope);
 			}
 			if (this.memberValuePairs != null) {
@@ -84,7 +84,7 @@ public class NormalAnnotation extends Annotation {
 	@Override
 	public void traverse(ASTVisitor visitor, ClassScope scope) {
 		if (visitor.visit(this, scope)) {
-			if (this.type != null) {
+			{ // NULL-6
 				this.type.traverse(visitor, scope);
 			}
 			if (this.memberValuePairs != null) {

@@ -509,9 +509,7 @@ public static UnconditionalFlowInfo mergedOptimizedBranchesIfElse(
 				// https://bugs.eclipse.org/bugs/show_bug.cgi?id=256796
 				// do not report code even after if-else as dead as a consequence of analysis done in known dead code pattern
 				// when the CompilerOptions$reportDeadCodeInTrivialIfStatement option is disabled
-				if (ifStatement.thenStatement == null) {
-					mergedInfo = flowInfo.unconditionalInits();
-				} else {
+				{ // NULL-7: thenStatement is never null (the only caller is IfStatement:185)
 					mergedInfo = initsWhenTrue.unconditionalInits();
 					if (initsWhenTrue != FlowInfo.DEAD_END) {
 						// let the definitely false status of known dead code pattern not affect the reachability

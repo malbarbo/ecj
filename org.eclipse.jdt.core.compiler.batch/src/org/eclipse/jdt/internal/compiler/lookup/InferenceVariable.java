@@ -68,7 +68,7 @@ public class InferenceVariable extends TypeVariableBinding {
 		Map<InferenceVarKey, InferenceVariable> uniqueInferenceVariables = scope.compilationUnitScope().uniqueInferenceVariables;
 		InferenceVariable var = null;
 		InferenceVarKey key = null;
-		if (site != null && typeParameter != null) {
+		if (site != null) {
 			key = new InferenceVarKey(typeParameter, site, rank);
 			var = uniqueInferenceVariables.get(key);
 		}

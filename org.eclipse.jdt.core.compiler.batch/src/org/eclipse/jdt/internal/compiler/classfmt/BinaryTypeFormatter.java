@@ -48,7 +48,7 @@ public class BinaryTypeFormatter {
 		buffer.append(", info=").append(typeAnnotation.getSupertypeIndex()); //$NON-NLS-1$
 		buffer.append(", info2=").append(typeAnnotation.getBoundIndex()); //$NON-NLS-1$
 		int[] theTypePath = typeAnnotation.getTypePath();
-		if (theTypePath != null && theTypePath.length != 0) {
+		if (theTypePath.length != 0) { // NULL-6
 			buffer.append(", location=["); //$NON-NLS-1$
 			for (int i = 0, max = theTypePath.length; i < max; i += 2) {
 				if (i > 0) {

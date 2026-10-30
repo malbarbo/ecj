@@ -242,7 +242,7 @@ public static void setMethodBindings(ReferenceBinding type, ElementValuePair[] p
 		ElementValuePair pair = pairs[i];
 		MethodBinding[] methods = type.getMethods(pair.getName());
 		// there should be exactly one since the type is an annotation type.
-		if (methods != null && methods.length == 1)
+		if (methods.length == 1) // NULL-5
 			pair.setMethodBinding(methods[0]);
 	}
 }
@@ -251,7 +251,7 @@ public static void setMethodBindings(ReferenceBinding type, ElementValuePair[] p
 public String toString() {
 	StringBuilder buffer = new StringBuilder(5);
 	buffer.append('@').append(this.type.sourceName);
-	if (this.pairs != null && this.pairs.length > 0) {
+	if (this.pairs.length > 0) { // NULL-5
 		buffer.append('(');
 		if (this.pairs.length == 1 && CharOperation.equals(this.pairs[0].getName(), TypeConstants.VALUE)) {
 			buffer.append(this.pairs[0].value);

@@ -1223,7 +1223,7 @@ public abstract class ASTNode implements Location, TypeConstants, TypeIds {
 		return filteredAnnotations.toArray(new Annotation[0]);
 	}
 	public static Annotation[] copyRecordComponentAnnotations(Scope scope, Binding recipient, Annotation[] annotations) {
-		if (annotations == null || annotations.length == 0 || recipient == null)
+		if (annotations == null || annotations.length == 0) // NULL-6
 			return null;
 
 		long recipientTargetMask = 0;
@@ -1320,7 +1320,7 @@ public abstract class ASTNode implements Location, TypeConstants, TypeIds {
 	 * Figures if @Deprecated annotation is specified, do not resolve entire annotations.
 	 */
 	public static void resolveDeprecatedAnnotations(BlockScope scope, Annotation[] annotations, Binding recipient) {
-		if (recipient != null) {
+		{ // NULL-6
 			if (annotations != null) {
 				int length;
 				if ((length = annotations.length) >= 0) {
@@ -1356,7 +1356,7 @@ public abstract class ASTNode implements Location, TypeConstants, TypeIds {
 	 * Figures if @NonNullByDefault annotation is specified, do not resolve entire annotations.
 	 */
 	public static void resolveNullDefaultAnnotations(BlockScope scope, Annotation[] annotations, Binding recipient) {
-		if (recipient != null) {
+		{ // NULL-6
 			if (annotations != null) {
 				int length;
 				if ((length = annotations.length) >= 0) {

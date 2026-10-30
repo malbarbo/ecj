@@ -136,7 +136,7 @@ public class ParameterizedSingleTypeReference extends ArrayTypeReference {
 		if (position == AnnotationPosition.ANY) {
 	    	if (this.resolvedType != null && !this.resolvedType.hasNullTypeAnnotations())
 	    		return false; // shortcut
-	    	if (this.typeArguments != null) {
+	    	if (true /* NULL-5 */) {
 	    		for (TypeReference typeArgument : this.typeArguments) {
 					if (typeArgument.hasNullTypeAnnotation(position))
 						return true;

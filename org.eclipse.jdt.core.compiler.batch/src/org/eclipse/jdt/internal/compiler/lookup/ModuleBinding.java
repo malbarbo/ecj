@@ -284,7 +284,7 @@ public class ModuleBinding extends Binding implements IUpdatableModule {
 	@Override
 	public void addExports(char[] packageName, char[][] targetModules) {
 		PlainPackageBinding declaredPackage = getOrCreateDeclaredPackage(CharOperation.splitOn('.', packageName));
-		if (declaredPackage != null && declaredPackage.isValidBinding())
+		if (declaredPackage.isValidBinding()) // NULL-6: getOrCreateDeclaredPackage() never returns null
 			addResolvedExport(declaredPackage, targetModules);
 	}
 
@@ -650,7 +650,7 @@ public class ModuleBinding extends Binding implements IUpdatableModule {
 	 * </p>
 	 */
 	public PackageBinding getVisiblePackage(char[][] qualifiedPackageName) {
-		if (qualifiedPackageName == null || qualifiedPackageName.length == 0) {
+		if (qualifiedPackageName.length == 0) { // NULL-6
 			return this.environment.defaultPackage;
 		}
 
@@ -742,7 +742,7 @@ public class ModuleBinding extends Binding implements IUpdatableModule {
 			buffer.append("\n/*    requires    */\n"); //$NON-NLS-1$
 			for (ModuleBinding require : this.requires) {
 				buffer.append("\n\t"); //$NON-NLS-1$
-				if (this.requiresTransitive != null) {
+				if (true /* NULL-5 */) {
 					for (ModuleBinding reqTrans : this.requiresTransitive) {
 						if (reqTrans == require) {
 							buffer.append("transitive "); //$NON-NLS-1$

@@ -556,9 +556,6 @@ protected void fillInDefaultNonNullness(AbstractMethodDeclaration sourceMethod, 
 //pre: null annotation analysis is enabled
 protected void fillInDefaultNonNullness18(AbstractMethodDeclaration sourceMethod, LookupEnvironment env) {
 	MethodBinding original = original();
-	if(original == null) {
-		return;
-	}
 	if (sourceMethod != null && sourceMethod.isCompactConstructor()) {
 		return; // parameters aka record components are declared elsewhere
 	}
@@ -1326,7 +1323,7 @@ public boolean hasNonNullDefaultForReturnType(AbstractMethodDeclaration srcMetho
 
 static int getNonNullByDefaultValue(AnnotationBinding annotation) {
 	ElementValuePair[] elementValuePairs = annotation.getElementValuePairs();
-	if (elementValuePairs == null || elementValuePairs.length == 0 ) {
+	if (elementValuePairs.length == 0 ) { // NULL-6
 		// no argument: apply default default
 		ReferenceBinding annotationType = annotation.getAnnotationType();
 		if (annotationType == null) return 0;

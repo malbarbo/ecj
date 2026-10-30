@@ -50,7 +50,7 @@ public class StringConstant extends Constant {
 	public int hashCode() {
 		final int prime = 31;
 		int result = 1;
-		result = prime * result + ((this.value == null) ? 0 : this.value.hashCode());
+		result = prime * result + this.value.hashCode() /* NULL-5 */;
 		return result;
 	}
 
@@ -66,10 +66,6 @@ public class StringConstant extends Constant {
 			return false;
 		}
 		StringConstant other = (StringConstant) obj;
-		if (this.value == null) {
-			return other.value == null;
-		} else {
-			return this.value.equals(other.value);
-		}
+		return this.value.equals(other.value); // NULL-5
 	}
 }

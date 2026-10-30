@@ -158,7 +158,7 @@ public abstract class BaseAnnotationProcessorManager extends AbstractAnnotationP
 			for (CompilationUnitDeclaration declaration : units) {
 				if (declaration != null && declaration.scope != null) {
 					ModuleBinding m = declaration.scope.module();
-					if (m != null) {
+					{ // NULL-6
 						this._processingEnv._current_module = m;
 						break;
 					}

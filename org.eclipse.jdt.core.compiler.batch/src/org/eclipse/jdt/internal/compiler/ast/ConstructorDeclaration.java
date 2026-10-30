@@ -112,7 +112,9 @@ public void analyseCode(ClassScope classScope, InitializationFlowContext initial
 		ExceptionHandlingFlowContext constructorContext;
 		if (mode == AnalysisMode.REST) {
 			// retrieve from first iteration (PROLOGUE):
-			constructorContext = this.prologueContext;
+			ExceptionHandlingFlowContext savedContext = this.prologueContext;
+			if (savedContext == null) throw new IllegalStateException(); // NULL-3: prologueInfo != null implies it
+			constructorContext = savedContext;
 			flowInfo = this.prologueInfo.addInitializationsFrom(flowInfo);
 			// skip the part already done during PROLOGUE analysis ...
 		} else {
@@ -410,7 +412,7 @@ public void generateCode(ClassScope classScope, ClassFile classFile) {
 	int problemCount = 0;
 	if (classScope != null) {
 		TypeDeclaration referenceContext = classScope.referenceContext;
-		if (referenceContext != null) {
+		{ // NULL-3
 			unitResult = referenceContext.compilationResult();
 			problemCount = unitResult.problemCount;
 		}

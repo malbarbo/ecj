@@ -18,6 +18,10 @@ import org.eclipse.jdt.core.compiler.CharOperation;
 public class ModuleReferenceImpl implements IModule.IModuleReference {
 	public char[] name;
 	public int modifiers;
+
+	public ModuleReferenceImpl(char[] name) {
+		this.name = name; // NULL-5
+	}
 	@Override
 	public char[] name() {
 		return this.name;

@@ -69,7 +69,7 @@ public class SourceModuleBinding extends ModuleBinding {
 	}
 
 	private void resolveTypes() {
-		if (this.scope != null) {
+		if (true) { // NULL-4
 			ModuleDeclaration ast = this.scope.referenceCompilationUnit().moduleDeclaration;
 			if (ast != null)
 				ast.resolveTypeDirectives(this.scope);
@@ -137,7 +137,7 @@ public class SourceModuleBinding extends ModuleBinding {
 		return this.tagBits;
 	}
 	protected void ensureAnnotationsResolved() {
-		if ((this.extendedTagBits & ExtendedTagBits.AnnotationResolved) == 0 && this.scope != null) {
+		if ((this.extendedTagBits & ExtendedTagBits.AnnotationResolved) == 0) { // NULL-4
 			ModuleDeclaration module = this.scope.referenceContext.moduleDeclaration;
 			ASTNode.resolveAnnotations(module.scope, module.annotations, this);
 			if ((this.tagBits & TagBits.AnnotationDeprecated) != 0) {
@@ -154,7 +154,7 @@ public class SourceModuleBinding extends ModuleBinding {
 
 	@Override
 	Map<Binding, AnnotationHolder> storedAnnotations(boolean forceInitialize, boolean forceStore) {
-		if (this.scope != null) { // scope null when no annotation cached, and module got processed fully (159631)
+		if (true) { // NULL-4; was: scope null when no annotation cached, and module got processed fully (159631)
 			Map<Binding, AnnotationHolder> annotationTable = super.storedAnnotations(forceInitialize, forceStore);
 			if (annotationTable != null)
 				this.scope.referenceCompilationUnit().compilationResult.hasAnnotations = true;

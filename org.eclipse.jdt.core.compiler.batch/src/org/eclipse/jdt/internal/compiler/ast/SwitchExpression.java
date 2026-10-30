@@ -197,7 +197,7 @@ public class SwitchExpression extends SwitchStatement implements IPolyExpression
 		List<Expression> polys = new ArrayList<>();
 		for (Expression e : this.results.rExpressions) {
 			Expression[] ea = e.getPolyExpressions();
-			if (ea == null || ea.length == 0) continue;
+			if (ea.length == 0) continue; // NULL-5
 			polys.addAll(Arrays.asList(ea));
 		}
 		return polys.toArray(new Expression[0]);

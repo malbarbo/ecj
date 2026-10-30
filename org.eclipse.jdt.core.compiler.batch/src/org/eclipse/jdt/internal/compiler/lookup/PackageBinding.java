@@ -405,7 +405,7 @@ public String toString() {
 	if (this.compoundName == CharOperation.NO_CHAR_CHAR) {
 		str = "The Default Package"; //$NON-NLS-1$
 	} else {
-		str = "package " + ((this.compoundName != null) ? CharOperation.toString(this.compoundName) : "UNNAMED"); //$NON-NLS-1$ //$NON-NLS-2$
+		str = "package " + CharOperation.toString(this.compoundName); //$NON-NLS-1$ //$NON-NLS-2$
 	}
 	if ((this.tagBits & TagBits.HasMissingType) != 0) {
 		str += "[MISSING]"; //$NON-NLS-1$

@@ -467,7 +467,7 @@ public class TypeSystem {
 	}
 
 	private TypeBinding cacheDerivedType(TypeBinding keyType, TypeBinding derivedType) {
-		if (keyType == null || derivedType == null || keyType.id == TypeIds.NoId)
+		if (keyType == null || keyType.id == TypeIds.NoId) // NULL-6
 			throw new IllegalStateException();
 
 		TypeBinding[] derivedTypes = this.types[keyType.id];
@@ -537,7 +537,7 @@ public class TypeSystem {
 	}
 
 	public void cleanUp(int typeId) {
-		if (typeId != -1 && typeId < this.typeid && this.types != null) {
+		if (typeId != -1 && typeId < this.typeid) { // NULL-6
 			TypeBinding[] typesForId = this.types[typeId];
 			if (typesForId != null) {
 				for (TypeBinding type : typesForId)
@@ -584,7 +584,7 @@ public class TypeSystem {
 	}
 
 	public final TypeBinding getIntersectionType18(ReferenceBinding[] intersectingTypes) {
-		int intersectingTypesLength = intersectingTypes == null ? 0 : intersectingTypes.length;
+		int intersectingTypesLength = intersectingTypes.length; // NULL-6
 		if (intersectingTypesLength == 0)
 			return null;
 		TypeBinding keyType = intersectingTypes[0];

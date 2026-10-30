@@ -18,12 +18,8 @@ public abstract class NumberLiteral extends Literal {
 	char[] source;
 
 	public NumberLiteral(char[] token, int s, int e) {
-		this(s,e) ;
-		this.source = token ;
-	}
-
-	public NumberLiteral(int s, int e) {
-		super (s,e) ;
+		super(s,e) ;
+		this.source = token ; // NULL-3
 	}
 
 	@Override

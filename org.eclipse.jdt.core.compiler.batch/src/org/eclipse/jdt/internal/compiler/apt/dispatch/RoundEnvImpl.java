@@ -217,7 +217,7 @@ public class RoundEnvImpl implements RoundEnvironment
 					elements.add(m);
 					continue;
 				}
-				if (null == unit.scope || null == unit.scope.topLevelTypes)
+				if (null == unit.scope) // NULL-6
 					continue;
 				for (SourceTypeBinding binding : unit.scope.topLevelTypes) {
 					Element element = this._factory.newElement(binding);

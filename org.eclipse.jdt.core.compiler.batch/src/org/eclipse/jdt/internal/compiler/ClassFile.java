@@ -243,9 +243,9 @@ public class ClassFile implements TypeConstants, TypeIds {
 	 * INTERNAL USE-ONLY
 	 * This methods creates a new instance of the receiver.
 	 */
-	protected ClassFile() {
-		// default constructor for subclasses
-	}
+	// NULL-6: the protected no-arg ClassFile() deleted: no caller and no subclass in the fork,
+	// and it was the only constructor leaving constantPool / codeStream / header / contents null.
+
 
 	public ClassFile(SourceTypeBinding typeBinding) {
 		// default constructor for subclasses
@@ -261,7 +261,9 @@ public class ClassFile implements TypeConstants, TypeIds {
 		if (options.produceMethodParameters) {
 			this.produceAttributes |= ClassFileConstants.ATTR_METHOD_PARAMETERS;
 		}
-		initByteArrays(this.referenceBinding.methods().length + this.referenceBinding.fields().length);
+		int members = this.referenceBinding.methods().length + this.referenceBinding.fields().length; // NULL-6: initByteArrays inlined (no override)
+		this.header = new byte[INITIAL_HEADER_SIZE];
+		this.contents = new byte[members < 15 ? INITIAL_CONTENTS_SIZE : INITIAL_HEADER_SIZE];
 	}
 
 	public ClassFile(ModuleBinding moduleBinding, CompilerOptions options) {
@@ -270,7 +272,8 @@ public class ClassFile implements TypeConstants, TypeIds {
 		this.produceAttributes = ClassFileConstants.ATTR_SOURCE;
 		this.isNestedType = false;
 		this.codeStream = new StackMapFrameCodeStream(this);
-		initByteArrays(0);
+		this.header = new byte[INITIAL_HEADER_SIZE]; // NULL-6: initByteArrays(0) inlined (no override)
+		this.contents = new byte[INITIAL_CONTENTS_SIZE];
 	}
 
 	/**
@@ -336,7 +339,7 @@ public class ClassFile implements TypeConstants, TypeIds {
 			attributesNumber += generateEnclosingMethodAttribute();
 		}
 		TypeDeclaration typeDeclaration = this.referenceBinding.scope.referenceContext;
-		if (typeDeclaration != null) {
+		{ // NULL-3
 			final Annotation[] annotations = typeDeclaration.annotations;
 			if (annotations != null) {
 				long targetMask;
@@ -735,7 +738,7 @@ public class ClassFile implements TypeConstants, TypeIds {
 		this.codeStream.resetForProblemClinit(this);
 		String problemString = "" ; //$NON-NLS-1$
 		int problemLine = 0;
-		if (problems != null) {
+		{ // NULL-6
 			int max = problems.length;
 			StringBuilder buffer = new StringBuilder(25);
 			int count = 0;
@@ -801,7 +804,7 @@ public class ClassFile implements TypeConstants, TypeIds {
 		this.codeStream.reset(method, this);
 		String problemString = "" ; //$NON-NLS-1$
 		int problemLine = 0;
-		if (problems != null) {
+		{ // NULL-6
 			int max = problems.length;
 			StringBuilder buffer = new StringBuilder(25);
 			int count = 0;
@@ -885,7 +888,7 @@ public class ClassFile implements TypeConstants, TypeIds {
 		this.codeStream.reset(method, this);
 		String problemString = "" ; //$NON-NLS-1$
 		int problemLine = 0;
-		if (problems != null) {
+		{ // NULL-6
 			int max = problems.length;
 			StringBuilder buffer = new StringBuilder(25);
 			int count = 0;
@@ -3232,7 +3235,7 @@ public class ClassFile implements TypeConstants, TypeIds {
 	}
 
 	private void generateElementValueForNonConstantExpression(Expression defaultValue, int attributeOffset, TypeBinding defaultValueBinding) {
-		if (defaultValueBinding != null) {
+		{ // NULL-6
 			if (defaultValueBinding.isEnum()) {
 				if (this.contentsOffset + 5 >= this.contents.length) {
 					resizeContents(5);
@@ -3294,9 +3297,9 @@ public class ClassFile implements TypeConstants, TypeIds {
 					this.contentsOffset = attributeOffset;
 				}
 			}
-		} else {
-			this.contentsOffset = attributeOffset;
-		}
+		} // NULL-6: the dead else (a null defaultValueBinding) deleted
+
+
 	}
 
 	private int generateEnclosingMethodAttribute() {
@@ -3466,7 +3469,7 @@ public class ClassFile implements TypeConstants, TypeIds {
 		if (methodHandlesLookup == null) return 0; // skip bootstrap section, class path problem already reported, just avoid NPE.
 		recordInnerClasses(methodHandlesLookup); // Should be done, it's what javac does also
 
-		int numberOfBootstraps = bootStrapMethodsList != null ? bootStrapMethodsList.size() : 0;
+		int numberOfBootstraps = bootStrapMethodsList.size(); // NULL-6
 		int localContentsOffset = this.contentsOffset;
 		// Generate the boot strap attribute - since we are only making lambdas and
 		// functional expressions, we know the size ahead of time - this less general
@@ -3969,7 +3972,7 @@ public class ClassFile implements TypeConstants, TypeIds {
 		 * contained into the codestream
 		 */
 		int[] pcToSourceMapTable;
-		if (((pcToSourceMapTable = this.codeStream.pcToSourceMap) != null)
+		if (((pcToSourceMapTable = this.codeStream.pcToSourceMap) == pcToSourceMapTable) // NULL-5
 			&& (this.codeStream.pcToSourceMapSize != 0)) {
 			int lineNumberNameIndex =
 				this.constantPool.literalIndex(AttributeNamesConstants.LineNumberTableName);
@@ -5334,7 +5337,7 @@ public class ClassFile implements TypeConstants, TypeIds {
 							int numberOfLocalEntries = 0;
 							numberOfLocals = currentFrame.getNumberOfLocals();
 							int numberOfEntries = 0;
-							int localsLength = currentFrame.locals == null ? 0 : currentFrame.locals.length;
+							int localsLength = currentFrame.locals.length; // NULL-6
 							for (int i = 0; i < localsLength && numberOfLocalEntries < numberOfLocals; i++) {
 								if (localContentsOffset + 3 >= this.contents.length) {
 									resizeContents(3);

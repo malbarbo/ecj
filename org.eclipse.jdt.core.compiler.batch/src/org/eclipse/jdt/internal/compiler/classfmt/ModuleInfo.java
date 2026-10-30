@@ -97,8 +97,12 @@ public class ModuleInfo extends ClassFileStruct implements IBinaryModule {
 	 * @param offsets int[]
 	 * @param offset int
 	 */
-	protected ModuleInfo (byte classFileBytes[], int offsets[], int offset) {
+	protected ModuleInfo (byte classFileBytes[], int offsets[], int offset, int moduleOffset) {
 		super(classFileBytes, offsets, offset);
+		int name_index = this.constantPoolOffsets[u2At(moduleOffset)]; // NULL-3: name read here
+		int utf8Offset = this.constantPoolOffsets[u2At(name_index + 1)];
+		this.name = utf8At(utf8Offset + 3, u2At(utf8Offset + 1));
+		readModuleAttribute(moduleOffset); // NULL-6: moved from createModule, its only caller, which called it right after `new`
 	}
 
 	/**
@@ -109,18 +113,14 @@ public class ModuleInfo extends ClassFileStruct implements IBinaryModule {
 	 */
 	public static ModuleInfo createModule(byte classFileBytes[], int offsets[], int offset) {
 
-		ModuleInfo module = new ModuleInfo(classFileBytes, offsets, 0);
-
-		module.readModuleAttribute(offset+6);
+		ModuleInfo module = new ModuleInfo(classFileBytes, offsets, 0, offset+6); // NULL-6: the constructor now reads the attribute
 
 		return module;
 	}
 
 	private void readModuleAttribute(int moduleOffset) {
 		int utf8Offset;
-		int name_index = this.constantPoolOffsets[u2At(moduleOffset)];
-		utf8Offset = this.constantPoolOffsets[u2At(name_index + 1)];
-		this.name = utf8At(utf8Offset + 3, u2At(utf8Offset + 1));
+		int name_index;
 		CharOperation.replace(this.name, '/', '.');
 		moduleOffset += 2;
 		this.flags = u2At(moduleOffset);
@@ -140,9 +140,8 @@ public class ModuleInfo extends ClassFileStruct implements IBinaryModule {
 			name_index = this.constantPoolOffsets[u2At(moduleOffset)];
 			utf8Offset = this.constantPoolOffsets[u2At(name_index + 1)];
 			char[] requiresNames = utf8At(utf8Offset + 3, u2At(utf8Offset + 1));
-			this.requires[i] = this.new ModuleReferenceInfo();
+			this.requires[i] = this.new ModuleReferenceInfo(requiresNames); // NULL-6
 			CharOperation.replace(requiresNames, '/', '.');
-			this.requires[i].refName = requiresNames;
 			moduleOffset += 2;
 			int modifiers = u2At(moduleOffset);
 			this.requires[i].modifiers = modifiers;
@@ -164,9 +163,8 @@ public class ModuleInfo extends ClassFileStruct implements IBinaryModule {
 			utf8Offset = this.constantPoolOffsets[u2At(name_index + 1)];
 			char[] exported = utf8At(utf8Offset + 3, u2At(utf8Offset + 1));
 			CharOperation.replace(exported, '/', '.');
-			PackageExportInfo pack = this.new PackageExportInfo();
+			PackageExportInfo pack = this.new PackageExportInfo(exported); // NULL-5
 			this.exports[i] = pack;
-			pack.packageName = exported;
 			moduleOffset += 2;
 			pack.modifiers = u2At(moduleOffset);
 			moduleOffset += 2;
@@ -194,9 +192,8 @@ public class ModuleInfo extends ClassFileStruct implements IBinaryModule {
 			utf8Offset = this.constantPoolOffsets[u2At(name_index + 1)];
 			char[] exported = utf8At(utf8Offset + 3, u2At(utf8Offset + 1));
 			CharOperation.replace(exported, '/', '.');
-			PackageExportInfo pack = this.new PackageExportInfo();
+			PackageExportInfo pack = this.new PackageExportInfo(exported); // NULL-5
 			this.opens[i] = pack;
-			pack.packageName = exported;
 			moduleOffset += 2;
 			pack.modifiers = u2At(moduleOffset);
 			moduleOffset += 2;
@@ -236,9 +233,8 @@ public class ModuleInfo extends ClassFileStruct implements IBinaryModule {
 			utf8Offset = this.constantPoolOffsets[u2At(classIndex + 1)];
 			char[] inf = utf8At(utf8Offset + 3, u2At(utf8Offset + 1));
 			CharOperation.replace(inf, '/', '.');
-			ServiceInfo service = this.new ServiceInfo();
+			ServiceInfo service = this.new ServiceInfo(inf); // NULL-5
 			this.provides[i] = service;
-			service.serviceName = inf;
 			moduleOffset += 2;
 			int implCount = u2At(moduleOffset);
 			moduleOffset += 2;
@@ -268,6 +264,9 @@ public class ModuleInfo extends ClassFileStruct implements IBinaryModule {
 
 	class ModuleReferenceInfo implements IModule.IModuleReference {
 		char[] refName;
+		ModuleReferenceInfo(char[] refName) {
+			this.refName = refName; // NULL-6
+		}
 		boolean isTransitive = false;
 		int modifiers;
 		char[] required_version;
@@ -301,6 +300,9 @@ public class ModuleInfo extends ClassFileStruct implements IBinaryModule {
 	}
 	class PackageExportInfo implements IModule.IPackageExport {
 		char[] packageName;
+		PackageExportInfo(char[] packageName) {
+			this.packageName = packageName; // NULL-5
+		}
 		char[][] exportedTo;
 		int exportedToCount;
 		int modifiers;
@@ -333,6 +335,9 @@ public class ModuleInfo extends ClassFileStruct implements IBinaryModule {
 	}
 	class ServiceInfo implements IModule.IService {
 		char[] serviceName;
+		ServiceInfo(char[] serviceName) {
+			this.serviceName = serviceName; // NULL-5
+		}
 		char[][] with;
 		@Override
 		public char[] name() {

@@ -796,7 +796,7 @@ public class Parser implements ParserBasicInformation, ConflictedParser, Operato
 	}
 	protected int astLengthPtr;
 
-	protected int[] astLengthStack;
+	protected int[] astLengthStack = new int[50]; // NULL-6: allocated by the field initializer, not the 2-argument ctor
 	protected int astPtr;
 	protected ASTNode[] astStack = new ASTNode[AstStackIncrement];
 
@@ -809,7 +809,7 @@ public class Parser implements ParserBasicInformation, ConflictedParser, Operato
 	protected int endPosition; //accurate only when used ! (the start position is pushed into intStack while the end the current one)
 	protected int endStatementPosition;
 	protected int expressionLengthPtr;
-	protected int[] expressionLengthStack;
+	protected int[] expressionLengthStack = new int[30]; // NULL-6: allocated by the field initializer, not the 2-argument ctor
 	protected int expressionPtr;
 	protected Expression[] expressionStack = new Expression[ExpressionStackIncrement];
 	protected int rBracketPosition;
@@ -827,7 +827,7 @@ public class Parser implements ParserBasicInformation, ConflictedParser, Operato
 	protected int typeAnnotationPtr;
 	protected int typeAnnotationLengthPtr;
 	protected Annotation [] typeAnnotationStack = new Annotation[TypeAnnotationStackIncrement];
-	protected int [] typeAnnotationLengthStack;
+	protected int [] typeAnnotationLengthStack = new int[30]; // NULL-6: allocated by the field initializer, not the 2-argument ctor
 	// annotation stack
 	protected final static int TypeAnnotationStackIncrement = 100;
 
@@ -842,17 +842,17 @@ public class Parser implements ParserBasicInformation, ConflictedParser, Operato
 	protected boolean hasReportedError;
 	//identifiers stacks
 	protected int identifierLengthPtr;
-	protected int[] identifierLengthStack;
-	protected long[] identifierPositionStack;
+	protected int[] identifierLengthStack = new int[30]; // NULL-6: allocated by the field initializer, not the 2-argument ctor
+	protected long[] identifierPositionStack = new long[30]; // NULL-6: allocated by the field initializer, not the 2-argument ctor
 	protected int identifierPtr;
-	protected char[][] identifierStack;
+	protected char[][] identifierStack = new char[30][]; // NULL-6: allocated by the field initializer, not the 2-argument ctor
 	protected boolean ignoreNextOpeningBrace;
 	protected boolean ignoreNextClosingBrace;
 
 	//positions , dimensions , .... (int stacks)
 	protected int intPtr;
 
-	protected int[] intStack;
+	protected int[] intStack = new int[50]; // NULL-6: allocated by the field initializer, not the 2-argument ctor
 	public int lastAct;
 	//error recovery management
 	protected int lastCheckPoint;
@@ -868,7 +868,7 @@ public class Parser implements ParserBasicInformation, ConflictedParser, Operato
 	protected int modifiersSourceStart;
 	protected int annotationAsModifierSourceStart = -1;
 	protected int colonColonStart = -1;
-	protected int[] nestedMethod; //the ptr is nestedType
+	protected int[] nestedMethod = new int[30]; //the ptr is nestedType // NULL-6: allocated by the field initializer, not the 2-argument ctor
 	protected int forStartPosition = 0;
 
 	protected int nestedType, dimensions, switchNestingLevel;
@@ -883,7 +883,7 @@ public class Parser implements ParserBasicInformation, ConflictedParser, Operato
 
 	protected int rBraceStart, rBraceEnd, rBraceSuccessorStart; //accurate only when used !
 protected int realBlockPtr;
-protected int[] realBlockStack;
+protected int[] realBlockStack = new int[30]; // NULL-6: allocated by the field initializer, not the 2-argument ctor
 protected int recoveredStaticInitializerStart;
 public ReferenceContext referenceContext;
 public boolean reportOnlyOneSyntaxError = false;
@@ -904,7 +904,7 @@ protected int[] stack = new int[StackIncrement];
 protected int stateStackTop;
 protected int synchronizedBlockSourceStart;
 
-protected int[] variablesCounter;
+protected int[] variablesCounter = new int[30]; // NULL-6: allocated by the field initializer, not the 2-argument ctor
 
 protected boolean checkExternalizeStrings;
 
@@ -933,16 +933,7 @@ public Parser(ProblemReporter problemReporter, boolean optimizeStringLiterals) {
 	this.options = problemReporter.options;
 	this.optimizeStringLiterals = optimizeStringLiterals;
 	initializeScanner();
-	this.astLengthStack = new int[50];
-	this.expressionLengthStack = new int[30];
-	this.typeAnnotationLengthStack = new int[30];
-	this.intStack = new int[50];
-	this.identifierStack = new char[30][];
-	this.identifierLengthStack = new int[30];
-	this.nestedMethod = new int[30];
-	this.realBlockStack = new int[30];
-	this.identifierPositionStack = new long[30];
-	this.variablesCounter = new int[30];
+	// NULL-6: the ten stack allocations moved to their field initializers (no reader before here, none in the vanguard parser)
 	// javadoc support
 	this.javadocParser = createJavadocParser();
 }
@@ -1700,22 +1691,22 @@ protected void consumeArrayCreationExpressionWithInitializer() {
 	// ArrayCreationWithArrayInitializer ::= 'new' ClassOrInterfaceType DimWithOrWithOutExprs ArrayInitializer
 
 	int length;
-	ArrayAllocationExpression arrayAllocation = new ArrayAllocationExpression();
 	this.expressionLengthPtr -- ;
-	arrayAllocation.initializer = (ArrayInitializer) this.expressionStack[this.expressionPtr--];
+	ArrayInitializer initializer = (ArrayInitializer) this.expressionStack[this.expressionPtr--]; // NULL-6
 
 	length = (this.expressionLengthStack[this.expressionLengthPtr--]);
 	this.expressionPtr -= length ;
+	Expression[] dimensions; // NULL-6
 	System.arraycopy(
 		this.expressionStack,
 		this.expressionPtr+1,
-		arrayAllocation.dimensions = new Expression[length],
+		dimensions = new Expression[length],
 		0,
 		length);
 	Annotation[][] annotationsOnDimensions = getAnnotationsOnDimensions(length);
+	ArrayAllocationExpression arrayAllocation = new ArrayAllocationExpression(getTypeReference(0), dimensions); // NULL-6
+	arrayAllocation.initializer = initializer;
 	arrayAllocation.annotationsOnDimensions = annotationsOnDimensions;
-
-	arrayAllocation.type = getTypeReference(0);
 	arrayAllocation.type.bits |= ASTNode.IgnoreRawTypeCheck; // no need to worry about raw type usage
 	if (annotationsOnDimensions != null) {
 		arrayAllocation.bits |= ASTNode.HasTypeAnnotations;
@@ -1735,18 +1726,18 @@ protected void consumeArrayCreationExpressionWithoutInitializer() {
 	// ArrayCreationWithoutArrayInitializer ::= 'new' PrimitiveType DimWithOrWithOutExprs
 
 	int length;
-	ArrayAllocationExpression arrayAllocation = new ArrayAllocationExpression();
 	length = (this.expressionLengthStack[this.expressionLengthPtr--]);
 	this.expressionPtr -= length ;
+	Expression[] dimensions; // NULL-6
 	System.arraycopy(
 		this.expressionStack,
 		this.expressionPtr+1,
-		arrayAllocation.dimensions = new Expression[length],
+		dimensions = new Expression[length],
 		0,
 		length);
 	Annotation[][] annotationsOnDimensions = getAnnotationsOnDimensions(length);
+	ArrayAllocationExpression arrayAllocation = new ArrayAllocationExpression(getTypeReference(0), dimensions); // NULL-6
 	arrayAllocation.annotationsOnDimensions = annotationsOnDimensions;
-	arrayAllocation.type = getTypeReference(0);
 	arrayAllocation.type.bits |= ASTNode.IgnoreRawTypeCheck; // no need to worry about raw type usage
 	if (annotationsOnDimensions != null) {
 		arrayAllocation.bits |= ASTNode.HasTypeAnnotations;
@@ -5799,8 +5790,7 @@ protected void consumeProvidesInterface() {
 			}
 		}
 	}
-	ProvidesStatement ref = new ProvidesStatement();
-	ref.serviceInterface = siName;
+	ProvidesStatement ref = new ProvidesStatement(siName); // NULL-4
 	pushOnAstStack(ref);
 	ref.declarationSourceStart = this.intStack[this.intPtr--];
 	ref.sourceStart = ref.declarationSourceStart;
@@ -9922,27 +9912,26 @@ protected void consumeRecordPattern() {
 		type.bits |= ASTNode.HasTypeAnnotations;
 	}
 
-	RecordPattern recPattern = new RecordPattern(type, type.sourceStart, sourceEnd);
-
 	length = this.astLengthPtr == -1 ? 0 : this.astLengthStack[this.astLengthPtr--];
 	this.astPtr -= length;
 
+	Pattern[] patterns; // NULL-6
 	if (length != 0) {
-		Pattern[] patterns = new Pattern[length];
+		patterns = new Pattern[length];
 		System.arraycopy(
 				this.astStack,
 				this.astPtr + 1,
 				patterns,
 				0,
 				length);
-		recPattern.patterns = patterns;
-		for (int i = 0; i < length; ++i) {
-			Pattern pattern = patterns[i];
-			pattern.setEnclosingPattern(recPattern);
-			pattern.index = i;
-		}
 	} else {
-		recPattern.patterns = ASTNode.NO_TYPE_PATTERNS;
+		patterns = ASTNode.NO_TYPE_PATTERNS;
+	}
+	RecordPattern recPattern = new RecordPattern(type, type.sourceStart, sourceEnd, patterns); // NULL-6
+	for (int i = 0; i < length; ++i) {
+		Pattern pattern = patterns[i];
+		pattern.setEnclosingPattern(recPattern);
+		pattern.index = i;
 	}
 	if (dimension != 0) {
 		problemReporter().dimensionsIllegalOnRecordPattern(type.sourceStart, sourceEnd);
@@ -12722,6 +12711,10 @@ protected void recoverStatements() {
 	class TypeVisitor extends ASTVisitor {
 		public MethodVisitor methodVisitor;
 
+		TypeVisitor(MethodVisitor methodVisitor) {
+			this.methodVisitor = methodVisitor; // NULL-4
+		}
+
 		TypeDeclaration[] types = new TypeDeclaration[0];
 		int typePtr = -1;
 
@@ -12774,9 +12767,8 @@ protected void recoverStatements() {
 	}
 
 	MethodVisitor methodVisitor = new MethodVisitor();
-	TypeVisitor typeVisitor = new TypeVisitor();
+	TypeVisitor typeVisitor = new TypeVisitor(methodVisitor); // NULL-4
 	methodVisitor.typeVisitor = typeVisitor;
-	typeVisitor.methodVisitor = methodVisitor;
 
 	if(this.referenceContext instanceof AbstractMethodDeclaration method) {
 		method.traverse(methodVisitor, (ClassScope)null);

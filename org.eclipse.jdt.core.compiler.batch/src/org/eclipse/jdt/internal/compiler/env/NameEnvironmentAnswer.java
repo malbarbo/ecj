@@ -65,7 +65,7 @@ public class NameEnvironmentAnswer {
 		String baseString = ""; //$NON-NLS-1$
 		if (this.binaryType != null) {
 			char[] fileNameChars = this.binaryType.getFileName();
-			String fileName = fileNameChars == null ? "" : new String(fileNameChars); //$NON-NLS-1$
+			String fileName = new String(fileNameChars); // NULL-5 //$NON-NLS-1$
 			baseString = "IBinaryType " + fileName; //$NON-NLS-1$
 		}
 		if (this.compilationUnit != null) {

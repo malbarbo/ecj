@@ -92,7 +92,7 @@ public class ModuleElementImpl extends ElementImpl implements ModuleElement {
 		if (module.isUnnamed()) {
 			PlainPackageBinding def = module.environment.defaultPackage;
 			// FIXME: Does it have any impact for unnamed modules - default package combo?
-			if (def != null && def.hasCompilationUnit(true)) {
+			if (def.hasCompilationUnit(true)) { // NULL-6
 				unique.add(def);
 			}
 		} else {

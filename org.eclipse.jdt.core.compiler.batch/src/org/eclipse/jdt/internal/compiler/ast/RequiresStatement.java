@@ -52,7 +52,7 @@ public class RequiresStatement extends ModuleStatement {
 		if (this.resolvedBinding != null)
 			return this.resolvedBinding;
 		this.resolvedBinding = this.module.resolve(scope);
-		if (scope != null) {
+		{ // NULL-6
 			if (this.resolvedBinding == null) {
 				scope.problemReporter().invalidModule(this.module);
 			} else {

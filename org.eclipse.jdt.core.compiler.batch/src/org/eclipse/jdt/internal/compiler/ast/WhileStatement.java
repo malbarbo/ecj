@@ -82,23 +82,7 @@ public class WhileStatement extends Statement {
 		LoopingFlowContext loopingContext;
 		FlowInfo actionInfo;
 		FlowInfo exitBranch;
-		if (this.action == null) {
-			condLoopContext.complainOnDeferredFinalChecks(currentScope,
-					condInfo);
-			condLoopContext.complainOnDeferredNullChecks(currentScope,
-				condInfo.unconditionalInits());
-			if (isConditionTrue) {
-				return FlowInfo.DEAD_END;
-			} else {
-				FlowInfo mergedInfo = flowInfo.copy().addInitializationsFrom(condInfo.initsWhenFalse());
-				if (isConditionOptimizedTrue){
-					mergedInfo.setReachMode(FlowInfo.UNREACHABLE_OR_DEAD);
-				}
-				this.mergedInitStateIndex =
-					currentScope.methodScope().recordInitializationStates(mergedInfo);
-				return mergedInfo;
-			}
-		} else {
+		{ // NULL-6: the dead `this.action == null` arm removed (the parser always passes a statement)
 			// in case the condition was inlined to false, record the fact that there is no way to reach any
 			// statement inside the looping action
 			loopingContext =
@@ -230,8 +214,7 @@ public class WhileStatement extends Statement {
 			this.continueLabel.initialize(codeStream);
 			if (!(((this.condition.constant != Constant.NotAConstant)
 				&& (this.condition.constant.booleanValue() == true))
-				|| (this.action == null)
-				|| this.action.isEmptyBlock())) {
+				|| this.action.isEmptyBlock())) { // NULL-6
 				int jumpPC = codeStream.position;
 				codeStream.goto_(this.continueLabel);
 				codeStream.recordPositionsFrom(jumpPC, this.condition.sourceStart);
@@ -239,7 +222,7 @@ public class WhileStatement extends Statement {
 		}
 		// generate the action
 		BranchLabel actionLabel = new BranchLabel(codeStream);
-		if (this.action != null) {
+		{ // NULL-6
 			// Required to fix 1PR0XVS: LFRE:WINNT - Compiler: variable table for method appears incorrect
 			if (this.condIfTrueInitStateIndex != -1) {
 				// insert all locals initialized inside the condition into the action generated prior to the condition
@@ -256,8 +239,6 @@ public class WhileStatement extends Statement {
 			if (this.preCondInitStateIndex != -1) {
 				codeStream.removeNotDefinitelyAssignedVariables(currentScope, this.preCondInitStateIndex);
 			}
-		} else {
-			actionLabel.place();
 		}
 		// output condition and branch back to the beginning of the repeated action
 		if (this.continueLabel != null || conditionInjectsBindings) {
@@ -289,7 +270,7 @@ public class WhileStatement extends Statement {
 
 		TypeBinding type = this.condition.resolveTypeExpecting(scope, TypeBinding.BOOLEAN);
 		this.condition.computeConversion(scope, type, type);
-		if (this.action != null) {
+		{ // NULL-6
 			this.action.resolveWithBindings(this.condition.bindingsWhenTrue(), scope);
 		}
 	}
@@ -299,10 +280,7 @@ public class WhileStatement extends Statement {
 
 		printIndent(tab, output).append("while ("); //$NON-NLS-1$
 		this.condition.printExpression(0, output).append(')');
-		if (this.action == null)
-			output.append(';');
-		else
-			this.action.printStatement(tab + 1, output);
+		this.action.printStatement(tab + 1, output); // NULL-6
 		return output;
 	}
 
@@ -313,15 +291,14 @@ public class WhileStatement extends Statement {
 
 		if (visitor.visit(this, blockScope)) {
 			this.condition.traverse(visitor, blockScope);
-			if (this.action != null)
-				this.action.traverse(visitor, blockScope);
+			this.action.traverse(visitor, blockScope); // NULL-6
 		}
 		visitor.endVisit(this, blockScope);
 	}
 
 	@Override
 	public LocalVariableBinding[] bindingsWhenComplete() {
-		return this.action != null && !this.action.breaksOut(null) ? this.condition.bindingsWhenFalse() : NO_VARIABLES;
+		return !this.action.breaksOut(null) ? this.condition.bindingsWhenFalse() : NO_VARIABLES;  // NULL-6
 	}
 
 	@Override
@@ -330,7 +307,7 @@ public class WhileStatement extends Statement {
 		boolean isConditionTrue = cst == null || cst != Constant.NotAConstant && cst.booleanValue() == true;
 		cst = this.condition.optimizedBooleanConstant();
 		boolean isConditionOptimizedTrue = cst == null ? true : cst != Constant.NotAConstant && cst.booleanValue() == true;
-		return (isConditionTrue || isConditionOptimizedTrue) && (this.action == null || !this.action.breaksOut(null));
+		return (isConditionTrue || isConditionOptimizedTrue) && !this.action.breaksOut(null); // NULL-6
 	}
 
 	@Override

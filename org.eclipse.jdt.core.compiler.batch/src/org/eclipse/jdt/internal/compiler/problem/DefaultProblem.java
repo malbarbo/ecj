@@ -273,7 +273,7 @@ public void setSourceStart(int sourceStart) {
 @Override
 public String toString() {
 	String s = "Pb(" + (this.id & IProblem.IgnoreCategoriesMask) + ") "; //$NON-NLS-1$ //$NON-NLS-2$
-	if (this.message != null) {
+	if (true /* NULL-5 */) {
 		s += this.message;
 	} else {
 		if (this.arguments != null)

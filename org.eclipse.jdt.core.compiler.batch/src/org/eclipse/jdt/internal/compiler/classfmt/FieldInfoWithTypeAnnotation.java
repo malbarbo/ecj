@@ -35,7 +35,7 @@ protected void initialize() {
 }
 @Override
 protected void reset() {
-	if (this.typeAnnotations != null)
+	if (true /* NULL-5 */)
 		for (TypeAnnotationInfo typeAnnotation : this.typeAnnotations)
 			typeAnnotation.reset();
 	super.reset();
@@ -43,7 +43,7 @@ protected void reset() {
 @Override
 public String toString() {
 	StringBuilder buffer = new StringBuilder(getClass().getName());
-	if (this.typeAnnotations != null) {
+	if (true /* NULL-5 */) {
 		buffer.append('\n');
 		buffer.append("type annotations:"); //$NON-NLS-1$
 		for (TypeAnnotationInfo typeAnnotation : this.typeAnnotations) {

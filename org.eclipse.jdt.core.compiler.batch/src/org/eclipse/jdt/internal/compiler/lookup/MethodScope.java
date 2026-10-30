@@ -535,8 +535,7 @@ protected Object[] getSyntheticEnclosingArgumentOfLambda(ReferenceBinding target
 		}
 		if (isEarlyContext) {
 			Map<SourceTypeBinding,SyntheticArgumentBinding> stbToSynthetic = ((LambdaExpression) this.referenceContext).mapSyntheticEnclosingTypes;
-			if (stbToSynthetic != null)
-				sa = stbToSynthetic.get(targetEnclosingType);
+			sa = stbToSynthetic.get(targetEnclosingType); // NULL-6
 		}
 	}
 	return sa != null ? new Object[] {sa} : null;

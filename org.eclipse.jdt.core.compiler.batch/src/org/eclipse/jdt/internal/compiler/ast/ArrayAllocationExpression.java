@@ -45,6 +45,15 @@ public class ArrayAllocationExpression extends Expression {
 	public Annotation [][] annotationsOnDimensions; // jsr308 style annotations.
 	public ArrayInitializer initializer;
 
+
+
+	// NULL-6: type and dimensions given at construction (two-phase writes folded in)
+	public ArrayAllocationExpression(TypeReference type, Expression[] dimensions) {
+		super();
+		this.type = type;
+		this.dimensions = dimensions;
+	}
+
 	@Override
 	public FlowInfo analyseCode(BlockScope currentScope, FlowContext flowContext, FlowInfo flowInfo) {
 		for (Expression dimension : this.dimensions) {

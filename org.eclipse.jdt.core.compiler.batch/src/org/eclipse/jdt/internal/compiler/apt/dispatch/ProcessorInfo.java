@@ -95,7 +95,7 @@ public class ProcessorInfo {
 	 */
 	public boolean computeSupportedAnnotations(Set<TypeElement> annotations, Set<TypeElement> result)
 	{
-		if (null != annotations && !annotations.isEmpty() && null != this._supportedAnnotationTypesPattern) {
+		if (!annotations.isEmpty() && null != this._supportedAnnotationTypesPattern) { // NULL-6
 			for (TypeElement annotation : annotations) {
 				Matcher matcher = this._supportedAnnotationTypesPattern.matcher(annotation.getQualifiedName().toString());
 				if (matcher.matches()) {

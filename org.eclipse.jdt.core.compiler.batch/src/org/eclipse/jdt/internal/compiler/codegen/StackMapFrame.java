@@ -147,8 +147,9 @@ public class StackMapFrame {
 		}
 		VerificationTypeInfo[] prevLocals = prevFrame.locals;
 		VerificationTypeInfo[] currentLocals = this.locals;
-		int prevLocalsLength = prevLocals == null ? 0 : prevLocals.length;
-		int currentLocalsLength = currentLocals == null ? 0 : currentLocals.length;
+		// NULL-6: StackMapFrame.locals is never null (every write stores a new array)
+		int prevLocalsLength = prevLocals.length;
+		int currentLocalsLength = currentLocals.length;
 		int prevNumberOfLocals = prevFrame.getNumberOfLocals();
 		int currentNumberOfLocals = getNumberOfLocals();
 
@@ -293,7 +294,7 @@ public class StackMapFrame {
 			return this.numberOfLocals;
 		}
 		int result = 0;
-		final int length = this.locals == null ? 0 : this.locals.length;
+		final int length = this.locals.length; // NULL-6
 		for (int i = 0; i < length; i++) {
 			if (this.locals[i] != null) {
 				switch (this.locals[i].id()) {
@@ -323,7 +324,7 @@ public class StackMapFrame {
 
 	private void printFrame(StringBuilder buffer, StackMapFrame frame) {
 		String pattern = "[pc : {0} locals: {1} stack items: {2}\nlocals: {3}\nstack: {4}\n]"; //$NON-NLS-1$
-		int localsLength = frame.locals == null ? 0 : frame.locals.length;
+		int localsLength = frame.locals.length; // NULL-6
 		buffer.append(MessageFormat.format(pattern,
 				new Object[] { Integer.toString(frame.pc), Integer.toString(frame.getNumberOfLocals()),
 						Integer.toString(frame.numberOfStackItems), print(frame.locals, localsLength),
@@ -350,17 +351,13 @@ public class StackMapFrame {
 	}
 
 	public void putLocal(int resolvedPosition, VerificationTypeInfo info) {
-		if (this.locals == null) {
-			this.locals = new VerificationTypeInfo[resolvedPosition + 1];
-			this.locals[resolvedPosition] = info;
-		} else {
-			final int length = this.locals.length;
-			if (resolvedPosition >= length) {
-				System.arraycopy(this.locals, 0, this.locals = new VerificationTypeInfo[resolvedPosition + 1], 0,
-						length);
-			}
-			this.locals[resolvedPosition] = info;
+		// NULL-6: dead `this.locals == null` arm removed (StackMapFrame.locals is never null)
+		final int length = this.locals.length;
+		if (resolvedPosition >= length) {
+			System.arraycopy(this.locals, 0, this.locals = new VerificationTypeInfo[resolvedPosition + 1], 0,
+					length);
 		}
+		this.locals[resolvedPosition] = info;
 	}
 
 	public void replaceWithElementType() {

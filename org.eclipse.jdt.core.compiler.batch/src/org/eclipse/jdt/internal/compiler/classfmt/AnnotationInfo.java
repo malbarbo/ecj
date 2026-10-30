@@ -97,7 +97,7 @@ private void decodeAnnotation() {
 	}
 }
 private void sanitizePairs(ElementValuePairInfo[] oldPairs) {
-	if (oldPairs != null) {
+	{ // NULL-6: the only caller (decodeAnnotation) passes decodedPairs, never null
 		ElementValuePairInfo[] newPairs = new ElementValuePairInfo[oldPairs.length];
 		int count = 0;
 		for (ElementValuePairInfo evpInfo : oldPairs) {
@@ -109,8 +109,6 @@ private void sanitizePairs(ElementValuePairInfo[] oldPairs) {
 		} else {
 			this.pairs = newPairs;
 		}
-	} else {
-		this.pairs = ElementValuePairInfo.NoMembers;
 	}
 }
 Object decodeDefaultValue() {

@@ -231,7 +231,7 @@ private Map<String, String> getSecondaryTypes(String qualifiedPackageName) {
 		parser.reportSyntaxErrorIsRequired = false;
 
 		CompilationUnitDeclaration unit = parser.parse(cu, compilationResult);
-		org.eclipse.jdt.internal.compiler.ast.TypeDeclaration[] types = unit != null ? unit.types : null;
+		org.eclipse.jdt.internal.compiler.ast.TypeDeclaration[] types = unit.types; // NULL-6
 		if (types == null) continue;
 		for (TypeDeclaration type : types) {
 			char[] name = type.isSecondary() ? type.name : null;  // add only secondary types

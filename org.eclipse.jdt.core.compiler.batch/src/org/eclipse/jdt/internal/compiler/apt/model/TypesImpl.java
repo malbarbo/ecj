@@ -466,7 +466,7 @@ public class TypesImpl implements Types {
         }
 
         TypeBinding convertedType = this._env.getLookupEnvironment().computeBoxingType((TypeBinding)b1);
-        return null != convertedType && convertedType.isCompatibleWith((TypeBinding)b2);
+        return convertedType.isCompatibleWith((TypeBinding)b2); // NULL-6
     }
 
     @Override

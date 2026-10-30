@@ -390,7 +390,7 @@ public void traverse(ASTVisitor visitor, 	BlockScope blockScope) {
 }
 
 public Boolean getBooleanConstantValue() {
-	if (this.constantExpressions != null) {
+	{ // NULL-6
 		for (Expression expression : this.constantExpressions) {
 			if (expression.constant instanceof BooleanConstant bc)
 				return bc.booleanValue();

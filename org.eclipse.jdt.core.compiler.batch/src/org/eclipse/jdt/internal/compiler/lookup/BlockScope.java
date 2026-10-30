@@ -1395,7 +1395,7 @@ public void checkAppropriateMethodAgainstSupers(char[] selector, MethodBinding c
 	}
 }
 private boolean checkAppropriate(MethodBinding compileTimeDeclaration, MethodBinding otherMethod, InvocationSite location) {
-	if (otherMethod == null || !otherMethod.isValidBinding() || otherMethod.original() == compileTimeDeclaration.original())
+	if (!otherMethod.isValidBinding() || otherMethod.original() == compileTimeDeclaration.original()) // NULL-6
 		return true;
 	if (MethodVerifier.doesMethodOverride(otherMethod, compileTimeDeclaration, this.environment())) {
 		problemReporter().illegalSuperCallBypassingOverride(location, compileTimeDeclaration, otherMethod.declaringClass);
@@ -1408,7 +1408,7 @@ public void reparentLocals(boolean reparent) {
 	this.reparentLocals = reparent;
 }
 public void reportClashingDeclarations(LocalVariableBinding [] left, LocalVariableBinding [] right) {
-	if (left != null && left.length > 0 && right != null && right.length > 0) {
+	if (left.length > 0 && right.length > 0) { // NULL-6
 		for (LocalVariableBinding leftVar : left) {
 			for (LocalVariableBinding rightVar : right) {
 				if (CharOperation.equals(leftVar.name, rightVar.name)) {

@@ -92,7 +92,7 @@ public FlowInfo analyseAssignment(BlockScope currentScope, FlowContext flowConte
 				}
 		}
 	}
-	if (assignment.expression != null) {
+	if (true) { // NULL-3
 		flowInfo = assignment.expression.analyseCode(currentScope, flowContext, flowInfo).unconditionalInits();
 	}
 	switch (this.bits & ASTNode.RestrictiveFlagMASK) {

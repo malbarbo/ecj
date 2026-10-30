@@ -75,7 +75,7 @@ public List<Classpath> fetchLinkedJars(FileSystem.ClasspathSectionProblemReporte
 				success = analyzer.analyzeManifestContents(inputStream);
 			}
 			List<String> calledFileNames = analyzer.getCalledFileNames();
-			if (problemReporter != null) {
+			{ // NULL-6
 				if (!success || analyzer.getClasspathSectionsCount() == 1 &&  calledFileNames == null) {
 					problemReporter.invalidClasspathSection(getPath());
 				} else if (analyzer.getClasspathSectionsCount() > 1) {
@@ -197,13 +197,12 @@ public void initialize() throws IOException {
 	}
 }
 void acceptModule(ClassFileReader reader) {
-	if (reader != null) {
+	{ // NULL-6
 		acceptModule(reader.getModuleDeclaration());
 	}
 }
 void acceptModule(byte[] content) {
-	if (content == null)
-		return;
+	// NULL-6: the dead 'content == null' return deleted (no caller in the fork)
 	ClassFileReader reader = null;
 	try {
 		reader = new ClassFileReader(content, IModule.MODULE_INFO_CLASS.toCharArray());

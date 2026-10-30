@@ -104,9 +104,7 @@ public class ClasspathJep247 extends ClasspathJrt {
 
 	@Override
 	public void initialize() throws IOException {
-		if (this.compliance == null) {
-			return;
-		}
+		// NULL-6: the dead 'compliance == null' return deleted (both FileSystem.getOlderSystemRelease callers pass a non-null release)
 		this.releaseInHex = CtSym.getReleaseCode(this.compliance);
 		Path filePath = this.jdkHome.toPath().resolve("lib").resolve("ct.sym"); //$NON-NLS-1$ //$NON-NLS-2$
 		if (!Files.exists(filePath)) {

@@ -92,7 +92,7 @@ public class JavadocModuleReference extends Expression implements IJavadocTypeRe
 
 	@Override
 	public StringBuilder printExpression(int indent, StringBuilder output) {
-		if (this.moduleReference != null) {
+		if (true /* NULL-5 */) {
 			output.append(this.moduleReference.moduleName);
 		}
 		output.append('/');

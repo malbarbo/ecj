@@ -211,7 +211,7 @@ public enum TerminalToken {
 	}
 
 	public static TerminalToken getRestrictedKeyword(char [] text) {
-		if (text != null) {
+		if (true) { // NULL-6
 			int len = text.length;
 			if (len == 4 && text[0] == 'w' ||
 				len == 5 && text[0] == 'y' ||

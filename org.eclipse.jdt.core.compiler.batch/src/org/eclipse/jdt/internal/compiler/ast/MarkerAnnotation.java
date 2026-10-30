@@ -42,7 +42,7 @@ public class MarkerAnnotation extends Annotation {
 	@Override
 	public void traverse(ASTVisitor visitor, BlockScope scope) {
 		if (visitor.visit(this, scope)) {
-			if (this.type != null) {
+			{ // NULL-6
 				this.type.traverse(visitor, scope);
 			}
 		}
@@ -51,7 +51,7 @@ public class MarkerAnnotation extends Annotation {
 	@Override
 	public void traverse(ASTVisitor visitor, ClassScope scope) {
 		if (visitor.visit(this, scope)) {
-			if (this.type != null) {
+			{ // NULL-6
 				this.type.traverse(visitor, scope);
 			}
 		}

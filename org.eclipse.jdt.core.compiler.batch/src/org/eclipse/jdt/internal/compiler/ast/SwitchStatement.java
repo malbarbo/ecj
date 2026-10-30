@@ -129,6 +129,9 @@ public class SwitchStatement extends Expression {
 	abstract class Node {
 		TypeBinding type;
 		boolean hasError = false;
+		Node(TypeBinding type) { // NULL-6
+			this.type = type;
+		}
 		public abstract void traverse(CoverageCheckerVisitor visitor);
 	}
 
@@ -137,7 +140,7 @@ public class SwitchStatement extends Expression {
 		TNode firstComponent;
 
 		RNode(TypeBinding rec) {
-			this.type = rec;
+			super(rec); // NULL-6
 			RecordComponentBinding[] comps = rec.components();
 			int len = comps != null ? comps.length : 0;
 			if (len > 0) {
@@ -170,7 +173,7 @@ public class SwitchStatement extends Expression {
 		List<PatternNode> children;
 
 		TNode(TypeBinding type) {
-			this.type = type;
+			super(type); // NULL-6
 			this.children = new ArrayList<>();
 		}
 
@@ -202,9 +205,7 @@ public class SwitchStatement extends Expression {
 		@Override
 		public String toString() {
 	        StringBuilder sb = new StringBuilder("[TNode] {\n    type:" + this.type + "    children:"); //$NON-NLS-1$ //$NON-NLS-2$
-	        if (this.children == null) {
-	        	sb.append("null"); //$NON-NLS-1$
-	        } else {
+	        { // NULL-6
 	        	for (Node child : this.children) {
 	        		sb.append(child);
 	        	}
@@ -223,7 +224,7 @@ public class SwitchStatement extends Expression {
 		TNode next; // next component
 
 		PatternNode(TypeBinding type) {
-			this.type = type;
+			super(type); // NULL-6
 		}
 
 		public void addPattern(RecordPattern rp, int i) {
@@ -258,7 +259,7 @@ public class SwitchStatement extends Expression {
 				return false;
 
 			List<TypeBinding> availableTypes = new ArrayList<>();
-			if (node.children != null) {
+			{ // NULL-6
 				for (Node child : node.children) {
 					if (node.type.isSubtypeOf(child.type, false))
 						this.covers = true;
@@ -361,7 +362,7 @@ public class SwitchStatement extends Expression {
 	private void complainIfNotExhaustiveSwitch(BlockScope upperScope, TypeBinding selectorType, CompilerOptions compilerOptions) {
 
 		boolean isEnhanced = isEnhancedSwitch(upperScope, selectorType);
-		if (selectorType != null && selectorType.isEnum()) {
+		if (selectorType.isEnum()) { // NULL-6
 			if (isEnhanced)
 				this.switchBits |= SwitchStatement.Exhaustive; // negated below if found otherwise
 			if (this.defaultCase != null && !compilerOptions.reportMissingEnumCaseDespiteDefault)
@@ -396,7 +397,7 @@ public class SwitchStatement extends Expression {
 			return;
 		}
 
-		if (isExhaustive() || this.defaultCase != null || selectorType == null) {
+		if (isExhaustive() || this.defaultCase != null) { // NULL-6
 			if (isEnhanced)
 				this.switchBits |= SwitchStatement.Exhaustive;
 			return;
@@ -444,7 +445,7 @@ public class SwitchStatement extends Expression {
 	}
 
 	private boolean isEnhancedSwitch(BlockScope upperScope, TypeBinding expressionType) {
-		if (expressionType == null || this instanceof SwitchExpression)
+		if (this instanceof SwitchExpression) // NULL-6
 			return false;
 		if (JavaFeature.PATTERN_MATCHING_IN_SWITCH.isSupported(upperScope.compilerOptions())) {
 			boolean nonTraditionalSelector = !expressionType.isEnum();
@@ -760,7 +761,7 @@ public class SwitchStatement extends Expression {
 		int constantCount;
 		BranchLabel[] caseLabels;
 
-		public void setSwitch(SwitchStatement swich) {
+		SwitchTranslator(SwitchStatement swich) { // NULL-6: replaces setSwitch, called right after `new`
 			this.swich = swich;
 		}
 
@@ -906,9 +907,16 @@ public class SwitchStatement extends Expression {
 
 		final static class ClassicSwitchTranslator extends SwitchTranslator {
 			// default behavior is fine enough.
+			ClassicSwitchTranslator(SwitchStatement swich) { // NULL-6
+				super(swich);
+			}
 		}
 
 		final static class StringSwitchTranslator extends SwitchTranslator {
+
+			StringSwitchTranslator(SwitchStatement swich) { // NULL-6
+				super(swich);
+			}
 
 			private record StringCaseConstant(int hashKode, String string, BranchLabel label) implements Comparable<StringCaseConstant> {
 				@Override
@@ -994,6 +1002,10 @@ public class SwitchStatement extends Expression {
 
 		final static class ClassicEnumSwitchTranslator extends SwitchTranslator { // 1.5 enum switch, PatternSwitchTranslator covers enums with patterns
 
+			ClassicEnumSwitchTranslator(SwitchStatement swich) { // NULL-6
+				super(swich);
+			}
+
 			@Override
 			protected void generateSelectorExpression(BlockScope currentScope, CodeStream codeStream) {
 				// go through the translation table in order to guarantee binary compatibility promises of "13.4.26 Evolution of Enum Classes"
@@ -1005,6 +1017,10 @@ public class SwitchStatement extends Expression {
 		}
 
 		final static class PatternSwitchTranslator extends SwitchTranslator {
+
+			PatternSwitchTranslator(SwitchStatement swich) { // NULL-6
+				super(swich);
+			}
 
 			@Override
 			protected void gatherCaseConstantsOrProxies(CodeStream codeStream) {
@@ -1075,10 +1091,10 @@ public class SwitchStatement extends Expression {
 
 	@Override
 	public void generateCode(BlockScope currentScope, CodeStream codeStream) {
-		SwitchTranslator translator = indySwitch() ? new SwitchTranslator.PatternSwitchTranslator() :
-			this.expression.resolvedType.id == TypeIds.T_JavaLangString && !this.isNonTraditional ? new SwitchTranslator.StringSwitchTranslator() :
-					this.expression.resolvedType.isEnum() ? new SwitchTranslator.ClassicEnumSwitchTranslator() : new SwitchTranslator.ClassicSwitchTranslator();
-		translator.setSwitch(this);
+		// NULL-6: the translator takes its switch at construction
+		SwitchTranslator translator = indySwitch() ? new SwitchTranslator.PatternSwitchTranslator(this) :
+			this.expression.resolvedType.id == TypeIds.T_JavaLangString && !this.isNonTraditional ? new SwitchTranslator.StringSwitchTranslator(this) :
+					this.expression.resolvedType.isEnum() ? new SwitchTranslator.ClassicEnumSwitchTranslator(this) : new SwitchTranslator.ClassicSwitchTranslator(this);
 		translator.generateCode(currentScope, codeStream);
 	}
 

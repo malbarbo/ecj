@@ -142,7 +142,7 @@ public class Factory {
 	}
 
 	private static void decodeModifiers(Set<Modifier> result, int modifiers, int[] checkBits) {
-		if (checkBits == null) return;
+		// NULL-6: every caller passes a `new int[] {...}`
 		for (int checkBit : checkBits) {
 			switch(checkBit) {
 				case ClassFileConstants.AccPublic :
@@ -809,7 +809,7 @@ public class Factory {
 			if (containerType == null)
 				continue; // FUBAR.
 			MethodBinding [] values = containerType.getMethods(TypeConstants.VALUE);
-			if (values == null || values.length != 1)
+			if (values.length != 1) // NULL-5
 				continue; // FUBAR.
 			MethodBinding value = values[0];
 			if (value.returnType == null || value.returnType.dimensions() != 1 || TypeBinding.notEquals(value.returnType.leafComponentType(), annotationType))
@@ -871,7 +871,7 @@ public class Factory {
 			ReferenceBinding annotationType = annotation.getAnnotationType();
 
 			MethodBinding [] values = annotationType.getMethods(TypeConstants.VALUE);
-			if (values == null || values.length != 1)
+			if (values.length != 1) // NULL-5
 				continue;
 			MethodBinding value = values[0];
 

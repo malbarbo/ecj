@@ -49,12 +49,8 @@ public class TypeAnnotationInfo extends ClassFileStruct implements IBinaryTypeAn
 	int readOffset = 0;
 
 
-TypeAnnotationInfo(byte[] classFileBytes, int[] contantPoolOffsets, int offset) {
-	super(classFileBytes, contantPoolOffsets, offset);
-}
-
 TypeAnnotationInfo(byte[] classFileBytes, int[] contantPoolOffsets, int offset, boolean runtimeVisible, boolean populate) {
-	this(classFileBytes, contantPoolOffsets, offset);
+	super(classFileBytes, contantPoolOffsets, offset); // NULL-4: the 3-argument constructor inlined
 	this.readOffset = 0;
 	this.targetType = u1At(0);
 	switch (this.targetType) {
@@ -178,7 +174,7 @@ public int hashCode() {
 	result = prime * result + this.targetType;
 	result = prime * result + this.info;
 	result = prime * result + this.info2;
-	if (this.typePath != null) {
+	if (true /* NULL-5 */) {
 		for (int p : this.typePath) {
 			result = prime * result + p;
 		}

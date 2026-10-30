@@ -137,7 +137,7 @@ public class LambdaExpression extends FunctionalExpression implements IPolyExpre
 	}
 
 	public void setBody(Statement body) {
-		this.body = body == null ? NO_BODY : body;
+		this.body = body; // NULL-6
 	}
 
 	public Statement body() {
@@ -177,7 +177,7 @@ public class LambdaExpression extends FunctionalExpression implements IPolyExpre
 			codeStream.aload_0();
 			signature.append(sourceType.signature());
 		}
-		for (int i = 0, length = this.outerLocalVariables == null ? 0 : this.outerLocalVariables.length; i < length; i++) {
+		for (int i = 0, length = this.outerLocalVariables.length; i < length; i++) { // NULL-6
 			SyntheticArgumentBinding syntheticArgument = this.outerLocalVariables[i];
 			if (this.shouldCaptureInstance && firstSpill) { // finally block handling results in extra spills, avoid side effect.
 				syntheticArgument.resolvedPosition++;
@@ -1070,7 +1070,7 @@ public class LambdaExpression extends FunctionalExpression implements IPolyExpre
 			throw cfe;
 		}
 		Expression [] returnExpressions = copy.resultExpressions;
-		int returnExpressionsLength = returnExpressions == null ? 0 : returnExpressions.length;
+		int returnExpressionsLength = returnExpressions.length; // NULL-6
 		if (returnExpressionsLength > 0) {
 			int i;
 			// r1 is a primitive type, r2 is a reference type, and each result expression is a standalone expression (15.2) of a primitive type
@@ -1245,7 +1245,7 @@ public class LambdaExpression extends FunctionalExpression implements IPolyExpre
 		codeStream.reset(this, classFile);
 		// initialize local positions
 		this.scope.computeLocalVariablePositions(this.outerLocalVariablesSlotSize + (this.binding.isStatic() ? 0 : 1), codeStream);
-		if (this.outerLocalVariables != null) {
+		{ // NULL-6
 			for (SyntheticArgumentBinding outerLocalVariable : this.outerLocalVariables) {
 				LocalVariableBinding argBinding;
 				codeStream.addVisibleLocalVariable(argBinding = outerLocalVariable);
@@ -1387,7 +1387,7 @@ public class LambdaExpression extends FunctionalExpression implements IPolyExpre
 	}
 
 	public SyntheticArgumentBinding getSyntheticArgument(LocalVariableBinding actualOuterLocalVariable) {
-		for (int i = 0, length = this.outerLocalVariables == null ? 0 : this.outerLocalVariables.length; i < length; i++)
+		for (int i = 0, length = this.outerLocalVariables.length; i < length; i++) // NULL-6
 			if (this.outerLocalVariables[i].actualOuterLocalVariable == actualOuterLocalVariable)
 				return this.outerLocalVariables[i];
 		return null;

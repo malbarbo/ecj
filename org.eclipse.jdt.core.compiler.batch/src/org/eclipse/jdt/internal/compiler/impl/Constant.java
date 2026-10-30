@@ -1499,9 +1499,7 @@ public abstract class Constant implements TypeIds, OperatorIds {
 				return longValue() == otherConstant.longValue();
 			case TypeIds.T_JavaLangString:
 				String value = stringValue();
-				return value == null
-					? otherConstant.stringValue() == null
-					: value.equals(otherConstant.stringValue());
+				return value.equals(otherConstant.stringValue()); // NULL-6
 		}
 		return false;
 	}

@@ -258,9 +258,10 @@ private static TypeBinding resolveType(TypeBinding type, LookupEnvironment envir
 /**
  * Default empty constructor for subclasses only.
  */
-protected BinaryTypeBinding() {
+protected BinaryTypeBinding(LookupEnvironment environment) {
 	// only for subclasses
 	this.prototype = this;
+	this.environment = environment; // NULL-3
 }
 
 public BinaryTypeBinding(BinaryTypeBinding prototype) {
@@ -381,7 +382,7 @@ private TypeVariableBinding[] addMethodTypeVariables(TypeVariableBinding[] metho
 	if (this.typeVariables == null || this.typeVariables == Binding.NO_TYPE_VARIABLES) {
 		return methodTypeVars;
 	}
-	if (methodTypeVars == null || methodTypeVars == Binding.NO_TYPE_VARIABLES) {
+	if (methodTypeVars == Binding.NO_TYPE_VARIABLES) { // NULL-6
 		return this.typeVariables;
 	}
 	// uniq-merge both the arrays
@@ -612,7 +613,7 @@ private void cachePartsFrom2(IBinaryType binaryType, boolean needFieldsAndMethod
 						scanFieldForNullAnnotation(iFields[i], this.fields[i], this.isEnum(), fieldWalker);
 					}
 				}
-				if (iMethods != null) {
+				{ // NULL-6: createMethods() never returns null
 					for (int i = 0; i < iMethods.length; i++) {
 						// (not using walker, which has defaultNullness, because defaults on parameters & return will be applied
 						//  by ImplicitNullAnnotationVerifier, triggered per invocation via MessageSend.resolveType() et al)
@@ -626,7 +627,7 @@ private void cachePartsFrom2(IBinaryType binaryType, boolean needFieldsAndMethod
 				if (iFields != null)
 					for (int i = 0; i < iFields.length; i++)
 						hasAnnotatedField |= scanFieldForOwningAnnotations(iFields[i], this.fields[i]);
-				if (iMethods != null)
+				// NULL-6: createMethods() never returns null
 					for (int i = 0; i < iMethods.length; i++)
 						hasMethodWithOwningParam |= scanMethodForOwningAnnotations(iMethods[i], this.methods[i]);
 				if (hasAnnotatedField && hasMethodWithOwningParam) // detail checks inside detectWrapperResource()
@@ -1058,7 +1059,7 @@ private MethodBinding createMethod(IBinaryMethod method, IBinaryType binaryType,
 		}
 	}
 	IBinaryAnnotation[] receiverAnnotations = walker.toReceiver().getAnnotationsAtCursor(this.id, false);
-	if (receiverAnnotations != null && receiverAnnotations.length > 0) {
+	if (receiverAnnotations.length > 0) { // NULL-6
 		result.receiver = this.environment.createAnnotatedType(this, createAnnotations(receiverAnnotations, this.environment, missingTypeNames));
 	}
 
@@ -1210,7 +1211,7 @@ private TypeVariableBinding[] createTypeVariables(SignatureWrapper wrapper, bool
 						TypeVariableBinding typeVariable = new TypeVariableBinding(variableName, this, rank, this.environment);
 						AnnotationBinding [] annotations = BinaryTypeBinding.createAnnotations(walker.toTypeParameter(isClassTypeParameter, rank++).getAnnotationsAtCursor(0, false),
 																										this.environment, missingTypeNames);
-						if (annotations != null && annotations != Binding.NO_ANNOTATIONS)
+						if (annotations != Binding.NO_ANNOTATIONS) // NULL-4
 							typeVariable.setTypeAnnotations(annotations, this.environment.globalOptions.isAnnotationBasedNullAnalysisEnabled);
 						variables.add(typeVariable);
 					}
@@ -2138,8 +2139,7 @@ private void scanMethodForNullAnnotation(IBinaryMethod method, MethodBinding met
 private void scanTypeForNullDefaultAnnotation(IBinaryType binaryType, PackageBinding packageBinding) {
 	if (!isPrototype()) throw new IllegalStateException();
 	char[][] nonNullByDefaultAnnotationName = this.environment.getNonNullByDefaultAnnotationName();
-	if (nonNullByDefaultAnnotationName == null)
-		return; // not well-configured to use null annotations
+	// NULL-6: getNonNullByDefaultAnnotationName() never returns null
 
 	if (CharOperation.equals(CharOperation.splitOn('/', binaryType.getName()), nonNullByDefaultAnnotationName))
 		return; // don't recursively apply @NNBD on @NNBD, neither directly nor via the 'enclosing' package-info.java
@@ -2275,7 +2275,7 @@ private boolean scanMethodForOwningAnnotations(IBinaryMethod method, MethodBindi
 	if (methodTypeAnnotations != null) {
 		ITypeAnnotationWalker walker = new TypeAnnotationWalker(methodTypeAnnotations).toReceiver();
 		IBinaryAnnotation[] receiverTypeAnnotations = walker.getAnnotationsAtCursor(0, false);
-		if (receiverTypeAnnotations != null) {
+		{ // NULL-6
 			for (IBinaryAnnotation binaryAnnotation : receiverTypeAnnotations) {
 				int typeBit = this.environment.getAnalysisAnnotationBit(signature2qualifiedTypeName(binaryAnnotation.getTypeName()));
 				if ((typeBit & TypeIds.BitOwningAnnotation) != 0)
@@ -2328,7 +2328,7 @@ public static int evaluateTypeQualifierDefault(ReferenceBinding annotationType, 
 		}
 		if(CharOperation.equals(annotationOnAnnotation.getAnnotationType().compoundName[annotationOnAnnotation.type.compoundName.length-1], TYPE_QUALIFIER_DEFAULT)) {
 			ElementValuePair[] pairs2 = annotationOnAnnotation.getElementValuePairs();
-			if(pairs2 != null) {
+			{ // NULL-6: getElementValuePairs() non-null
 				for (ElementValuePair elementValuePair : pairs2) {
 					char[] name = elementValuePair.getName();
 					if(CharOperation.equals(name, TypeConstants.VALUE)) {

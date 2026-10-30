@@ -112,7 +112,7 @@ public SyntheticArgumentBinding addSyntheticArgument(ReferenceBinding targetEncl
 public SyntheticArgumentBinding addSyntheticArgumentAndField(LocalVariableBinding actualOuterLocalVariable) {
 	if (!isPrototype()) throw new IllegalStateException();
 	SyntheticArgumentBinding synthLocal = addSyntheticArgument(actualOuterLocalVariable);
-	if (synthLocal == null) return null;
+	// NULL-6: addSyntheticArgument(LocalVariableBinding) never returns null
 
 	if (synthLocal.matchingField == null)
 		synthLocal.matchingField = addSyntheticFieldForInnerclass(actualOuterLocalVariable);

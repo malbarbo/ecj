@@ -294,8 +294,7 @@ public class ExecutableElementImpl extends ElementImpl implements
 		if (!(match instanceof ReferenceBinding)) return false;
 
 		org.eclipse.jdt.internal.compiler.lookup.MethodBinding[] superMethods = ((ReferenceBinding)match).getMethods(selector);
-		LookupEnvironment lookupEnvironment = this._env.getLookupEnvironment();
-		if (lookupEnvironment == null) return false;
+		LookupEnvironment lookupEnvironment = this._env.getLookupEnvironment(); // NULL-6
 		MethodVerifier methodVerifier = lookupEnvironment.methodVerifier();
 		for (MethodBinding superMethod : superMethods) {
 			if (superMethod.original() == overriddenBinding) {

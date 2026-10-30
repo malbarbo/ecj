@@ -447,9 +447,7 @@ private FlowInfo prepareCatchInfo(FlowInfo flowInfo, ExceptionHandlingFlowContex
 	"(uncheckedExceptionTypes notNil and: [uncheckedExceptionTypes at: index])
 	ifTrue: [catchInits addPotentialInitializationsFrom: tryInits]."
 	*/
-	if (this.tryBlock.statements == null && this.resources == null) { // https://bugs.eclipse.org/bugs/show_bug.cgi?id=350579
-		catchInfo.setReachMode(FlowInfo.UNREACHABLE_OR_DEAD);
-	}
+	// NULL-6: the dead `this.resources == null` test (bug 350579) removed: the parser never stores null
 	return catchInfo;
 }
 // Return true if the catch block corresponds to an unchecked exception making allowance for multi-catch blocks.
@@ -539,8 +537,7 @@ public void generateCode(BlockScope currentScope, CodeStream codeStream) {
 			Argument argument = this.catchArguments[i];
 			ExceptionLabel exceptionLabel = null;
 			if ((argument.binding.tagBits & TagBits.MultiCatchParameter) != 0) {
-				MultiCatchExceptionLabel multiCatchExceptionLabel = new MultiCatchExceptionLabel(codeStream, argument.binding.type);
-				multiCatchExceptionLabel.initialize((UnionTypeReference) argument.type, argument.annotations);
+				MultiCatchExceptionLabel multiCatchExceptionLabel = new MultiCatchExceptionLabel(codeStream, argument.binding.type, (UnionTypeReference) argument.type, argument.annotations); // NULL-6
 				exceptionLabel = multiCatchExceptionLabel;
 			} else {
 				exceptionLabel = new ExceptionLabel(codeStream, argument.binding.type, argument.type, argument.annotations);

@@ -310,10 +310,7 @@ public class AnnotationMirrorImpl implements AnnotationMirror, InvocationHandler
 	 */
 	private Object getReflectionValue(Object actualValue, TypeBinding actualType, Class<?> expectedType)
 	{
-		if (null == expectedType) {
-			// With no expected type, we can't even guess at a conversion
-			return null;
-		}
+		// NULL-6: expectedType is Method.getReturnType() (invoke, its only caller), never null
 		if (null == actualValue) {
 			// Return a type-appropriate equivalent of null
 			return Factory.getMatchingDummyValue(expectedType);
@@ -388,7 +385,7 @@ public class AnnotationMirrorImpl implements AnnotationMirror, InvocationHandler
 		}
 		Object[] jdtArray;
 		// See bug 261969: it's legal to pass a solo element for an array-typed value
-		if (jdtValue != null && !(jdtValue instanceof Object[])) {
+		if (!(jdtValue instanceof Object[])) { // NULL-6
 			// Create an array of the expected type
 			jdtArray = (Object[]) Array.newInstance(jdtValue.getClass(), 1);
 			jdtArray[0] = jdtValue;

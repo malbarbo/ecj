@@ -207,7 +207,7 @@ class ConstraintExpressionFormula extends ConstraintFormula {
 				if (functionType.returnType != TypeBinding.VOID) {
 					TypeBinding r = functionType.returnType;
 					Expression[] exprs = lambda.resultExpressions();
-					for (int i = 0, length = exprs == null ? 0 : exprs.length; i < length; i++) {
+					for (int i = 0, length = exprs.length; i < length; i++) { // NULL-6
 						Expression expr = exprs[i];
 						if (r.isProperType(true) && expr.resolvedType != null) {
 							TypeBinding exprType = expr.resolvedType;
@@ -520,8 +520,8 @@ class ConstraintExpressionFormula extends ConstraintFormula {
 					// ii)
 					final TypeBinding r = sam.returnType;
 					LambdaExpression resolved = lambda.resolveExpressionExpecting(this.right, context.scope);
-					Expression[] resultExpressions = resolved != null ? resolved.resultExpressions() : null;
-					for (int i = 0, length = resultExpressions == null ? 0 : resultExpressions.length; i < length; i++) {
+					Expression[] resultExpressions = resolved != null ? resolved.resultExpressions() : Expression.NO_EXPRESSIONS; // NULL-6
+					for (int i = 0, length = resultExpressions.length; i < length; i++) { // NULL-6
 						variables.addAll(new ConstraintExpressionFormula(resultExpressions[i], r, COMPATIBLE).inputVariables(context));
 					}
 				}

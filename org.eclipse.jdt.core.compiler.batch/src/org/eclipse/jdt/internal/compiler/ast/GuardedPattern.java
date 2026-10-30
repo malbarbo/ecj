@@ -94,7 +94,7 @@ public class GuardedPattern extends Pattern {
 
 	@Override
 	public TypeBinding resolveType(BlockScope scope) {
-		if (this.resolvedType != null || this.primaryPattern == null)
+		if (this.resolvedType != null) // NULL-6
 			return this.resolvedType;
 		this.resolvedType = this.primaryPattern.resolveType(scope);
 

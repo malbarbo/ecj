@@ -138,7 +138,7 @@ public class BaseMessagerImpl {
 						AbstractVariableDeclaration parameterDeclaration = parameterBinding.declaration;
 						if (parameterDeclaration != null) {
 							MethodBinding methodBinding = parameterBinding.methodBinding;
-							if (methodBinding != null) {
+							{ // NULL-6
 								referenceContext = methodBinding.sourceMethod();
 							}
 							elementAnnotations = parameterDeclaration.annotations;

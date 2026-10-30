@@ -68,7 +68,7 @@ class ExternalAnnotationSuperimposer extends TypeBindingVisitor {
 
 	static void annotateType(SourceTypeBinding binding, ExternalAnnotationProvider provider, LookupEnvironment environment) {
 		ITypeAnnotationWalker typeWalker = provider.forTypeHeader(environment);
-		if (typeWalker != null && typeWalker != ITypeAnnotationWalker.EMPTY_ANNOTATION_WALKER) {
+		if (typeWalker != ITypeAnnotationWalker.EMPTY_ANNOTATION_WALKER) { // NULL-6
 			ExternalAnnotationSuperimposer visitor = new ExternalAnnotationSuperimposer(environment);
 			TypeVariableBinding[] typeParameters = binding.typeVariables();
 			for (int i = 0; i < typeParameters.length; i++) {
@@ -105,7 +105,7 @@ class ExternalAnnotationSuperimposer extends TypeBindingVisitor {
 		if (methodSignature == null)
 			methodSignature = method.signature();
 		ITypeAnnotationWalker walker = provider.forMethod(method.selector, methodSignature, environment);
-		if (walker != null && walker != ITypeAnnotationWalker.EMPTY_ANNOTATION_WALKER) {
+		if (walker != ITypeAnnotationWalker.EMPTY_ANNOTATION_WALKER) { // NULL-6
 			ExternalAnnotationSuperimposer visitor = new ExternalAnnotationSuperimposer(environment);
 			TypeVariableBinding[] typeParams = method.typeVariables;
 			for (short i = 0; i < typeParams.length; i++) {
@@ -137,13 +137,14 @@ class ExternalAnnotationSuperimposer extends TypeBindingVisitor {
 	}
 
 	/** for constructing a memento of the superimposer's current state. */
-	private ExternalAnnotationSuperimposer(TypeBinding typeReplacement, boolean isReplacing, ITypeAnnotationWalker walker) {
+	private ExternalAnnotationSuperimposer(TypeBinding typeReplacement, boolean isReplacing, ITypeAnnotationWalker walker, LookupEnvironment environment) { // NULL-6
+		this.environment = environment; // NULL-6: never read on a memento
 		this.typeReplacement = typeReplacement;
 		this.isReplacing = isReplacing;
 		this.currentWalker = walker;
 	}
 	private ExternalAnnotationSuperimposer snapshot() {
-		ExternalAnnotationSuperimposer memento = new ExternalAnnotationSuperimposer(this.typeReplacement, this.isReplacing, this.currentWalker);
+		ExternalAnnotationSuperimposer memento = new ExternalAnnotationSuperimposer(this.typeReplacement, this.isReplacing, this.currentWalker, this.environment); // NULL-6
 		// soft reset:
 		this.typeReplacement = null;
 		this.isReplacing = false;
