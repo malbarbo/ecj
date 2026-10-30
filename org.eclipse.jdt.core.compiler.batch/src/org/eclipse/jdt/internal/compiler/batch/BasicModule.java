@@ -133,6 +133,8 @@ public class BasicModule implements ISourceModule {
 			for(int i = 0; i < u.length; i++) {
 				this.uses[i] = CharOperation.concatWith(u[i].serviceInterface.getTypeName(), '.');
 			}
+		} else {
+			this.uses = new char[0][]; // NULL-10
 		}
 		if (descriptor.servicesCount > 0) {
 			ProvidesStatement[] services = descriptor.services;
@@ -140,6 +142,8 @@ public class BasicModule implements ISourceModule {
 			for (int i = 0; i < descriptor.servicesCount; i++) {
 				this.provides[i] = createService(services[i].serviceInterface, services[i].implementations);
 			}
+		} else {
+			this.provides = new Service[0]; // NULL-10
 		}
 		if (descriptor.opensCount > 0) {
 			OpensStatement[] refs = descriptor.opens;
@@ -232,14 +236,14 @@ public class BasicModule implements ISourceModule {
 				buffer.append(export.toString());
 			}
 		}
-		if (this.uses != null) {
+		if (this.uses.length > 0) { // NULL-10: was `!= null`; the parser sizes `uses` to `usesCount`
 			buffer.append('\n');
 			for (char[] cs : this.uses) {
 				buffer.append(cs);
 				buffer.append(';').append('\n');
 			}
 		}
-		if (this.provides != null) {
+		if (this.provides.length > 0) { // NULL-10: was `!= null`; `provides` is sized to `servicesCount`
 			buffer.append('\n');
 			for(Service ser : this.provides) {
 				buffer.append(ser.toString());
