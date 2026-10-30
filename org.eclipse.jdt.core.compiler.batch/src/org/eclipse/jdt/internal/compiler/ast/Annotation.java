@@ -248,7 +248,7 @@ public abstract class Annotation extends Expression {
 	public int declarationSourceEnd;
 	public Binding recipient;
 
-	public TypeReference type;
+	public TypeReference type; protected Annotation(TypeReference type) { this.type = type; } // NULL-13: every subclass wrote it first
 	/**
 	 *  The representation of this annotation in the type system.
 	 */

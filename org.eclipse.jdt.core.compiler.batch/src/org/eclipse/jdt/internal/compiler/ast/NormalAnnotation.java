@@ -27,7 +27,7 @@ public class NormalAnnotation extends Annotation {
 	public MemberValuePair[] memberValuePairs;
 
 	public NormalAnnotation(TypeReference type, int sourceStart) {
-		this.type = type;
+		super(type); // NULL-13: was this.type = type;
 		this.sourceStart = sourceStart;
 		this.sourceEnd = type.sourceEnd;
 	}

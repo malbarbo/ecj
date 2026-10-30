@@ -26,7 +26,7 @@ import org.eclipse.jdt.internal.compiler.lookup.ClassScope;
 public class MarkerAnnotation extends Annotation {
 
 	public MarkerAnnotation(TypeReference type, int sourceStart) {
-		this.type = type;
+		super(type); // NULL-13: was this.type = type;
 		this.sourceStart = sourceStart;
 		this.sourceEnd = type.sourceEnd;
 	}

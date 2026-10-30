@@ -29,7 +29,7 @@ public class SingleMemberAnnotation extends Annotation {
 	private MemberValuePair[] singlePairs; // fake pair set, only value has accurate positions
 
 	public SingleMemberAnnotation(TypeReference type, int sourceStart) {
-		this.type = type;
+		super(type); // NULL-13: was this.type = type;
 		this.sourceStart = sourceStart;
 		this.sourceEnd = type.sourceEnd;
 	}

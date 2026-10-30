@@ -76,7 +76,7 @@ public class ExternalAnnotationProvider {
 
 	// only for OUTER_FOR_PARTIAL_WALKERS:
 	private ExternalAnnotationProvider() {
-		// no initialization here, we don't have any input
+		this.typeName = ""; // NULL-13: never read on this object (no initialize, no toString); was: no initialization here, we don't have any input
 	}
 
 	void initialize(InputStream input) throws IOException {
