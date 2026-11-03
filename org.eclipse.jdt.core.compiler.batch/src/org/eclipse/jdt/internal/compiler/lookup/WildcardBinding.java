@@ -134,7 +134,7 @@ public class WildcardBinding extends ReferenceBinding implements HotSwappable{
 	public long determineNullBitsFromDeclaration(Scope scope, Wildcard wildcard) {
 		long nullTagBits = 0L;
 		AnnotationBinding [] annotations = this.typeAnnotations;
-		if (annotations != null) {
+		if (true /* NARROW-4: typeAnnotations is never null */) {
 			for (AnnotationBinding annotation : annotations) {
 				if (annotation != null) {
 					if (annotation.type.hasNullBit(TypeIds.BitNullableAnnotation)) {

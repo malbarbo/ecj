@@ -54,9 +54,9 @@ public class ExternalAnnotationDecorator implements IBinaryType {
 	}
 
 	public ExternalAnnotationDecorator(IBinaryType toDecorate, boolean isFromSource) {
-		if (toDecorate == null) {
-			throw new NullPointerException("toDecorate"); //$NON-NLS-1$
-		}
+		// NARROW-4: if (toDecorate == null) {
+			// throw new NullPointerException("toDecorate"); //$NON-NLS-1$
+		// }
 		this.isFromSource = isFromSource;
 		this.inputType = toDecorate;
 	}

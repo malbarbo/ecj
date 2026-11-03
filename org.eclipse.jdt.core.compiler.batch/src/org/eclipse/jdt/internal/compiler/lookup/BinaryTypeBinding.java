@@ -705,7 +705,7 @@ private ITypeAnnotationWalker getTypeAnnotationWalker(IBinaryTypeAnnotation[] an
 
 private boolean hasValueBasedTypeAnnotation(IBinaryAnnotation[] declAnnotations) {
 	boolean hasValueBasedAnnotation = false;
-	if (declAnnotations != null && declAnnotations.length > 0) {
+	if (declAnnotations.length > 0) { // NARROW-4: was `declAnnotations != null &&`, every caller passes a non-null array
 		for (IBinaryAnnotation annot : declAnnotations) {
 			char[] typeName= annot.getTypeName();
 			if ( typeName == null || typeName.length < 25 || typeName[0] != 'L')

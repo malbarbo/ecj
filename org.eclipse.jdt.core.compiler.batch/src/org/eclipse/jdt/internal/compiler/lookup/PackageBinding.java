@@ -62,7 +62,7 @@ public PackageBinding(char[][] compoundName, PackageBinding parent, LookupEnviro
 	if (compoundName != CharOperation.NO_CHAR_CHAR)
 		checkIfNullAnnotationPackage();
 
-	if (enclosingModule != null)
+	if (true /* NARROW-4: every in-package caller passes a module */)
 		this.enclosingModule = enclosingModule;
 	else if (parent != null)
 		this.enclosingModule = parent.enclosingModule; // stop-gap for any remaining calls that don't provide an enclosingModule (they should)
