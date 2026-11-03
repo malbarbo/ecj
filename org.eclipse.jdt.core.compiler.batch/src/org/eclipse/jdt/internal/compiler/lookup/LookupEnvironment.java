@@ -399,7 +399,7 @@ ReferenceBinding askForType(PackageBinding packageBinding, char[] name, ModuleBi
 		ModuleBinding answerModule = answer.moduleBinding != null ? answer.moduleBinding : this.UnNamedModule;
 		PackageBinding answerPackage = packageBinding;
 
-		if (answerModule != null) {
+		if (true /* NARROW-5: answerModule is never null (:399) */) {
 			if (!answerPackage.isDeclaredIn(answerModule))
 				continue; // this answer is not reachable via the packageBinding
 			answerPackage = answerPackage.getIncarnation(answerModule);
