@@ -4681,14 +4681,14 @@ public void performCompilation() {
 
 	FileSystem environment = getLibraryAccess();
 	try {
-		this.compilerOptions = new CompilerOptions(this.options);
+		CompilerOptions compilerOptions = new CompilerOptions(this.options); this.compilerOptions = compilerOptions; // NARROW-6: the local carries the field's one write to :4691
 		this.compilerOptions.performMethodsFullRecovery = false;
 		this.compilerOptions.performStatementsRecovery = false;
 		this.batchCompiler =
 				new Compiler(
 						environment,
 						getHandlingPolicy(),
-						this.compilerOptions,
+						compilerOptions, // NARROW-6: was this.compilerOptions; :4684 is the field's only writer
 						getBatchRequestor(),
 						getProblemFactory(),
 						this.out,
