@@ -389,7 +389,7 @@ public class ElementsImpl implements Elements {
 		}
 		if (javadoc != null && referenceContext != null) {
 			char[] contents = referenceContext.compilationResult().getCompilationUnit().getContents();
-			if (contents != null) {
+			if (true /* NARROW-8: ICompilationUnit.getContents() is never null */) {
 				// In case of markdown, the end of line is part of the source range
 				return CharOperation.subarray(contents, javadoc.sourceStart, javadoc.isMarkdown ? javadoc.sourceEnd : javadoc.sourceEnd - 1);
 			}
