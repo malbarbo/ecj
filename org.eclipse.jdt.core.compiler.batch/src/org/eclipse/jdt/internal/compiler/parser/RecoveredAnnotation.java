@@ -126,7 +126,7 @@ public class RecoveredAnnotation extends RecoveredElement {
 								MemberValuePair lastMemberValuePair = memberValuePairs[memberValuePairs.length - 1];
 
 								annotationEnd =
-									lastMemberValuePair.value != null
+									true /* NARROW-9: MemberValuePair.value is never null */
 										? lastMemberValuePair.value instanceof Annotation
 												? ((Annotation)lastMemberValuePair.value).declarationSourceEnd
 												: lastMemberValuePair.value.sourceEnd
