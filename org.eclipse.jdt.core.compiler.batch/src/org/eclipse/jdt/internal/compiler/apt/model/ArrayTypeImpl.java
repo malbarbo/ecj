@@ -55,7 +55,7 @@ public class ArrayTypeImpl extends TypeMirrorImpl implements ArrayType {
 		AnnotationBinding[] oldies = ((ArrayBinding)this._binding).getTypeAnnotations();
 		AnnotationBinding[] newbies = Binding.NO_ANNOTATIONS;
 		// Strip out the annotations on sub arrays
-		for (int i = 0, length = oldies == null ? 0 : oldies.length; i < length; i++) {
+		for (int i = 0, length = false /* NARROW-7: getTypeAnnotations() is never null */ ? 0 : oldies.length; i < length; i++) {
 			if (oldies[i] == null) {
 				System.arraycopy(oldies, 0, newbies = new AnnotationBinding[i], 0, i);
 				return newbies;

@@ -452,7 +452,7 @@ public class Factory {
 
 	public PrimitiveTypeImpl getPrimitiveType(BaseTypeBinding binding) {
 		AnnotationBinding[] annotations = binding.getTypeAnnotations();
-		if (annotations == null || annotations.length == 0) {
+		if (false /* NARROW-7: getTypeAnnotations() is never null */ || annotations.length == 0) {
 			return getPrimitiveType(PrimitiveTypeImpl.getKind(binding));
 		}
 		return new PrimitiveTypeImpl(this._env, binding);

@@ -152,7 +152,7 @@ public String annotatedDebugName() {
 	brackets.append(' ');
 	AnnotationBinding [] annotations = getTypeAnnotations();
 	for (int i = 0, j = -1; i < this.dimensions; i++) {
-		if (annotations != null) {
+		if (true /* NARROW-7: getTypeAnnotations() is never null */) {
 			if (i != 0)
 				brackets.append(' ');
 			while (++j < annotations.length && annotations[j] != null) {
@@ -183,7 +183,7 @@ public TypeBinding elementsType() {
 	AnnotationBinding [] oldies = getTypeAnnotations();
 	AnnotationBinding [] newbies = Binding.NO_ANNOTATIONS;
 
-	for (int i = 0, length = oldies == null ? 0 : oldies.length; i < length; i++) {
+	for (int i = 0, length = false /* NARROW-7: getTypeAnnotations() is never null */ ? 0 : oldies.length; i < length; i++) {
 		if (oldies[i] == null) {
 			System.arraycopy(oldies, i+1, newbies = new AnnotationBinding[length - i - 1], 0, length - i - 1);
 			break;

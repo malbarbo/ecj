@@ -231,7 +231,7 @@ public class ArrayTypeReference extends SingleTypeReference {
 			AnnotationBinding nonNullAnnotation, int dimensions2) {
 		AnnotationBinding[][] newAnnots = new AnnotationBinding[dimensions2][];
 		AnnotationBinding[] oldAnnots = typeBinding.getTypeAnnotations();
-		if (oldAnnots == null) {
+		if (false /* NARROW-7: getTypeAnnotations() is never null */) {
 			for (int i = 1; i < dimensions2; i++) {
 				newAnnots[i] = new AnnotationBinding[] { nonNullAnnotation };
 			}

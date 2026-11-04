@@ -147,8 +147,8 @@ public class TypeParameter extends AbstractVariableDeclaration {
 								scope.problemReporter().nullAnnotationIsRedundant(this);
 						} else { // no explicit type annos, add the default:
 							annotationBindings = this.binding.getTypeAnnotations();
-							AnnotationBinding [] newAnnotations = new AnnotationBinding[annotationBindings == null ? 1 : annotationBindings.length + 1];
-							if (annotationBindings != null)
+							AnnotationBinding [] newAnnotations = new AnnotationBinding[false /* NARROW-7: getTypeAnnotations() is never null */ ? 1 : annotationBindings.length + 1];
+							if (true /* NARROW-7: getTypeAnnotations() is never null */)
 								System.arraycopy(annotationBindings, 0, newAnnotations, 0, annotationBindings.length);
 							newAnnotations[newAnnotations.length - 1] = environment.getNonNullAnnotation();
 							this.binding.setTypeAnnotations(newAnnotations, true);

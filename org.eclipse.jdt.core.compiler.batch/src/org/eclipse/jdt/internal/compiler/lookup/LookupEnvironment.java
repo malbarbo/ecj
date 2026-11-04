@@ -1478,7 +1478,7 @@ public TypeBinding createAnnotatedType(TypeBinding type, AnnotationBinding[] new
 	if (type == null || newLength == 0)
 		return type;
 	AnnotationBinding [] oldies = type.getTypeAnnotations();
-	final int oldLength = oldies == null ? 0 : oldies.length;
+	final int oldLength = false /* NARROW-7: getTypeAnnotations() is never null */ ? 0 : oldies.length;
 	if (oldLength > 0) {
 		System.arraycopy(newbies, 0, newbies = new AnnotationBinding[newLength + oldLength], 0, newLength);
 		System.arraycopy(oldies, 0, newbies, newLength, oldLength);

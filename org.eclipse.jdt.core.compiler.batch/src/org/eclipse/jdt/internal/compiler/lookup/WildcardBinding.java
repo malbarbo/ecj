@@ -307,7 +307,7 @@ public class WildcardBinding extends ReferenceBinding implements HotSwappable{
 	public String annotatedDebugName() {
 		StringBuilder buffer = new StringBuilder(16);
 		AnnotationBinding [] annotations = getTypeAnnotations();
-		for (int i = 0, length = annotations == null ? 0 : annotations.length; i < length; i++) {
+		for (int i = 0, length = false /* NARROW-7: getTypeAnnotations() is never null */ ? 0 : annotations.length; i < length; i++) {
 			buffer.append(annotations[i]);
 			buffer.append(' ');
 		}

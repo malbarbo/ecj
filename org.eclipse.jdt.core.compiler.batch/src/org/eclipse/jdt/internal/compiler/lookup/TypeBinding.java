@@ -187,7 +187,7 @@ public String annotatedDebugName() {
 	if (annotations == Binding.AWAITED_ANNOTATIONS) {
 		buffer.append("@<Awaited ...> "); //$NON-NLS-1$
 	} else {
-		for (int i = 0, length = annotations == null ? 0 : annotations.length; i < length; i++) {
+		for (int i = 0, length = false /* NARROW-7: getTypeAnnotations() is never null */ ? 0 : annotations.length; i < length; i++) {
 			buffer.append(annotations[i]);
 			buffer.append(' ');
 		}
