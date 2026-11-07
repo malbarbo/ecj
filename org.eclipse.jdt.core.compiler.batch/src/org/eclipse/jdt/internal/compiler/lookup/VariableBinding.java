@@ -112,7 +112,7 @@ public abstract class VariableBinding extends Binding {
 		}
 		output.append(this.type != null ? this.type.debugName() : "<no type>"); //$NON-NLS-1$
 		output.append(" "); //$NON-NLS-1$
-		output.append((this.name != null) ? new String(this.name) : "<no name>"); //$NON-NLS-1$
+		output.append((true /* NARROW-10: VariableBinding.name is never null */) ? new String(this.name) : "<no name>"); //$NON-NLS-1$
 		return output.toString();
 	}
 

@@ -23,9 +23,9 @@ public ProblemFieldBinding(ReferenceBinding declaringClass, char[] name, int pro
 	this(null, declaringClass, name, problemId);
 }
 public ProblemFieldBinding(FieldBinding closestMatch, ReferenceBinding declaringClass, char[] name, int problemId) {
+	super(name, null, 0, declaringClass, null); // NARROW-10: the named constructor (FieldBinding() left name null)
 	this.closestMatch = closestMatch;
-	this.declaringClass = declaringClass;
-	this.name = name;
+	/* NARROW-10: declaringClass and name written by the super constructor above */
 	this.problemId = problemId;
 }
 /* API

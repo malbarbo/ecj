@@ -41,10 +41,10 @@ public class FieldBinding extends VariableBinding {
 	public FakedTrackingVariable closeTracker;
 	public IBinaryAnnotation binaryPreviewAnnotation; // captures the exact preview feature of a preview API
 
+/* NARROW-10: FieldBinding() removed, its one caller ProblemFieldBinding calls the named constructor
 protected FieldBinding() {
 	super(null, null, 0, null);
-	// for creating problem field
-}
+	// for creating problem field }*/
 public FieldBinding(char[] name, TypeBinding type, int modifiers, ReferenceBinding declaringClass, Constant constant) {
 	super(name, type, modifiers, constant);
 	this.declaringClass = declaringClass;
