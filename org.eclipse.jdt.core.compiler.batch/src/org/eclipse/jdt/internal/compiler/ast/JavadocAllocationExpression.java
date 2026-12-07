@@ -95,7 +95,7 @@ public class JavadocAllocationExpression extends AllocationExpression {
 		}
 		if (!this.binding.isValidBinding()) {
 			// First try to search a method instead
-			MethodBinding methodBinding = scope.getMethod(this.resolvedType, this.resolvedType.sourceName(), this.argumentTypes, this);
+			MethodBinding methodBinding = scope.getMethod(this.resolvedType, java.util.Objects.requireNonNull(this.resolvedType.sourceName()) /* NARROW-11 */, this.argumentTypes, this);
 			if (methodBinding.isValidBinding()) {
 				this.binding = methodBinding;
 			} else {

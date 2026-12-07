@@ -66,7 +66,7 @@ public class JavadocSingleTypeReference extends SingleTypeReference implements I
 			// scope grants access to local types within this method, which, however, are illegal in javadoc
 			LocalTypeBinding localType = (LocalTypeBinding) this.resolvedType;
 			if (localType.scope != null && localType.scope.parent == scope) {
-				this.resolvedType = new ProblemReferenceBinding(new char[][] { localType.sourceName },
+				this.resolvedType = new ProblemReferenceBinding(new char[][] { java.util.Objects.requireNonNull(localType.sourceName) /* NARROW-11 */ },
 						(ReferenceBinding) this.resolvedType, ProblemReasons.NotFound);
 			}
 		}

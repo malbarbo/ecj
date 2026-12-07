@@ -481,7 +481,7 @@ public class QualifiedAllocationExpression extends AllocationExpression {
 				}
 				ReferenceBinding superType = (ReferenceBinding) receiverType;
 				if (superType.isTypeVariable()) {
-					superType = new ProblemReferenceBinding(new char[][]{superType.sourceName()}, superType, ProblemReasons.IllegalSuperTypeVariable);
+					superType = new ProblemReferenceBinding(new char[][]{java.util.Objects.requireNonNull(superType.sourceName()) /* NARROW-11 */}, superType, ProblemReasons.IllegalSuperTypeVariable);
 					scope.problemReporter().invalidType(this, superType);
 					return null;
 				} else if (this.type != null && superType.isEnum()) { // tolerate enum constant body
@@ -521,7 +521,7 @@ public class QualifiedAllocationExpression extends AllocationExpression {
 				if (this.binding.isVarargs()) {
 					TypeBinding lastArg = this.binding.parameters[this.binding.parameters.length - 1].leafComponentType();
 					if (!lastArg.erasure().canBeSeenBy(scope)) {
-						scope.problemReporter().invalidType(this, new ProblemReferenceBinding(new char[][] {lastArg.readableName()}, (ReferenceBinding)lastArg, ProblemReasons.NotVisible));
+						scope.problemReporter().invalidType(this, new ProblemReferenceBinding(new char[][] {java.util.Objects.requireNonNull(lastArg.readableName()) /* NARROW-11 */}, (ReferenceBinding)lastArg, ProblemReasons.NotVisible));
 						return this.resolvedType = null;
 					}
 				}

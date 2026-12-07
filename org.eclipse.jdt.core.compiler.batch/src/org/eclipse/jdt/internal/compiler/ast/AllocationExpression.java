@@ -494,7 +494,7 @@ public TypeBinding resolveType(BlockScope scope) {
 		if (this.binding.isVarargs()) {
 			TypeBinding lastArg = this.binding.parameters[this.binding.parameters.length - 1].leafComponentType();
 			if (!lastArg.erasure().canBeSeenBy(scope)) {
-				scope.problemReporter().invalidType(this, new ProblemReferenceBinding(new char[][] {lastArg.readableName()}, (ReferenceBinding)lastArg, ProblemReasons.NotVisible));
+				scope.problemReporter().invalidType(this, new ProblemReferenceBinding(new char[][] {java.util.Objects.requireNonNull(lastArg.readableName()) /* NARROW-11 */}, (ReferenceBinding)lastArg, ProblemReasons.NotVisible));
 				return this.resolvedType = null;
 			}
 		}
