@@ -119,7 +119,7 @@ ReferenceBinding resolve(LookupEnvironment environment, boolean convertGenericTo
 			// bug 491354: this complements the NameLookup#seekTypes(..), which performs the same adaptation
 			targetType = environment.askForType(this.fPackage, CharOperation.replaceOnCopy(typeName, '.', '$'), this.fPackage.enclosingModule);
 		}
-		if (targetType == null || targetType == this) { // could not resolve any better, error was already reported against it //$IDENTITY-COMPARISON$
+		if (targetType == null || targetType == this || targetType == LookupEnvironment.TheNotFoundType /* ecj upstream-patches 0005 (bugs/not-found-type-escapes-unresolved-binding) */) { // could not resolve any better, error was already reported against it //$IDENTITY-COMPARISON$
 			// report the missing class file first - only if not resolving a previously missing type
 			if ((this.tagBits & TagBits.HasMissingType) == 0 && !environment.mayTolerateMissingType) {
 				environment.problemReporter.isClassPathCorrect(
