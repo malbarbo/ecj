@@ -96,7 +96,7 @@ public class JavadocFieldReference extends FieldReference {
 						if (fieldBinding.isValidBinding()) {
 							// When the binding is not on a field (e.g. local variable), we need to create a problem field binding to report the correct problem
 							// see bug https://bugs.eclipse.org/bugs/show_bug.cgi?id=254825
-							fieldBinding = new ProblemFieldBinding(refBinding, fieldBinding.readableName(), ProblemReasons.NotFound);
+							fieldBinding = new ProblemFieldBinding(refBinding, java.util.Objects.requireNonNull(fieldBinding.readableName()), ProblemReasons.NotFound); // NARROW-12: a local found by its name
 						}
 						scope.problemReporter().javadocInvalidField(this, fieldBinding, this.actualReceiverType, scope.getDeclarationModifiers());
 					} else {
