@@ -191,7 +191,7 @@ void internalAnalyseOneArgument18(BlockScope currentScope, FlowContext flowConte
 	// here we consume special case information generated in the ctor of ParameterizedGenericMethodBinding (see there):
 	int statusFromAnnotatedNull = expectedNonNullness == Boolean.TRUE ? nullStatus : 0;
 
-	NullAnnotationMatching annotationStatus = NullAnnotationMatching.analyse(expectedType, argument.resolvedType, null, null, nullStatus, argument, CheckMode.COMPATIBLE, false);
+	NullAnnotationMatching annotationStatus = NullAnnotationMatching.analyse(java.util.Objects.requireNonNull(expectedType) /* SIG-3 */, argument.resolvedType, null, null, nullStatus, argument, CheckMode.COMPATIBLE, false);
 
 	if (!annotationStatus.isAnyMismatch() && statusFromAnnotatedNull != 0)
 		expectedType = originalExpected; // to avoid reports mentioning '@NonNull null'!
@@ -255,7 +255,7 @@ protected void checkAgainstNullTypeAnnotation(BlockScope scope, TypeBinding requ
 }
 private void internalCheckAgainstNullTypeAnnotation(BlockScope scope, TypeBinding requiredType, Expression expression,
 		int nullStatus, FlowContext flowContext, FlowInfo flowInfo, boolean localFlow) {
-	NullAnnotationMatching annotationStatus = NullAnnotationMatching.analyse(requiredType, expression.resolvedType, null, null, nullStatus, expression, CheckMode.COMPATIBLE, localFlow);
+	NullAnnotationMatching annotationStatus = NullAnnotationMatching.analyse(java.util.Objects.requireNonNull(requiredType) /* SIG-3 */, expression.resolvedType, null, null, nullStatus, expression, CheckMode.COMPATIBLE, localFlow);
 	if (annotationStatus.isDefiniteMismatch()) {
 		scope.problemReporter().nullityMismatchingTypeAnnotation(expression, expression.resolvedType, requiredType, annotationStatus);
 	} else {

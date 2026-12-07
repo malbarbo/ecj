@@ -1253,8 +1253,8 @@ public void bytecodeExceeds64KLimit(AbstractMethodDeclaration location) {
 	if (location.isConstructor()) {
 		this.handle(
 			IProblem.BytecodeExceeds64KLimitForConstructor,
-			new String[] {new String(location.selector), typesAsString(method, false)},
-			new String[] {new String(location.selector), typesAsString(method, true)},
+			new String[] {new String(location.selector), typesAsString(java.util.Objects.requireNonNull(method) /* SIG-3 */, false)},
+			new String[] {new String(location.selector), typesAsString(java.util.Objects.requireNonNull(method) /* SIG-3 */, true)},
 			ProblemSeverities.Error | ProblemSeverities.Abort | ProblemSeverities.Fatal,
 			location.sourceStart,
 			location.sourceEnd);
@@ -2099,15 +2099,15 @@ public void duplicateInheritedMethods(SourceTypeBinding type, MethodBinding inhe
 			problemID,
 			new String[] {
 		        new String(inheritedMethod1.selector),
-				typesAsString(inheritedMethod1, inheritedMethod1.original().parameters, false),
-				typesAsString(inheritedMethod2, inheritedMethod2.original().parameters, false),
+				typesAsString(inheritedMethod1, java.util.Objects.requireNonNull(inheritedMethod1.original().parameters) /* SIG-3 */, false),
+				typesAsString(inheritedMethod2, java.util.Objects.requireNonNull(inheritedMethod2.original().parameters) /* SIG-3 */, false),
 				new String(inheritedMethod1.declaringClass.readableName()),
 				new String(inheritedMethod2.declaringClass.readableName()),
 			},
 			new String[] {
 				new String(inheritedMethod1.selector),
-				typesAsString(inheritedMethod1, inheritedMethod1.original().parameters, true),
-				typesAsString(inheritedMethod2, inheritedMethod2.original().parameters, true),
+				typesAsString(inheritedMethod1, java.util.Objects.requireNonNull(inheritedMethod1.original().parameters) /* SIG-3 */, true),
+				typesAsString(inheritedMethod2, java.util.Objects.requireNonNull(inheritedMethod2.original().parameters) /* SIG-3 */, true),
 				new String(inheritedMethod1.declaringClass.shortReadableName()),
 				new String(inheritedMethod2.declaringClass.shortReadableName()),
 			},
@@ -2121,13 +2121,13 @@ public void duplicateInheritedMethods(SourceTypeBinding type, MethodBinding inhe
 		new String[] {
 	        new String(inheritedMethod1.selector),
 			new String(inheritedMethod1.declaringClass.readableName()),
-			typesAsString(inheritedMethod1, inheritedMethod1.original().parameters, false),
-			typesAsString(inheritedMethod2, inheritedMethod2.original().parameters, false)},
+			typesAsString(inheritedMethod1, java.util.Objects.requireNonNull(inheritedMethod1.original().parameters) /* SIG-3 */, false),
+			typesAsString(inheritedMethod2, java.util.Objects.requireNonNull(inheritedMethod2.original().parameters) /* SIG-3 */, false)},
 		new String[] {
 			new String(inheritedMethod1.selector),
 			new String(inheritedMethod1.declaringClass.shortReadableName()),
-			typesAsString(inheritedMethod1, inheritedMethod1.original().parameters, true),
-			typesAsString(inheritedMethod2, inheritedMethod2.original().parameters, true)},
+			typesAsString(inheritedMethod1, java.util.Objects.requireNonNull(inheritedMethod1.original().parameters) /* SIG-3 */, true),
+			typesAsString(inheritedMethod2, java.util.Objects.requireNonNull(inheritedMethod2.original().parameters) /* SIG-3 */, true)},
 		type.sourceStart(),
 		type.sourceEnd());
 }
@@ -2155,8 +2155,8 @@ public void illegalRedeclarationOfPatternVar(LocalVariableBinding local, ASTNode
 			IProblem.PatternVariableRedeclared,
 			NoArgument,
 			NoArgument,
-			nodeSourceStart(local, location),
-			nodeSourceEnd(local, location));
+			nodeSourceStart(local, java.util.Objects.requireNonNull(location) /* SIG-3 */),
+			nodeSourceEnd(local, java.util.Objects.requireNonNull(location) /* SIG-3 */));
 }
 public void expressionTypeCannotBeSubtypeOfPatternType(ASTNode location) {
 	this.handle(
@@ -3961,13 +3961,13 @@ public void invalidConstructor(Statement statement, MethodBinding targetConstruc
 				        new String(shownConstructor.declaringClass.sourceName()),
 				        typesAsString(shownConstructor, false),
 				        new String(shownConstructor.declaringClass.readableName()),
-						typesAsString(((ParameterizedGenericMethodBinding)shownConstructor).typeArguments, false),
+						typesAsString(java.util.Objects.requireNonNull(((ParameterizedGenericMethodBinding)shownConstructor).typeArguments) /* SIG-3 */, false),
 				        typesAsString(targetConstructor, false) },
 				new String[] {
 				        new String(shownConstructor.declaringClass.sourceName()),
 				        typesAsString(shownConstructor, true),
 				        new String(shownConstructor.declaringClass.shortReadableName()),
-						typesAsString(((ParameterizedGenericMethodBinding)shownConstructor).typeArguments, true),
+						typesAsString(java.util.Objects.requireNonNull(((ParameterizedGenericMethodBinding)shownConstructor).typeArguments) /* SIG-3 */, true),
 				        typesAsString(targetConstructor, true) },
 				sourceStart,
 				sourceEnd);
@@ -4029,11 +4029,11 @@ public void invalidConstructor(Statement statement, MethodBinding targetConstruc
 			return;
 		case ProblemReasons.ContradictoryNullAnnotations:
 			problemConstructor = (ProblemMethodBinding) targetConstructor;
-			contradictoryNullAnnotationsInferred(problemConstructor.closestMatch, statement);
+			contradictoryNullAnnotationsInferred(java.util.Objects.requireNonNull(problemConstructor.closestMatch) /* SIG-3 */, statement);
 			return;
 		case ProblemReasons.MissingTypeInSignature:
 			problemConstructor = (ProblemMethodBinding) targetConstructor;
-			missingTypeInConstructor(statement, problemConstructor.closestMatch);
+			missingTypeInConstructor(statement, java.util.Objects.requireNonNull(problemConstructor.closestMatch) /* SIG-3 */);
 			return;
 		case ProblemReasons.NoError : // 0
 		default :
@@ -4058,7 +4058,7 @@ public void invalidContinue(ASTNode location) {
 }
 public void invalidEnclosingType(Expression expression, TypeBinding type, ReferenceBinding enclosingType) {
 
-	if (enclosingType.isAnonymousType()) enclosingType = enclosingType.superclass();
+	if (enclosingType.isAnonymousType()) enclosingType = java.util.Objects.requireNonNull(enclosingType.superclass()) /* SIG-3 */;
 	if (enclosingType.sourceName != null && enclosingType.sourceName.length == 0) return;
 
 	int flag = IProblem.UndefinedType; // default
@@ -4156,7 +4156,7 @@ public void invalidField(FieldReference fieldRef, TypeBinding searchedType) {
 			id = IProblem.AmbiguousField;
 			break;
 		case ProblemReasons.NoProperEnclosingInstance:
-			noSuchEnclosingInstance(fieldRef.actualReceiverType, fieldRef.receiver, false);
+			noSuchEnclosingInstance(fieldRef.actualReceiverType, java.util.Objects.requireNonNull(fieldRef.receiver) /* SIG-3 */, false);
 			return;
 		case ProblemReasons.NonStaticReferenceInStaticContext :
 			id = IProblem.NonStaticFieldFromStaticInvocation;
@@ -4407,15 +4407,15 @@ public void invalidMethod(MessageSend messageSend, MethodBinding method, Scope s
 						return;
 			    	}
 					String closestParameterTypeNames = typesAsString(shownMethod, false);
-					String parameterTypeNames = typesAsString(problemMethod.parameters, false);
+					String parameterTypeNames = typesAsString(java.util.Objects.requireNonNull(problemMethod.parameters) /* SIG-3 */, false);
 					String closestParameterTypeShortNames = typesAsString(shownMethod, true);
-					String parameterTypeShortNames = typesAsString(problemMethod.parameters, true);
+					String parameterTypeShortNames = typesAsString(java.util.Objects.requireNonNull(problemMethod.parameters) /* SIG-3 */, true);
 					if (closestParameterTypeNames.equals(parameterTypeNames)) {
 						// include null annotations, maybe they show the difference:
 						closestParameterTypeNames = typesAsString(shownMethod, false, true);
-						parameterTypeNames = typesAsString(problemMethod.parameters, false, true);
+						parameterTypeNames = typesAsString(java.util.Objects.requireNonNull(problemMethod.parameters) /* SIG-3 */, false, true);
 						closestParameterTypeShortNames = typesAsString(shownMethod, true, true);
-						parameterTypeShortNames = typesAsString(problemMethod.parameters, true, true);
+						parameterTypeShortNames = typesAsString(java.util.Objects.requireNonNull(problemMethod.parameters) /* SIG-3 */, true, true);
 					}
 					if (closestParameterTypeShortNames.equals(parameterTypeShortNames)) {
 						closestParameterTypeShortNames = closestParameterTypeNames;
@@ -4547,13 +4547,13 @@ public void invalidMethod(MessageSend messageSend, MethodBinding method, Scope s
 				        new String(shownMethod.selector),
 				        typesAsString(shownMethod, false),
 				        new String(shownMethod.declaringClass.readableName()),
-						typesAsString(((ParameterizedGenericMethodBinding)shownMethod).typeArguments, false),
+						typesAsString(java.util.Objects.requireNonNull(((ParameterizedGenericMethodBinding)shownMethod).typeArguments) /* SIG-3 */, false),
 				        typesAsString(method, false) },
 				new String[] {
 				        new String(shownMethod.selector),
 				        typesAsString(shownMethod, true),
 				        new String(shownMethod.declaringClass.shortReadableName()),
-						typesAsString(((ParameterizedGenericMethodBinding)shownMethod).typeArguments, true),
+						typesAsString(java.util.Objects.requireNonNull(((ParameterizedGenericMethodBinding)shownMethod).typeArguments) /* SIG-3 */, true),
 				        typesAsString(method, true) },
 				(int) (messageSend.nameSourcePosition >>> 32),
 				(int) messageSend.nameSourcePosition);
@@ -4656,7 +4656,7 @@ public void invalidMethod(MessageSend messageSend, MethodBinding method, Scope s
 			return;
 		case ProblemReasons.ContradictoryNullAnnotations:
 			problemMethod = (ProblemMethodBinding) method;
-			contradictoryNullAnnotationsInferred(problemMethod.closestMatch, messageSend);
+			contradictoryNullAnnotationsInferred(java.util.Objects.requireNonNull(problemMethod.closestMatch) /* SIG-3 */, messageSend);
 			return;
 		case ProblemReasons.MissingTypeInSignature:
 			problemMethod = (ProblemMethodBinding) method;
@@ -4974,7 +4974,7 @@ public void illegalTypeAnnotationsInStaticMemberAccess(Annotation first, Annotat
 }
 public void discouragedValueBasedTypeToSynchronize(Expression expression, TypeBinding type) {
 	if (type.isParameterizedType()) {
-		type =  ((ParameterizedTypeBinding)type).actualType();
+		type =  java.util.Objects.requireNonNull(((ParameterizedTypeBinding)type).actualType()) /* SIG-3 */;
 	}
 	this.handle(
 		IProblem.DiscouragedValueBasedTypeSynchronization,
@@ -5318,13 +5318,13 @@ public void javadocInvalidConstructor(Statement statement, MethodBinding targetC
 				        new String(shownConstructor.declaringClass.sourceName()),
 				        typesAsString(shownConstructor, false),
 				        new String(shownConstructor.declaringClass.readableName()),
-						typesAsString(((ParameterizedGenericMethodBinding)shownConstructor).typeArguments, false),
+						typesAsString(java.util.Objects.requireNonNull(((ParameterizedGenericMethodBinding)shownConstructor).typeArguments) /* SIG-3 */, false),
 				        typesAsString(targetConstructor, false) },
 				new String[] {
 				        new String(shownConstructor.declaringClass.sourceName()),
 				        typesAsString(shownConstructor, true),
 				        new String(shownConstructor.declaringClass.shortReadableName()),
-						typesAsString(((ParameterizedGenericMethodBinding)shownConstructor).typeArguments, true),
+						typesAsString(java.util.Objects.requireNonNull(((ParameterizedGenericMethodBinding)shownConstructor).typeArguments) /* SIG-3 */, true),
 				        typesAsString(targetConstructor, true) },
 				severity,
 				sourceStart,
@@ -5439,9 +5439,9 @@ public void javadocInvalidMethod(MessageSend messageSend, MethodBinding method, 
 			if (problemMethod.closestMatch != null) {
 				int severity = computeSeverity(IProblem.JavadocParameterMismatch);
 				if (severity == ProblemSeverities.Ignore) return;
-				String closestParameterTypeNames = typesAsString(problemMethod.closestMatch, false);
+				String closestParameterTypeNames = typesAsString(java.util.Objects.requireNonNull(problemMethod.closestMatch) /* SIG-3 */, false);
 				String parameterTypeNames = typesAsString(method, false);
-				String closestParameterTypeShortNames = typesAsString(problemMethod.closestMatch, true);
+				String closestParameterTypeShortNames = typesAsString(java.util.Objects.requireNonNull(problemMethod.closestMatch) /* SIG-3 */, true);
 				String parameterTypeShortNames = typesAsString(method, true);
 				if (closestParameterTypeShortNames.equals(parameterTypeShortNames)){
 					closestParameterTypeShortNames = closestParameterTypeNames;
@@ -5559,13 +5559,13 @@ public void javadocInvalidMethod(MessageSend messageSend, MethodBinding method, 
 				        new String(shownMethod.selector),
 				        typesAsString(shownMethod, false),
 				        new String(shownMethod.declaringClass.readableName()),
-						typesAsString(((ParameterizedGenericMethodBinding)shownMethod).typeArguments, false),
+						typesAsString(java.util.Objects.requireNonNull(((ParameterizedGenericMethodBinding)shownMethod).typeArguments) /* SIG-3 */, false),
 				        typesAsString(method, false) },
 				new String[] {
 				        new String(shownMethod.selector),
 				        typesAsString(shownMethod, true),
 				        new String(shownMethod.declaringClass.shortReadableName()),
-						typesAsString(((ParameterizedGenericMethodBinding)shownMethod).typeArguments, true),
+						typesAsString(java.util.Objects.requireNonNull(((ParameterizedGenericMethodBinding)shownMethod).typeArguments) /* SIG-3 */, true),
 				        typesAsString(method, true) },
 				severity,
 				(int) (messageSend.nameSourcePosition >>> 32),
@@ -6237,7 +6237,7 @@ private char[][] missingAnalysisAnnotationName(AnnotationBinding[] annotations, 
 	return null;
 }
 public void messageWithUnresolvedOwningAnnotation(MessageSend send, LookupEnvironment environment) {
-	char[][] compoundName = missingAnalysisAnnotationName(send.binding.original().getAnnotations(), environment);
+	char[][] compoundName = missingAnalysisAnnotationName(java.util.Objects.requireNonNull(send.binding.original().getAnnotations()) /* SIG-3 */, environment);
 	if (compoundName == null)
 		return;
 	String selector = String.valueOf(send.selector);
@@ -6270,7 +6270,7 @@ public void parameterWithUnresolvedOwningAnnotation(ASTNode location, MethodBind
 			location.sourceEnd);
 }
 public void fieldWithUnresolvedOwningAnnotation(ASTNode location, FieldBinding fieldBinding, LookupEnvironment environment) {
-	char[][] compoundName = missingAnalysisAnnotationName(fieldBinding.getAnnotations(), environment);
+	char[][] compoundName = missingAnalysisAnnotationName(java.util.Objects.requireNonNull(fieldBinding.getAnnotations()) /* SIG-3 */, environment);
 	if (compoundName == null)
 		return;
 	String selector = String.valueOf(fieldBinding.name);
@@ -6489,16 +6489,16 @@ public void methodNameClashHidden(MethodBinding currentMethod, MethodBinding inh
 		IProblem.MethodNameClashHidden,
 		new String[] {
 			new String(currentMethod.selector),
-			typesAsString(currentMethod, currentMethod.parameters, false),
+			typesAsString(currentMethod, java.util.Objects.requireNonNull(currentMethod.parameters) /* SIG-3 */, false),
 			new String(currentMethod.declaringClass.readableName()),
-			typesAsString(inheritedMethod, inheritedMethod.parameters, false),
+			typesAsString(inheritedMethod, java.util.Objects.requireNonNull(inheritedMethod.parameters) /* SIG-3 */, false),
 			new String(inheritedMethod.declaringClass.readableName()),
 		 },
 		new String[] {
 			new String(currentMethod.selector),
-			typesAsString(currentMethod, currentMethod.parameters, true),
+			typesAsString(currentMethod, java.util.Objects.requireNonNull(currentMethod.parameters) /* SIG-3 */, true),
 			new String(currentMethod.declaringClass.shortReadableName()),
-			typesAsString(inheritedMethod, inheritedMethod.parameters, true),
+			typesAsString(inheritedMethod, java.util.Objects.requireNonNull(inheritedMethod.parameters) /* SIG-3 */, true),
 			new String(inheritedMethod.declaringClass.shortReadableName()),
 		 },
 		currentMethod.sourceStart(),
@@ -6812,7 +6812,7 @@ public void missingTypeInMethod(ASTNode astNode, MethodBinding method) {
 		return;
 	}
 	if (method instanceof ProblemMethodBinding problem) {
-		method = problem.closestMatch;
+		method = java.util.Objects.requireNonNull(problem.closestMatch) /* SIG-3 */;
 	}
 	this.handle(
 			problemId,
@@ -6866,7 +6866,7 @@ public void nativeMethodsCannotBeStrictfp(ReferenceBinding type, AbstractMethodD
 		methodDecl.sourceEnd);
 }
 public void needImplementation(ASTNode location) {
-	this.abortDueToInternalError(Messages.abort_missingCode, location);
+	this.abortDueToInternalError(java.util.Objects.requireNonNull(Messages.abort_missingCode) /* SIG-3 */, location);
 }
 
 public void needToEmulateFieldAccess(FieldBinding field, ASTNode location, boolean isReadAccess) {
@@ -7074,8 +7074,8 @@ public void noMoreAvailableSpaceForArgument(LocalVariableBinding local, ASTNode 
 		arguments,
 		arguments,
 		ProblemSeverities.Abort | ProblemSeverities.Error | ProblemSeverities.Fatal,
-		nodeSourceStart(local, location),
-		nodeSourceEnd(local, location));
+		nodeSourceStart(local, java.util.Objects.requireNonNull(location) /* SIG-3 */),
+		nodeSourceEnd(local, java.util.Objects.requireNonNull(location) /* SIG-3 */));
 }
 public void noMoreAvailableSpaceForConstant(TypeDeclaration typeDeclaration) {
 	this.handle(
@@ -7749,11 +7749,11 @@ public void recursiveConstructorInvocation(ExplicitConstructorCall constructorCa
 		IProblem.RecursiveConstructorInvocation,
 		new String[] {
 			new String(constructorCall.binding.declaringClass.readableName()),
-			typesAsString(constructorCall.binding, false)
+			typesAsString(java.util.Objects.requireNonNull(constructorCall.binding) /* SIG-3 */, false)
 		},
 		new String[] {
 			new String(constructorCall.binding.declaringClass.shortReadableName()),
-			typesAsString(constructorCall.binding, true)
+			typesAsString(java.util.Objects.requireNonNull(constructorCall.binding) /* SIG-3 */, true)
 		},
 		constructorCall.sourceStart,
 		constructorCall.sourceEnd);
@@ -8573,13 +8573,13 @@ public void typeMismatchError(TypeBinding typeArgument, TypeVariableBinding type
 		location.sourceEnd);
 }
 private String typesAsString(MethodBinding methodBinding, boolean makeShort) {
-	return typesAsString(methodBinding, methodBinding.parameters, makeShort);
+	return typesAsString(methodBinding, java.util.Objects.requireNonNull(methodBinding.parameters) /* SIG-3 */, makeShort);
 }
 private String typesAsString(MethodBinding methodBinding, TypeBinding[] parameters, boolean makeShort) {
 	return typesAsString(methodBinding, parameters, makeShort, false);
 }
 private String typesAsString(MethodBinding methodBinding, boolean makeShort, boolean showNullAnnotations) {
-	return typesAsString(methodBinding, methodBinding.parameters, makeShort, showNullAnnotations);
+	return typesAsString(methodBinding, java.util.Objects.requireNonNull(methodBinding.parameters) /* SIG-3 */, makeShort, showNullAnnotations);
 }
 private String typesAsString(MethodBinding methodBinding, TypeBinding[] parameters, boolean makeShort, boolean showNullAnnotations) {
 	if (methodBinding.isPolymorphic()) {
@@ -8654,7 +8654,7 @@ public void undefinedAnnotationValue(TypeBinding annotationType, MemberValuePair
 		memberValuePair.sourceEnd);
 }
 public void undefinedLabel(BranchStatement statement) {
-	if (isRecoveredName(statement.label)) return;
+	if (isRecoveredName(java.util.Objects.requireNonNull(statement.label) /* SIG-3 */)) return;
 	String[] arguments = new String[] {new String(statement.label)};
 	this.handle(
 		IProblem.UndefinedLabel,
@@ -8881,12 +8881,12 @@ public void unnecessaryTypeArgumentsForMethodInvocation(MethodBinding method, Ty
 				methodName,
 		        typesAsString(method, false),
 		        new String(method.declaringClass.readableName()),
-		        typesAsString(genericTypeArguments, false) },
+		        typesAsString(java.util.Objects.requireNonNull(genericTypeArguments) /* SIG-3 */, false) },
 		new String[] {
 				methodName,
 		        typesAsString(method, true),
 		        new String(method.declaringClass.shortReadableName()),
-		        typesAsString(genericTypeArguments, true) },
+		        typesAsString(java.util.Objects.requireNonNull(genericTypeArguments) /* SIG-3 */, true) },
 		typeArguments[0].sourceStart,
 		typeArguments[typeArguments.length-1].sourceEnd);
 }
@@ -9088,12 +9088,12 @@ public void unsafeRawInvocation(ASTNode location, MethodBinding rawMethod) {
 			IProblem.UnsafeRawConstructorInvocation,
 			new String[] {
 				new String(rawMethod.declaringClass.readableName()),
-				typesAsString(rawMethod.original(), rawMethod.parameters, false),
+				typesAsString(rawMethod.original(), java.util.Objects.requireNonNull(rawMethod.parameters) /* SIG-3 */, false),
 				new String(rawMethod.declaringClass.erasure().readableName()),
 			 },
 			new String[] {
 				new String(rawMethod.declaringClass.shortReadableName()),
-				typesAsString(rawMethod.original(), rawMethod.parameters, true),
+				typesAsString(rawMethod.original(), java.util.Objects.requireNonNull(rawMethod.parameters) /* SIG-3 */, true),
 				new String(rawMethod.declaringClass.erasure().shortReadableName()),
 			 },
 			severity,
@@ -9104,13 +9104,13 @@ public void unsafeRawInvocation(ASTNode location, MethodBinding rawMethod) {
 			IProblem.UnsafeRawMethodInvocation,
 			new String[] {
 				new String(rawMethod.selector),
-				typesAsString(rawMethod.original(), rawMethod.parameters, false),
+				typesAsString(rawMethod.original(), java.util.Objects.requireNonNull(rawMethod.parameters) /* SIG-3 */, false),
 				new String(rawMethod.declaringClass.readableName()),
 				new String(rawMethod.declaringClass.erasure().readableName()),
 			 },
 			new String[] {
 				new String(rawMethod.selector),
-				typesAsString(rawMethod.original(), rawMethod.parameters, true),
+				typesAsString(rawMethod.original(), java.util.Objects.requireNonNull(rawMethod.parameters) /* SIG-3 */, true),
 				new String(rawMethod.declaringClass.shortReadableName()),
 				new String(rawMethod.declaringClass.erasure().shortReadableName()),
 			 },
@@ -9217,12 +9217,12 @@ public void unusedDeclaredThrownException(ReferenceBinding exceptionType, Abstra
 			IProblem.UnusedConstructorDeclaredThrownException,
 			new String[] {
 				new String(method.binding.declaringClass.readableName()),
-				typesAsString(method.binding, false),
+				typesAsString(java.util.Objects.requireNonNull(method.binding) /* SIG-3 */, false),
 				new String(exceptionType.readableName()),
 			 },
 			new String[] {
 				new String(method.binding.declaringClass.shortReadableName()),
-				typesAsString(method.binding, true),
+				typesAsString(java.util.Objects.requireNonNull(method.binding) /* SIG-3 */, true),
 				new String(exceptionType.shortReadableName()),
 			 },
 			severity,
@@ -9234,13 +9234,13 @@ public void unusedDeclaredThrownException(ReferenceBinding exceptionType, Abstra
 			new String[] {
 				new String(method.binding.declaringClass.readableName()),
 				new String(method.selector),
-				typesAsString(method.binding, false),
+				typesAsString(java.util.Objects.requireNonNull(method.binding) /* SIG-3 */, false),
 				new String(exceptionType.readableName()),
 			 },
 			new String[] {
 				new String(method.binding.declaringClass.shortReadableName()),
 				new String(method.selector),
-				typesAsString(method.binding, true),
+				typesAsString(java.util.Objects.requireNonNull(method.binding) /* SIG-3 */, true),
 				new String(exceptionType.shortReadableName()),
 			 },
 			severity,
@@ -9611,7 +9611,7 @@ private boolean validateRestrictedKeywords(char[] name, int start, int end, bool
 public boolean validateRestrictedKeywords(char[] name, ASTNode node) {
 	// ensure clean-up because inner method is not guaranteed to invoke handle(..)
 	try {
-		return validateRestrictedKeywords(name, node.sourceStart, node.sourceEnd, false);
+		return validateRestrictedKeywords(java.util.Objects.requireNonNull(name) /* SIG-3 */, node.sourceStart, node.sourceEnd, false);
 	} finally {
 		close();
 	}
@@ -10187,12 +10187,12 @@ public void overrideAddingReturnOwning(AbstractMethodDeclaration method) {
 }
 public void nullityMismatch(Expression expression, TypeBinding providedType, TypeBinding requiredType, int nullStatus, char[][] annotationName) {
 	if ((nullStatus & FlowInfo.NULL) != 0) {
-		nullityMismatchIsNull(expression, requiredType);
+		nullityMismatchIsNull(expression, java.util.Objects.requireNonNull(requiredType) /* SIG-3 */);
 		return;
 	}
 	if (expression instanceof MessageSend) {
 		if ((((MessageSend) expression).binding.tagBits & TagBits.AnnotationNullable) != 0) {
-			nullityMismatchSpecdNullable(expression, requiredType, this.options.nonNullAnnotationName);
+			nullityMismatchSpecdNullable(expression, java.util.Objects.requireNonNull(requiredType) /* SIG-3 */, this.options.nonNullAnnotationName);
 			return;
 		}
 	}
@@ -10206,20 +10206,20 @@ public void nullityMismatch(Expression expression, TypeBinding providedType, Typ
 			return;
 		}
 		if (var != null && var.isNullable()) {
-			nullityMismatchSpecdNullable(expression, requiredType, annotationName);
+			nullityMismatchSpecdNullable(expression, java.util.Objects.requireNonNull(requiredType) /* SIG-3 */, annotationName);
 			return;
 		}
 			if (expression instanceof ArrayReference && expression.resolvedType.isFreeTypeVariable()) {
 				nullityMismatchingTypeAnnotation(expression, providedType, requiredType, NullAnnotationMatching.NULL_ANNOTATIONS_MISMATCH);
 				return;
 			}
-			nullityMismatchPotentiallyNull(expression, requiredType, annotationName);
+			nullityMismatchPotentiallyNull(expression, java.util.Objects.requireNonNull(requiredType) /* SIG-3 */, annotationName);
 		return;
 	}
 	if (this.options.usesNullTypeAnnotations())
 		nullityMismatchingTypeAnnotation(expression, providedType, requiredType, NullAnnotationMatching.NULL_ANNOTATIONS_UNCHECKED);
 	else
-		nullityMismatchIsUnknown(expression, providedType, requiredType, annotationName);
+		nullityMismatchIsUnknown(expression, providedType, java.util.Objects.requireNonNull(requiredType) /* SIG-3 */, annotationName);
 }
 public void nullityMismatchIsNull(Expression expression, TypeBinding requiredType) {
 	int problemId = IProblem.RequiredNonNullButProvidedNull;
@@ -10302,7 +10302,7 @@ private void nullityMismatchIsFreeTypeVariable(TypeBinding providedType, int sou
 public void nullityMismatchVariableIsFreeTypeVariable(VariableBinding variable, ASTNode location) {
 	int severity = computeSeverity(IProblem.RequiredNonNullButProvidedFreeTypeVariable);
 	if (severity == ProblemSeverities.Ignore) return;
-	nullityMismatchIsFreeTypeVariable(variable.type, nodeSourceStart(variable, location),
+	nullityMismatchIsFreeTypeVariable(java.util.Objects.requireNonNull(variable.type) /* SIG-3 */, nodeSourceStart(variable, location),
 			nodeSourceEnd(variable, location));
 }
 public void illegalRedefinitionToNonNullParameter(Argument argument, ReferenceBinding declaringClass, char[][] inheritedAnnotationName) {
@@ -10515,7 +10515,7 @@ public void expressionPotentialNullReference(ASTNode location) {
 
 public void cannotImplementIncompatibleNullness(ReferenceContext context, MethodBinding currentMethod, MethodBinding inheritedMethod, boolean showReturn) {
 	if (currentMethod instanceof SyntheticMethodBinding synth && synth.purpose == SyntheticMethodBinding.RecordComponentReadAccess) {
-		recordComponentOverrideIncompatibleNullness(synth.sourceRecordComponent(), inheritedMethod, currentMethod.declaringClass);
+		recordComponentOverrideIncompatibleNullness(java.util.Objects.requireNonNull(synth.sourceRecordComponent()) /* SIG-3 */, inheritedMethod, currentMethod.declaringClass);
 		return;
 	}
 	int sourceStart = 0, sourceEnd = 0;
@@ -10782,7 +10782,7 @@ private String annotatedTypeName(TypeBinding type, char[][] annotationName) {
 	int dims = 0;
 	char[] typeName = type.readableName();
 	char[] annotationDisplayName = CharOperation.concatWith(annotationName, '.');
-	return internalAnnotatedTypeName(annotationDisplayName, typeName, dims);
+	return internalAnnotatedTypeName(annotationDisplayName, java.util.Objects.requireNonNull(typeName) /* SIG-3 */, dims);
 }
 private String shortAnnotatedTypeName(TypeBinding type, char[][] annotationName) {
 	if ((type.tagBits & TagBits.AnnotationNullMASK) != 0)
@@ -10790,7 +10790,7 @@ private String shortAnnotatedTypeName(TypeBinding type, char[][] annotationName)
 	int dims = 0;
 	char[] typeName = type.shortReadableName();
 	char[] annotationDisplayName = annotationName[annotationName.length-1];
-	return internalAnnotatedTypeName(annotationDisplayName, typeName, dims);
+	return internalAnnotatedTypeName(annotationDisplayName, java.util.Objects.requireNonNull(typeName) /* SIG-3 */, dims);
 }
 
 String internalAnnotatedTypeName(char[] annotationName, char[] typeName, int dims) {
@@ -10899,7 +10899,7 @@ public void nullityMismatchingTypeAnnotation(Expression expression, TypeBinding 
 
 	// try to improve nonnull vs. null:
 	if (providedType.id == TypeIds.T_null || status.nullStatus == FlowInfo.NULL) {
-		nullityMismatchIsNull(expression, requiredType);
+		nullityMismatchIsNull(expression, java.util.Objects.requireNonNull(requiredType) /* SIG-3 */);
 		return;
 	}
 	if ((requiredType.tagBits & TagBits.AnnotationNonNull) != 0) { // some problems need a closer look to report the best possible message:

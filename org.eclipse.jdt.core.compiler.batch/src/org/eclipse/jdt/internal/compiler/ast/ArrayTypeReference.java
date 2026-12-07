@@ -203,7 +203,7 @@ public class ArrayTypeReference extends SingleTypeReference {
 	@Override
 	protected TypeBinding internalResolveType(Scope scope, int location) {
 		TypeBinding internalResolveType = super.internalResolveType(scope, location);
-		internalResolveType = maybeMarkArrayContentsNonNull(scope, internalResolveType, this.sourceStart, this.dimensions,
+		internalResolveType = maybeMarkArrayContentsNonNull(java.util.Objects.requireNonNull(scope) /* SIG-3 */, internalResolveType, this.sourceStart, this.dimensions,
 									leafType -> this.leafComponentTypeWithoutDefaultNullness = leafType);
 
 		return internalResolveType;
@@ -213,7 +213,7 @@ public class ArrayTypeReference extends SingleTypeReference {
 		LookupEnvironment environment = scope.environment();
 		if (environment.usesNullTypeAnnotations()
 				&& scope.hasDefaultNullnessFor(Binding.DefaultLocationArrayContents, sourceStart)) {
-			typeBinding = addNonNullToDimensions(scope, typeBinding, environment.getNonNullAnnotation(), dimensions);
+			typeBinding = addNonNullToDimensions(scope, java.util.Objects.requireNonNull(typeBinding) /* SIG-3 */, environment.getNonNullAnnotation(), dimensions);
 
 			TypeBinding leafComponentType = typeBinding.leafComponentType();
 			if ((leafComponentType.tagBits & TagBits.AnnotationNullMASK) == 0 && leafComponentType.acceptsNonNullDefault()) {
@@ -267,7 +267,7 @@ public class ArrayTypeReference extends SingleTypeReference {
 				}
 			}
 		}
-		return scope.environment().createAnnotatedType(typeBinding, newAnnots);
+		return java.util.Objects.requireNonNull(scope.environment().createAnnotatedType(typeBinding, newAnnots)) /* SIG-3 */;
 	}
 
 	@Override

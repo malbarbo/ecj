@@ -117,7 +117,7 @@ private void checkAndSetModifiersForConstructor(MethodBinding methodBinding) {
 	int modifiers = methodBinding.modifiers;
 	final ReferenceBinding declaringClass = methodBinding.declaringClass;
 	if ((modifiers & ExtraCompilerModifiers.AccAlternateModifierProblem) != 0)
-		problemReporter().duplicateModifierForMethod(declaringClass, (AbstractMethodDeclaration) this.referenceContext);
+		problemReporter().duplicateModifierForMethod(java.util.Objects.requireNonNull(declaringClass) /* SIG-3 */, (AbstractMethodDeclaration) this.referenceContext);
 
 	int astNodeBits = ((ConstructorDeclaration) this.referenceContext).bits;
 	if ((astNodeBits & ASTNode.IsDefaultConstructor) != 0)  {
@@ -190,7 +190,7 @@ private void checkAndSetModifiersForMethod(MethodBinding methodBinding) {
 	int modifiers = methodBinding.modifiers;
 	final ReferenceBinding declaringClass = methodBinding.declaringClass;
 	if ((modifiers & ExtraCompilerModifiers.AccAlternateModifierProblem) != 0)
-		problemReporter().duplicateModifierForMethod(declaringClass, (AbstractMethodDeclaration) this.referenceContext);
+		problemReporter().duplicateModifierForMethod(java.util.Objects.requireNonNull(declaringClass) /* SIG-3 */, (AbstractMethodDeclaration) this.referenceContext);
 
 	// after this point, tests on the 16 bits reserved.
 	int realModifiers = modifiers & ExtraCompilerModifiers.AccJustFlag;
@@ -319,7 +319,7 @@ public void checkUnusedParameters(MethodBinding method) {
 		if (local.useFlag == LocalVariableBinding.UNUSED &&
 				// do not report fake used variable
 				((local.declaration.bits & ASTNode.IsLocalDeclarationReachable) != 0)) { // declaration is reachable
-			problemReporter().unusedArgument((LocalDeclaration) local.declaration);
+			problemReporter().unusedArgument(java.util.Objects.requireNonNull((LocalDeclaration) local.declaration) /* SIG-3 */);
 		}
 	}
 }
@@ -345,7 +345,7 @@ public void computeLocalVariablePositions(int initOffset, CodeStream codeStream)
 			long sourceLevel = compilerOptions.sourceLevel;
 			boolean enablePreviewFeatures = compilerOptions.enablePreviewFeatures;
 			if (JavaFeature.UNNAMMED_PATTERNS_AND_VARS.isSupported(sourceLevel, enablePreviewFeatures)) {
-				problemReporter().unusedLambdaParameter((LocalDeclaration) local.declaration);
+				problemReporter().unusedLambdaParameter(java.util.Objects.requireNonNull((LocalDeclaration) local.declaration) /* SIG-3 */);
 			}
 		}
 
@@ -495,7 +495,7 @@ public FieldBinding findField(TypeBinding receiverType, char[] fieldName, Invoca
 		// hence here we only handle single name references:
 		if (invocationSite instanceof SingleNameReference nameRef
 				&& (nameRef.bits & ASTNode.IsStrictlyAssigned) != 0
-				&& FLEXIBLE_CONSTRUCTOR_BODIES.isSupported(compilerOptions())) {
+				&& FLEXIBLE_CONSTRUCTOR_BODIES.isSupported(java.util.Objects.requireNonNull(compilerOptions()) /* SIG-3 */)) {
 			return field;
 		}
 	} else {
@@ -529,7 +529,7 @@ protected Object[] getSyntheticEnclosingArgumentOfLambda(ReferenceBinding target
 	SyntheticArgumentBinding sa = null;
 	if (this.referenceContext instanceof LambdaExpression) {
 		boolean isEarlyContext = this.isConstructorCall;
-		if (FLEXIBLE_CONSTRUCTOR_BODIES.isSupported(compilerOptions())) {
+		if (FLEXIBLE_CONSTRUCTOR_BODIES.isSupported(java.util.Objects.requireNonNull(compilerOptions()) /* SIG-3 */)) {
 			// if the immediately enclosing class isn't fully cooked, then ALL access has to go through synth arguments
 			isEarlyContext |= classScope().insideEarlyConstructionContext;
 		}

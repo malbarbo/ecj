@@ -86,7 +86,7 @@ public abstract class Pattern extends Expression {
 		if (type instanceof TypeVariableBinding && type.superclass().isBoxedPrimitiveType())
 			type = type.superclass(); // when a boxing type is in supers it must be superclass, because all boxing types are classes
 		if (type.isPrimitiveOrBoxedPrimitiveType()) {
-			PrimitiveConversionRoute route = findPrimitiveConversionRoute(this.resolvedType, type, scope);
+			PrimitiveConversionRoute route = findPrimitiveConversionRoute(this.resolvedType, type, java.util.Objects.requireNonNull(scope) /* SIG-3 */);
 			switch (route) {
 				// JLS §5.7.2:
 				case IDENTITY_CONVERSION:
@@ -165,7 +165,7 @@ public abstract class Pattern extends Expression {
 			return false; // problem already reported
 
 		// 14.30.3 Properties of Patterns doesn't allow boxing nor unboxing, primitive widening/narrowing (< JLS23)
-		if (patternType.isBaseType() != expressionType.isBaseType() && !JavaFeature.PRIMITIVES_IN_PATTERNS.isSupported(scope.compilerOptions())) {
+		if (patternType.isBaseType() != expressionType.isBaseType() && !JavaFeature.PRIMITIVES_IN_PATTERNS.isSupported(java.util.Objects.requireNonNull(scope.compilerOptions()) /* SIG-3 */)) {
 			scope.problemReporter().notCompatibleTypesError(location, expressionType, patternType);
 			return false;
 		}
@@ -232,7 +232,7 @@ public abstract class Pattern extends Expression {
 		return false;
 	}
 	public static PrimitiveConversionRoute findPrimitiveConversionRoute(TypeBinding destinationType, TypeBinding expressionType, Scope scope, ASTNode location) {
-		if (!JavaFeature.PRIMITIVES_IN_PATTERNS.isSupported(scope.compilerOptions()))
+		if (!JavaFeature.PRIMITIVES_IN_PATTERNS.isSupported(java.util.Objects.requireNonNull(scope.compilerOptions()) /* SIG-3 */))
 			return PrimitiveConversionRoute.NO_CONVERSION_ROUTE;
 		if (destinationType == null || expressionType == null)
 			return PrimitiveConversionRoute.NO_CONVERSION_ROUTE;

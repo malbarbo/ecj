@@ -52,7 +52,7 @@ public class SingleMemberAnnotation extends Annotation {
 					new MemberValuePair(VALUE, this.memberValue.sourceStart, this.memberValue.sourceEnd, this.memberValue)
 				};
 		}
-		return this.singlePairs;
+		return java.util.Objects.requireNonNull(this.singlePairs) /* SIG-3 */;
 	}
 
 	@Override

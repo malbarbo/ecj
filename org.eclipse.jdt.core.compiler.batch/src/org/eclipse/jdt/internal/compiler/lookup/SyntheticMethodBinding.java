@@ -759,7 +759,7 @@ public class SyntheticMethodBinding extends MethodBinding {
 		if (this.declaringClass.isRecord() && (!this.isVarargs())) {
 			for (AnnotationBinding annot: annotations) {
 				if ((annot.getAnnotationType().id == TypeIds.T_JavaLangSafeVarargs)) {
-					scope.problemReporter().safeVarargsOnOnSyntheticRecordAccessor(this.recordComponentBinding.sourceRecordComponent());
+					scope.problemReporter().safeVarargsOnOnSyntheticRecordAccessor(java.util.Objects.requireNonNull(this.recordComponentBinding.sourceRecordComponent()) /* SIG-3 */);
 				}
 			}
 		}

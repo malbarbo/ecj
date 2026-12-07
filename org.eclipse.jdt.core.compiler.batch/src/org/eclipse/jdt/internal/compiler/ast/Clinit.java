@@ -61,7 +61,7 @@ public class Clinit extends AbstractMethodDeclaration {
 					this,
 					Binding.NO_EXCEPTIONS,
 					staticInitializerFlowContext,
-					this.scope,
+					java.util.Objects.requireNonNull(this.scope) /* SIG-3 */,
 					FlowInfo.DEAD_END);
 
 			// check for missing returning path
@@ -78,19 +78,19 @@ public class Clinit extends AbstractMethodDeclaration {
 						if (field.isFinal()) {
 							this.scope.problemReporter().uninitializedBlankFinalField(
 									field,
-									this.scope.referenceType().declarationOf(field.original()));
+									java.util.Objects.requireNonNull(this.scope.referenceType().declarationOf(field.original())) /* SIG-3 */);
 							// can complain against the field decl, since only one <clinit>
 						} else if (field.isNonNull()) {
 							this.scope.problemReporter().uninitializedNonNullField(
 									field,
-									this.scope.referenceType().declarationOf(field.original()));
+									java.util.Objects.requireNonNull(this.scope.referenceType().declarationOf(field.original())) /* SIG-3 */);
 						}
 					}
 				}
 			}
 			// check static initializers thrown exceptions
 			staticInitializerFlowContext.checkInitializerExceptions(
-				this.scope,
+				java.util.Objects.requireNonNull(this.scope) /* SIG-3 */,
 				clinitContext,
 				flowInfo);
 		} catch (AbortMethod e) {

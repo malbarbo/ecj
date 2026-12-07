@@ -96,7 +96,7 @@ public class ProvidesStatement extends ModuleStatement {
 					}
 				}
 				if (implType.findSuperTypeOriginatingFrom(intf) == null) {
-					scope.problemReporter().typeMismatchError(implType, intf, implementation, null);
+					scope.problemReporter().typeMismatchError(implType, java.util.Objects.requireNonNull(intf) /* SIG-3 */, implementation, null);
 					hasErrors = true;
 				}
 			}

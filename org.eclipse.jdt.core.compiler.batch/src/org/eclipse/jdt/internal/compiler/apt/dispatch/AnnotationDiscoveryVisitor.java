@@ -256,7 +256,7 @@ public class AnnotationDiscoveryVisitor extends ASTVisitor {
 		AnnotationBinding [] annotationBindings = element.getPackedAnnotationBindings(); // discovery is never in terms of repeating annotation.
 		for (AnnotationBinding binding : annotationBindings) {
 			ReferenceBinding annotationType = binding.getAnnotationType();
-			if (Annotation.isAnnotationTargetAllowed(scope, annotationType, currentBinding)
+			if (Annotation.isAnnotationTargetAllowed(scope, java.util.Objects.requireNonNull(annotationType) /* SIG-3 */, currentBinding)
 					) { // binding should be resolved, but in case it's not, ignore it: it could have been wrapped into a container.
 				TypeElement anno = (TypeElement)this._factory.newElement(annotationType);
 				this._annoToElement.put(anno, element);

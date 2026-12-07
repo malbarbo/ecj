@@ -506,12 +506,12 @@ protected TypeBinding internalResolveType(Scope scope, int location) {
 		}
 	}
 	boolean hasError = false;
-	TypeBinding type = this.resolvedType = getTypeBinding(scope);
+	TypeBinding type = this.resolvedType = getTypeBinding(java.util.Objects.requireNonNull(scope) /* SIG-3 */);
 	if (type == null) {
 		return null; // detected cycle while resolving hierarchy
 	} else if ((hasError = !type.isValidBinding()) == true) {
 		if (this.isTypeNameVar(scope)) {
-			reportVarIsNotAllowedHere(scope);
+			reportVarIsNotAllowedHere(java.util.Objects.requireNonNull(scope) /* SIG-3 */);
 		} else if (!scope.problemReporter().validateRestrictedKeywords(getLastToken(), this)) {
 			reportInvalidType(scope);
 		}
@@ -534,7 +534,7 @@ protected TypeBinding internalResolveType(Scope scope, int location) {
 	}
 	if (!(this instanceof QualifiedTypeReference)   // QualifiedTypeReference#getTypeBinding called above will have already checked deprecation
 			&& isTypeUseDeprecated(type, scope)) {
-		reportDeprecatedType(type, scope);
+		reportDeprecatedType(type, java.util.Objects.requireNonNull(scope) /* SIG-3 */);
 	}
 	type = scope.environment().convertToRawType(type, false /*do not force conversion of enclosing types*/);
 	if (type.leafComponentType().isRawType()
@@ -577,7 +577,7 @@ protected void reportDeprecatedType(TypeBinding type, Scope scope) {
 }
 
 protected void reportInvalidType(Scope scope) {
-	scope.problemReporter().invalidType(this, this.resolvedType);
+	scope.problemReporter().invalidType(this, java.util.Objects.requireNonNull(this.resolvedType) /* SIG-3 */);
 }
 
 protected void reportVarIsNotAllowedHere(Scope scope) {
@@ -653,7 +653,7 @@ public abstract void traverse(ASTVisitor visitor, ClassScope scope);
 public void updateWithAnnotations(Scope scope, int location) {
 	// resolving annotations now is needed and safe because during connectTypeHierarchy()
 	// resolving via internalResolveType() we had readyForAnnotations = false.
-	resolveAnnotations(scope, location);
+	resolveAnnotations(java.util.Objects.requireNonNull(scope) /* SIG-3 */, location);
 }
 /* shared part of Parameterized{Single,Qualified}TypeReference: */
 protected TypeBinding updateParameterizedTypeWithAnnotations(Scope scope, TypeBinding type, TypeReference[] argRefs) {
@@ -780,7 +780,7 @@ protected void checkNullConstraints(Scope scope, Substitution substitution, Type
 		TypeBinding variable = variables[rank];
 		if (variable.hasNullTypeAnnotations()) {
 			if (NullAnnotationMatching.analyse(variable, this.resolvedType, null, substitution, -1, null, CheckMode.BOUND_CHECK).isAnyMismatch())
-				scope.problemReporter().nullityMismatchTypeArgument(variable, this.resolvedType, this);
+				scope.problemReporter().nullityMismatchTypeArgument(variable, java.util.Objects.requireNonNull(this.resolvedType) /* SIG-3 */, this);
     	}
 	}
 	checkIllegalNullAnnotation(scope);

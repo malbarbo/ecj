@@ -57,7 +57,7 @@ public class ThisReference extends Reference {
 	public boolean checkAccess(BlockScope scope, ReferenceBinding receiverType) {
 		MethodScope methodScope = scope.methodScope();
 		if ((this.bits & ASTNode.IsStrictlyAssigned) == 0) { // checking assignments is deferred to Reference.checkFieldAccessInEarlyConstructionContext()
-			if (JavaFeature.FLEXIBLE_CONSTRUCTOR_BODIES.isSupported(scope.compilerOptions())) {
+			if (JavaFeature.FLEXIBLE_CONSTRUCTOR_BODIES.isSupported(java.util.Objects.requireNonNull(scope.compilerOptions()) /* SIG-3 */)) {
 				if (!this.inFieldReference  // this.f is also covered in Reference.checkFieldAccessInEarlyConstructionContext()
 						&& scope.isInsideEarlyConstructionContext(this.resolvedType, false)) {
 					// JEP 513 message

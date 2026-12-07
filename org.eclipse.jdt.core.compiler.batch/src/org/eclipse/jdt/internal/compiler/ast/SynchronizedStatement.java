@@ -65,13 +65,13 @@ public FlowInfo analyseCode(
 	this.synchroVariable.useFlag = LocalVariableBinding.USED;
 
 	// simple propagation to subnodes
-	FlowInfo expressionFlowInfo = this.expression.analyseCode(this.scope, flowContext, flowInfo);
+	FlowInfo expressionFlowInfo = this.expression.analyseCode(java.util.Objects.requireNonNull(this.scope) /* SIG-3 */, flowContext, flowInfo);
 
 	this.expression.checkNPE(currentScope, flowContext, expressionFlowInfo, 1);
 
 	flowInfo =
 		this.block.analyseCode(
-			this.scope,
+			java.util.Objects.requireNonNull(this.scope) /* SIG-3 */,
 			new InsideStatementWithFinallyBlockFlowContext(flowContext, this),
 			expressionFlowInfo);
 
@@ -218,7 +218,7 @@ public void resolve(BlockScope upperScope) {
 			this.synchroVariable.setConstant(Constant.NotAConstant); // not inlinable
 			this.expression.computeConversion(this.scope, type, type);
 	}
-	this.block.resolveUsing(this.scope);
+	this.block.resolveUsing(java.util.Objects.requireNonNull(this.scope) /* SIG-3 */);
 }
 
 @Override

@@ -59,7 +59,7 @@ public TypeBinding resolveType(BlockScope scope) {
 	}
 	super.resolveType(scope);
 	if (this.resolvedType != null && !this.resolvedType.isValidBinding()) {
-		scope.problemReporter().illegalSuperAccess(this.qualification.resolvedType, this.resolvedType, this);
+		scope.problemReporter().illegalSuperAccess(this.qualification.resolvedType, java.util.Objects.requireNonNull(this.resolvedType) /* SIG-3 */, this);
 		return null;
 	}
 	if (this.currentCompatibleType == null)

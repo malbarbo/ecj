@@ -128,7 +128,7 @@ public class JavadocModuleReference extends Expression implements IJavadocTypeRe
 		TypeBinding tBinding= null;
 		if (this.moduleBinding != null
 				&& this.typeReference != null) {
-			tBinding = this.typeReference.resolveType(blockScope);
+			tBinding = this.typeReference.resolveType(java.util.Objects.requireNonNull(blockScope) /* SIG-3 */);
 			PackageBinding pBinding = null;
 			if (tBinding!= null) {
 				if (tBinding.isValidBinding()) {

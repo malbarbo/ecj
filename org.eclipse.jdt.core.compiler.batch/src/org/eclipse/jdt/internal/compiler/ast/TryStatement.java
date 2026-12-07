@@ -137,10 +137,10 @@ public FlowInfo analyseCode(BlockScope currentScope, FlowContext flowContext, Fl
 			new ExceptionHandlingFlowContext(
 				flowContext,
 				this,
-				this.caughtExceptionTypes,
+				java.util.Objects.requireNonNull(this.caughtExceptionTypes) /* SIG-3 */,
 				this.caughtExceptionsCatchBlocks,
 				null,
-				this.scope,
+				java.util.Objects.requireNonNull(this.scope) /* SIG-3 */,
 				flowInfo);
 		handlingContext.conditionalLevel = 0; // start collection initsOnFinally
 		// only try blocks initialize that member - may consider creating a
@@ -199,11 +199,11 @@ public FlowInfo analyseCode(BlockScope currentScope, FlowContext flowContext, Fl
 			// it is used to add or remove assigned resources during code gen
 			for (int i = 0; i < resourcesLength; i++) {
 				if (this.resources[i] instanceof LocalDeclaration)
-				tryInfo.resetAssignmentInfo(((LocalDeclaration) this.resources[i]).binding);
+				tryInfo.resetAssignmentInfo(java.util.Objects.requireNonNull(((LocalDeclaration) this.resources[i]).binding) /* SIG-3 */);
 			}
 		}
 		// check unreachable catch blocks
-		handlingContext.complainIfUnusedExceptionHandlers(this.scope, this);
+		handlingContext.complainIfUnusedExceptionHandlers(java.util.Objects.requireNonNull(this.scope) /* SIG-3 */, this);
 
 		// process the catch blocks - computing the minimal exit depth amongst try/catch
 		if (this.catchArguments != null) {
@@ -231,7 +231,7 @@ public FlowInfo analyseCode(BlockScope currentScope, FlowContext flowContext, Fl
 			currentScope.methodScope().recordInitializationStates(tryInfo);
 
 		// chain up null info registry
-		flowContext.mergeFinallyNullInfo(handlingContext.initsOnFinally);
+		flowContext.mergeFinallyNullInfo(java.util.Objects.requireNonNull(handlingContext.initsOnFinally) /* SIG-3 */);
 
 		return tryInfo;
 	} else {
@@ -252,10 +252,10 @@ public FlowInfo analyseCode(BlockScope currentScope, FlowContext flowContext, Fl
 			new ExceptionHandlingFlowContext(
 				insideSubContext,
 				this,
-				this.caughtExceptionTypes,
+				java.util.Objects.requireNonNull(this.caughtExceptionTypes) /* SIG-3 */,
 				this.caughtExceptionsCatchBlocks,
 				null,
-				this.scope,
+				java.util.Objects.requireNonNull(this.scope) /* SIG-3 */,
 				flowInfo);
 		insideSubContext.initsOnFinally = handlingContext.initsOnFinally;
 
@@ -269,7 +269,7 @@ public FlowInfo analyseCode(BlockScope currentScope, FlowContext flowContext, Fl
 		handlingContext.conditionalLevel = 0; // start collection initsOnFinally only after analysing the finally block
 		if (finallyInfo == FlowInfo.DEAD_END) {
 			this.bits |= ASTNode.IsFinallyBlockEscaping;
-			this.scope.problemReporter().finallyMustCompleteNormally(this.finallyBlock);
+			this.scope.problemReporter().finallyMustCompleteNormally(java.util.Objects.requireNonNull(this.finallyBlock) /* SIG-3 */);
 		} else {
 			// for resource analysis we need the finallyInfo in these nested scopes:
 			FlowInfo finallyInfoCopy = finallyInfo.copy();
@@ -328,11 +328,11 @@ public FlowInfo analyseCode(BlockScope currentScope, FlowContext flowContext, Fl
 			// it is used to add or remove assigned resources during code gen
 			for (int i = 0; i < resourcesLength; i++) {
 				if (this.resources[i] instanceof LocalDeclaration)
-					tryInfo.resetAssignmentInfo(((LocalDeclaration)this.resources[i]).binding);
+					tryInfo.resetAssignmentInfo(java.util.Objects.requireNonNull(((LocalDeclaration)this.resources[i]).binding) /* SIG-3 */);
 			}
 		}
 		// check unreachable catch blocks
-		handlingContext.complainIfUnusedExceptionHandlers(this.scope, this);
+		handlingContext.complainIfUnusedExceptionHandlers(java.util.Objects.requireNonNull(this.scope) /* SIG-3 */, this);
 
 		// process the catch blocks - computing the minimal exit depth amongst try/catch
 		if (this.catchArguments != null) {
@@ -366,11 +366,11 @@ public FlowInfo analyseCode(BlockScope currentScope, FlowContext flowContext, Fl
 					addPotentialInitializationsFrom(insideSubContext.initsOnReturn) :
 				insideSubContext.initsOnReturn).
 			addNullInfoFrom(
-					handlingContext.initsOnFinally),
+					java.util.Objects.requireNonNull(handlingContext.initsOnFinally) /* SIG-3 */),
 			currentScope);
 
 		// chain up null info registry
-		flowContext.mergeFinallyNullInfo(handlingContext.initsOnFinally);
+		flowContext.mergeFinallyNullInfo(java.util.Objects.requireNonNull(handlingContext.initsOnFinally) /* SIG-3 */);
 
 		this.naturalExitMergeInitStateIndex =
 			currentScope.methodScope().recordInitializationStates(tryInfo);
@@ -423,7 +423,7 @@ private FlowInfo prepareCatchInfo(FlowInfo flowInfo, ExceptionHandlingFlowContex
 				addPotentialInitializationsFrom(tryInfo).
 				addPotentialInitializationsFrom(
 					handlingContext.initsOnReturn).
-			addNullInfoFrom(handlingContext.initsOnFinally);
+			addNullInfoFrom(java.util.Objects.requireNonNull(handlingContext.initsOnFinally) /* SIG-3 */);
 	} else {
 		FlowInfo initsOnException = handlingContext.initsOnException(i);
 		catchInfo =
@@ -438,8 +438,8 @@ private FlowInfo prepareCatchInfo(FlowInfo flowInfo, ExceptionHandlingFlowContex
 
 	// catch var is always set
 	LocalVariableBinding catchArg = this.catchArguments[i].binding;
-	catchInfo.markAsDefinitelyAssigned(catchArg);
-	catchInfo.markAsDefinitelyNonNull(catchArg);
+	catchInfo.markAsDefinitelyAssigned(java.util.Objects.requireNonNull(catchArg) /* SIG-3 */);
+	catchInfo.markAsDefinitelyNonNull(java.util.Objects.requireNonNull(catchArg) /* SIG-3 */);
 	/*
 	"If we are about to consider an unchecked exception handler, potential inits may have occured inside
 	the try block that need to be detected , e.g.
@@ -1018,7 +1018,7 @@ public void resolve(BlockScope upperScope) {
 		this.caughtThrowableVariable.setConstant(Constant.NotAConstant); // not inlinable
 	}
 	for (int i = 0; i < resourceCount; i++) {
-		this.resources[i].resolve(resourceManagementScope);
+		this.resources[i].resolve(java.util.Objects.requireNonNull(resourceManagementScope) /* SIG-3 */);
 		if (this.resources[i] instanceof LocalDeclaration) {
 			LocalDeclaration node = (LocalDeclaration)this.resources[i];
 			LocalVariableBinding localVariableBinding = node.binding;

@@ -153,7 +153,7 @@ public class ModuleDeclaration extends ASTNode implements ReferenceContext {
 		Set<ModuleBinding> requiredTransitiveModules = new HashSet<>();
 		for(int i = 0; i < this.requiresCount; i++) {
 			RequiresStatement ref = this.requires[i];
-			if (ref != null && ref.resolve(cuScope) != null) {
+			if (ref.resolve(cuScope) != null) { // SIG-3
 				if (!requiredModules.add(ref.resolvedBinding)) {
 					cuScope.problemReporter().duplicateModuleReference(IProblem.DuplicateRequires, ref.module);
 				}
@@ -161,7 +161,7 @@ public class ModuleDeclaration extends ASTNode implements ReferenceContext {
 					requiredTransitiveModules.add(ref.resolvedBinding);
 				Collection<ModuleBinding> deps = ref.resolvedBinding.dependencyGraphCollector().get();
 				if (deps.contains(this.binding)) {
-					cuScope.problemReporter().cyclicModuleDependency(this.binding, ref.module);
+					cuScope.problemReporter().cyclicModuleDependency(java.util.Objects.requireNonNull(this.binding) /* SIG-3 */, ref.module);
 					requiredModules.remove(ref.module.binding);
 				}
 			}
@@ -249,11 +249,11 @@ public class ModuleDeclaration extends ASTNode implements ReferenceContext {
 			return;
 
 		this.hasResolvedTypeDirectives = true;
-		ASTNode.resolveAnnotations(this.scope, this.annotations, this.binding);
+		ASTNode.resolveAnnotations(this.scope, this.annotations, java.util.Objects.requireNonNull(this.binding) /* SIG-3 */);
 
 		Set<TypeBinding> allTypes = new HashSet<>();
 		for(int i = 0; i < this.usesCount; i++) {
-			TypeBinding serviceBinding = this.uses[i].serviceInterface.resolveType(this.scope);
+			TypeBinding serviceBinding = this.uses[i].serviceInterface.resolveType(java.util.Objects.requireNonNull(this.scope) /* SIG-3 */);
 			if (serviceBinding != null && serviceBinding.isValidBinding()) {
 				if (!(serviceBinding.isClass() || serviceBinding.isInterface() || serviceBinding.isAnnotationType())) {
 					cuScope.problemReporter().invalidServiceRef(IProblem.InvalidServiceIntfType, this.uses[i].serviceInterface);
@@ -267,7 +267,7 @@ public class ModuleDeclaration extends ASTNode implements ReferenceContext {
 
 		Set<TypeBinding> interfaces = new HashSet<>();
 		for(int i = 0; i < this.servicesCount; i++) {
-			this.services[i].resolve(this.scope);
+			this.services[i].resolve(java.util.Objects.requireNonNull(this.scope) /* SIG-3 */);
 			TypeBinding infBinding = this.services[i].serviceInterface.resolvedType;
 			if (infBinding != null && infBinding.isValidBinding()) {
 				if (!interfaces.add(this.services[i].serviceInterface.resolvedType)) {

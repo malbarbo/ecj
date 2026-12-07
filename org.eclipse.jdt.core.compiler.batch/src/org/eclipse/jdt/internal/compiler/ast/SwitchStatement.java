@@ -336,12 +336,12 @@ public class SwitchStatement extends Expression {
 				TypeBinding boxedType = labelExpression.type.isBaseType() ? this.scope.environment().computeBoxingType(labelExpression.type) : labelExpression.type;
 				for (int i = 0; i < this.labelExpressionIndex; i++) {
 					if (this.labelExpressions[i].expression instanceof Pattern priorPattern) {
-						if (priorPattern.coversType(boxedType, this.scope)) {
+						if (priorPattern.coversType(boxedType, java.util.Objects.requireNonNull(this.scope) /* SIG-3 */)) {
 							this.scope.problemReporter().patternDominatedByAnother(labelExpression.expression);
 							break;
 						}
 						Constant cst = labelExpression.expression.constant;
-						if (cst != null && cst != Constant.NotAConstant && priorPattern.coversValue(cst, this.scope)) {
+						if (cst != null && cst != Constant.NotAConstant && priorPattern.coversValue(cst, java.util.Objects.requireNonNull(this.scope) /* SIG-3 */)) {
 							this.scope.problemReporter().patternDominatedByAnother(labelExpression.expression);
 							break;
 						}
@@ -447,7 +447,7 @@ public class SwitchStatement extends Expression {
 	private boolean isEnhancedSwitch(BlockScope upperScope, TypeBinding expressionType) {
 		if (this instanceof SwitchExpression) // NULL-6
 			return false;
-		if (JavaFeature.PATTERN_MATCHING_IN_SWITCH.isSupported(upperScope.compilerOptions())) {
+		if (JavaFeature.PATTERN_MATCHING_IN_SWITCH.isSupported(java.util.Objects.requireNonNull(upperScope.compilerOptions()) /* SIG-3 */)) {
 			boolean nonTraditionalSelector = !expressionType.isEnum();
 			switch (expressionType.id) {
 				case TypeIds.T_char, TypeIds.T_byte, TypeIds.T_short, TypeIds.T_int,
@@ -460,7 +460,7 @@ public class SwitchStatement extends Expression {
 				return true;
 			}
 		}
-		if (JavaFeature.PRIMITIVES_IN_PATTERNS.isSupported(upperScope.compilerOptions())) {
+		if (JavaFeature.PRIMITIVES_IN_PATTERNS.isSupported(java.util.Objects.requireNonNull(upperScope.compilerOptions()) /* SIG-3 */)) {
 			switch (expressionType.id) {
 				case TypeIds.T_float, TypeIds.T_double, TypeIds.T_long, TypeIds.T_boolean, TypeIds.T_JavaLangFloat,
 				     TypeIds.T_JavaLangDouble, TypeIds.T_JavaLangLong, TypeIds.T_JavaLangBoolean:
@@ -568,14 +568,14 @@ public class SwitchStatement extends Expression {
 							break checkType;
 						if (expressionType.isCompatibleWith(TypeBinding.INT))
 							break checkType;
-						if (JavaFeature.PRIMITIVES_IN_PATTERNS.isSupported(compilerOptions)) {
+						if (JavaFeature.PRIMITIVES_IN_PATTERNS.isSupported(java.util.Objects.requireNonNull(compilerOptions) /* SIG-3 */)) {
 							upperScope.problemReporter().previewFeatureUsed(this.expression.sourceStart, this.expression.sourceEnd);
 							this.isPrimitiveSwitch = true;
 						}
 					}
 					if (expressionType.id == TypeIds.T_JavaLangString || expressionType.isEnum() || upperScope.isBoxingCompatibleWith(expressionType, TypeBinding.INT))
 						break checkType;
-					if (JavaFeature.PATTERN_MATCHING_IN_SWITCH.isSupported(compilerOptions) && (!expressionType.isBaseType() || expressionType.id == T_null || expressionType.id == T_void)) {
+					if (JavaFeature.PATTERN_MATCHING_IN_SWITCH.isSupported(java.util.Objects.requireNonNull(compilerOptions) /* SIG-3 */) && (!expressionType.isBaseType() || expressionType.id == T_null || expressionType.id == T_void)) {
 						this.isNonTraditional = true;
 					} else {
 						if (!this.isPrimitiveSwitch) { // when isPrimitiveSwitch is set it is approved above
@@ -599,7 +599,7 @@ public class SwitchStatement extends Expression {
 				for (final Statement statement : this.statements) {
 					if (statement instanceof CaseStatement caseStatement) {
 						caseStatement.swich = this;
-						caseStatement.resolve(this.scope);
+						caseStatement.resolve(java.util.Objects.requireNonNull(this.scope) /* SIG-3 */);
 						patternVariables = caseStatement.bindingsWhenTrue();
 						Boolean booleanConstant = caseStatement.getBooleanConstantValue();
 						if (booleanConstant == Boolean.TRUE)
@@ -607,7 +607,7 @@ public class SwitchStatement extends Expression {
 						else if (booleanConstant == Boolean.FALSE)
 							falseSeen = true;
 					} else {
-						statement.resolveWithBindings(patternVariables, this.scope);
+						statement.resolveWithBindings(patternVariables, java.util.Objects.requireNonNull(this.scope) /* SIG-3 */);
 						patternVariables = LocalVariableBinding.merge(patternVariables, statement.bindingsWhenComplete());
 					}
 				}
@@ -629,7 +629,7 @@ public class SwitchStatement extends Expression {
 						this.expression.computeConversion(upperScope, TypeBinding.INT, expressionType);
 				}
 				releaseUnusedSecretVariable();
-				complainIfNotExhaustiveSwitch(upperScope, expressionType, compilerOptions);
+				complainIfNotExhaustiveSwitch(upperScope, expressionType, java.util.Objects.requireNonNull(compilerOptions) /* SIG-3 */);
 			}
 
 		} finally {
@@ -690,9 +690,9 @@ public class SwitchStatement extends Expression {
 						prevCaseStmtIndex = i;
 						if (fallThroughState == FALLTHROUGH && complaintLevel <= NOT_COMPLAINED) {
 							if (statement.containsPatternVariable())
-								this.scope.problemReporter().IllegalFallThroughToPattern(this.scope.enclosingCase);
+								this.scope.problemReporter().IllegalFallThroughToPattern(java.util.Objects.requireNonNull(this.scope.enclosingCase) /* SIG-3 */);
 							else if ((statement.bits & ASTNode.DocumentedFallthrough) == 0) // the case is not fall-through protected by a line comment
-								this.scope.problemReporter().possibleFallThroughCase(this.scope.enclosingCase);
+								this.scope.problemReporter().possibleFallThroughCase(java.util.Objects.requireNonNull(this.scope.enclosingCase) /* SIG-3 */);
 						}
 						caseInits = caseInits.mergedWith(flowInfo.unconditionalInits());
 						if (caseStatement.constantExpressions == NO_EXPRESSIONS) {
@@ -701,7 +701,7 @@ public class SwitchStatement extends Expression {
 									// default case does not apply to null => mark the variable being switched over as nonnull:
 									NameReference reference = (NameReference) this.expression;
 									if (reference.localVariableBinding() != null) {
-										caseInits.markAsDefinitelyNonNull(reference.localVariableBinding());
+										caseInits.markAsDefinitelyNonNull(java.util.Objects.requireNonNull(reference.localVariableBinding()) /* SIG-3 */);
 									} else if (reference.lastFieldBinding() != null) {
 										if (this.scope.compilerOptions().enableSyntacticNullAnalysisForFields)
 											switchContext.recordNullCheckedFieldReference(reference, 2, FlowInfo.NON_NULL); // survive this case statement and into the next
@@ -717,12 +717,12 @@ public class SwitchStatement extends Expression {
 					} else {
 						fallThroughState = (this.switchBits & LabeledRules) != 0 || statement.doesNotCompleteNormally() ? BREAKING : FALLTHROUGH;  // reset below if needed
 					}
-					if ((complaintLevel = statement.complainIfUnreachable(caseInits, this.scope, complaintLevel, true)) < Statement.COMPLAINED_UNREACHABLE) {
-						caseInits = statement.analyseCode(this.scope, switchContext, caseInits);
+					if ((complaintLevel = statement.complainIfUnreachable(caseInits, java.util.Objects.requireNonNull(this.scope) /* SIG-3 */, complaintLevel, true)) < Statement.COMPLAINED_UNREACHABLE) {
+						caseInits = statement.analyseCode(java.util.Objects.requireNonNull(this.scope) /* SIG-3 */, switchContext, caseInits);
 						if (compilerOptions.enableSyntacticNullAnalysisForFields)
 							switchContext.expireNullCheckedFieldInfo();
 						if (compilerOptions.analyseResourceLeaks)
-							FakedTrackingVariable.cleanUpUnassigned(this.scope, statement, caseInits, false);
+							FakedTrackingVariable.cleanUpUnassigned(java.util.Objects.requireNonNull(this.scope) /* SIG-3 */, statement, caseInits, false);
 					}
 				}
 			}
@@ -1081,7 +1081,7 @@ public class SwitchStatement extends Expression {
 				this.swich.switchPatternRestartTarget.place();
 
 				TypeBinding selectorType = this.swich.expression.resolvedType;
-				char[] signature = typeSwitchSignature(selectorType);
+				char[] signature = typeSwitchSignature(java.util.Objects.requireNonNull(selectorType) /* SIG-3 */);
 				int argsSize = TypeIds.getCategory(selectorType.id) + 1; // ReferenceType | PRIM, restartIndex (PRIM = Z|S|I..)
 				char [] bootstrap = selectorType.isEnum() ? ConstantPool.ENUMSWITCH : ConstantPool.TYPESWITCH;
 				codeStream.invokeDynamic(invokeDynamicNumber, argsSize, 1 /* int case constant/proxy */, bootstrap, signature, TypeBinding.INT);

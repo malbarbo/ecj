@@ -99,7 +99,7 @@ public FlowInfo analyseCode(BlockScope currentScope, FlowContext flowContext, Fl
 	if (shouldAnalyseResource) {
 		preInitInfo = flowInfo.unconditionalCopy();
 		// analysis of resource leaks needs additional context while analyzing the RHS:
-		FakedTrackingVariable.preConnectTrackerAcrossAssignment(this, this.binding, this.initialization, flowInfo,
+		FakedTrackingVariable.preConnectTrackerAcrossAssignment(this, java.util.Objects.requireNonNull(this.binding) /* SIG-3 */, java.util.Objects.requireNonNull(this.initialization) /* SIG-3 */, flowInfo,
 				compilerOptions.isAnnotationBasedResourceAnalysisEnabled);
 	}
 
@@ -109,19 +109,19 @@ public FlowInfo analyseCode(BlockScope currentScope, FlowContext flowContext, Fl
 			.unconditionalInits();
 
 	if (shouldAnalyseResource)
-		FakedTrackingVariable.handleResourceAssignment(currentScope, preInitInfo, flowInfo, flowContext, this, this.initialization, this.binding);
+		FakedTrackingVariable.handleResourceAssignment(currentScope, preInitInfo, flowInfo, flowContext, this, java.util.Objects.requireNonNull(this.initialization) /* SIG-3 */, java.util.Objects.requireNonNull(this.binding) /* SIG-3 */);
 	else
-		FakedTrackingVariable.cleanUpAfterAssignment(currentScope, Binding.LOCAL, this.initialization);
+		FakedTrackingVariable.cleanUpAfterAssignment(currentScope, Binding.LOCAL, java.util.Objects.requireNonNull(this.initialization) /* SIG-3 */);
 
 	int nullStatus = this.initialization.nullStatus(flowInfo, flowContext);
-	if (!flowInfo.isDefinitelyAssigned(this.binding)){// for local variable debug attributes
+	if (!flowInfo.isDefinitelyAssigned(java.util.Objects.requireNonNull(this.binding) /* SIG-3 */)){// for local variable debug attributes
 		this.bits |= FirstAssignmentToLocal;
 	} else {
 		this.bits &= ~FirstAssignmentToLocal;  // int i = (i = 0);
 	}
-	flowInfo.markAsDefinitelyAssigned(this.binding);
+	flowInfo.markAsDefinitelyAssigned(java.util.Objects.requireNonNull(this.binding) /* SIG-3 */);
 	if (compilerOptions.isAnnotationBasedNullAnalysisEnabled) {
-		nullStatus = NullAnnotationMatching.checkAssignment(currentScope, flowContext, this.binding, flowInfo, nullStatus, this.initialization, this.initialization.resolvedType);
+		nullStatus = NullAnnotationMatching.checkAssignment(currentScope, flowContext, java.util.Objects.requireNonNull(this.binding) /* SIG-3 */, flowInfo, nullStatus, this.initialization, this.initialization.resolvedType);
 	}
 	if ((this.binding.type.tagBits & TagBits.IsBaseType) == 0) {
 		flowInfo.markNullStatus(this.binding, nullStatus);
@@ -347,13 +347,13 @@ public FlowInfo analyseCode(BlockScope currentScope, FlowContext flowContext, Fl
 						|| initializationType.isCompatibleWith(variableType, scope)) {
 						this.initialization.computeConversion(scope, variableType, initializationType);
 						if (initializationType.needsUncheckedConversion(variableType)) {
-						    scope.problemReporter().unsafeTypeConversion(this.initialization, initializationType, variableType);
+						    scope.problemReporter().unsafeTypeConversion(this.initialization, initializationType, java.util.Objects.requireNonNull(variableType) /* SIG-3 */);
 						}
 						if (this.initialization instanceof CastExpression
 								&& (this.initialization.bits & ASTNode.UnnecessaryCast) == 0) {
 							CastExpression.checkNeedForAssignedCast(scope, variableType, (CastExpression) this.initialization);
 						}
-					} else if (isBoxingCompatible(initializationType, variableType, this.initialization, scope)) {
+					} else if (isBoxingCompatible(initializationType, variableType, java.util.Objects.requireNonNull(this.initialization) /* SIG-3 */, scope)) {
 						this.initialization.computeConversion(scope, variableType, initializationType);
 						if (this.initialization instanceof CastExpression
 								&& (this.initialization.bits & ASTNode.UnnecessaryCast) == 0) {
@@ -362,13 +362,13 @@ public FlowInfo analyseCode(BlockScope currentScope, FlowContext flowContext, Fl
 					} else {
 						if ((variableType.tagBits & TagBits.HasMissingType) == 0) {
 							// if problem already got signaled on type, do not report secondary problem
-							scope.problemReporter().typeMismatchError(initializationType, variableType, this.initialization, null);
+							scope.problemReporter().typeMismatchError(initializationType, variableType, java.util.Objects.requireNonNull(this.initialization) /* SIG-3 */, null);
 						}
 					}
 				}
 			}
 			// check for assignment with no effect
-			if (this.binding == Expression.getDirectBinding(this.initialization)) {
+			if (this.binding == Expression.getDirectBinding(java.util.Objects.requireNonNull(this.initialization) /* SIG-3 */)) {
 				scope.problemReporter().assignmentHasNoEffect(this, this.name);
 			}
 			// change the constant in the binding when it is final

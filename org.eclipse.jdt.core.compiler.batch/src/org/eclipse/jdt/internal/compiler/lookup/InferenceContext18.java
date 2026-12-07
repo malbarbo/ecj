@@ -885,7 +885,7 @@ public class InferenceContext18 {
 	// null:  need to create the si <: ti constraint
 	private Boolean moreSpecificMain(TypeBinding si, TypeBinding ti, Expression expri) throws InferenceFailureException {
 		if (si.isProperType(true) && ti.isProperType(true)) {
-			return expri.sIsMoreSpecific(si, ti, this.scope) ? Boolean.TRUE : Boolean.FALSE;
+			return expri.sIsMoreSpecific(si, ti, java.util.Objects.requireNonNull(this.scope) /* SIG-3 */) ? Boolean.TRUE : Boolean.FALSE;
 		}
 		// "if Ti is not a functional interface type" specifically requests the si <: ti constraint created by our caller
 		if (!ti.isFunctionalInterface(this.scope))
@@ -2087,7 +2087,7 @@ public class InferenceContext18 {
 				return output;
 			}
 		};
-		if (!synthExpr.checkCastTypesCompatibility(scope2, candidateT, typeBinding, synthExpr, false))
+		if (!synthExpr.checkCastTypesCompatibility(java.util.Objects.requireNonNull(scope2) /* SIG-3 */, candidateT, typeBinding, synthExpr, false))
 			return null;
 		//2. Otherwise, where P1, ..., Pn (n ≥ 1) are the type parameters of R,...
 		TypeVariableBinding[] typeVariables = typeBinding.original().typeVariables();// type para

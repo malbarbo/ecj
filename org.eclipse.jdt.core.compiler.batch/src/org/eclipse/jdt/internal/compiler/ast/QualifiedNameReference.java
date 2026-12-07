@@ -70,7 +70,7 @@ public FlowInfo analyseAssignment(BlockScope currentScope, FlowContext flowConte
 	switch (this.bits & ASTNode.RestrictiveFlagMASK) {
 		case Binding.FIELD : // reading a field
 			lastFieldBinding = (FieldBinding) this.binding;
-			manageSyntheticAccessIfNecessary(currentScope, lastFieldBinding, 0, flowInfo);
+			manageSyntheticAccessIfNecessary(currentScope, java.util.Objects.requireNonNull(lastFieldBinding) /* SIG-3 */, 0, flowInfo);
 			// check if final blank field
 			if (lastFieldBinding.isBlankFinal()
 				    && this.otherBindings != null // the last field binding is only assigned
@@ -88,8 +88,8 @@ public FlowInfo analyseAssignment(BlockScope currentScope, FlowContext flowConte
 			// first binding is a local variable
 			LocalVariableBinding localBinding;
 			if (!flowInfo
-				.isDefinitelyAssigned(localBinding = (LocalVariableBinding) this.binding)) {
-				currentScope.problemReporter().uninitializedLocalVariable(localBinding, this, currentScope);
+				.isDefinitelyAssigned(java.util.Objects.requireNonNull(localBinding = (LocalVariableBinding) this.binding) /* SIG-3 */)) {
+				currentScope.problemReporter().uninitializedLocalVariable(java.util.Objects.requireNonNull(localBinding) /* SIG-3 */, this, currentScope);
 			}
 			if ((flowInfo.tagBits & FlowInfo.UNREACHABLE) == 0)	{
 				localBinding.useFlag = LocalVariableBinding.USED;
@@ -127,7 +127,7 @@ public FlowInfo analyseAssignment(BlockScope currentScope, FlowContext flowConte
 				currentScope.problemReporter().uninitializedBlankFinalField(lastFieldBinding, this);
 			}
 		}
-		manageSyntheticAccessIfNecessary(currentScope, lastFieldBinding, otherBindingsCount, flowInfo);
+		manageSyntheticAccessIfNecessary(currentScope, java.util.Objects.requireNonNull(lastFieldBinding) /* SIG-3 */, otherBindingsCount, flowInfo);
 	}
 
 	if (true) { // NULL-3
@@ -178,7 +178,7 @@ public FlowInfo analyseCode(BlockScope currentScope, FlowContext flowContext, Fl
 	boolean needValue = otherBindingsCount == 0 ? valueRequired : !this.otherBindings[0].isStatic();
 	switch (this.bits & ASTNode.RestrictiveFlagMASK) {
 		case Binding.FIELD : // reading a field
-			manageSyntheticAccessIfNecessary(currentScope, (FieldBinding) this.binding, 0, flowInfo);
+			manageSyntheticAccessIfNecessary(currentScope, java.util.Objects.requireNonNull((FieldBinding) this.binding) /* SIG-3 */, 0, flowInfo);
 			FieldBinding fieldBinding = (FieldBinding) this.binding;
 			if (this.indexOfFirstFieldBinding == 1) { // was an implicit reference to the first field binding
 				// check if reading a final blank field
@@ -193,8 +193,8 @@ public FlowInfo analyseCode(BlockScope currentScope, FlowContext flowContext, Fl
 			break;
 		case Binding.LOCAL : // reading a local variable
 			LocalVariableBinding localBinding;
-			if (!flowInfo.isDefinitelyAssigned(localBinding = (LocalVariableBinding) this.binding)) {
-				currentScope.problemReporter().uninitializedLocalVariable(localBinding, this, currentScope);
+			if (!flowInfo.isDefinitelyAssigned(java.util.Objects.requireNonNull(localBinding = (LocalVariableBinding) this.binding) /* SIG-3 */)) {
+				currentScope.problemReporter().uninitializedLocalVariable(java.util.Objects.requireNonNull(localBinding) /* SIG-3 */, this, currentScope);
 			}
 			if ((flowInfo.tagBits & FlowInfo.UNREACHABLE) == 0) {
 				localBinding.useFlag = LocalVariableBinding.USED;
@@ -320,7 +320,7 @@ public void generateAssignment(BlockScope currentScope, CodeStream codeStream, A
 	FieldBinding lastFieldBinding = generateReadSequence(currentScope, codeStream);
 	codeStream.recordPositionsFrom(pc , this.sourceStart);
 	assignment.expression.generateCode(currentScope, codeStream, true);
-	fieldStore(currentScope, codeStream, lastFieldBinding, this.syntheticWriteAccessor, getFinalReceiverType(), false /*implicit this*/, valueRequired);
+	fieldStore(currentScope, codeStream, java.util.Objects.requireNonNull(lastFieldBinding) /* SIG-3 */, this.syntheticWriteAccessor, getFinalReceiverType(), false /*implicit this*/, valueRequired);
 	// equivalent to valuesRequired[maxOtherBindings]
 	if (valueRequired) {
 		codeStream.generateImplicitConversion(assignment.implicitConversion);
@@ -415,7 +415,7 @@ public void generateCode(BlockScope currentScope, CodeStream codeStream, boolean
 public void generateCompoundAssignment(BlockScope currentScope, CodeStream codeStream, Expression expression, int operator, int assignmentImplicitConversion, boolean valueRequired) {
 	FieldBinding lastFieldBinding = generateReadSequence(currentScope, codeStream);
 	// check if compound assignment is the only usage of a private field
-	reportOnlyUselesslyReadPrivateField(currentScope, lastFieldBinding, valueRequired);
+	reportOnlyUselesslyReadPrivateField(currentScope, java.util.Objects.requireNonNull(lastFieldBinding) /* SIG-3 */, valueRequired);
 	boolean isFirst = lastFieldBinding == this.binding
 		&& (this.indexOfFirstFieldBinding == 1 || TypeBinding.equalsEquals(lastFieldBinding.declaringClass, currentScope.enclosingReceiverType()))
 		&& this.otherBindings == null; // could be dup: next.next.next
@@ -469,7 +469,7 @@ public void generateCompoundAssignment(BlockScope currentScope, CodeStream codeS
 public void generatePostIncrement(BlockScope currentScope, CodeStream codeStream, CompoundAssignment postIncrement, boolean valueRequired) {
 	FieldBinding lastFieldBinding = generateReadSequence(currentScope, codeStream);
 	// check if this post increment is the only usage of a private field
-	reportOnlyUselesslyReadPrivateField(currentScope, lastFieldBinding, valueRequired);
+	reportOnlyUselesslyReadPrivateField(currentScope, java.util.Objects.requireNonNull(lastFieldBinding) /* SIG-3 */, valueRequired);
 	boolean isFirst = lastFieldBinding == this.binding
 		&& (this.indexOfFirstFieldBinding == 1 || TypeBinding.equalsEquals(lastFieldBinding.declaringClass, currentScope.enclosingReceiverType()))
 		&& this.otherBindings == null; // could be dup: next.next.next
@@ -986,15 +986,15 @@ public TypeBinding reportError(BlockScope scope) {
 	if (inaccessible instanceof TypeBinding) {
 		this.indexOfFirstFieldBinding = -1;
 		this.binding = inaccessible;
-		scope.problemReporter().invalidType(this, (TypeBinding) this.binding);
+		scope.problemReporter().invalidType(this, java.util.Objects.requireNonNull((TypeBinding) this.binding) /* SIG-3 */);
 	} else if (this.binding instanceof ProblemFieldBinding) {
-		scope.problemReporter().invalidField(this, (FieldBinding) this.binding);
+		scope.problemReporter().invalidField(this, java.util.Objects.requireNonNull((FieldBinding) this.binding) /* SIG-3 */);
 	} else if (this.binding instanceof ProblemReferenceBinding || this.binding instanceof MissingTypeBinding) {
-		scope.problemReporter().invalidType(this, (TypeBinding) this.binding);
+		scope.problemReporter().invalidType(this, java.util.Objects.requireNonNull((TypeBinding) this.binding) /* SIG-3 */);
 	} else if (this.binding instanceof ProblemLocalVariableBinding plvb && plvb.problemId() == ProblemReasons.NonStaticReferenceInStaticContext) {
 		scope.problemReporter().recordStaticReferenceToOuterLocalVariable(plvb.closestMatch, this);
 	} else {
-		scope.problemReporter().unresolvableReference(this, this.binding);
+		scope.problemReporter().unresolvableReference(this, java.util.Objects.requireNonNull(this.binding) /* SIG-3 */);
 	}
 	return null;
 }
@@ -1021,7 +1021,7 @@ public TypeBinding resolveType(BlockScope scope) {
 					this.resolvedType = getOtherFieldBindings(scope);
 					if (this.resolvedType != null && (this.resolvedType.tagBits & TagBits.HasMissingType) != 0) {
 						FieldBinding lastField = this.otherBindings[this.otherBindings.length - 1];
-						scope.problemReporter().invalidField(this, new ProblemFieldBinding(lastField.declaringClass, lastField.name, ProblemReasons.NotFound), this.tokens.length, this.resolvedType.leafComponentType());
+						scope.problemReporter().invalidField(this, new ProblemFieldBinding(lastField.declaringClass, lastField.name, ProblemReasons.NotFound), this.tokens.length, java.util.Objects.requireNonNull(this.resolvedType.leafComponentType()) /* SIG-3 */);
 						return null;
 					}
 					return this.resolvedType;
@@ -1094,7 +1094,7 @@ public TypeBinding resolveType(BlockScope scope) {
 					if (this.resolvedType != null
 							&& (this.resolvedType.tagBits & TagBits.HasMissingType) != 0) {
 						FieldBinding lastField = this.indexOfFirstFieldBinding == this.tokens.length ? (FieldBinding)this.binding : this.otherBindings[this.otherBindings.length - 1];
-						scope.problemReporter().invalidField(this, new ProblemFieldBinding(lastField.declaringClass, lastField.name, ProblemReasons.NotFound), this.tokens.length, this.resolvedType.leafComponentType());
+						scope.problemReporter().invalidField(this, new ProblemFieldBinding(lastField.declaringClass, lastField.name, ProblemReasons.NotFound), this.tokens.length, java.util.Objects.requireNonNull(this.resolvedType.leafComponentType()) /* SIG-3 */);
 						return null;
 					}
 					return this.resolvedType;

@@ -88,12 +88,12 @@ public class ConstraintExceptionFormula extends ConstraintFormula {
 
 		TypeBinding[] ePrime = null;
 		if (this.left instanceof LambdaExpression) {
-			LambdaExpression lambda = ((LambdaExpression) this.left).resolveExpressionExpecting(this.right, inferenceContext.scope);
+			LambdaExpression lambda = ((LambdaExpression) this.left).resolveExpressionExpecting(java.util.Objects.requireNonNull(this.right) /* SIG-3 */, inferenceContext.scope);
 			if (lambda == null)
 				return TRUE; // cannot make use of this buggy constraint
 			ePrime = lambda.getThrownExceptions().toArray(TypeBinding[]::new);
 		} else {
-			ReferenceExpression referenceExpression = ((ReferenceExpression) this.left).resolveExpressionExpecting(this.right, scope);
+			ReferenceExpression referenceExpression = ((ReferenceExpression) this.left).resolveExpressionExpecting(java.util.Objects.requireNonNull(this.right) /* SIG-3 */, java.util.Objects.requireNonNull(scope) /* SIG-3 */);
 			MethodBinding method = referenceExpression != null ? referenceExpression.binding : null;
 			if (method != null)
 				ePrime = method.thrownExceptions;

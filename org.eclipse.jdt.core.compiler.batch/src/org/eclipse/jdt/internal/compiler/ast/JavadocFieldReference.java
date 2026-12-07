@@ -109,7 +109,7 @@ public class JavadocFieldReference extends FieldReference {
 		this.binding = (FieldBinding) fieldBinding;
 
 		if (isFieldUseDeprecated(this.binding, scope, this.bits)) {
-			scope.problemReporter().javadocDeprecatedField(this.binding, this, scope.getDeclarationModifiers());
+			scope.problemReporter().javadocDeprecatedField(java.util.Objects.requireNonNull(this.binding) /* SIG-3 */, this, scope.getDeclarationModifiers());
 		}
 		return this.resolvedType = this.binding.type;
 	}

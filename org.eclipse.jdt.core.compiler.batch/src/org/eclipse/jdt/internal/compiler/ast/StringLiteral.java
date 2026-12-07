@@ -124,7 +124,7 @@ public class StringLiteral extends Literal {
 				}
 				length += c.length;
 			} else {
-				length = append(result, length, ((StringLiteral) o.tail));
+				length = append(result, length, java.util.Objects.requireNonNull(((StringLiteral) o.tail)) /* SIG-3 */);
 			}
 			o = o.optionalHead;
 		} while (o != null);

@@ -271,7 +271,7 @@ public TypeBinding resolveType(BlockScope scope) {
 	if (expressionType != null && checkedType != null && this.type.hasNullTypeAnnotation(AnnotationPosition.ANY)) {
 		// don't complain if the entire operation is redundant anyway
 		if (!expressionType.isCompatibleWith(checkedType) || NullAnnotationMatching.analyse(checkedType, expressionType, -1).isAnyMismatch())
-			scope.problemReporter().nullAnnotationUnsupportedLocation(this.type);
+			scope.problemReporter().nullAnnotationUnsupportedLocation(java.util.Objects.requireNonNull(this.type) /* SIG-3 */);
 	}
 
 	if (expressionType == null || checkedType == null)
@@ -332,7 +332,7 @@ private void checkForPrimitives(BlockScope scope, TypeBinding checkedType, TypeB
 }
 
 private void checkRefForPrimitivesAndAddSecretVariable(BlockScope scope, TypeBinding checkedType, TypeBinding expressionType) {
-	if (!JavaFeature.PRIMITIVES_IN_PATTERNS.isSupported(scope.compilerOptions()))
+	if (!JavaFeature.PRIMITIVES_IN_PATTERNS.isSupported(java.util.Objects.requireNonNull(scope.compilerOptions()) /* SIG-3 */))
 		return;
 	PrimitiveConversionRoute route = Pattern.findPrimitiveConversionRoute(checkedType, expressionType, scope, this);
 	this.testContextRecord = new TestContextRecord(checkedType, expressionType, route);

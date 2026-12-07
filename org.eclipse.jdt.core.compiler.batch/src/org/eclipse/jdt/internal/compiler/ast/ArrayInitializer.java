@@ -192,7 +192,7 @@ public class ArrayInitializer extends Expression {
 				expression.setExpectedType(elementType);
 				TypeBinding expressionType = expression instanceof ArrayInitializer
 						? expression.resolveTypeExpecting(scope, elementType)
-						: expression.resolveType(scope);
+						: expression.resolveType(java.util.Objects.requireNonNull(scope) /* SIG-3 */);
 				if (expressionType == null)
 					continue;
 
@@ -203,10 +203,10 @@ public class ArrayInitializer extends Expression {
 				if (expression.isConstantValueOfTypeAssignableToType(expressionType, elementType)
 						|| expressionType.isCompatibleWith(elementType)) {
 					expression.computeConversion(scope, elementType, expressionType);
-				} else if (isBoxingCompatible(expressionType, elementType, expression, scope)) {
+				} else if (isBoxingCompatible(expressionType, elementType, expression, java.util.Objects.requireNonNull(scope) /* SIG-3 */)) {
 					expression.computeConversion(scope, elementType, expressionType);
 				} else {
-					scope.problemReporter().typeMismatchError(expressionType, elementType, expression, null);
+					scope.problemReporter().typeMismatchError(expressionType, java.util.Objects.requireNonNull(elementType) /* SIG-3 */, expression, null);
 				}
 			}
 			return this.binding;
@@ -230,13 +230,13 @@ public class ArrayInitializer extends Expression {
 				expression = ((ArrayInitializer) expression).expressions[0];
 			}
 			if (expression != null) {
-				leafElementType = expression.resolveType(scope);
+				leafElementType = expression.resolveType(java.util.Objects.requireNonNull(scope) /* SIG-3 */);
 			}
 			// fault-tolerance - resolve other expressions as well
 			for (int i = 1, length = this.expressions.length; i < length; i++) {
 				expression = this.expressions[i];
 				if (expression != null) {
-					expression.resolveType(scope)	;
+					expression.resolveType(java.util.Objects.requireNonNull(scope) /* SIG-3 */)	;
 				}
 			}		}
 		if (leafElementType != null) {

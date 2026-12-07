@@ -135,7 +135,7 @@ public FlowInfo analyseCode(BlockScope currentScope, FlowContext flowContext, Fl
 		}
 		// check exception handling
 		flowContext.checkExceptionHandlers(
-			thrownExceptions,
+			java.util.Objects.requireNonNull(thrownExceptions) /* SIG-3 */,
 			this,
 			flowInfo.unconditionalCopy(),
 			currentScope);
@@ -217,7 +217,7 @@ public void generateCode(BlockScope currentScope, CodeStream codeStream, boolean
 			this);
 	}
 	// generate the arguments for constructor
-	generateArguments(this.binding, this.arguments, currentScope, codeStream);
+	generateArguments(java.util.Objects.requireNonNull(this.binding) /* SIG-3 */, this.arguments, currentScope, codeStream);
 	// handling innerclass instance allocation - outer local arguments
 	if (allocatedType.hasEnclosingInstanceContext()) {
 		codeStream.generateSyntheticOuterArgumentValues(
@@ -380,7 +380,7 @@ public TypeBinding resolveType(BlockScope scope) {
 					ParameterizedQualifiedTypeReference qRef = (ParameterizedQualifiedTypeReference) this.type;
 					for (int i = qRef.typeArguments.length - 2; i >= 0; i--) {
 						if (qRef.typeArguments[i] != null) {
-							scope.problemReporter().illegalQualifiedParameterizedTypeAllocation(this.type, this.resolvedType);
+							scope.problemReporter().illegalQualifiedParameterizedTypeAllocation(java.util.Objects.requireNonNull(this.type) /* SIG-3 */, java.util.Objects.requireNonNull(this.resolvedType) /* SIG-3 */);
 							break;
 						}
 					}
@@ -404,7 +404,7 @@ public TypeBinding resolveType(BlockScope scope) {
 				}
 			}
 			if (isDiamond) {
-				scope.problemReporter().diamondNotWithExplicitTypeArguments(this.typeArguments);
+				scope.problemReporter().diamondNotWithExplicitTypeArguments(java.util.Objects.requireNonNull(this.typeArguments) /* SIG-3 */);
 				return null;
 			}
 			if (this.argumentsHaveErrors) {
@@ -476,12 +476,12 @@ public TypeBinding resolveType(BlockScope scope) {
 
 		// null type denotes fake allocation for enum constant inits
 		if (this.type != null && !this.resolvedType.canBeInstantiated()) {
-			scope.problemReporter().cannotInstantiate(this.type, this.resolvedType);
+			scope.problemReporter().cannotInstantiate(this.type, java.util.Objects.requireNonNull(this.resolvedType) /* SIG-3 */);
 			return this.resolvedType;
 		}
 	}
 	if (isDiamond) {
-		this.binding = inferConstructorOfElidedParameterizedType(scope);
+		this.binding = inferConstructorOfElidedParameterizedType(java.util.Objects.requireNonNull(scope) /* SIG-3 */);
 		if (this.binding == null || !this.binding.isValidBinding()) {
 			scope.problemReporter().cannotInferElidedTypes(this);
 			return this.resolvedType = null;
@@ -498,9 +498,9 @@ public TypeBinding resolveType(BlockScope scope) {
 				return this.resolvedType = null;
 			}
 		}
-		this.binding = resolvePolyExpressionArguments(this, this.binding, this.argumentTypes, scope);
+		this.binding = resolvePolyExpressionArguments(this, this.binding, this.argumentTypes, java.util.Objects.requireNonNull(scope) /* SIG-3 */);
 	} else {
-		this.binding = findConstructorBinding(scope, this, (ReferenceBinding) this.resolvedType, this.argumentTypes);
+		this.binding = findConstructorBinding(java.util.Objects.requireNonNull(scope) /* SIG-3 */, this, java.util.Objects.requireNonNull((ReferenceBinding) this.resolvedType) /* SIG-3 */, this.argumentTypes);
 	}
 	if (!this.binding.isValidBinding()) {
 		if (this.binding.declaringClass == null) {
@@ -509,23 +509,23 @@ public TypeBinding resolveType(BlockScope scope) {
 		if (this.type != null && !this.type.resolvedType.isValidBinding()) {
 			return null;
 		}
-		scope.problemReporter().invalidConstructor(this, this.binding);
+		scope.problemReporter().invalidConstructor(this, java.util.Objects.requireNonNull(this.binding) /* SIG-3 */);
 		return this.resolvedType;
 	}
 	if ((this.binding.tagBits & TagBits.HasMissingType) != 0 && isMissingTypeRelevant()) {
-		scope.problemReporter().missingTypeInConstructor(this, this.binding);
+		scope.problemReporter().missingTypeInConstructor(this, java.util.Objects.requireNonNull(this.binding) /* SIG-3 */);
 	}
-	if (isMethodUseDeprecated(this.binding, scope, true, this)) {
-		scope.problemReporter().deprecatedMethod(this.binding, this);
+	if (isMethodUseDeprecated(java.util.Objects.requireNonNull(this.binding) /* SIG-3 */, scope, true, this)) {
+		scope.problemReporter().deprecatedMethod(java.util.Objects.requireNonNull(this.binding) /* SIG-3 */, this);
 	}
-	if (checkInvocationArguments(scope, null, this.resolvedType, this.binding, this.arguments, this.argumentTypes, this.argsContainCast, this)) {
+	if (checkInvocationArguments(java.util.Objects.requireNonNull(scope) /* SIG-3 */, null, this.resolvedType, java.util.Objects.requireNonNull(this.binding) /* SIG-3 */, this.arguments, this.argumentTypes, this.argsContainCast, this)) {
 		this.bits |= ASTNode.Unchecked;
 	}
 	if (this.typeArguments != null && this.binding.original().typeVariables == Binding.NO_TYPE_VARIABLES) {
-		scope.problemReporter().unnecessaryTypeArgumentsForMethodInvocation(this.binding, this.genericTypeArguments, this.typeArguments);
+		scope.problemReporter().unnecessaryTypeArgumentsForMethodInvocation(java.util.Objects.requireNonNull(this.binding) /* SIG-3 */, this.genericTypeArguments, java.util.Objects.requireNonNull(this.typeArguments) /* SIG-3 */);
 	}
 	if (!isDiamond && this.resolvedType.isParameterizedTypeWithActualArguments()) {
- 		checkTypeArgumentRedundancy((ParameterizedTypeBinding) this.resolvedType, scope);
+ 		checkTypeArgumentRedundancy(java.util.Objects.requireNonNull((ParameterizedTypeBinding) this.resolvedType) /* SIG-3 */, java.util.Objects.requireNonNull(scope) /* SIG-3 */);
  	}
 	if (compilerOptions.isAnnotationBasedNullAnalysisEnabled) {
 		ImplicitNullAnnotationVerifier.ensureNullnessIsKnown(this.binding, scope);
@@ -533,7 +533,7 @@ public TypeBinding resolveType(BlockScope scope) {
 			if (this.binding instanceof ParameterizedGenericMethodBinding && this.typeArguments != null) {
 				TypeVariableBinding[] typeVariables = this.binding.original().typeVariables();
 				for (int i = 0; i < this.typeArguments.length; i++)
-					this.typeArguments[i].checkNullConstraints(scope, (ParameterizedGenericMethodBinding) this.binding, typeVariables, i);
+					this.typeArguments[i].checkNullConstraints(scope, java.util.Objects.requireNonNull((ParameterizedGenericMethodBinding) this.binding) /* SIG-3 */, typeVariables, i);
 			}
 			this.resolvedType = scope.environment().createNonNullAnnotatedType(this.resolvedType);
 		}
@@ -541,12 +541,12 @@ public TypeBinding resolveType(BlockScope scope) {
 	if (this.binding.getTypeAnnotations() != Binding.NO_ANNOTATIONS) {
 		this.resolvedType = scope.environment().createAnnotatedType(this.resolvedType, this.binding.getTypeAnnotations());
 	}
-	checkEarlyConstructionContext(scope);
+	checkEarlyConstructionContext(java.util.Objects.requireNonNull(scope) /* SIG-3 */);
 	return this.resolvedType;
 }
 
 protected void checkEarlyConstructionContext(BlockScope scope) {
-	if (JavaFeature.FLEXIBLE_CONSTRUCTOR_BODIES.isSupported(scope.compilerOptions())
+	if (JavaFeature.FLEXIBLE_CONSTRUCTOR_BODIES.isSupported(java.util.Objects.requireNonNull(scope.compilerOptions()) /* SIG-3 */)
 			&& this.type != null && this.type.resolvedType instanceof ReferenceBinding currentType) {
 		// only enclosing types of non-static member types are relevant
 		if (currentType.isStatic() || currentType.isLocalType())
@@ -556,7 +556,7 @@ protected void checkEarlyConstructionContext(BlockScope scope) {
 			return;
 		TypeBinding uninitialized = scope.getMatchingUninitializedType(currentType, true);
 		if (uninitialized != null)
-			scope.problemReporter().allocationInEarlyConstructionContext(this, this.resolvedType, uninitialized);
+			scope.problemReporter().allocationInEarlyConstructionContext(this, java.util.Objects.requireNonNull(this.resolvedType) /* SIG-3 */, uninitialized);
 	}
 	// if JEP 513 is not enabled, problems will be detected when looking for enclosing instance(s)
 }
@@ -598,7 +598,7 @@ public boolean isBoxingCompatibleWith(TypeBinding targetType, Scope scope) {
 	if (this.argumentsHaveErrors || this.binding == null ||
 			!this.binding.isValidBinding() || targetType == null || scope == null)
 		return false;
-	return isBoxingCompatible(this.resolvedType, targetType, this, scope);
+	return isBoxingCompatible(java.util.Objects.requireNonNull(this.resolvedType) /* SIG-3 */, targetType, this, scope);
 }
 
 @Override
@@ -640,7 +640,7 @@ public MethodBinding inferConstructorOfElidedParameterizedType(final Scope scope
 				constructor = ParameterizedGenericMethodBinding.computeCompatibleMethod18(constructor.shallowOriginal(), this.argumentTypes, scope, this);
 			}
 		} else if (this.typeExpected != null && this.typeExpected.isProperType(true)) {
-			registerResult(this.typeExpected, constructor);
+			registerResult(java.util.Objects.requireNonNull(this.typeExpected) /* SIG-3 */, constructor);
 		}
 	}
 	return constructor;
@@ -674,7 +674,7 @@ public static MethodBinding inferDiamondConstructor(Scope scope, InvocationSite 
 	return null;
 }
 public TypeBinding[] inferElidedTypes(final Scope scope) {
-	return inferElidedTypes((ParameterizedTypeBinding) this.resolvedType, scope);
+	return inferElidedTypes(java.util.Objects.requireNonNull((ParameterizedTypeBinding) this.resolvedType) /* SIG-3 */, scope);
 }
 public TypeBinding[] inferElidedTypes(ParameterizedTypeBinding parameterizedType, final Scope scope) {
 
@@ -741,7 +741,7 @@ public void checkTypeArgumentRedundancy(ParameterizedTypeBinding allocationType,
 }
 
 protected void reportTypeArgumentRedundancyProblem(ParameterizedTypeBinding allocationType, final BlockScope scope) {
-	scope.problemReporter().redundantSpecificationOfTypeArguments(this.type, allocationType.arguments);
+	scope.problemReporter().redundantSpecificationOfTypeArguments(java.util.Objects.requireNonNull(this.type) /* SIG-3 */, java.util.Objects.requireNonNull(allocationType.arguments) /* SIG-3 */);
 }
 
 @Override

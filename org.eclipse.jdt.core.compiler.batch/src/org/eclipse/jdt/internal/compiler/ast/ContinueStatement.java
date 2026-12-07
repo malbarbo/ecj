@@ -82,7 +82,7 @@ public FlowInfo analyseCode(BlockScope currentScope, FlowContext flowContext, Fl
 			ASTNode node = traversedContext.associatedNode;
 			if (node instanceof TryStatement) {
 				TryStatement tryStatement = (TryStatement) node;
-				flowInfo.addInitializationsFrom(tryStatement.finallyBlockInits); // collect inits
+				flowInfo.addInitializationsFrom(java.util.Objects.requireNonNull(tryStatement.finallyBlockInits) /* SIG-3 */); // collect inits
 			}
 		} else if (traversedContext == targetContext) {
 			// only record continue info once accumulated and only against target context

@@ -5983,7 +5983,7 @@ protected void consumeModuleDeclaration() {
 			switch (flagI) {
 				case 1 :
 					size1 += (length2 = end - start);
-					System.arraycopy(
+					copyNonNull(
 						this.astStack,
 						this.astPtr + start + 1,
 						modul.requires,
@@ -8246,7 +8246,7 @@ protected void consumeLambdaHeader() {
 		if (argument.isReceiver()) {
 			problemReporter().illegalThis(argument);
 		}
-		if (!JavaFeature.UNNAMMED_PATTERNS_AND_VARS.isSupported(this.options) && argument.name.length == 1 && argument.name[0] == '_')
+		if (!JavaFeature.UNNAMMED_PATTERNS_AND_VARS.isSupported(java.util.Objects.requireNonNull(this.options) /* SIG-3 */) && argument.name.length == 1 && argument.name[0] == '_')
 			problemReporter().illegalUseOfUnderscoreAsAnIdentifier(argument.sourceStart, argument.sourceEnd, true, false); // true == lambdaParameter
 	}
 	LambdaExpression lexp = (LambdaExpression) this.astStack[this.astPtr];
@@ -12410,7 +12410,7 @@ protected void pushIdentifier(char [] identifier, long position) {
 			stackLength);
 	}
 	this.identifierLengthStack[this.identifierLengthPtr] = 1;
-	if (!JavaFeature.UNNAMMED_PATTERNS_AND_VARS.isSupported(this.options) && identifier.length == 1 && identifier[0] == '_' && !this.processingLambdaParameterList)
+	if (!JavaFeature.UNNAMMED_PATTERNS_AND_VARS.isSupported(java.util.Objects.requireNonNull(this.options) /* SIG-3 */) && identifier.length == 1 && identifier[0] == '_' && !this.processingLambdaParameterList)
 		problemReporter().illegalUseOfUnderscoreAsAnIdentifier((int) (position >>> 32), (int) position, isParsingJava9Plus(), false);
 }
 protected void pushIdentifier() {
@@ -12643,7 +12643,7 @@ protected void recoverStatements() {
 			Parser.this.referenceContext = oldContext;
 
 			for (int i = 0; i < length; i++) {
-				foundTypes[i].traverse(this.typeVisitor, scope);
+				foundTypes[i].traverse(java.util.Objects.requireNonNull(this.typeVisitor) /* SIG-3 */, scope);
 			}
 		}
 		@Override
@@ -12672,7 +12672,7 @@ protected void recoverStatements() {
 			Parser.this.referenceContext = oldContext;
 
 			for (int i = 0; i < length; i++) {
-				foundTypes[i].traverse(this.typeVisitor, scope);
+				foundTypes[i].traverse(java.util.Objects.requireNonNull(this.typeVisitor) /* SIG-3 */, scope);
 			}
 		}
 		@Override

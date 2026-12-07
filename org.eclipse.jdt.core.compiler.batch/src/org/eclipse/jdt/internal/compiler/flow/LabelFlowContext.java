@@ -31,7 +31,7 @@ public class LabelFlowContext extends SwitchFlowContext {
 public LabelFlowContext(FlowContext parent, ASTNode associatedNode, char[] labelName, BranchLabel breakLabel, BlockScope scope) {
 	super(parent, associatedNode, breakLabel, false, true);
 	this.labelName = labelName;
-	checkLabelValidity(scope);
+	checkLabelValidity(java.util.Objects.requireNonNull(scope) /* SIG-3 */);
 }
 
 void checkLabelValidity(BlockScope scope) {
@@ -41,7 +41,7 @@ void checkLabelValidity(BlockScope scope) {
 		char[] currentLabelName;
 		if (((currentLabelName = current.labelName()) != null)
 			&& CharOperation.equals(currentLabelName, this.labelName)) {
-			scope.problemReporter().alreadyDefinedLabel(this.labelName, this.associatedNode);
+			scope.problemReporter().alreadyDefinedLabel(this.labelName, java.util.Objects.requireNonNull(this.associatedNode) /* SIG-3 */);
 		}
 		current = current.getLocalParent();
 	}

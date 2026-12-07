@@ -525,7 +525,7 @@ public FlowInfo analyseCode(BlockScope currentScope, FlowContext flowContext,
 				return new PolyTypeBinding(this);
 			}
 			constantFold();
-			return this.resolvedType = computeConversions(scope, this.expectedType) ? this.expectedType : null;
+			return this.resolvedType = computeConversions(scope, java.util.Objects.requireNonNull(this.expectedType) /* SIG-3 */) ? java.util.Objects.requireNonNull(this.expectedType) /* SIG-3 */ : null;
 		}
 
 		TypeBinding valueIfTrueType = this.originalValueIfTrueType;
@@ -686,18 +686,18 @@ public FlowInfo analyseCode(BlockScope currentScope, FlowContext flowContext,
 	protected boolean computeConversions(BlockScope scope, TypeBinding targetType) {
 		boolean ok = true;
 		if (this.originalValueIfTrueType != null && this.originalValueIfTrueType.isValidBinding()) {
-			if (this.valueIfTrue.isConstantValueOfTypeAssignableToType(this.originalValueIfTrueType, targetType)
+			if (this.valueIfTrue.isConstantValueOfTypeAssignableToType(java.util.Objects.requireNonNull(this.originalValueIfTrueType) /* SIG-3 */, targetType)
 					|| this.originalValueIfTrueType.isCompatibleWith(targetType)) {
 
 				this.valueIfTrue.computeConversion(scope, targetType, this.originalValueIfTrueType);
 				if (this.originalValueIfTrueType.needsUncheckedConversion(targetType)) {
-					scope.problemReporter().unsafeTypeConversion(this.valueIfTrue, this.originalValueIfTrueType, targetType);
+					scope.problemReporter().unsafeTypeConversion(this.valueIfTrue, java.util.Objects.requireNonNull(this.originalValueIfTrueType) /* SIG-3 */, targetType);
 				}
 				if (this.valueIfTrue instanceof CastExpression
 						&& (this.valueIfTrue.bits & (ASTNode.UnnecessaryCast|ASTNode.DisableUnnecessaryCastCheck)) == 0) {
 					CastExpression.checkNeedForAssignedCast(scope, targetType, (CastExpression) this.valueIfTrue);
 				}
-			} else if (isBoxingCompatible(this.originalValueIfTrueType, targetType, this.valueIfTrue, scope)) {
+			} else if (isBoxingCompatible(java.util.Objects.requireNonNull(this.originalValueIfTrueType) /* SIG-3 */, targetType, this.valueIfTrue, scope)) {
 				this.valueIfTrue.computeConversion(scope, targetType, this.originalValueIfTrueType);
 				if (this.valueIfTrue instanceof CastExpression
 						&& (this.valueIfTrue.bits & (ASTNode.UnnecessaryCast|ASTNode.DisableUnnecessaryCastCheck)) == 0) {
@@ -709,18 +709,18 @@ public FlowInfo analyseCode(BlockScope currentScope, FlowContext flowContext,
 			}
 		}
 		if (this.originalValueIfFalseType != null && this.originalValueIfFalseType.isValidBinding()) {
-			if (this.valueIfFalse.isConstantValueOfTypeAssignableToType(this.originalValueIfFalseType, targetType)
+			if (this.valueIfFalse.isConstantValueOfTypeAssignableToType(java.util.Objects.requireNonNull(this.originalValueIfFalseType) /* SIG-3 */, targetType)
 					|| this.originalValueIfFalseType.isCompatibleWith(targetType)) {
 
 				this.valueIfFalse.computeConversion(scope, targetType, this.originalValueIfFalseType);
 				if (this.originalValueIfFalseType.needsUncheckedConversion(targetType)) {
-					scope.problemReporter().unsafeTypeConversion(this.valueIfFalse, this.originalValueIfFalseType, targetType);
+					scope.problemReporter().unsafeTypeConversion(this.valueIfFalse, java.util.Objects.requireNonNull(this.originalValueIfFalseType) /* SIG-3 */, targetType);
 				}
 				if (this.valueIfFalse instanceof CastExpression
 						&& (this.valueIfFalse.bits & (ASTNode.UnnecessaryCast|ASTNode.DisableUnnecessaryCastCheck)) == 0) {
 					CastExpression.checkNeedForAssignedCast(scope, targetType, (CastExpression) this.valueIfFalse);
 				}
-			} else if (isBoxingCompatible(this.originalValueIfFalseType, targetType, this.valueIfFalse, scope)) {
+			} else if (isBoxingCompatible(java.util.Objects.requireNonNull(this.originalValueIfFalseType) /* SIG-3 */, targetType, this.valueIfFalse, scope)) {
 				this.valueIfFalse.computeConversion(scope, targetType, this.originalValueIfFalseType);
 				if (this.valueIfFalse instanceof CastExpression
 						&& (this.valueIfFalse.bits & (ASTNode.UnnecessaryCast|ASTNode.DisableUnnecessaryCastCheck)) == 0) {

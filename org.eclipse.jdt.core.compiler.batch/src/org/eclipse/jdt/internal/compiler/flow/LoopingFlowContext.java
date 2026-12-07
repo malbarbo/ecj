@@ -623,7 +623,7 @@ public boolean recordExitAgainstResource(BlockScope scope, FlowInfo flowInfo, Fa
 		scope.problemReporter().potentiallyUnclosedCloseable(trackingVar, reference);
 		return true; // handled
 	}
-	recordNullReference(trackingVar.binding, reference, EXIT_RESOURCE, flowInfo);
+	recordNullReference(trackingVar.binding, java.util.Objects.requireNonNull(reference) /* SIG-3 */, EXIT_RESOURCE, flowInfo);
 	return true; // handled
 }
 

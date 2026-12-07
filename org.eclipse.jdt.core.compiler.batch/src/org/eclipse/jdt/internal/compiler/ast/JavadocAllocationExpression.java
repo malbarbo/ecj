@@ -102,7 +102,7 @@ public class JavadocAllocationExpression extends AllocationExpression {
 				if (this.binding.declaringClass == null) {
 					this.binding.declaringClass = allocationType;
 				}
-				scope.problemReporter().javadocInvalidConstructor(this, this.binding, scope.getDeclarationModifiers());
+				scope.problemReporter().javadocInvalidConstructor(this, java.util.Objects.requireNonNull(this.binding) /* SIG-3 */, scope.getDeclarationModifiers());
 			}
 			return this.resolvedType;
 		} else if (this.binding.isVarargs()) {
@@ -144,8 +144,8 @@ public class JavadocAllocationExpression extends AllocationExpression {
 				}
 			}
 		}
-		if (isMethodUseDeprecated(this.binding, scope, true, this)) {
-			scope.problemReporter().javadocDeprecatedMethod(this.binding, this, scope.getDeclarationModifiers());
+		if (isMethodUseDeprecated(java.util.Objects.requireNonNull(this.binding) /* SIG-3 */, scope, true, this)) {
+			scope.problemReporter().javadocDeprecatedMethod(java.util.Objects.requireNonNull(this.binding) /* SIG-3 */, this, scope.getDeclarationModifiers());
 		}
 		return allocationType;
 	}

@@ -64,8 +64,8 @@ public FlowInfo analyseAssignment(BlockScope currentScope, FlowContext flowConte
 			&& this.receiver.isThis()
 			&& currentScope.needBlankFinalFieldInitializationCheck(this.binding)) {
 			FlowInfo fieldInits = flowContext.getInitsForFinalBlankInitializationCheck(this.binding.declaringClass.original(), flowInfo);
-			if (!fieldInits.isDefinitelyAssigned(this.binding)) {
-				currentScope.problemReporter().uninitializedBlankFinalField(this.binding, this);
+			if (!fieldInits.isDefinitelyAssigned(java.util.Objects.requireNonNull(this.binding) /* SIG-3 */)) {
+				currentScope.problemReporter().uninitializedBlankFinalField(java.util.Objects.requireNonNull(this.binding) /* SIG-3 */, this);
 				// we could improve error msg here telling "cannot use compound assignment on final blank field"
 			}
 		}
@@ -97,20 +97,20 @@ public FlowInfo analyseAssignment(BlockScope currentScope, FlowContext flowConte
 			&& ((this.receiver.bits & ASTNode.ParenthesizedMASK) == 0) // (this).x is forbidden
 			&& currentScope.allowBlankFinalFieldAssignment(this.binding)
 			&& (!(currentScope.methodScope().referenceContext instanceof ConstructorDeclaration cd) || !cd.isCompactConstructor())) {
-			if (flowInfo.isPotentiallyAssigned(this.binding)) {
+			if (flowInfo.isPotentiallyAssigned(java.util.Objects.requireNonNull(this.binding) /* SIG-3 */)) {
 				currentScope.problemReporter().duplicateInitializationOfBlankFinalField(
-					this.binding,
+					java.util.Objects.requireNonNull(this.binding) /* SIG-3 */,
 					this);
 			} else {
-				flowContext.recordSettingFinal(this.binding, this, flowInfo);
+				flowContext.recordSettingFinal(java.util.Objects.requireNonNull(this.binding) /* SIG-3 */, this, flowInfo);
 			}
-			flowInfo.markAsDefinitelyAssigned(this.binding);
+			flowInfo.markAsDefinitelyAssigned(java.util.Objects.requireNonNull(this.binding) /* SIG-3 */);
 		} else {
 			if (currentScope.methodScope().referenceContext instanceof ConstructorDeclaration cd && cd.isCompactConstructor())
-				currentScope.problemReporter().illegalExplicitAssignmentInCompactConstructor(this.binding, this);
+				currentScope.problemReporter().illegalExplicitAssignmentInCompactConstructor(java.util.Objects.requireNonNull(this.binding) /* SIG-3 */, this);
 			else
 			// assigning a final field outside an initializer or constructor or wrong reference
-				currentScope.problemReporter().cannotAssignToFinalField(this.binding, this);
+				currentScope.problemReporter().cannotAssignToFinalField(java.util.Objects.requireNonNull(this.binding) /* SIG-3 */, this);
 		}
 	} else if (this.binding.isNonNull() || this.binding.type.isTypeVariable()) {
 		// in a context where it can be assigned?
@@ -119,7 +119,7 @@ public FlowInfo analyseAssignment(BlockScope currentScope, FlowContext flowConte
 			&& !(this.receiver instanceof QualifiedThisReference)
 			&& TypeBinding.equalsEquals(this.receiver.resolvedType, this.binding.declaringClass) // inherited fields are not tracked here
 			&& ((this.receiver.bits & ASTNode.ParenthesizedMASK) == 0)) { // (this).x is forbidden
-			flowInfo.markAsDefinitelyAssigned(this.binding);
+			flowInfo.markAsDefinitelyAssigned(java.util.Objects.requireNonNull(this.binding) /* SIG-3 */);
 		}
 	}
 	return flowInfo;
@@ -326,7 +326,7 @@ public void generateCode(BlockScope currentScope, CodeStream codeStream, boolean
 public void generateCompoundAssignment(BlockScope currentScope, CodeStream codeStream, Expression expression, int operator, int assignmentImplicitConversion, boolean valueRequired) {
 	boolean isStatic;
 	// check if compound assignment is the only usage of a private field
-	reportOnlyUselesslyReadPrivateField(currentScope, this.binding, valueRequired);
+	reportOnlyUselesslyReadPrivateField(currentScope, java.util.Objects.requireNonNull(this.binding) /* SIG-3 */, valueRequired);
 	FieldBinding codegenBinding = this.binding.original();
 	this.receiver.generateCode(currentScope, codeStream, !(isStatic = codegenBinding.isStatic()));
 	if (isStatic) {
@@ -376,7 +376,7 @@ public void generateCompoundAssignment(BlockScope currentScope, CodeStream codeS
 public void generatePostIncrement(BlockScope currentScope, CodeStream codeStream, CompoundAssignment postIncrement, boolean valueRequired) {
 	boolean isStatic;
 	// check if postIncrement is the only usage of a private field
-	reportOnlyUselesslyReadPrivateField(currentScope, this.binding, valueRequired);
+	reportOnlyUselesslyReadPrivateField(currentScope, java.util.Objects.requireNonNull(this.binding) /* SIG-3 */, valueRequired);
 	FieldBinding codegenBinding = this.binding.original();
 	this.receiver.generateCode(currentScope, codeStream, !(isStatic = codegenBinding.isStatic()));
 	if (isStatic) {
@@ -650,7 +650,7 @@ public TypeBinding resolveType(BlockScope scope) {
 	if (receiverCast) {
 		 // due to change of declaring class with receiver type, only identity cast should be notified
 		if (TypeBinding.equalsEquals(((CastExpression)this.receiver).expression.resolvedType, this.actualReceiverType)) {
-				scope.problemReporter().unnecessaryCast((CastExpression)this.receiver);
+				scope.problemReporter().unnecessaryCast(java.util.Objects.requireNonNull((CastExpression)this.receiver) /* SIG-3 */);
 		}
 	}
 	// the case receiverType.isArrayType and token = 'length' is handled by the scope API
@@ -671,7 +671,7 @@ public TypeBinding resolveType(BlockScope scope) {
 								 declaringClass.isAnonymousType() &&
 								 declaringClass.superclass() instanceof MissingTypeBinding;
 		if (!avoidSecondary) {
-			scope.problemReporter().invalidField(this, this.actualReceiverType);
+			scope.problemReporter().invalidField(this, java.util.Objects.requireNonNull(this.actualReceiverType) /* SIG-3 */);
 		}
 		if (fieldBinding instanceof ProblemFieldBinding) {
 			ProblemFieldBinding problemFieldBinding = (ProblemFieldBinding) fieldBinding;
@@ -724,7 +724,7 @@ public TypeBinding resolveType(BlockScope scope) {
 					&& !methodScope.isStatic
 					&& (TypeBinding.equalsEquals(sourceType, declaringClass) || TypeBinding.equalsEquals(sourceType.superclass, declaringClass)) // enum constant body
 					&& methodScope.isInsideInitializerOrConstructor()) {
-				scope.problemReporter().enumStaticFieldUsedDuringInitialization(this.binding, this);
+				scope.problemReporter().enumStaticFieldUsedDuringInitialization(java.util.Objects.requireNonNull(this.binding) /* SIG-3 */, this);
 			}
 		}
 	}

@@ -72,7 +72,7 @@ public FlowInfo analyseCode(BlockScope currentScope, FlowContext flowContext, Fl
 
 		if (traversedContext instanceof InsideStatementWithFinallyBlockFlowContext) {
 			if (traversedContext.associatedNode instanceof TryStatement ts)
-				flowInfo.addInitializationsFrom(ts.finallyBlockInits); // collect inits
+				flowInfo.addInitializationsFrom(java.util.Objects.requireNonNull(ts.finallyBlockInits) /* SIG-3 */); // collect inits
 		} else if (traversedContext == targetContext) {
 			targetContext.recordBreakFrom(flowInfo);
 			break;

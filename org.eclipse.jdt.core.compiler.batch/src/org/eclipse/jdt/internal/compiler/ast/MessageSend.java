@@ -132,7 +132,7 @@ public FlowInfo analyseCode(BlockScope currentScope, FlowContext flowContext, Fl
 		if (nonStatic) {
 			// closeable.close()
 			if (this.binding.isClosingMethod()) {
-				recordCallingClose(currentScope, flowContext, flowInfo, this.receiver);
+				recordCallingClose(currentScope, flowContext, flowInfo, java.util.Objects.requireNonNull(this.receiver) /* SIG-3 */);
 			}
 		} else if (this.arguments != null && this.arguments.length > 0 && FakedTrackingVariable.isAnyCloseable(this.arguments[0].resolvedType)) {
 			// Helper.closeMethod(closeable, ..)
@@ -152,19 +152,19 @@ public FlowInfo analyseCode(BlockScope currentScope, FlowContext flowContext, Fl
 			&& this.arguments != null) {
 		if (this.arguments.length == 1 && !this.binding.isStatic()) {
 			UnlikelyArgumentCheck argumentChecks = UnlikelyArgumentCheck.determineCheckForNonStaticSingleArgumentMethod(
-				this.argumentTypes[0], currentScope, this.selector, this.actualReceiverType, this.binding.parameters);
+				this.argumentTypes[0], currentScope, this.selector, this.actualReceiverType, java.util.Objects.requireNonNull(this.binding.parameters) /* SIG-3 */);
 
 			if (argumentChecks != null && argumentChecks.isDangerous(currentScope)) {
-				currentScope.problemReporter().unlikelyArgumentType(this.arguments[0], this.binding,
+				currentScope.problemReporter().unlikelyArgumentType(this.arguments[0], java.util.Objects.requireNonNull(this.binding) /* SIG-3 */,
 						this.argumentTypes[0], argumentChecks.typeToReport, argumentChecks.dangerousMethod);
 			}
  		} else if (this.arguments.length == 2 && this.binding.isStatic()) {
 			UnlikelyArgumentCheck argumentChecks = UnlikelyArgumentCheck.determineCheckForStaticTwoArgumentMethod(
 				this.argumentTypes[1], currentScope, this.selector, this.argumentTypes[0],
-				this.binding.parameters, this.actualReceiverType);
+				java.util.Objects.requireNonNull(this.binding.parameters) /* SIG-3 */, this.actualReceiverType);
 
 			if (argumentChecks != null && argumentChecks.isDangerous(currentScope)) {
-				currentScope.problemReporter().unlikelyArgumentType(this.arguments[1], this.binding,
+				currentScope.problemReporter().unlikelyArgumentType(this.arguments[1], java.util.Objects.requireNonNull(this.binding) /* SIG-3 */,
 						this.argumentTypes[1], argumentChecks.typeToReport, argumentChecks.dangerousMethod);
 			}
  		}
@@ -195,21 +195,21 @@ public FlowInfo analyseCode(BlockScope currentScope, FlowContext flowContext, Fl
 					break;
 				case ARG_NONNULL_IF_TRUE:
 					LocalVariableBinding localBinding = ((SingleNameReference) argument).localVariableBinding();
-					recordFlowUpdateOnResult(localBinding, true, false);
+					recordFlowUpdateOnResult(java.util.Objects.requireNonNull(localBinding) /* SIG-3 */, true, false);
 					flowInfo = argument.analyseCode(currentScope, flowContext, flowInfo).unconditionalInits();
-					flowInfo = setUnreachable(flowInfo, flowContext, localBinding, AssertUtil.ARG_NONNULL_IF_TRUE);
+					flowInfo = setUnreachable(flowInfo, flowContext, java.util.Objects.requireNonNull(localBinding) /* SIG-3 */, AssertUtil.ARG_NONNULL_IF_TRUE);
 					break;
 				case ARG_NONNULL_IF_TRUE_NEGATABLE:
 					localBinding = ((SingleNameReference) argument).localVariableBinding();
-					recordFlowUpdateOnResult(localBinding, true, true);
+					recordFlowUpdateOnResult(java.util.Objects.requireNonNull(localBinding) /* SIG-3 */, true, true);
 					flowInfo = argument.analyseCode(currentScope, flowContext, flowInfo).unconditionalInits();
-					flowInfo = setUnreachable(flowInfo, flowContext, localBinding, AssertUtil.ARG_NONNULL_IF_TRUE_NEGATABLE);
+					flowInfo = setUnreachable(flowInfo, flowContext, java.util.Objects.requireNonNull(localBinding) /* SIG-3 */, AssertUtil.ARG_NONNULL_IF_TRUE_NEGATABLE);
 					break;
 				case ARG_NULL_IF_TRUE:
 					localBinding = ((SingleNameReference) argument).localVariableBinding();
-					recordFlowUpdateOnResult(localBinding, false, true);
+					recordFlowUpdateOnResult(java.util.Objects.requireNonNull(localBinding) /* SIG-3 */, false, true);
 					flowInfo = argument.analyseCode(currentScope, flowContext, flowInfo).unconditionalInits();
-					flowInfo = setUnreachable(flowInfo, flowContext, localBinding, AssertUtil.ARG_NULL_IF_TRUE);
+					flowInfo = setUnreachable(flowInfo, flowContext, java.util.Objects.requireNonNull(localBinding) /* SIG-3 */, AssertUtil.ARG_NULL_IF_TRUE);
 					break;
 				default:
 					flowInfo = argument.analyseCode(currentScope, flowContext, flowInfo).unconditionalInits();
@@ -227,7 +227,7 @@ public FlowInfo analyseCode(BlockScope currentScope, FlowContext flowContext, Fl
 			thrownExceptions = currentScope.environment().convertToRawTypes(this.binding.thrownExceptions, true, true);
 		}
 		// must verify that exceptions potentially thrown by this expression are caught in the method
-		flowContext.checkExceptionHandlers(thrownExceptions, this, flowInfo.copy(), currentScope);
+		flowContext.checkExceptionHandlers(java.util.Objects.requireNonNull(thrownExceptions) /* SIG-3 */, this, flowInfo.copy(), currentScope);
 		// TODO (maxime) the copy above is needed because of a side effect into
 		//               checkExceptionHandlers; consider protecting there instead of here;
 		//               NullReferenceTest#test0510
@@ -237,7 +237,7 @@ public FlowInfo analyseCode(BlockScope currentScope, FlowContext flowContext, Fl
 		if (FakedTrackingVariable.isAnyCloseable(this.resolvedType))
 			flowInfo = FakedTrackingVariable.analyseCloseableAcquisition(currentScope, flowInfo, flowContext, this);
 		if (!FakedTrackingVariable.isFluentMethod(this.binding))
-			FakedTrackingVariable.cleanUpUnassigned(currentScope, this.receiver, flowInfo, false);
+			FakedTrackingVariable.cleanUpUnassigned(currentScope, java.util.Objects.requireNonNull(this.receiver) /* SIG-3 */, flowInfo, false);
 	}
 
 	manageSyntheticAccessIfNecessary(currentScope, flowInfo);
@@ -513,7 +513,7 @@ public boolean checkNPE(BlockScope scope, FlowContext flowContext, FlowInfo flow
 	int nullStatus = nullStatus(flowInfo, flowContext); // note that flowInfo is not used inside nullStatus(..)
 	if ((nullStatus & FlowInfo.POTENTIALLY_NULL) != 0) {
 		if(this.binding.returnType.isTypeVariable() && nullStatus == FlowInfo.FREE_TYPEVARIABLE && scope.environment().globalOptions.pessimisticNullAnalysisForFreeTypeVariablesEnabled) {
-			scope.problemReporter().methodReturnTypeFreeTypeVariableReference(this.binding, this);
+			scope.problemReporter().methodReturnTypeFreeTypeVariableReference(java.util.Objects.requireNonNull(this.binding) /* SIG-3 */, this);
 		} else {
 			scope.problemReporter().messageSendPotentialNullReference(this.binding, this);
 		}
@@ -589,7 +589,7 @@ public void generateCode(BlockScope currentScope, CodeStream codeStream, boolean
 	}
 	codeStream.recordPositionsFrom(pc, this.sourceStart);
 	// generate arguments
-	generateArguments(this.binding, this.arguments, currentScope, codeStream);
+	generateArguments(java.util.Objects.requireNonNull(this.binding) /* SIG-3 */, this.arguments, currentScope, codeStream);
 	pc = codeStream.position;
 	// actual message invocation
 	if (this.syntheticAccessor == null){
@@ -888,7 +888,7 @@ public TypeBinding resolveType(BlockScope scope) {
 								 declaringClass.isAnonymousType() &&
 								 declaringClass.superclass() instanceof MissingTypeBinding;
 		if (!avoidSecondary)
-			scope.problemReporter().invalidMethod(this, this.binding, scope);
+			scope.problemReporter().invalidMethod(this, java.util.Objects.requireNonNull(this.binding) /* SIG-3 */, scope);
 		MethodBinding closestMatch = ((ProblemMethodBinding)this.binding).closestMatch;
 		switch (this.binding.problemId()) {
 			case ProblemReasons.Ambiguous :
@@ -938,7 +938,7 @@ public TypeBinding resolveType(BlockScope scope) {
 		if (this.binding instanceof ParameterizedGenericMethodBinding && this.typeArguments != null) {
 			TypeVariableBinding[] typeVariables = this.binding.original().typeVariables();
 			for (int i = 0; i < this.typeArguments.length; i++)
-				this.typeArguments[i].checkNullConstraints(scope, (ParameterizedGenericMethodBinding) this.binding, typeVariables, i);
+				this.typeArguments[i].checkNullConstraints(scope, java.util.Objects.requireNonNull((ParameterizedGenericMethodBinding) this.binding) /* SIG-3 */, typeVariables, i);
 		}
 	}
 
@@ -954,16 +954,16 @@ public TypeBinding resolveType(BlockScope scope) {
 		}
 	}
 	if ((this.binding.tagBits & TagBits.HasMissingType) != 0 && isMissingTypeRelevant()) {
-		scope.problemReporter().missingTypeInMethod(this, this.binding);
+		scope.problemReporter().missingTypeInMethod(this, java.util.Objects.requireNonNull(this.binding) /* SIG-3 */);
 	}
 	if (!this.binding.isStatic()) {
 		// the "receiver" must not be a type
 		if (this.receiverIsType) {
-			scope.problemReporter().mustUseAStaticMethod(this, this.binding);
+			scope.problemReporter().mustUseAStaticMethod(this, java.util.Objects.requireNonNull(this.binding) /* SIG-3 */);
 			if (this.actualReceiverType.isRawType()
 					&& (this.receiver.bits & ASTNode.IgnoreRawTypeCheck) == 0
 					&& compilerOptions.getSeverity(CompilerOptions.RawTypeReference) != ProblemSeverities.Ignore) {
-				scope.problemReporter().rawTypeReference(this.receiver, this.actualReceiverType);
+				scope.problemReporter().rawTypeReference(java.util.Objects.requireNonNull(this.receiver) /* SIG-3 */, this.actualReceiverType);
 			}
 		} else {
 			// handle indirect inheritance thru variable secondary bound
@@ -982,30 +982,30 @@ public TypeBinding resolveType(BlockScope scope) {
 	} else {
 		// static message invoked through receiver? legal but unoptimal (optional warning).
 		if (this.binding.declaringClass.isInterface() && !((isTypeAccess() || this.receiver.isImplicitThis()) && TypeBinding.equalsEquals(this.binding.declaringClass, this.actualReceiverType))) {
-			scope.problemReporter().nonStaticOrAlienTypeReceiver(this, this.binding);
+			scope.problemReporter().nonStaticOrAlienTypeReceiver(this, java.util.Objects.requireNonNull(this.binding) /* SIG-3 */);
 		} else if (!(this.receiver.isImplicitThis() || this.receiver.isSuper() || this.receiverIsType)) {
-		 	scope.problemReporter().nonStaticAccessToStaticMethod(this, this.binding);
+		 	scope.problemReporter().nonStaticAccessToStaticMethod(this, java.util.Objects.requireNonNull(this.binding) /* SIG-3 */);
 		}
 		if (!this.receiver.isImplicitThis() && TypeBinding.notEquals(this.binding.declaringClass, this.actualReceiverType)) {
-			scope.problemReporter().indirectAccessToStaticMethod(this, this.binding);
+			scope.problemReporter().indirectAccessToStaticMethod(this, java.util.Objects.requireNonNull(this.binding) /* SIG-3 */);
 		}
 	}
-	if (checkInvocationArguments(scope, this.receiver, this.actualReceiverType, this.binding, this.arguments, this.argumentTypes, this.argsContainCast, this)) {
+	if (checkInvocationArguments(scope, this.receiver, this.actualReceiverType, java.util.Objects.requireNonNull(this.binding) /* SIG-3 */, this.arguments, this.argumentTypes, this.argsContainCast, this)) {
 		this.bits |= ASTNode.Unchecked;
 	}
 
 	//-------message send that are known to fail at compile time-----------
 	if (this.binding.isAbstract()) {
 		if (this.receiver.isSuper()) {
-			scope.problemReporter().cannotDireclyInvokeAbstractMethod(this, this.binding);
+			scope.problemReporter().cannotDireclyInvokeAbstractMethod(this, java.util.Objects.requireNonNull(this.binding) /* SIG-3 */);
 		}
 		// abstract private methods cannot occur nor abstract static............
 	}
 	TypeBinding declared = this.binding.declaringClass.erasure();
 	TypeBinding actual = this.actualReceiverType.erasure();
 	boolean isExplicitUse = TypeBinding.equalsEquals( declared, actual);
-	if (isMethodUseDeprecated(this.binding, scope, isExplicitUse, this))
-		scope.problemReporter().deprecatedMethod(this.binding, this);
+	if (isMethodUseDeprecated(java.util.Objects.requireNonNull(this.binding) /* SIG-3 */, scope, isExplicitUse, this))
+		scope.problemReporter().deprecatedMethod(java.util.Objects.requireNonNull(this.binding) /* SIG-3 */, this);
 
 	TypeBinding returnType;
 	if ((this.bits & ASTNode.Unchecked) != 0 && this.genericTypeArguments == null) {
@@ -1041,7 +1041,7 @@ public TypeBinding resolveType(BlockScope scope) {
 		scope.checkAppropriateMethodAgainstSupers(this.selector, this.binding, this.argumentTypes, this);
 	}
 	if (this.typeArguments != null && this.binding.original().typeVariables == Binding.NO_TYPE_VARIABLES) {
-		scope.problemReporter().unnecessaryTypeArgumentsForMethodInvocation(this.binding, this.genericTypeArguments, this.typeArguments);
+		scope.problemReporter().unnecessaryTypeArgumentsForMethodInvocation(java.util.Objects.requireNonNull(this.binding) /* SIG-3 */, this.genericTypeArguments, java.util.Objects.requireNonNull(this.typeArguments) /* SIG-3 */);
 	}
 	return (this.resolvedType.tagBits & TagBits.HasMissingType) == 0
 				? this.resolvedType
@@ -1060,7 +1060,7 @@ protected boolean isUnnecessaryReceiverCast(BlockScope scope, TypeBinding uncast
 		return false;
 	}
 	if (scope.environment().usesNullTypeAnnotations()
-			&& NullAnnotationMatching.analyse(this.actualReceiverType, uncastedReceiverType, -1).isAnyMismatch()) {
+			&& NullAnnotationMatching.analyse(java.util.Objects.requireNonNull(this.actualReceiverType) /* SIG-3 */, uncastedReceiverType, -1).isAnyMismatch()) {
 		return false;
 	}
 	return otherMethod == this.binding
@@ -1129,7 +1129,7 @@ protected TypeBinding findMethodBinding(BlockScope scope) {
 		    return new PolyTypeBinding(this);
 	    }
 	}
-	this.binding = resolvePolyExpressionArguments(this, this.binding, this.argumentTypes, scope);
+	this.binding = resolvePolyExpressionArguments(this, this.binding, this.argumentTypes, java.util.Objects.requireNonNull(scope) /* SIG-3 */);
 	return this.binding.returnType;
 }
 

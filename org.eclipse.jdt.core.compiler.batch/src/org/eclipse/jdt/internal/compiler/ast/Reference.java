@@ -58,7 +58,7 @@ protected boolean checkNullableFieldDereference(Scope scope, FieldBinding field,
 			flowContext.recordNullCheckedFieldReference(this, ttlForFieldCheck, FlowInfo.NON_NULL);
 		// preference to type annotations if we have any
 		if ((field.type.tagBits & TagBits.AnnotationNullable) != 0) {
-			scope.problemReporter().dereferencingNullableExpression(sourcePosition, scope.environment());
+			scope.problemReporter().dereferencingNullableExpression(sourcePosition, java.util.Objects.requireNonNull(scope.environment()) /* SIG-3 */);
 			return true;
 		}
 		if (field.type.isFreeTypeVariable()) {
@@ -197,7 +197,7 @@ protected void checkFieldAccessInEarlyConstructionContext(BlockScope scope, char
 			//		and the declaration of the named variable lacks an initializer.
 			if ((this.bits & ASTNode.IsStrictlyAssigned) == 0) {
 				// Error: not 'left-hand operand of a simple assignment expression'
-				if (JavaFeature.FLEXIBLE_CONSTRUCTOR_BODIES.isSupported(scope.compilerOptions())) {
+				if (JavaFeature.FLEXIBLE_CONSTRUCTOR_BODIES.isSupported(java.util.Objects.requireNonNull(scope.compilerOptions()) /* SIG-3 */)) {
 					scope.problemReporter().fieldReadInEarlyConstructionContext(token, this.sourceStart, this.sourceEnd);
 				}
 				// otherwise we leave it to later phase to detect if required enclosing instance is available
@@ -259,12 +259,12 @@ static void reportOnlyUselesslyReadLocal(BlockScope currentScope, LocalVariableB
 
 			if (shouldReport) {
 				// report the case of an argument that is unread except through a special operator
-				currentScope.problemReporter().unusedArgument((LocalDeclaration) localBinding.declaration);
+				currentScope.problemReporter().unusedArgument(java.util.Objects.requireNonNull((LocalDeclaration) localBinding.declaration) /* SIG-3 */);
 			}
 		}
 	} else {
 		// report the case of a local variable that is unread except for a special operator
-		currentScope.problemReporter().unusedLocalVariable((LocalDeclaration) localBinding.declaration);
+		currentScope.problemReporter().unusedLocalVariable(java.util.Objects.requireNonNull((LocalDeclaration) localBinding.declaration) /* SIG-3 */);
 	}
 }
 }

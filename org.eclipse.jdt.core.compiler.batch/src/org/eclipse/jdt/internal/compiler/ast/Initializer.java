@@ -161,7 +161,7 @@ public class Initializer extends FieldDeclaration {
 					? new MethodBinding(ClassFileConstants.AccStatic, CharOperation.NO_CHAR, TypeBinding.VOID, Binding.NO_PARAMETERS, Binding.NO_EXCEPTIONS, scope.enclosingSourceType())
 					: new MethodBinding(0, CharOperation.NO_CHAR, TypeBinding.VOID, Binding.NO_PARAMETERS, Binding.NO_EXCEPTIONS, scope.enclosingSourceType());
 		}
-		return this.methodBinding;
+		return java.util.Objects.requireNonNull(this.methodBinding) /* SIG-3 */;
 	}
 
 	@Override

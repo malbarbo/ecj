@@ -316,7 +316,7 @@ public class UnaryExpression extends OperatorExpression {
 		}
 		if (expressionIsCast) {
 		// check need for operand cast
-			CastExpression.checkNeedForArgumentCast(scope, tableId, operatorSignature, this.expression, expressionTypeID);
+			CastExpression.checkNeedForArgumentCast(java.util.Objects.requireNonNull(scope) /* SIG-3 */, tableId, operatorSignature, this.expression, expressionTypeID);
 		}
 		return this.resolvedType;
 	}

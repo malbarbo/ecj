@@ -78,7 +78,7 @@ public FlowInfo analyseCode(BlockScope currentScope, FlowContext flowContext, Fl
 		FlowInfo exceptionInfo = this.exceptionArgument.analyseCode(currentScope, flowContext, assertInfo.copy());
 
 		if (isOptimizedTrueAssertion){
-			currentScope.problemReporter().fakeReachable(this.exceptionArgument);
+			currentScope.problemReporter().fakeReachable(java.util.Objects.requireNonNull(this.exceptionArgument) /* SIG-3 */);
 		} else {
 			flowContext.checkExceptionHandlers(
 				currentScope.getJavaLangAssertionError(),
@@ -161,7 +161,7 @@ public void resolve(BlockScope scope) {
 		    int id = exceptionArgumentType.id;
 		    switch(id) {
 				case T_void :
-					scope.problemReporter().illegalVoidExpression(this.exceptionArgument);
+					scope.problemReporter().illegalVoidExpression(java.util.Objects.requireNonNull(this.exceptionArgument) /* SIG-3 */);
 					//$FALL-THROUGH$
 				default:
 				    id = T_JavaLangObject;
@@ -209,7 +209,7 @@ public void manageSyntheticAccessIfNecessary(BlockScope currentScope, FlowInfo f
 		AbstractMethodDeclaration[] methods = typeDeclaration.methods;
 		for (AbstractMethodDeclaration method : methods) {
 			if (method.isClinit()) {
-				((Clinit) method).setAssertionSupport(this.assertionSyntheticFieldBinding);
+				((Clinit) method).setAssertionSupport(java.util.Objects.requireNonNull(this.assertionSyntheticFieldBinding) /* SIG-3 */);
 				break;
 			}
 		}

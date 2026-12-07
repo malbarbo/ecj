@@ -61,7 +61,7 @@ public class JavadocSingleTypeReference extends SingleTypeReference implements I
 				}
 			}
 		}
-		this.resolvedType = getTypeBinding(scope);
+		this.resolvedType = getTypeBinding(java.util.Objects.requireNonNull(scope) /* SIG-3 */);
 		if (this.resolvedType instanceof LocalTypeBinding) {
 			// scope grants access to local types within this method, which, however, are illegal in javadoc
 			LocalTypeBinding localType = (LocalTypeBinding) this.resolvedType;
@@ -103,8 +103,8 @@ public class JavadocSingleTypeReference extends SingleTypeReference implements I
 			}
 			return null;
 		}
-		if (isTypeUseDeprecated(this.resolvedType, scope))
-			reportDeprecatedType(this.resolvedType, scope);
+		if (isTypeUseDeprecated(java.util.Objects.requireNonNull(this.resolvedType) /* SIG-3 */, scope))
+			reportDeprecatedType(java.util.Objects.requireNonNull(this.resolvedType) /* SIG-3 */, java.util.Objects.requireNonNull(scope) /* SIG-3 */);
 		// https://bugs.eclipse.org/bugs/show_bug.cgi?id=209936
 		// raw convert all enclosing types when dealing with Javadoc references
 		if (this.resolvedType.isGenericType() || this.resolvedType.isParameterizedType()) {

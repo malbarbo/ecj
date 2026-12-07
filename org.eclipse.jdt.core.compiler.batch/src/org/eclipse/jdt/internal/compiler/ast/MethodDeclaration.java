@@ -98,13 +98,13 @@ public class MethodDeclaration extends AbstractMethodDeclaration {
 				new ExceptionHandlingFlowContext(
 					flowContext,
 					this,
-					this.binding.thrownExceptions,
+					java.util.Objects.requireNonNull(this.binding.thrownExceptions) /* SIG-3 */,
 					null,
-					this.scope,
+					java.util.Objects.requireNonNull(this.scope) /* SIG-3 */,
 					FlowInfo.DEAD_END);
 
 			// nullity, owning and mark as assigned
-			analyseArguments(classScope.environment(), flowInfo, flowContext, this.arguments, this.binding);
+			analyseArguments(java.util.Objects.requireNonNull(classScope.environment()) /* SIG-3 */, flowInfo, flowContext, this.arguments, this.binding);
 
 			BiPredicate<TypeBinding, ReferenceBinding> condition = (argType, declClass) -> {
 				ReferenceBinding enclosingType = argType.enclosingType();
@@ -144,7 +144,7 @@ public class MethodDeclaration extends AbstractMethodDeclaration {
 						if (!fieldBinding.isStatic()
 								&& fieldBinding.type.hasTypeBit(TypeIds.BitAutoCloseable|TypeIds.BitCloseable)
 								&& (fieldBinding.tagBits & TagBits.AnnotationOwning) != 0) {
-							fieldBinding.closeTracker = new FakedTrackingVariable(fieldBinding, this.scope, this,
+							fieldBinding.closeTracker = new FakedTrackingVariable(fieldBinding, java.util.Objects.requireNonNull(this.scope) /* SIG-3 */, this,
 									flowInfo, flowContext, FlowInfo.NULL, true);
 						}
 					}
@@ -156,14 +156,14 @@ public class MethodDeclaration extends AbstractMethodDeclaration {
 				boolean enableSyntacticNullAnalysisForFields = compilerOptions.enableSyntacticNullAnalysisForFields;
 				int complaintLevel = (flowInfo.reachMode() & FlowInfo.UNREACHABLE) == 0 ? Statement.NOT_COMPLAINED : Statement.COMPLAINED_FAKE_REACHABLE;
 				for (Statement stat : this.statements) {
-					if ((complaintLevel = stat.complainIfUnreachable(flowInfo, this.scope, complaintLevel, true)) < Statement.COMPLAINED_UNREACHABLE) {
-						flowInfo = stat.analyseCode(this.scope, methodContext, flowInfo);
+					if ((complaintLevel = stat.complainIfUnreachable(flowInfo, java.util.Objects.requireNonNull(this.scope) /* SIG-3 */, complaintLevel, true)) < Statement.COMPLAINED_UNREACHABLE) {
+						flowInfo = stat.analyseCode(java.util.Objects.requireNonNull(this.scope) /* SIG-3 */, methodContext, flowInfo);
 					}
 					if (enableSyntacticNullAnalysisForFields) {
 						methodContext.expireNullCheckedFieldInfo();
 					}
 					if (compilerOptions.analyseResourceLeaks) {
-						FakedTrackingVariable.cleanUpUnassigned(this.scope, stat, flowInfo, false);
+						FakedTrackingVariable.cleanUpUnassigned(java.util.Objects.requireNonNull(this.scope) /* SIG-3 */, stat, flowInfo, false);
 					}
 				}
 			} else {
@@ -178,7 +178,7 @@ public class MethodDeclaration extends AbstractMethodDeclaration {
 				}
 			} else {
 				if (flowInfo != FlowInfo.DEAD_END) {
-					this.scope.problemReporter().shouldReturn(returnTypeBinding, this);
+					this.scope.problemReporter().shouldReturn(java.util.Objects.requireNonNull(returnTypeBinding) /* SIG-3 */, this);
 				}
 			}
 			// check unreachable catch blocks
@@ -259,7 +259,7 @@ public class MethodDeclaration extends AbstractMethodDeclaration {
 													declaringClass.getRecordComponent(this.selector) : null;
 		if (recordComponent != null) { // this is an accessor - does it pass muster ?
 			if (this.returnType != null && TypeBinding.notEquals(this.returnType.resolvedType, recordComponent.type.resolvedType))
-				this.scope.problemReporter().componentAccessorReturnTypeMismatch(this.returnType, recordComponent.type.resolvedType);
+				this.scope.problemReporter().componentAccessorReturnTypeMismatch(java.util.Objects.requireNonNull(this.returnType) /* SIG-3 */, java.util.Objects.requireNonNull(recordComponent.type.resolvedType) /* SIG-3 */);
 			if (this.typeParameters != null)
 				this.scope.problemReporter().componentAccessorMethodShouldNotBeGeneric(this);
 			if (this.binding != null) {
@@ -378,7 +378,7 @@ public class MethodDeclaration extends AbstractMethodDeclaration {
         		int bindingModifiers = this.binding.modifiers;
         		if ((bindingModifiers & (ExtraCompilerModifiers.AccOverriding|ExtraCompilerModifiers.AccImplementing)) == ExtraCompilerModifiers.AccOverriding
         				&& (this.bits & ASTNode.OverridingMethodWithSupercall) == 0) {
-        			this.scope.problemReporter().overridesMethodWithoutSuperInvocation(this.binding);
+        			this.scope.problemReporter().overridesMethodWithoutSuperInvocation(java.util.Objects.requireNonNull(this.binding) /* SIG-3 */);
         		}
 			}
 		}

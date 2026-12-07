@@ -1477,9 +1477,9 @@ public class ClassFile implements TypeConstants, TypeIds {
 		int code_length = this.codeStream.position;
 		if (code_length > 65535) {
 			if (this.codeStream.methodDeclaration != null) {
-				this.codeStream.methodDeclaration.scope.problemReporter().bytecodeExceeds64KLimit(this.codeStream.methodDeclaration);
+				this.codeStream.methodDeclaration.scope.problemReporter().bytecodeExceeds64KLimit(java.util.Objects.requireNonNull(this.codeStream.methodDeclaration) /* SIG-3 */);
 			} else {
-				this.codeStream.lambdaExpression.scope.problemReporter().bytecodeExceeds64KLimit(this.codeStream.lambdaExpression);
+				this.codeStream.lambdaExpression.scope.problemReporter().bytecodeExceeds64KLimit(java.util.Objects.requireNonNull(this.codeStream.lambdaExpression) /* SIG-3 */);
 			}
 		}
 		if (localContentsOffset + 20 >= this.contents.length) {
@@ -1490,9 +1490,9 @@ public class ClassFile implements TypeConstants, TypeIds {
 		// JVMS 4.11 limits max stack to 65535
 		if (max_stack > 65535) {
 			if (this.codeStream.methodDeclaration != null) {
-				this.codeStream.methodDeclaration.scope.problemReporter().operandStackExceeds64KLimit(this.codeStream.methodDeclaration);
+				this.codeStream.methodDeclaration.scope.problemReporter().operandStackExceeds64KLimit(java.util.Objects.requireNonNull(this.codeStream.methodDeclaration) /* SIG-3 */);
 			} else {
-				this.codeStream.lambdaExpression.scope.problemReporter().operandStackExceeds64KLimit(this.codeStream.lambdaExpression);
+				this.codeStream.lambdaExpression.scope.problemReporter().operandStackExceeds64KLimit(java.util.Objects.requireNonNull(this.codeStream.lambdaExpression) /* SIG-3 */);
 			}
 		}
 		this.contents[codeAttributeOffset + 6] = (byte) (max_stack >> 8);

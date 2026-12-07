@@ -187,7 +187,7 @@ public abstract class FunctionalExpression extends Expression {
 		}
 
 		this.descriptor = sam;
-		if (skipKosherCheck || kosherDescriptor(blockScope, sam, true)) {
+		if (skipKosherCheck || kosherDescriptor(java.util.Objects.requireNonNull(blockScope) /* SIG-3 */, sam, true)) {
 			if (this.expectedType instanceof IntersectionTypeBinding18) {
 				ReferenceBinding[] intersectingTypes =  ((IntersectionTypeBinding18)this.expectedType).intersectingTypes;
 				for (ReferenceBinding intersectingType : intersectingTypes) {
@@ -284,9 +284,9 @@ public abstract class FunctionalExpression extends Expression {
 		boolean status = true;
 		if (!inspector.visible(sam.returnType))
 			status = false;
-		if (!inspector.visible(sam.parameters))
+		if (!inspector.visible(java.util.Objects.requireNonNull(sam.parameters) /* SIG-3 */))
 			status = false;
-		if (!inspector.visible(sam.thrownExceptions))
+		if (!inspector.visible(java.util.Objects.requireNonNull(sam.thrownExceptions) /* SIG-3 */))
 			status = false;
 		if (!inspector.visible(this.expectedType))
 			status = false;

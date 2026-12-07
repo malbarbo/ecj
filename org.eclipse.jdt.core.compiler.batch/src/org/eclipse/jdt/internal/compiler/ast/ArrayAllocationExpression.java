@@ -244,7 +244,7 @@ public class ArrayAllocationExpression extends Expression {
 		for (int i=0; i<lastDim+1; i++) {
 			elementType = ((ArrayBinding) elementType).elementsType();
 		}
-		scope.problemReporter().nonNullArrayContentNotInitialized(this.dimensions[lastDim], scope.environment(), elementType);
+		scope.problemReporter().nonNullArrayContentNotInitialized(this.dimensions[lastDim], java.util.Objects.requireNonNull(scope.environment()) /* SIG-3 */, java.util.Objects.requireNonNull(elementType) /* SIG-3 */);
 	}
 
 	@Override

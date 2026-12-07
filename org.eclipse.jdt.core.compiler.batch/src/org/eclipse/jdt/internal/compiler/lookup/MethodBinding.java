@@ -739,7 +739,7 @@ public AnnotationBinding[][] getParameterAnnotations() {
 				for (int i = 0; i < length; i++) {
 					Argument argument = methodDecl.arguments[i];
 					if (argument.annotations != null) {
-						ASTNode.resolveAnnotations(methodDecl.scope, argument.annotations, argument.binding);
+						ASTNode.resolveAnnotations(methodDecl.scope, argument.annotations, java.util.Objects.requireNonNull(argument.binding) /* SIG-3 */);
 						allParameterAnnotations[i] = argument.binding.getAnnotations();
 					} else {
 						allParameterAnnotations[i] = Binding.NO_ANNOTATIONS;

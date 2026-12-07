@@ -629,7 +629,7 @@ public abstract class Annotation extends Expression {
 					if (TypeBinding.equalsEquals(array.elementsType(), repeatableAnnotationType)) continue;
 				}
 				repeatableAnnotationType.tagAsHavingDefectiveContainerType();
-				scope.problemReporter().containerAnnotationTypeHasWrongValueType(culpritNode, containerAnnotationType, repeatableAnnotationType, method.returnType);
+				scope.problemReporter().containerAnnotationTypeHasWrongValueType(culpritNode, containerAnnotationType, repeatableAnnotationType, java.util.Objects.requireNonNull(method.returnType) /* SIG-3 */);
 			} else {
 				// Not the value() - must have default (or else isn't suitable as container)
 				if ((method.modifiers & ClassFileConstants.AccAnnotationDefault) == 0) {
@@ -879,7 +879,7 @@ public abstract class Annotation extends Expression {
 
 		TypeBinding typeBinding;
 		if (this.resolvedType == null) {
-			typeBinding = this.type.resolveType(scope);
+			typeBinding = this.type.resolveType(java.util.Objects.requireNonNull(scope) /* SIG-3 */);
 			if (typeBinding == null) {
 				this.resolvedType = new ProblemReferenceBinding(this.type.getTypeName(), null, ProblemReasons.NotFound);
 				return null;
@@ -1112,7 +1112,7 @@ public abstract class Annotation extends Expression {
 				if (CharOperation.equals(sourceType.sourceName, TypeConstants.PACKAGE_INFO_NAME))
 					kind = Binding.PACKAGE;
 			}
-			checkAnnotationTarget(this, scope, annotationType, kind, this.recipient, tagBits & TagBits.AnnotationNullMASK);
+			checkAnnotationTarget(this, scope, annotationType, kind, java.util.Objects.requireNonNull(this.recipient) /* SIG-3 */, tagBits & TagBits.AnnotationNullMASK);
 		}
 		return this.resolvedType;
 	}
@@ -1120,7 +1120,7 @@ public abstract class Annotation extends Expression {
 	public long handleNonNullByDefault(BlockScope scope) {
 		TypeBinding typeBinding = this.resolvedType;
 		if (typeBinding == null) {
-			typeBinding = this.type.resolveType(scope);
+			typeBinding = this.type.resolveType(java.util.Objects.requireNonNull(scope) /* SIG-3 */);
 			if (typeBinding == null) {
 				return 0;
 			}

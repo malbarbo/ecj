@@ -150,7 +150,7 @@ public FlowInfo analyseCode(BlockScope currentScope, FlowContext flowContext, Fl
 		if (thenFlowInfo == FlowInfo.DEAD_END
 				&& (this.bits & IsElseIfStatement) == 0 	// else of an else-if
 				&& !(this.elseStatement instanceof IfStatement)) {
-			currentScope.problemReporter().unnecessaryElse(this.elseStatement);
+			currentScope.problemReporter().unnecessaryElse(java.util.Objects.requireNonNull(this.elseStatement) /* SIG-3 */);
 		}
 		// Save info for code gen
 		this.elseInitStateIndex = currentScope.methodScope().recordInitializationStates(elseFlowInfo);
@@ -174,7 +174,7 @@ public FlowInfo analyseCode(BlockScope currentScope, FlowContext flowContext, Fl
 				LocalVariableBinding trackerBinding = fieldBinding.closeTracker.binding;
 				int closeStatus = thenFlowInfo.nullStatus(trackerBinding);
 				if (closeStatus == FlowInfo.NON_NULL || closeStatus == FlowInfo.POTENTIALLY_NON_NULL) {
-					elseFlowInfo.markNullStatus(trackerBinding, closeStatus);
+					elseFlowInfo.markNullStatus(java.util.Objects.requireNonNull(trackerBinding) /* SIG-3 */, closeStatus);
 				}
 			}
 		}

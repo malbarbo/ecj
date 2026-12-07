@@ -67,7 +67,7 @@ public class ParameterizedQualifiedTypeReference extends ArrayQualifiedTypeRefer
 		if (this.resolvedType == null || !this.resolvedType.isValidBinding()) return;
 
 		checkBounds(
-			(ReferenceBinding) this.resolvedType.leafComponentType(),
+			java.util.Objects.requireNonNull((ReferenceBinding) this.resolvedType.leafComponentType()) /* SIG-3 */,
 			scope,
 			this.typeArguments.length - 1);
 	}
@@ -196,16 +196,16 @@ public class ParameterizedQualifiedTypeReference extends ArrayQualifiedTypeRefer
 			}
 		}
 		this.bits |= ASTNode.DidResolve;
-		TypeBinding type = internalResolveLeafType(scope, checkBounds);
-		createArrayType(scope);
-		resolveAnnotations(scope, location);
+		TypeBinding type = internalResolveLeafType(java.util.Objects.requireNonNull(scope) /* SIG-3 */, checkBounds);
+		createArrayType(java.util.Objects.requireNonNull(scope) /* SIG-3 */);
+		resolveAnnotations(java.util.Objects.requireNonNull(scope) /* SIG-3 */, location);
 		if(this.dimensions > 0) {
-			this.resolvedType = ArrayTypeReference.maybeMarkArrayContentsNonNull(scope, this.resolvedType, this.sourceStart, this.dimensions, null);
+			this.resolvedType = ArrayTypeReference.maybeMarkArrayContentsNonNull(java.util.Objects.requireNonNull(scope) /* SIG-3 */, this.resolvedType, this.sourceStart, this.dimensions, null);
 		}
 
 		if (true /* NULL-5 */)
 			// relevant null annotations are on the inner most type:
-			checkIllegalNullAnnotations(scope, this.typeArguments[this.typeArguments.length-1]);
+			checkIllegalNullAnnotations(java.util.Objects.requireNonNull(scope) /* SIG-3 */, this.typeArguments[this.typeArguments.length-1]);
 		return type == null ? type : this.resolvedType;
 	}
 	private TypeBinding internalResolveLeafType(Scope scope, boolean checkBounds) {
@@ -242,7 +242,7 @@ public class ParameterizedQualifiedTypeReference extends ArrayQualifiedTypeRefer
 				}
 			} else {
 				if (this.annotations != null)
-					rejectAnnotationsOnStaticMemberQualififer(scope, currentType, this.annotations[i-1]);
+					rejectAnnotationsOnStaticMemberQualififer(scope, java.util.Objects.requireNonNull(currentType) /* SIG-3 */, this.annotations[i-1]);
 				if (typeIsConsistent && currentType.isStatic()
 						&& (qualifyingType.isParameterizedTypeWithActualArguments() || qualifyingType.isGenericType())) {
 					scope.problemReporter().staticMemberOfParameterizedType(this, currentType, qualifyingType, i);
@@ -348,7 +348,7 @@ public class ParameterizedQualifiedTypeReference extends ArrayQualifiedTypeRefer
 				reportDeprecatedType(qualifyingType, scope, i);
 			this.resolvedType = qualifyingType;
 			this.typesPerToken[i] = qualifyingType;
-			recordResolution(scope.environment(), this.resolvedType);
+			recordResolution(java.util.Objects.requireNonNull(scope.environment()) /* SIG-3 */, this.resolvedType);
 		}
 		return this.resolvedType;
 	}
@@ -541,6 +541,6 @@ public class ParameterizedQualifiedTypeReference extends ArrayQualifiedTypeRefer
 				}
 			}
 		}
-		resolveAnnotations(scope, location); // see comment in super TypeReference.updateWithAnnotations()
+		resolveAnnotations(java.util.Objects.requireNonNull(scope) /* SIG-3 */, location); // see comment in super TypeReference.updateWithAnnotations()
 	}
 }

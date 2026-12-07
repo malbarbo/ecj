@@ -123,7 +123,7 @@ ReferenceBinding resolve(LookupEnvironment environment, boolean convertGenericTo
 			// report the missing class file first - only if not resolving a previously missing type
 			if ((this.tagBits & TagBits.HasMissingType) == 0 && !environment.mayTolerateMissingType) {
 				environment.problemReporter.isClassPathCorrect(
-					this.compoundName,
+					java.util.Objects.requireNonNull(this.compoundName) /* SIG-3 */,
 					environment.root.unitBeingCompleted,
 					environment.missingClassFileLocation,
 					false,

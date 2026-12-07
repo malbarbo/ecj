@@ -59,7 +59,7 @@ public class QualifiedTypeReference extends TypeReference {
 						this.resolvedType.problemId());
 				}
 			}
-			return this.resolvedType;
+			return java.util.Objects.requireNonNull(this.resolvedType) /* SIG-3 */;
 		} catch (AbortCompilation e) {
 			e.updateContext(this, scope.referenceCompilationUnit().compilationResult);
 			throw e;
@@ -145,11 +145,11 @@ public class QualifiedTypeReference extends TypeReference {
 			if (!this.resolvedType.isValidBinding())
 				return this.resolvedType;
 			if (i == 0 && this.resolvedType.isTypeVariable() && ((TypeVariableBinding) this.resolvedType).firstBound == null) { // cannot select from a type variable
-				scope.problemReporter().illegalAccessFromTypeVariable((TypeVariableBinding) this.resolvedType, this);
+				scope.problemReporter().illegalAccessFromTypeVariable(java.util.Objects.requireNonNull((TypeVariableBinding) this.resolvedType) /* SIG-3 */, this);
 				return null;
 			}
-			if (i <= last && isTypeUseDeprecated(this.resolvedType, scope)) {
-				reportDeprecatedType(this.resolvedType, scope, i);
+			if (i <= last && isTypeUseDeprecated(java.util.Objects.requireNonNull(this.resolvedType) /* SIG-3 */, scope)) {
+				reportDeprecatedType(java.util.Objects.requireNonNull(this.resolvedType) /* SIG-3 */, scope, i);
 			}
 			if (isClassScope)
 				if (((ClassScope) scope).detectHierarchyCycle(this.resolvedType, this)) // must connect hierarchy to find inherited member types
@@ -157,7 +157,7 @@ public class QualifiedTypeReference extends TypeReference {
 			ReferenceBinding currentType = (ReferenceBinding) this.resolvedType;
 			if (qualifiedType != null) {
 				if (this.annotations != null) {
-					rejectAnnotationsOnStaticMemberQualififer(scope, currentType, this.annotations[i-1]);
+					rejectAnnotationsOnStaticMemberQualififer(scope, java.util.Objects.requireNonNull(currentType) /* SIG-3 */, this.annotations[i-1]);
 				}
 				ReferenceBinding enclosingType = currentType.enclosingType();
 				if (enclosingType != null && TypeBinding.notEquals(enclosingType.erasure(), qualifiedType.erasure())) {
@@ -180,7 +180,7 @@ public class QualifiedTypeReference extends TypeReference {
 			} else {
 				qualifiedType = currentType.isGenericType() ? (ReferenceBinding)scope.environment().convertToRawType(currentType, false /*do not force conversion of enclosing types*/) : currentType;
 			}
-			recordResolution(scope.environment(), qualifiedType);
+			recordResolution(java.util.Objects.requireNonNull(scope.environment()) /* SIG-3 */, qualifiedType);
 		}
 		this.resolvedType = qualifiedType;
 		return this.resolvedType;

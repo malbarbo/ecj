@@ -208,7 +208,7 @@ public class Argument extends LocalDeclaration {
 					break;
 			}
 			if (exceptionType.findSuperTypeOriginatingFrom(TypeIds.T_JavaLangThrowable, true) == null && exceptionType.isValidBinding()) {
-				scope.problemReporter().cannotThrowType(this.type, exceptionType);
+				scope.problemReporter().cannotThrowType(java.util.Objects.requireNonNull(this.type) /* SIG-3 */, exceptionType);
 				hasError = true;
 				// fall thru to create the variable - avoids additional errors because the variable is missing
 			}
@@ -233,7 +233,7 @@ public class Argument extends LocalDeclaration {
 		if (scope.compilerOptions().isAnnotationBasedNullAnalysisEnabled &&
 				(this.type.hasNullTypeAnnotation(AnnotationPosition.ANY) || TypeReference.containsNullAnnotation(this.annotations)))
 		{
-			scope.problemReporter().nullAnnotationUnsupportedLocation(this.type);
+			scope.problemReporter().nullAnnotationUnsupportedLocation(java.util.Objects.requireNonNull(this.type) /* SIG-3 */);
 		}
 
 		scope.addLocalVariable(this.binding);

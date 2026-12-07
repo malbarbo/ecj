@@ -113,9 +113,9 @@ void checkAbstractMethod(MethodBinding abstractMethod) {
 		TypeDeclaration typeDeclaration = this.type.scope.referenceContext;
 		if (true) { // NULL-3
 			MethodDeclaration missingAbstractMethod = typeDeclaration.addMissingAbstractMethodFor(abstractMethod);
-			missingAbstractMethod.scope.problemReporter().abstractMethodMustBeImplemented(this.type, abstractMethod);
+			missingAbstractMethod.scope.problemReporter().abstractMethodMustBeImplemented(java.util.Objects.requireNonNull(this.type) /* SIG-3 */, abstractMethod);
 		} else {
-			problemReporter().abstractMethodMustBeImplemented(this.type, abstractMethod);
+			problemReporter().abstractMethodMustBeImplemented(java.util.Objects.requireNonNull(this.type) /* SIG-3 */, abstractMethod);
 		}
 	}
 }
@@ -228,7 +228,7 @@ void checkConcreteInheritedMethod(MethodBinding concreteMethod, MethodBinding[] 
 	// Remember that interfaces can only define public instance methods
 	if (concreteMethod.isStatic())
 		// Cannot inherit a static method which is specified as an instance method by an interface
-		problemReporter().staticInheritedMethodConflicts(this.type, concreteMethod, abstractMethods);
+		problemReporter().staticInheritedMethodConflicts(java.util.Objects.requireNonNull(this.type) /* SIG-3 */, concreteMethod, abstractMethods);
 	if (!concreteMethod.isPublic()) {
 		int index = 0, length = abstractMethods.length;
 		if (concreteMethod.isProtected()) {
@@ -239,7 +239,7 @@ void checkConcreteInheritedMethod(MethodBinding concreteMethod, MethodBinding[] 
 				if (!abstractMethods[index].isDefault()) break;
 		}
 		if (index < length)
-			problemReporter().inheritedMethodReducesVisibility(this.type, concreteMethod, abstractMethods);
+			problemReporter().inheritedMethodReducesVisibility(java.util.Objects.requireNonNull(this.type) /* SIG-3 */, concreteMethod, abstractMethods);
 	}
 	if (concreteMethod.thrownExceptions != Binding.NO_EXCEPTIONS)
 		for (int i = abstractMethods.length; --i >= 0;)
@@ -267,7 +267,7 @@ void checkExceptions(MethodBinding newMethod, MethodBinding inheritedMethod) {
 		if (j == -1)
 			if (!newException.isUncheckedException(false)
 					&& (newException.tagBits & TagBits.HasMissingType) == 0) {
-				problemReporter(newMethod).incompatibleExceptionInThrowsClause(this.type, newMethod, inheritedMethod, newException);
+				problemReporter(newMethod).incompatibleExceptionInThrowsClause(java.util.Objects.requireNonNull(this.type) /* SIG-3 */, newMethod, inheritedMethod, newException);
 			}
 	}
 }
@@ -284,7 +284,7 @@ void checkForMissingHashCodeMethod() {
 	if (overridesEquals) {
 		MethodBinding hashCodeMethod = this.type.getExactMethod(TypeConstants.HASHCODE, Binding.NO_PARAMETERS, null);
 		if (hashCodeMethod != null && hashCodeMethod.declaringClass.id == TypeIds.T_JavaLangObject)
-			this.problemReporter().shouldImplementHashcode(this.type);
+			this.problemReporter().shouldImplementHashcode(java.util.Objects.requireNonNull(this.type) /* SIG-3 */);
 	}
 }
 
@@ -307,7 +307,7 @@ void checkForRedundantSuperinterfaces(ReferenceBinding superclass, ReferenceBind
 				TypeReference[] refs = this.type.scope.referenceContext.superInterfaces;
 				for (TypeReference ref : refs) {
 					if (TypeBinding.equalsEquals(ref.resolvedType, toCheck)) {
-						problemReporter().redundantSuperInterface(this.type, refs[j], implementedInterface, toCheck);
+						problemReporter().redundantSuperInterface(java.util.Objects.requireNonNull(this.type) /* SIG-3 */, refs[j], implementedInterface, toCheck);
 						break; // https://bugs.eclipse.org/bugs/show_bug.cgi?id=320911
 					}
 				}
@@ -333,7 +333,7 @@ void checkForRedundantSuperinterfaces(ReferenceBinding superclass, ReferenceBind
 						TypeReference[] refs = this.type.scope.referenceContext.superInterfaces;
 						for (TypeReference ref : refs) {
 							if (TypeBinding.equalsEquals(ref.resolvedType, inheritedInterface)) {
-								problemReporter().redundantSuperInterface(this.type, ref, inheritedInterface, superType);
+								problemReporter().redundantSuperInterface(java.util.Objects.requireNonNull(this.type) /* SIG-3 */, ref, inheritedInterface, superType);
 								break;
 							}
 						}
@@ -368,7 +368,7 @@ void checkForRedundantSuperinterfaces(ReferenceBinding superclass, ReferenceBind
 						TypeReference[] refs = this.type.scope.referenceContext.superInterfaces;
 						for (TypeReference ref : refs) {
 							if (TypeBinding.equalsEquals(ref.resolvedType, inheritedInterface)) {
-								problemReporter().redundantSuperInterface(this.type, ref, inheritedInterface, superType);
+								problemReporter().redundantSuperInterface(java.util.Objects.requireNonNull(this.type) /* SIG-3 */, ref, inheritedInterface, superType);
 								break;
 							}
 						}
@@ -406,20 +406,20 @@ void checkInheritedMethods(MethodBinding[] methods, int length, boolean[] isOver
 			if (superclassAbstractMethod == bestAbstractMethod || superclassAbstractMethod.declaringClass.isInterface()) {
 				if (true) { // NULL-3
 					MethodDeclaration missingAbstractMethod = typeDeclaration.addMissingAbstractMethodFor(bestAbstractMethod);
-					missingAbstractMethod.scope.problemReporter().abstractMethodMustBeImplemented(this.type, bestAbstractMethod);
+					missingAbstractMethod.scope.problemReporter().abstractMethodMustBeImplemented(java.util.Objects.requireNonNull(this.type) /* SIG-3 */, bestAbstractMethod);
 				} else {
-					problemReporter().abstractMethodMustBeImplemented(this.type, bestAbstractMethod);
+					problemReporter().abstractMethodMustBeImplemented(java.util.Objects.requireNonNull(this.type) /* SIG-3 */, bestAbstractMethod);
 				}
 			} else {
 				if (true) { // NULL-3
 					MethodDeclaration missingAbstractMethod = typeDeclaration.addMissingAbstractMethodFor(bestAbstractMethod);
-					missingAbstractMethod.scope.problemReporter().abstractMethodMustBeImplemented(this.type, bestAbstractMethod, superclassAbstractMethod);
+					missingAbstractMethod.scope.problemReporter().abstractMethodMustBeImplemented(java.util.Objects.requireNonNull(this.type) /* SIG-3 */, bestAbstractMethod, superclassAbstractMethod);
 				} else {
-					problemReporter().abstractMethodMustBeImplemented(this.type, bestAbstractMethod, superclassAbstractMethod);
+					problemReporter().abstractMethodMustBeImplemented(java.util.Objects.requireNonNull(this.type) /* SIG-3 */, bestAbstractMethod, superclassAbstractMethod);
 				}
 			}
 		} else if (noMatch) {
-			problemReporter().inheritedMethodsHaveIncompatibleReturnTypes(this.type, methods, length, isOverridden);
+			problemReporter().inheritedMethodsHaveIncompatibleReturnTypes(java.util.Objects.requireNonNull(this.type) /* SIG-3 */, methods, length, isOverridden);
 		}
 		return;
 	}
@@ -431,9 +431,9 @@ void checkInheritedMethods(MethodBinding[] methods, int length, boolean[] isOver
 		// concreteMethod is not the best match
 		MethodBinding bestAbstractMethod = findBestInheritedAbstractOrDefaultMethod(methods, length);
 		if (bestAbstractMethod == null)
-			problemReporter().inheritedMethodsHaveIncompatibleReturnTypes(this.type, methods, length, isOverridden);
+			problemReporter().inheritedMethodsHaveIncompatibleReturnTypes(java.util.Objects.requireNonNull(this.type) /* SIG-3 */, methods, length, isOverridden);
 		else // can only happen in >= 1.5 since return types must be equal prior to 1.5
-			problemReporter().abstractMethodMustBeImplemented(this.type, bestAbstractMethod, concreteMethod);
+			problemReporter().abstractMethodMustBeImplemented(java.util.Objects.requireNonNull(this.type) /* SIG-3 */, bestAbstractMethod, concreteMethod);
 		return;
 	}
 
@@ -501,7 +501,7 @@ void checkPackagePrivateAbstractMethod(MethodBinding abstractMethod) {
 	} while (TypeBinding.notEquals((superType = superType.superclass()), abstractMethod.declaringClass));
 
 	// non visible abstract methods cannot be overridden so the type must be defined abstract
-	problemReporter().abstractMethodCannotBeOverridden(this.type, abstractMethod);
+	problemReporter().abstractMethodCannotBeOverridden(java.util.Objects.requireNonNull(this.type) /* SIG-3 */, abstractMethod);
 }
 
 void computeInheritedMethods() {
@@ -593,7 +593,7 @@ void computeInheritedMethods(ReferenceBinding superclass, ReferenceBinding[] sup
 				nonVisibleDefaultMethods.put(inheritedMethod.selector, nonVisible);
 
 				if (inheritedMethod.isAbstract() && !this.type.isAbstract()) // non visible abstract methods cannot be overridden so the type must be defined abstract
-					problemReporter().abstractMethodCannotBeOverridden(this.type, inheritedMethod);
+					problemReporter().abstractMethodCannotBeOverridden(java.util.Objects.requireNonNull(this.type) /* SIG-3 */, inheritedMethod);
 
 				MethodBinding[] current = (MethodBinding[]) this.currentMethods.get(inheritedMethod.selector);
 				if (current != null && !inheritedMethod.isStatic()) { // non visible methods cannot be overridden so a warning is issued

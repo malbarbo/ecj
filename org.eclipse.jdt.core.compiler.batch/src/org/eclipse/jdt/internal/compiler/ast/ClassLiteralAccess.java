@@ -91,7 +91,7 @@ public class ClassLiteralAccess extends Expression {
 				scope.problemReporter().illegalClassLiteralForTypeVariable((TypeVariableBinding)leafComponentType, this);
 			}
 		} else if (this.targetType.isTypeVariable()) {
-			scope.problemReporter().illegalClassLiteralForTypeVariable((TypeVariableBinding)this.targetType, this);
+			scope.problemReporter().illegalClassLiteralForTypeVariable(java.util.Objects.requireNonNull((TypeVariableBinding)this.targetType) /* SIG-3 */, this);
 		}
 		ReferenceBinding classType = scope.getJavaLangClass();
 		// Integer.class --> Class<Integer>, perform boxing of base types (int.class --> Class<Integer>)

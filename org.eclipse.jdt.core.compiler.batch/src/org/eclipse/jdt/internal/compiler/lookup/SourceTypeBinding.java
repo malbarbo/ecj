@@ -585,11 +585,11 @@ public SyntheticMethodBinding addSyntheticMethod(MethodBinding targetMethod, boo
 	if (targetMethod.declaringClass.isStatic()) {
 		if ((targetMethod.isConstructor() && targetMethod.parameters.length >= 0xFE)
 				|| targetMethod.parameters.length >= 0xFF) {
-			this.scope.problemReporter().tooManyParametersForSyntheticMethod(targetMethod.sourceMethod());
+			this.scope.problemReporter().tooManyParametersForSyntheticMethod(java.util.Objects.requireNonNull(targetMethod.sourceMethod()) /* SIG-3 */);
 		}
 	} else if ((targetMethod.isConstructor() && targetMethod.parameters.length >= 0xFD)
 			|| targetMethod.parameters.length >= 0xFE) {
-		this.scope.problemReporter().tooManyParametersForSyntheticMethod(targetMethod.sourceMethod());
+		this.scope.problemReporter().tooManyParametersForSyntheticMethod(java.util.Objects.requireNonNull(targetMethod.sourceMethod()) /* SIG-3 */);
 	}
 	return accessMethod;
 }
@@ -864,7 +864,7 @@ private void complainIfUnpermittedSubtyping() {
 
 	TypeDeclaration typeDecl = this.scope.referenceContext;
 	if (this.isAnUnpermittedSubtypeOf(this.superclass)) {
-		this.scope.problemReporter().sealedSupertypeDoesNotPermit(this, typeDecl.superclass, this.superclass);
+		this.scope.problemReporter().sealedSupertypeDoesNotPermit(this, typeDecl.superclass, java.util.Objects.requireNonNull(this.superclass) /* SIG-3 */);
 	}
 
 	for (int i = 0, l = this.superInterfaces.length; i < l; ++i) {
@@ -1010,7 +1010,7 @@ private VariableBinding resolveTypeFor(VariableBinding variable) {
 					variableDeclaration.getKind() == AbstractVariableDeclaration.ENUM_CONSTANT); // type annotation is illegal on enum constant
 		}
 
-		Annotation.isTypeUseCompatible(variableDeclaration.type, this.scope, annotations);
+		Annotation.isTypeUseCompatible(variableDeclaration.type, java.util.Objects.requireNonNull(this.scope) /* SIG-3 */, annotations);
 		// apply null default:
 		if (this.environment.globalOptions.isAnnotationBasedNullAnalysisEnabled) {
 			// TODO(SH): different strategy for 1.8, or is "repair" below enough?
@@ -1201,7 +1201,7 @@ void initializeNullDefaultAnnotation() {
 		boolean old = typeDecl.staticInitializerScope.insideTypeDeclarationAnnotations;
 		try {
 			typeDecl.staticInitializerScope.insideTypeDeclarationAnnotations = true;
-			ASTNode.resolveNullDefaultAnnotations(typeDecl.staticInitializerScope, typeDecl.annotations, this);
+			ASTNode.resolveNullDefaultAnnotations(java.util.Objects.requireNonNull(typeDecl.staticInitializerScope) /* SIG-3 */, typeDecl.annotations, this);
 			evaluateNullAnnotations();
 		} finally {
 			typeDecl.staticInitializerScope.insideTypeDeclarationAnnotations = old;
@@ -1566,7 +1566,7 @@ public void initializeDeprecatedAnnotationTagBits() {
 		boolean old = typeDecl.staticInitializerScope.insideTypeDeclarationAnnotations;
 		try {
 			typeDecl.staticInitializerScope.insideTypeDeclarationAnnotations = true;
-			ASTNode.resolveDeprecatedAnnotations(typeDecl.staticInitializerScope, typeDecl.annotations, this);
+			ASTNode.resolveDeprecatedAnnotations(java.util.Objects.requireNonNull(typeDecl.staticInitializerScope) /* SIG-3 */, typeDecl.annotations, this);
 			this.extendedTagBits |= ExtendedTagBits.DeprecatedAnnotationResolved;
 		} finally {
 			typeDecl.staticInitializerScope.insideTypeDeclarationAnnotations = old;
@@ -2039,7 +2039,7 @@ private MethodBinding resolveTypesWithSuspendedTempErrorHandlingPolicy(MethodBin
 		methodDecl.scope.connectTypeVariables(typeParameters, true);
 		// Perform deferred bound checks for type variables (only done after type variable hierarchy is connected)
 		for (TypeParameter typeParameter : typeParameters)
-			typeParameter.checkBounds(methodDecl.scope);
+			typeParameter.checkBounds(java.util.Objects.requireNonNull(methodDecl.scope) /* SIG-3 */);
 	}
 	TypeReference[] exceptionTypes = methodDecl.thrownExceptions;
 	if (exceptionTypes != null) {
@@ -2048,7 +2048,7 @@ private MethodBinding resolveTypesWithSuspendedTempErrorHandlingPolicy(MethodBin
 		int count = 0;
 		ReferenceBinding resolvedExceptionType;
 		for (int i = 0; i < size; i++) {
-			resolvedExceptionType = (ReferenceBinding) exceptionTypes[i].resolveType(methodDecl.scope, true /* check bounds*/);
+			resolvedExceptionType = (ReferenceBinding) exceptionTypes[i].resolveType(java.util.Objects.requireNonNull(methodDecl.scope) /* SIG-3 */, true /* check bounds*/);
 			if (resolvedExceptionType == null)
 				continue;
 			if (resolvedExceptionType.isBoundParameterizedType()) {
@@ -2075,7 +2075,7 @@ private MethodBinding resolveTypesWithSuspendedTempErrorHandlingPolicy(MethodBin
 	}
 
 	if (methodDecl.receiver != null) {
-		method.receiver = methodDecl.receiver.type.resolveType(methodDecl.scope, true /* check bounds*/);
+		method.receiver = methodDecl.receiver.type.resolveType(java.util.Objects.requireNonNull(methodDecl.scope) /* SIG-3 */, true /* check bounds*/);
 	}
 	final boolean reportUnavoidableGenericTypeProblems = this.scope.compilerOptions().reportUnavoidableGenericTypeProblems;
 	boolean foundArgProblem = false;
@@ -2099,7 +2099,7 @@ private MethodBinding resolveTypesWithSuspendedTempErrorHandlingPolicy(MethodBin
 			try {
 				ASTNode.handleNonNullByDefault(methodDecl.scope, arg.annotations, arg);
 				// don't pass optional 'location' arg, to avoid applying @NNBD before ImplicitNullAnnotationVerifier has run:
-				parameterType = arg.type.resolveType(methodDecl.scope, true /* check bounds*/);
+				parameterType = arg.type.resolveType(java.util.Objects.requireNonNull(methodDecl.scope) /* SIG-3 */, true /* check bounds*/);
 			} finally {
 				if (deferRawTypeCheck) {
 					arg.type.bits &= ~ASTNode.IgnoreRawTypeCheck;
@@ -2199,7 +2199,7 @@ private MethodBinding resolveTypesWithSuspendedTempErrorHandlingPolicy(MethodBin
 				returnType.bits |= ASTNode.IgnoreRawTypeCheck;
 			}
 			try {
-				methodType = returnType.resolveType(methodDecl.scope, true /* check bounds*/);
+				methodType = returnType.resolveType(java.util.Objects.requireNonNull(methodDecl.scope) /* SIG-3 */, true /* check bounds*/);
 			} finally {
 				if (deferRawTypeCheck) {
 					returnType.bits &= ~ASTNode.IgnoreRawTypeCheck;
@@ -2217,7 +2217,7 @@ private MethodBinding resolveTypesWithSuspendedTempErrorHandlingPolicy(MethodBin
 					if (annotations != null && annotations.length != 0) {
 						ASTNode.copySE8AnnotationsToType(methodDecl.scope, method, methodDecl.annotations, false);
 					}
-					Annotation.isTypeUseCompatible(returnType, this.scope, methodDecl.annotations);
+					Annotation.isTypeUseCompatible(returnType, java.util.Objects.requireNonNull(this.scope) /* SIG-3 */, methodDecl.annotations);
 				}
 				TypeBinding leafType = methodType.leafComponentType();
 				if (leafType instanceof ReferenceBinding && (((ReferenceBinding) leafType).modifiers & ExtraCompilerModifiers.AccGenericSignature) != 0)

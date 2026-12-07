@@ -108,20 +108,20 @@ public class RecordPattern extends Pattern {
 			return this.resolvedType;
 
 		this.type.bits |= ASTNode.IgnoreRawTypeCheck;
-		this.resolvedType = this.type.resolveType(scope);
+		this.resolvedType = this.type.resolveType(java.util.Objects.requireNonNull(scope) /* SIG-3 */);
 
 		if (this.resolvedType == null || !this.resolvedType.isRecord()) {
 			scope.problemReporter().unexpectedTypeinRecordPattern(this.type);
 			return this.resolvedType;
 		}
 		if (this.resolvedType.components().length != this.patterns.length) {
-			scope.problemReporter().recordPatternSignatureMismatch(this.resolvedType, this);
+			scope.problemReporter().recordPatternSignatureMismatch(java.util.Objects.requireNonNull(this.resolvedType) /* SIG-3 */, this);
 			return this.resolvedType = null;
 		}
 
 		if (this.resolvedType.isRawType()) {
 			if (this.outerExpressionType instanceof ReferenceBinding) {
-				ReferenceBinding binding = inferRecordParameterization(scope, (ReferenceBinding) this.outerExpressionType);
+				ReferenceBinding binding = inferRecordParameterization(java.util.Objects.requireNonNull(scope) /* SIG-3 */, java.util.Objects.requireNonNull((ReferenceBinding) this.outerExpressionType) /* SIG-3 */);
 				if (binding == null || !binding.isValidBinding()) {
 					scope.problemReporter().cannotInferRecordPatternTypes(this);
 				    return this.resolvedType = null;
@@ -155,7 +155,7 @@ public class RecordPattern extends Pattern {
 				}
 			}
 			TypeBinding componentType = componentBinding.type;
-			if (p1.isApplicable(componentType, scope, p1)) {
+			if (p1.isApplicable(java.util.Objects.requireNonNull(componentType) /* SIG-3 */, java.util.Objects.requireNonNull(scope) /* SIG-3 */, p1)) {
 				p1.isTotalTypeNode = p1.coversType(componentType, scope);
 				MethodBinding[] methods = this.resolvedType.getMethods(componentBinding.name);
 				if (methods.length > 0) { // NULL-6
@@ -294,7 +294,7 @@ public class RecordPattern extends Pattern {
 		if (p.isTotalTypeNode && !componentType.isPrimitiveType() &&  p instanceof TypePattern tp) {
 			TypeBinding providedType = tp.resolvedType;
 			if (providedType != null && providedType.isPrimitiveType()) {
-				PrimitiveConversionRoute route = findPrimitiveConversionRoute(componentType, providedType, currentScope);
+				PrimitiveConversionRoute route = findPrimitiveConversionRoute(componentType, providedType, java.util.Objects.requireNonNull(currentScope) /* SIG-3 */);
 				if (route != PrimitiveConversionRoute.NO_CONVERSION_ROUTE
 						|| !componentType.isPrimitiveType()) {
 					p.isTotalTypeNode = false;

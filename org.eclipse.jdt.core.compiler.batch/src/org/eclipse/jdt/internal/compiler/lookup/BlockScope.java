@@ -214,13 +214,13 @@ String basicToString(int tab) {
 private void checkAndSetModifiersForVariable(LocalVariableBinding varBinding) {
 	int modifiers = varBinding.modifiers;
 	if ((modifiers & ExtraCompilerModifiers.AccAlternateModifierProblem) != 0 && varBinding.declaration != null) {
-		problemReporter().duplicateModifierForVariable(varBinding.declaration, this instanceof MethodScope);
+		problemReporter().duplicateModifierForVariable(java.util.Objects.requireNonNull(varBinding.declaration) /* SIG-3 */, this instanceof MethodScope);
 	}
 	int realModifiers = modifiers & ExtraCompilerModifiers.AccJustFlag;
 
 	int unexpectedModifiers = ~ClassFileConstants.AccFinal;
 	if ((realModifiers & unexpectedModifiers) != 0 && varBinding.declaration != null) {
-		problemReporter().illegalModifierForVariable(varBinding.declaration, this instanceof MethodScope);
+		problemReporter().illegalModifierForVariable(java.util.Objects.requireNonNull(varBinding.declaration) /* SIG-3 */, this instanceof MethodScope);
 	}
 	varBinding.modifiers = modifiers;
 }
@@ -313,10 +313,10 @@ void computeLocalVariablePositions(int ilocal, int initOffset, CodeStream codeSt
 				&& !local.declaration.isUnnamed(local.declaringScope)) {
 
 				if (local.isCatchParameter()) {
-					problemReporter().unusedExceptionParameter((LocalDeclaration) local.declaration); // report unused catch arguments
+					problemReporter().unusedExceptionParameter(java.util.Objects.requireNonNull((LocalDeclaration) local.declaration) /* SIG-3 */); // report unused catch arguments
 				}
 				else {
-					problemReporter().unusedLocalVariable((LocalDeclaration) local.declaration);
+					problemReporter().unusedLocalVariable(java.util.Objects.requireNonNull((LocalDeclaration) local.declaration) /* SIG-3 */);
 				}
 			}
 
@@ -774,7 +774,7 @@ public VariableBinding[] getEmulationPath(LocalVariableBinding outerLocalVariabl
 	if (currentMethodScope.isLambdaScope()) {
 		LambdaExpression lambda = (LambdaExpression) currentMethodScope.referenceContext;
 		SyntheticArgumentBinding syntheticArgument;
-		if ((syntheticArgument = lambda.getSyntheticArgument(outerLocalVariable)) != null) {
+		if ((syntheticArgument = lambda.getSyntheticArgument(java.util.Objects.requireNonNull(outerLocalVariable) /* SIG-3 */)) != null) {
 			return new VariableBinding[] { syntheticArgument };
 		}
 	}
@@ -877,7 +877,7 @@ public Object[] getEmulationPath(ReferenceBinding targetEnclosingType, boolean o
 	FieldBinding syntheticField = sourceType.getSyntheticField(targetEnclosingType, onlyExactMatch);
 	Object[] synEAoL = currentMethodScope.getSyntheticEnclosingArgumentOfLambda(targetEnclosingType);
 	if (syntheticField != null) {
-		boolean inEarlyConstructionContext = JavaFeature.FLEXIBLE_CONSTRUCTOR_BODIES.isSupported(compilerOptions())
+		boolean inEarlyConstructionContext = JavaFeature.FLEXIBLE_CONSTRUCTOR_BODIES.isSupported(java.util.Objects.requireNonNull(compilerOptions()) /* SIG-3 */)
 				&& currentMethodScope.isInsideEarlyConstructionContext(sourceType, false);
 		if (currentMethodScope.isConstructorCall || inEarlyConstructionContext){
 			return synEAoL != null ? synEAoL : BlockScope.NoEnclosingInstanceInConstructorCall;
@@ -888,7 +888,7 @@ public Object[] getEmulationPath(ReferenceBinding targetEnclosingType, boolean o
 	// could be reached through a sequence of enclosing instance link (nested members)
 	Object[] path = new Object[2]; // probably at least 2 of them
 	ReferenceBinding currentType = sourceType.enclosingType();
-	if ((methodScope().referenceContext instanceof ConstructorDeclaration) && JavaFeature.FLEXIBLE_CONSTRUCTOR_BODIES.matchesCompliance(compilerOptions())) {
+	if ((methodScope().referenceContext instanceof ConstructorDeclaration) && JavaFeature.FLEXIBLE_CONSTRUCTOR_BODIES.matchesCompliance(java.util.Objects.requireNonNull(compilerOptions()) /* SIG-3 */)) {
 		// JEP 513: find the outermost arg up-to the target depth, available as a synthetic argument
 		// this allows us to "skip over" any intermediate early construction context not having an enclosing instance
 		ReferenceBinding outer = currentType;
@@ -1146,7 +1146,7 @@ public void checkUnclosedCloseables(FlowInfo flowInfo, FlowContext flowContext, 
 			: null;
 
 	// iterate variables according to the priorities defined in FakedTrackingVariable.IteratorForReporting.Stage
-	Iterator<FakedTrackingVariable> iterator = new FakedTrackingVariable.IteratorForReporting(this.trackingVariables, this, location != null);
+	Iterator<FakedTrackingVariable> iterator = new FakedTrackingVariable.IteratorForReporting(java.util.Objects.requireNonNull(this.trackingVariables) /* SIG-3 */, this, location != null);
 	while (iterator.hasNext()) {
 		FakedTrackingVariable trackingVar = iterator.next();
 
@@ -1161,7 +1161,7 @@ public void checkUnclosedCloseables(FlowInfo flowInfo, FlowContext flowContext, 
 						trackingVar.markAsShared();
 					} else if ((methodTagBits & TagBits.AnnotationNotOwning) == 0) {
 						// resource is "probably owned", should delegate to caller
-						problemReporter().shouldMarkMethodAsOwning(location);
+						problemReporter().shouldMarkMethodAsOwning(java.util.Objects.requireNonNull(location) /* SIG-3 */);
 						trackingVar.withdraw();
 					}
 					if (!exitAtEndOfMethod)
@@ -1308,26 +1308,26 @@ public void correlateTrackingVarsIfElse(FlowInfo thenFlowInfo, FlowInfo elseFlow
 			FakedTrackingVariable trackingVar = this.trackingVariables.get(i);
 			if (trackingVar.originalBinding == null) {
 				// avoid problem weakened to 'potential' if unassigned resource exists only in one branch:
-				boolean hasNullInfoInThen = thenFlowInfo.hasNullInfoFor(trackingVar.binding);
-				boolean hasNullInfoInElse = elseFlowInfo.hasNullInfoFor(trackingVar.binding);
+				boolean hasNullInfoInThen = thenFlowInfo.hasNullInfoFor(java.util.Objects.requireNonNull(trackingVar.binding) /* SIG-3 */);
+				boolean hasNullInfoInElse = elseFlowInfo.hasNullInfoFor(java.util.Objects.requireNonNull(trackingVar.binding) /* SIG-3 */);
 				if (hasNullInfoInThen && !hasNullInfoInElse) {
 					int nullStatus = thenFlowInfo.nullStatus(trackingVar.binding);
-					elseFlowInfo.markNullStatus(trackingVar.binding, nullStatus);
+					elseFlowInfo.markNullStatus(java.util.Objects.requireNonNull(trackingVar.binding) /* SIG-3 */, nullStatus);
 				} else if (!hasNullInfoInThen && hasNullInfoInElse) {
 					int nullStatus = elseFlowInfo.nullStatus(trackingVar.binding);
-					thenFlowInfo.markNullStatus(trackingVar.binding, nullStatus);
+					thenFlowInfo.markNullStatus(java.util.Objects.requireNonNull(trackingVar.binding) /* SIG-3 */, nullStatus);
 				}
 				continue;
 			}
 			if (   thenFlowInfo.isDefinitelyNonNull(trackingVar.binding)			// closed in then branch
 				&& elseFlowInfo.isDefinitelyNull(trackingVar.originalBinding))		// null in else branch
 			{
-				elseFlowInfo.markAsDefinitelyNonNull(trackingVar.binding);			// -> always closed
+				elseFlowInfo.markAsDefinitelyNonNull(java.util.Objects.requireNonNull(trackingVar.binding) /* SIG-3 */);			// -> always closed
 			}
 			else if (   elseFlowInfo.isDefinitelyNonNull(trackingVar.binding)		// closed in else branch
 					 && thenFlowInfo.isDefinitelyNull(trackingVar.originalBinding))	// null in then branch
 			{
-				thenFlowInfo.markAsDefinitelyNonNull(trackingVar.binding);			// -> always closed
+				thenFlowInfo.markAsDefinitelyNonNull(java.util.Objects.requireNonNull(trackingVar.binding) /* SIG-3 */);			// -> always closed
 			}
 			else {
 				if (thenFlowInfo == FlowInfo.DEAD_END || elseFlowInfo == FlowInfo.DEAD_END)
@@ -1337,10 +1337,10 @@ public void correlateTrackingVarsIfElse(FlowInfo thenFlowInfo, FlowInfo elseFlow
 					FakedTrackingVariable var2 = this.trackingVariables.get(j);
 					if (trackingVar.originalBinding == var2.originalBinding) {
 						// two tracking variables for the same original, merge info from both branches now:
-						boolean var1SeenInThen = thenFlowInfo.hasNullInfoFor(trackingVar.binding);
-						boolean var1SeenInElse = elseFlowInfo.hasNullInfoFor(trackingVar.binding);
-						boolean var2SeenInThen = thenFlowInfo.hasNullInfoFor(var2.binding);
-						boolean var2SeenInElse = elseFlowInfo.hasNullInfoFor(var2.binding);
+						boolean var1SeenInThen = thenFlowInfo.hasNullInfoFor(java.util.Objects.requireNonNull(trackingVar.binding) /* SIG-3 */);
+						boolean var1SeenInElse = elseFlowInfo.hasNullInfoFor(java.util.Objects.requireNonNull(trackingVar.binding) /* SIG-3 */);
+						boolean var2SeenInThen = thenFlowInfo.hasNullInfoFor(java.util.Objects.requireNonNull(var2.binding) /* SIG-3 */);
+						boolean var2SeenInElse = elseFlowInfo.hasNullInfoFor(java.util.Objects.requireNonNull(var2.binding) /* SIG-3 */);
 						int newStatus;
 						if (!var1SeenInThen && var1SeenInElse && var2SeenInThen && !var2SeenInElse) {
 							newStatus = FlowInfo.mergeNullStatus(thenFlowInfo.nullStatus(var2.binding), elseFlowInfo.nullStatus(trackingVar.binding));
@@ -1349,11 +1349,11 @@ public void correlateTrackingVarsIfElse(FlowInfo thenFlowInfo, FlowInfo elseFlow
 						} else {
 							continue;
 						}
-						thenFlowInfo.markNullStatus(trackingVar.binding, newStatus);
-						elseFlowInfo.markNullStatus(trackingVar.binding, newStatus);
+						thenFlowInfo.markNullStatus(java.util.Objects.requireNonNull(trackingVar.binding) /* SIG-3 */, newStatus);
+						elseFlowInfo.markNullStatus(java.util.Objects.requireNonNull(trackingVar.binding) /* SIG-3 */, newStatus);
 						trackingVar.originalBinding.closeTracker = trackingVar; // avoid further use of var2
-						thenFlowInfo.markNullStatus(var2.binding, FlowInfo.NON_NULL);
-						elseFlowInfo.markNullStatus(var2.binding, FlowInfo.NON_NULL);
+						thenFlowInfo.markNullStatus(java.util.Objects.requireNonNull(var2.binding) /* SIG-3 */, FlowInfo.NON_NULL);
+						elseFlowInfo.markNullStatus(java.util.Objects.requireNonNull(var2.binding) /* SIG-3 */, FlowInfo.NON_NULL);
 					}
 				}
 			}

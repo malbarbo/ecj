@@ -543,9 +543,9 @@ public class ReferenceExpression extends FunctionalExpression implements IPolyEx
 				final TypeBinding actualReceiverType = this.receiverPrecedesParameters ? this.descriptor.parameters[0] : this.binding.declaringClass;
 				UnlikelyArgumentCheck argumentCheck = UnlikelyArgumentCheck
 						.determineCheckForNonStaticSingleArgumentMethod(argumentType, currentScope, this.selector,
-								actualReceiverType, this.binding.parameters);
+								actualReceiverType, java.util.Objects.requireNonNull(this.binding.parameters) /* SIG-3 */);
 				if (argumentCheck != null && argumentCheck.isDangerous(currentScope)) {
-					currentScope.problemReporter().unlikelyArgumentType(this, this.binding, argumentType,
+					currentScope.problemReporter().unlikelyArgumentType(this, java.util.Objects.requireNonNull(this.binding) /* SIG-3 */, argumentType,
 							argumentCheck.typeToReport, argumentCheck.dangerousMethod);
 				}
 			} else if (this.binding.parameters.length == 2 && this.descriptor.parameters.length == 2 && this.binding.isStatic()) {
@@ -553,9 +553,9 @@ public class ReferenceExpression extends FunctionalExpression implements IPolyEx
 				final TypeBinding argumentType2 = this.descriptor.parameters[1];
 				UnlikelyArgumentCheck argumentCheck = UnlikelyArgumentCheck
 						.determineCheckForStaticTwoArgumentMethod(argumentType2, currentScope, this.selector,
-								argumentType1, this.binding.parameters, this.receiverType);
+								argumentType1, java.util.Objects.requireNonNull(this.binding.parameters) /* SIG-3 */, this.receiverType);
 				if (argumentCheck != null && argumentCheck.isDangerous(currentScope)) {
-					currentScope.problemReporter().unlikelyArgumentType(this, this.binding, argumentType2,
+					currentScope.problemReporter().unlikelyArgumentType(this, java.util.Objects.requireNonNull(this.binding) /* SIG-3 */, argumentType2,
 							argumentCheck.typeToReport, argumentCheck.dangerousMethod);
 				}
 			}
@@ -614,7 +614,7 @@ public class ReferenceExpression extends FunctionalExpression implements IPolyEx
     			if (this.typeArgumentsHaveErrors || lhsType == null)
     				return this.resolvedType = null;
     			if (isConstructorReference() && lhsType.isRawType()) {
-    				scope.problemReporter().rawConstructorReferenceNotWithExplicitTypeArguments(this.typeArguments);
+    				scope.problemReporter().rawConstructorReferenceNotWithExplicitTypeArguments(java.util.Objects.requireNonNull(this.typeArguments) /* SIG-3 */);
     				return this.resolvedType = null;
     			}
     		}
@@ -663,7 +663,7 @@ public class ReferenceExpression extends FunctionalExpression implements IPolyEx
 	        		return this.resolvedType = null;
 	        	}
 				if (this.typeArguments != null) {
-	                scope.problemReporter().invalidTypeArguments(this.typeArguments);
+	                scope.problemReporter().invalidTypeArguments(java.util.Objects.requireNonNull(this.typeArguments) /* SIG-3 */);
 	                return this.resolvedType = null;
 	            }
 	        	this.binding = this.exactMethodBinding = scope.getExactConstructor(lhsType, this);
@@ -724,7 +724,7 @@ public class ReferenceExpression extends FunctionalExpression implements IPolyEx
         		return this.resolvedType = null;
         	}
         	if (this.descriptor.returnType.isProperType(true) && !lhsType.isCompatibleWith(this.descriptor.returnType) && this.descriptor.returnType.id != TypeIds.T_void) {
-        		scope.problemReporter().constructedArrayIncompatible(this, lhsType, this.descriptor.returnType);
+        		scope.problemReporter().constructedArrayIncompatible(this, lhsType, java.util.Objects.requireNonNull(this.descriptor.returnType) /* SIG-3 */);
         		return this.resolvedType = null;
         	}
             checkNullAnnotations(scope);
@@ -746,7 +746,7 @@ public class ReferenceExpression extends FunctionalExpression implements IPolyEx
         		}
         	}
         	if (argumentsTypeElided() && this.receiverType.isRawType()) {
-	        	someMethod = AllocationExpression.inferDiamondConstructor(scope, this, this.receiverType, this.descriptor.parameters);
+	        	someMethod = AllocationExpression.inferDiamondConstructor(scope, this, this.receiverType, java.util.Objects.requireNonNull(this.descriptor.parameters) /* SIG-3 */);
         	}
         	if (someMethod == null)
         		someMethod = scope.getConstructor((ReferenceBinding) this.receiverType, descriptorParameters, this);
@@ -823,32 +823,32 @@ public class ReferenceExpression extends FunctionalExpression implements IPolyEx
 
         if (this.binding == null) {
         	char [] visibleName = isConstructorReference() ? this.receiverType.sourceName() : this.selector;
-        	scope.problemReporter().danglingReference(this, this.receiverType, visibleName, descriptorParameters);
+        	scope.problemReporter().danglingReference(this, java.util.Objects.requireNonNull(this.receiverType) /* SIG-3 */, visibleName, descriptorParameters);
 			return this.resolvedType = null;
         }
 
         // See https://bugs.eclipse.org/bugs/show_bug.cgi?id=382350#c2, I.super::abstractMethod will be handled there.
 
         if (this.binding.isAbstract() && this.lhs.isSuper())
-        	scope.problemReporter().cannotDireclyInvokeAbstractMethod(this, this.binding);
+        	scope.problemReporter().cannotDireclyInvokeAbstractMethod(this, java.util.Objects.requireNonNull(this.binding) /* SIG-3 */);
 
         if (this.binding.isStatic()) {
         	if (TypeBinding.notEquals(this.binding.declaringClass, this.receiverType))
-        		scope.problemReporter().indirectAccessToStaticMethod(this, this.binding);
+        		scope.problemReporter().indirectAccessToStaticMethod(this, java.util.Objects.requireNonNull(this.binding) /* SIG-3 */);
         } else {
         	AbstractMethodDeclaration srcMethod = this.binding.sourceMethod();
         	if (srcMethod != null && srcMethod.isMethod())
         		srcMethod.bits &= ~ASTNode.CanBeStatic;
         }
 
-    	if (isMethodUseDeprecated(this.binding, scope, true, this))
-    		scope.problemReporter().deprecatedMethod(this.binding, this);
+    	if (isMethodUseDeprecated(java.util.Objects.requireNonNull(this.binding) /* SIG-3 */, scope, true, this))
+    		scope.problemReporter().deprecatedMethod(java.util.Objects.requireNonNull(this.binding) /* SIG-3 */, this);
 
     	if (this.typeArguments != null && this.binding.original().typeVariables == Binding.NO_TYPE_VARIABLES)
-    		scope.problemReporter().unnecessaryTypeArgumentsForMethodInvocation(this.binding, this.resolvedTypeArguments, this.typeArguments);
+    		scope.problemReporter().unnecessaryTypeArgumentsForMethodInvocation(java.util.Objects.requireNonNull(this.binding) /* SIG-3 */, this.resolvedTypeArguments, java.util.Objects.requireNonNull(this.typeArguments) /* SIG-3 */);
 
     	if ((this.binding.tagBits & TagBits.HasMissingType) != 0)
-    		scope.problemReporter().missingTypeInMethod(this, this.binding);
+    		scope.problemReporter().missingTypeInMethod(this, java.util.Objects.requireNonNull(this.binding) /* SIG-3 */);
 
 
         // OK, we have a compile time declaration, see if it passes muster.
@@ -867,7 +867,7 @@ public class ReferenceExpression extends FunctionalExpression implements IPolyEx
         checkNullAnnotations(scope);
         this.freeParameters = null; // not used after method lookup
 
-    	if (checkInvocationArguments(scope, null, this.receiverType, this.binding, null, descriptorParameters, false, this))
+    	if (checkInvocationArguments(scope, null, this.receiverType, java.util.Objects.requireNonNull(this.binding) /* SIG-3 */, null, descriptorParameters, false, this))
     		this.bits |= ASTNode.Unchecked;
 
     	if (this.descriptor.returnType.id != TypeIds.T_void) {
@@ -889,9 +889,9 @@ public class ReferenceExpression extends FunctionalExpression implements IPolyEx
     		}
     		if (this.descriptor.returnType.isProperType(true) // otherwise we cannot yet check compatibility
     				&& !returnType.isCompatibleWith(this.descriptor.returnType, scope)
-    				&& !isBoxingCompatible(returnType, this.descriptor.returnType, this, scope))
+    				&& !isBoxingCompatible(java.util.Objects.requireNonNull(returnType) /* SIG-3 */, this.descriptor.returnType, this, scope))
     		{
-    			scope.problemReporter().incompatibleReturnType(this, this.binding, this.descriptor.returnType);
+    			scope.problemReporter().incompatibleReturnType(this, java.util.Objects.requireNonNull(this.binding) /* SIG-3 */, java.util.Objects.requireNonNull(this.descriptor.returnType) /* SIG-3 */);
     			this.binding = null;
     			this.resolvedType = null;
     		}
@@ -915,7 +915,7 @@ public class ReferenceExpression extends FunctionalExpression implements IPolyEx
 	        		TypeBinding descriptorParameter = this.descriptor.parameters[0];
 	    			if((descriptorParameter.tagBits & TagBits.AnnotationNullable) != 0) { // Note: normal dereferencing of 'unchecked' values is not reported, either
 		    			final TypeBinding receiver = scope.environment().createNonNullAnnotatedType(this.binding.declaringClass);
-    					scope.problemReporter().referenceExpressionArgumentNullityMismatch(this, receiver, descriptorParameter, this.descriptor, -1, NullAnnotationMatching.NULL_ANNOTATIONS_MISMATCH);
+    					scope.problemReporter().referenceExpressionArgumentNullityMismatch(this, receiver, descriptorParameter, java.util.Objects.requireNonNull(this.descriptor) /* SIG-3 */, -1, NullAnnotationMatching.NULL_ANNOTATIONS_MISMATCH);
 	    			}
 	        	}
 	        	boolean isVarArgs = false;
@@ -938,10 +938,10 @@ public class ReferenceExpression extends FunctionalExpression implements IPolyEx
 					} else {
 						bindingParameterToCheck = bindingParameter;
 					}
-	    			NullAnnotationMatching annotationStatus = NullAnnotationMatching.analyse(bindingParameterToCheck, descriptorParameter, FlowInfo.UNKNOWN);
+	    			NullAnnotationMatching annotationStatus = NullAnnotationMatching.analyse(java.util.Objects.requireNonNull(bindingParameterToCheck) /* SIG-3 */, descriptorParameter, FlowInfo.UNKNOWN);
 	    			if (annotationStatus.isAnyMismatch()) {
 	    				// immediate reporting:
-	    				scope.problemReporter().referenceExpressionArgumentNullityMismatch(this, bindingParameter, descriptorParameter, this.descriptor, i, annotationStatus);
+	    				scope.problemReporter().referenceExpressionArgumentNullityMismatch(this, bindingParameter, descriptorParameter, java.util.Objects.requireNonNull(this.descriptor) /* SIG-3 */, i, annotationStatus);
 	    			}
 	    		}
 	    		TypeBinding returnType = this.binding.returnType;
@@ -949,9 +949,9 @@ public class ReferenceExpression extends FunctionalExpression implements IPolyEx
 		    		if (this.binding.isConstructor()) {
 		    			returnType = scope.environment().createAnnotatedType(this.receiverType, new AnnotationBinding[]{ scope.environment().getNonNullAnnotation() });
 		    		}
-		    		NullAnnotationMatching annotationStatus = NullAnnotationMatching.analyse(this.descriptor.returnType, returnType, FlowInfo.UNKNOWN);
+		    		NullAnnotationMatching annotationStatus = NullAnnotationMatching.analyse(java.util.Objects.requireNonNull(this.descriptor.returnType) /* SIG-3 */, returnType, FlowInfo.UNKNOWN);
 		        	if (annotationStatus.isAnyMismatch()) {
-	        			scope.problemReporter().illegalReturnRedefinition(this, this.descriptor, annotationStatus.isUnchecked(), returnType);
+	        			scope.problemReporter().illegalReturnRedefinition(this, java.util.Objects.requireNonNull(this.descriptor) /* SIG-3 */, annotationStatus.isUnchecked(), returnType);
 		        	}
 	    		}
         	}
@@ -1004,7 +1004,7 @@ public class ReferenceExpression extends FunctionalExpression implements IPolyEx
 			}
 			copy.setExpressionContext(this.expressionContext);
 			copy.setExpectedType(targetType);
-			copy.resolveType(this.enclosingScope);
+			copy.resolveType(java.util.Objects.requireNonNull(this.enclosingScope) /* SIG-3 */);
 
 			if (this.copiesPerTargetType == null)
 				this.copiesPerTargetType = new HashMap<>();
@@ -1080,7 +1080,7 @@ public class ReferenceExpression extends FunctionalExpression implements IPolyEx
 	@Override
 	public InferenceContext18 freshInferenceContext(Scope scope) {
 		if (this.expressionContext != ExpressionContext.VANILLA_CONTEXT) {
-			Expression[] arguments = createPseudoExpressions(this.freeParameters);
+			Expression[] arguments = createPseudoExpressions(java.util.Objects.requireNonNull(this.freeParameters) /* SIG-3 */);
 			return new InferenceContext18(scope, arguments, this);
 		}
 		return null; // shouldn't happen, actually

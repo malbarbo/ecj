@@ -219,7 +219,7 @@ public class LambdaExpression extends FunctionalExpression implements IPolyExpre
 				currentScope.problemReporter().lambdaExpressionCannotImplementGenericMethod(this, sam);
 			return false;
 		}
-		return super.kosherDescriptor(currentScope, sam, shouldChatter);
+		return super.kosherDescriptor(java.util.Objects.requireNonNull(currentScope) /* SIG-3 */, sam, shouldChatter);
 	}
 
 	public void resolveTypeWithBindings(LocalVariableBinding[] bindings, BlockScope blockScope, boolean skipKosherCheck) {
@@ -351,7 +351,7 @@ public class LambdaExpression extends FunctionalExpression implements IPolyExpre
 				} else {
 					if (groundType != expectedSAMType) { //$IDENTITY-COMPARISON$
 						if (!groundType.isCompatibleWith(expectedSAMType, this.scope)) { // the ground has shifted, are we still on firm grounds ?
-							blockScope.problemReporter().typeMismatchError(groundType, this.expectedType, this, null); // report deliberately against block scope so as not to blame the lambda.
+							blockScope.problemReporter().typeMismatchError(groundType, java.util.Objects.requireNonNull(this.expectedType) /* SIG-3 */, this, null); // report deliberately against block scope so as not to blame the lambda.
 							return null;
 						}
 					}
@@ -386,7 +386,7 @@ public class LambdaExpression extends FunctionalExpression implements IPolyExpre
 					if (leafType instanceof ReferenceBinding && (((ReferenceBinding) leafType).modifiers & ExtraCompilerModifiers.AccGenericSignature) != 0)
 						this.binding.modifiers |= ExtraCompilerModifiers.AccGenericSignature;
 				}
-				newParameters[i] = argument.bind(this.scope, argumentType, false);
+				newParameters[i] = argument.bind(java.util.Objects.requireNonNull(this.scope) /* SIG-3 */, argumentType, false);
 				if (argument.annotations != null) {
 					this.binding.tagBits |= TagBits.HasParameterAnnotations;
 					if (parameterAnnotations == null) {
@@ -456,11 +456,11 @@ public class LambdaExpression extends FunctionalExpression implements IPolyExpre
 		this.firstLocalLocal = this.scope.outerMostMethodScope().analysisIndex;
 		if (this.body instanceof Expression && ((Expression) this.body).isTrulyExpression()) {
 			Expression expression = (Expression) this.body;
-			new ReturnStatement(expression, expression.sourceStart, expression.sourceEnd, true).resolve(this.scope); // :-) ;-)
+			new ReturnStatement(expression, expression.sourceStart, expression.sourceEnd, true).resolve(java.util.Objects.requireNonNull(this.scope) /* SIG-3 */); // :-) ;-)
 			if (expression.resolvedType == TypeBinding.VOID && !expression.statementExpression())
 				this.scope.problemReporter().invalidExpressionAsStatement(expression);
 		} else {
-			this.body.resolve(this.scope);
+			this.body.resolve(java.util.Objects.requireNonNull(this.scope) /* SIG-3 */);
 			/* At this point, shape analysis is complete for ((see returnsExpression(...))
 		       - a lambda with an expression body,
 			   - a lambda with a block body in which we saw a return statement naked or otherwise.
@@ -469,7 +469,7 @@ public class LambdaExpression extends FunctionalExpression implements IPolyExpre
 				this.valueCompatible = this.body.doesNotCompleteNormally();
 		}
 		if ((this.binding.tagBits & TagBits.HasMissingType) != 0) {
-			this.scope.problemReporter().missingTypeInLambda(this, this.binding);
+			this.scope.problemReporter().missingTypeInLambda(this, java.util.Objects.requireNonNull(this.binding) /* SIG-3 */);
 		}
 		if (this.shouldCaptureInstance && this.scope.isConstructorCall) {
 			this.scope.problemReporter().fieldsOrThisBeforeConstructorInvocation(this);
@@ -544,8 +544,8 @@ public class LambdaExpression extends FunctionalExpression implements IPolyExpre
 		boolean oldAnalyseResources = compilerOptions.analyseResourceLeaks;
 		compilerOptions.analyseResourceLeaks = false;
 		try {
-			this.body.analyseCode(this.scope,
-									 ehfc = new ExceptionInferenceFlowContext(null, this, Binding.NO_EXCEPTIONS, null, this.scope, FlowInfo.DEAD_END),
+			this.body.analyseCode(java.util.Objects.requireNonNull(this.scope) /* SIG-3 */,
+									 ehfc = new ExceptionInferenceFlowContext(null, this, Binding.NO_EXCEPTIONS, null, java.util.Objects.requireNonNull(this.scope) /* SIG-3 */, FlowInfo.DEAD_END),
 									 UnconditionalFlowInfo.fakeInitializedFlowInfo(this.firstLocalLocal, this.scope.referenceType().maxFieldCount));
 			this.thrownExceptions = ehfc.extendedExceptions == null ? Set.of() : Set.copyOf(ehfc.extendedExceptions);
 		} catch (Exception e) {
@@ -567,14 +567,14 @@ public class LambdaExpression extends FunctionalExpression implements IPolyExpre
 				new ExceptionHandlingFlowContext(
 						flowContext,
 						this,
-						this.binding.thrownExceptions,
+						java.util.Objects.requireNonNull(this.binding.thrownExceptions) /* SIG-3 */,
 						flowContext.getInitializationContext(),
-						this.scope,
+						java.util.Objects.requireNonNull(this.scope) /* SIG-3 */,
 						FlowInfo.DEAD_END);
 
 		// nullity, owning and mark as assigned
 		MethodBinding methodWithParameterDeclaration = argumentsTypeElided() ? this.descriptor : this.binding;
-		AbstractMethodDeclaration.analyseArguments(currentScope.environment(), lambdaInfo, flowContext, this.arguments, methodWithParameterDeclaration);
+		AbstractMethodDeclaration.analyseArguments(java.util.Objects.requireNonNull(currentScope.environment()) /* SIG-3 */, lambdaInfo, flowContext, this.arguments, methodWithParameterDeclaration);
 
 		if (this.arguments != null) {
 			for (Argument argument : this.arguments) {
@@ -582,7 +582,7 @@ public class LambdaExpression extends FunctionalExpression implements IPolyExpre
 			}
 		}
 
-		lambdaInfo = this.body.analyseCode(this.scope, methodContext, lambdaInfo);
+		lambdaInfo = this.body.analyseCode(java.util.Objects.requireNonNull(this.scope) /* SIG-3 */, methodContext, lambdaInfo);
 
 		// check for missing returning path for block body's ...
 		if (this.body instanceof Block) {
@@ -593,7 +593,7 @@ public class LambdaExpression extends FunctionalExpression implements IPolyExpre
 				}
 			} else {
 				if (lambdaInfo != FlowInfo.DEAD_END) {
-					this.scope.problemReporter().shouldReturn(returnTypeBinding, this);
+					this.scope.problemReporter().shouldReturn(java.util.Objects.requireNonNull(returnTypeBinding) /* SIG-3 */, this);
 				}
 			}
 		} else if (this.body instanceof Expression expression ){
@@ -660,7 +660,7 @@ public class LambdaExpression extends FunctionalExpression implements IPolyExpre
 			// if we can't prove non-null check against declared null-ness of the descriptor method:
 			// Note that this.binding never has a return type declaration, always inherit null-ness from the descriptor
 			if ((this.descriptor.returnType.tagBits & TagBits.AnnotationNonNull) != 0) {
-				flowContext.recordNullityMismatch(this.scope, expression, expression.resolvedType, this.descriptor.returnType, flowInfo, nullStatus, null);
+				flowContext.recordNullityMismatch(java.util.Objects.requireNonNull(this.scope) /* SIG-3 */, expression, expression.resolvedType, this.descriptor.returnType, flowInfo, nullStatus, null);
 			}
 		}
 	}
@@ -891,7 +891,7 @@ public class LambdaExpression extends FunctionalExpression implements IPolyExpre
 			return CompatibilityResult.INCOMPATIBLE;
 
 		// copy here is potentially compatible with the target type and has its shape fully computed: i.e value/void compatibility is determined and result expressions have been gathered.
-		targetType = findGroundTargetType(this.enclosingScope, targetType, targetType, argumentsTypeElided());
+		targetType = findGroundTargetType(java.util.Objects.requireNonNull(this.enclosingScope) /* SIG-3 */, targetType, targetType, argumentsTypeElided());
 		MethodBinding sam = targetType == null ? null : targetType.getSingleAbstractMethod(this.enclosingScope, true);
 		if (sam == null || sam.problemId() == ProblemReasons.NoSuchSingleAbstractMethod) {
 			return CompatibilityResult.INCOMPATIBLE;
@@ -903,7 +903,7 @@ public class LambdaExpression extends FunctionalExpression implements IPolyExpre
 		} else {
 			if (!copy.valueCompatible) {
 				if (reportShapeProblem) {
-					skope.problemReporter().missingValueFromLambda(this, sam.returnType);
+					skope.problemReporter().missingValueFromLambda(this, java.util.Objects.requireNonNull(sam.returnType) /* SIG-3 */);
 					return CompatibilityResult.REPORTED;
 				}
 				return CompatibilityResult.INCOMPATIBLE;
@@ -949,7 +949,7 @@ public class LambdaExpression extends FunctionalExpression implements IPolyExpre
 			return this;
 		}
 
-		targetType = findGroundTargetType(this.enclosingScope, targetType, targetType, argumentsTypeElided());
+		targetType = findGroundTargetType(java.util.Objects.requireNonNull(this.enclosingScope) /* SIG-3 */, targetType, targetType, argumentsTypeElided());
 		if (targetType == null)
 			return null;
 
@@ -980,7 +980,7 @@ public class LambdaExpression extends FunctionalExpression implements IPolyExpre
 
 				copy.setExpressionContext(this.expressionContext);
 				copy.setExpectedType(targetType);
-				TypeBinding type = copy.resolveType(this.enclosingScope, true);
+				TypeBinding type = copy.resolveType(java.util.Objects.requireNonNull(this.enclosingScope) /* SIG-3 */, true);
 				if (type == null || !type.isValidBinding())
 					return null;
 
@@ -1413,7 +1413,7 @@ public class LambdaExpression extends FunctionalExpression implements IPolyExpre
 				this.actualMethodBinding = new ProblemMethodBinding(CharOperation.NO_CHAR, null, ProblemReasons.NoSuchSingleAbstractMethod);
 			}
 		}
-		return this.actualMethodBinding;
+		return java.util.Objects.requireNonNull(this.actualMethodBinding) /* SIG-3 */;
 	}
 
 	@Override

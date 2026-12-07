@@ -89,13 +89,13 @@ void checkConcreteInheritedMethod(MethodBinding concreteMethod, MethodBinding[] 
 
 	for (MethodBinding abstractMethod : abstractMethods) {
 		if (concreteMethod.isVarargs() != abstractMethod.isVarargs())
-			problemReporter().varargsConflict(concreteMethod, abstractMethod, this.type);
+			problemReporter().varargsConflict(concreteMethod, abstractMethod, java.util.Objects.requireNonNull(this.type) /* SIG-3 */);
 
 		// so the parameters are equal and the return type is compatible b/w the currentMethod & the substituted inheritedMethod
 		MethodBinding originalInherited = abstractMethod.original();
 		if (TypeBinding.notEquals(originalInherited.returnType, concreteMethod.returnType))
 			if (!isAcceptableReturnTypeOverride(concreteMethod, abstractMethod))
-				problemReporter().unsafeReturnTypeOverride(concreteMethod, originalInherited, this.type);
+				problemReporter().unsafeReturnTypeOverride(concreteMethod, originalInherited, java.util.Objects.requireNonNull(this.type) /* SIG-3 */);
 
 		// check whether bridge method is already defined above for interface methods
 		// skip generation of bridge method for current class & method if an equivalent
@@ -114,13 +114,13 @@ void checkConcreteInheritedMethod(MethodBinding concreteMethod, MethodBinding[] 
 @Override
 void checkForBridgeMethod(MethodBinding currentMethod, MethodBinding inheritedMethod, MethodBinding[] allInheritedMethods) {
 	if (currentMethod.isVarargs() != inheritedMethod.isVarargs())
-		problemReporter(currentMethod).varargsConflict(currentMethod, inheritedMethod, this.type);
+		problemReporter(currentMethod).varargsConflict(currentMethod, inheritedMethod, java.util.Objects.requireNonNull(this.type) /* SIG-3 */);
 
 	// so the parameters are equal and the return type is compatible b/w the currentMethod & the substituted inheritedMethod
 	MethodBinding originalInherited = inheritedMethod.original();
 	if (TypeBinding.notEquals(originalInherited.returnType, currentMethod.returnType))
 		if (!isAcceptableReturnTypeOverride(currentMethod, inheritedMethod))
-			problemReporter(currentMethod).unsafeReturnTypeOverride(currentMethod, originalInherited, this.type);
+			problemReporter(currentMethod).unsafeReturnTypeOverride(currentMethod, originalInherited, java.util.Objects.requireNonNull(this.type) /* SIG-3 */);
 
 	MethodBinding bridge = this.type.addSyntheticBridgeMethod(originalInherited, currentMethod.original());
 	if (bridge != null) {
@@ -323,7 +323,7 @@ void checkInheritedMethods(MethodBinding[] methods, int length, boolean[] isOver
 							continue;
 					}
 
-					problemReporter().duplicateInheritedMethods(this.type, concreteMethod, methods[i], true);
+					problemReporter().duplicateInheritedMethods(java.util.Objects.requireNonNull(this.type) /* SIG-3 */, concreteMethod, methods[i], true);
 					continueInvestigation = false;
 				}
 				concreteMethod = methods[i];
@@ -334,7 +334,7 @@ void checkInheritedMethods(MethodBinding[] methods, int length, boolean[] isOver
 		if (playingTrump) {
 			// multiple abstract & default methods are OK on this branch, but then the class must be declared abstract:
 			if (!this.type.isAbstract()) {
-				problemReporter().abstractMethodMustBeImplemented(this.type, abstractSuperClassMethod);
+				problemReporter().abstractMethodMustBeImplemented(java.util.Objects.requireNonNull(this.type) /* SIG-3 */, java.util.Objects.requireNonNull(abstractSuperClassMethod) /* SIG-3 */);
 				return;
 			}
 		} else {
@@ -357,7 +357,7 @@ boolean checkInheritedDefaultMethods(MethodBinding[] methods, boolean[] isOverri
 				if (j == i || isOverridden[j]) continue findEquivalent;
 				if (isMethodSubsignature(methods[i], methods[j])) {
 					if (!doesMethodOverride(methods[i], methods[j]) && !doesMethodOverride(methods[j], methods[i])) {
-						problemReporter().inheritedDefaultMethodConflictsWithOtherInherited(this.type, methods[i], methods[j]);
+						problemReporter().inheritedDefaultMethodConflictsWithOtherInherited(java.util.Objects.requireNonNull(this.type) /* SIG-3 */, methods[i], methods[j]);
 						ok = false;
 						continue findDefaultMethod;
 					}
@@ -380,7 +380,7 @@ boolean checkInheritedReturnTypes(MethodBinding method, MethodBinding otherMetho
 	// check to see if this is just a warning, if so report it & skip to next method
 	if (isUnsafeReturnTypeOverride(method, otherMethod)) {
 		if (!method.declaringClass.implementsInterface(otherMethod.declaringClass, false))
-			problemReporter(method).unsafeReturnTypeOverride(method, otherMethod, this.type);
+			problemReporter(method).unsafeReturnTypeOverride(method, otherMethod, java.util.Objects.requireNonNull(this.type) /* SIG-3 */);
 		return true;
 	}
 
@@ -449,7 +449,7 @@ void reportRawReferences() {
 					if (parameterType.leafComponentType().isRawType()
 						&& compilerOptions.getSeverity(CompilerOptions.RawTypeReference) != ProblemSeverities.Ignore
 			      		&& (arg.type.bits & ASTNode.IgnoreRawTypeCheck) == 0) {
-						methodDecl.scope.problemReporter().rawTypeReference(arg.type, parameterType);
+						methodDecl.scope.problemReporter().rawTypeReference(java.util.Objects.requireNonNull(arg.type) /* SIG-3 */, parameterType);
 			    	}
 				}
 				if (!methodDecl.isConstructor() && methodDecl instanceof MethodDeclaration) {
@@ -488,7 +488,7 @@ public void reportRawReferences(MethodBinding currentMethod, MethodBinding inher
 			} else {
 				if (compilerOptions.getSeverity(CompilerOptions.RawTypeReference) != ProblemSeverities.Ignore
 						&& (arg.type.bits & ASTNode.IgnoreRawTypeCheck) == 0) {
-					methodDecl.scope.problemReporter().rawTypeReference(arg.type, parameterType);
+					methodDecl.scope.problemReporter().rawTypeReference(java.util.Objects.requireNonNull(arg.type) /* SIG-3 */, parameterType);
 				}
 			}
     	}
@@ -805,7 +805,7 @@ boolean detectInheritedNameClash(MethodBinding inherited, MethodBinding otherInh
 			return false;
 	}
 
-	problemReporter().inheritedMethodsHaveNameClash(this.type, inherited, otherInherited);
+	problemReporter().inheritedMethodsHaveNameClash(java.util.Objects.requireNonNull(this.type) /* SIG-3 */, inherited, otherInherited);
 	return true;
 }
 boolean detectNameClash(MethodBinding current, MethodBinding inherited, boolean treatAsSynthetic) {
@@ -985,7 +985,7 @@ boolean isUnsafeReturnTypeOverride(MethodBinding currentMethod, MethodBinding in
 @Override
 boolean reportIncompatibleReturnTypeError(MethodBinding currentMethod, MethodBinding inheritedMethod) {
 	if (isUnsafeReturnTypeOverride(currentMethod, inheritedMethod)) {
-		problemReporter(currentMethod).unsafeReturnTypeOverride(currentMethod, inheritedMethod, this.type);
+		problemReporter(currentMethod).unsafeReturnTypeOverride(currentMethod, inheritedMethod, java.util.Objects.requireNonNull(this.type) /* SIG-3 */);
 		return false;
 	}
 	return super.reportIncompatibleReturnTypeError(currentMethod, inheritedMethod);

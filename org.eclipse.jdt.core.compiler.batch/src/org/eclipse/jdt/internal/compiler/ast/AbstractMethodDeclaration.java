@@ -175,7 +175,7 @@ public abstract class AbstractMethodDeclaration
 			// by default arguments in abstract/native methods are considered to be used (no complaint is expected)
 			if (this.binding == null) {
 				for (Argument argument : this.arguments) {
-					argument.bind(this.scope, null, true);
+					argument.bind(java.util.Objects.requireNonNull(this.scope) /* SIG-3 */, null, true);
 				}
 				return;
 			}
@@ -183,7 +183,7 @@ public abstract class AbstractMethodDeclaration
 			AnnotationBinding[][] paramAnnotations = null;
 			for (int i = 0, length = this.arguments.length; i < length; i++) {
 				Argument argument = this.arguments[i];
-				this.binding.parameters[i] = argument.bind(this.scope, this.binding.parameters[i], used);
+				this.binding.parameters[i] = argument.bind(java.util.Objects.requireNonNull(this.scope) /* SIG-3 */, this.binding.parameters[i], used);
 				if (argument.annotations != null) {
 					if (paramAnnotations == null) {
 						paramAnnotations = new AnnotationBinding[length][];
@@ -265,25 +265,25 @@ public abstract class AbstractMethodDeclaration
 					// leverage null type annotations:
 					long tagBits = parameterBinding.tagBits & TagBits.AnnotationNullMASK;
 					if (tagBits == TagBits.AnnotationNonNull)
-						flowInfo.markAsDefinitelyNonNull(local);
+						flowInfo.markAsDefinitelyNonNull(java.util.Objects.requireNonNull(local) /* SIG-3 */);
 					else if (tagBits == TagBits.AnnotationNullable)
-						flowInfo.markPotentiallyNullBit(local);
+						flowInfo.markPotentiallyNullBit(java.util.Objects.requireNonNull(local) /* SIG-3 */);
 					else if (parameterBinding.isFreeTypeVariable())
-						flowInfo.markNullStatus(local, FlowInfo.FREE_TYPEVARIABLE);
+						flowInfo.markNullStatus(java.util.Objects.requireNonNull(local) /* SIG-3 */, FlowInfo.FREE_TYPEVARIABLE);
 				} else {
 					if (methodBinding.parameterFlowBits != null) {
 						// leverage null-info from parameter annotations:
 						int nullity = methodBinding.parameterFlowBits[i] & PARAM_NULLITY;
 						if (nullity == PARAM_NONNULL)
-							flowInfo.markAsDefinitelyNonNull(local);
+							flowInfo.markAsDefinitelyNonNull(java.util.Objects.requireNonNull(local) /* SIG-3 */);
 						else if (nullity == PARAM_NULLABLE)
-							flowInfo.markPotentiallyNullBit(local);
+							flowInfo.markPotentiallyNullBit(java.util.Objects.requireNonNull(local) /* SIG-3 */);
 					}
 				}
-				if (!flowInfo.hasNullInfoFor(local))
-					flowInfo.markNullStatus(local, FlowInfo.UNKNOWN); // ensure nullstatus is initialized
+				if (!flowInfo.hasNullInfoFor(java.util.Objects.requireNonNull(local) /* SIG-3 */))
+					flowInfo.markNullStatus(java.util.Objects.requireNonNull(local) /* SIG-3 */, FlowInfo.UNKNOWN); // ensure nullstatus is initialized
 				// tag parameters as being set:
-				flowInfo.markAsDefinitelyAssigned(local);
+				flowInfo.markAsDefinitelyAssigned(java.util.Objects.requireNonNull(local) /* SIG-3 */);
 
 				if (usesOwningAnnotations && local.type.hasTypeBit(TypeIds.BitAutoCloseable|TypeIds.BitCloseable)) {
 					long owningTagBits = local.tagBits & TagBits.AnnotationOwningMASK;
@@ -653,7 +653,7 @@ public abstract class AbstractMethodDeclaration
 		ReferenceBinding declaringClass = this.binding.declaringClass;
 		/* neither static methods nor methods in anonymous types can have explicit 'this' */
 		if (this.isStatic() || declaringClass.isAnonymousType()) {
-			this.scope.problemReporter().disallowedThisParameter(this.receiver);
+			this.scope.problemReporter().disallowedThisParameter(java.util.Objects.requireNonNull(this.receiver) /* SIG-3 */);
 			return; // No need to do further validation
 		}
 
@@ -662,7 +662,7 @@ public abstract class AbstractMethodDeclaration
 			/* Only non static member types or local types can declare explicit 'this' params in constructors */
 			if (declaringClass.isStatic()
 					|| (declaringClass.tagBits & (TagBits.IsLocalType | TagBits.IsMemberType)) == 0) { /* neither member nor local type */
-				this.scope.problemReporter().disallowedThisParameter(this.receiver);
+				this.scope.problemReporter().disallowedThisParameter(java.util.Objects.requireNonNull(this.receiver) /* SIG-3 */);
 				return; // No need to do further validation
 			}
 			enclosingReceiver = enclosingReceiver.enclosingType();
@@ -671,20 +671,20 @@ public abstract class AbstractMethodDeclaration
 		char[][] tokens = (this.receiver.qualifyingName == null) ? null : this.receiver.qualifyingName.getName();
 		if (this.isConstructor()) {
 			if (tokens == null || tokens.length > 1 || !CharOperation.equals(enclosingReceiver.sourceName(), tokens[0])) {
-				this.scope.problemReporter().illegalQualifierForExplicitThis(this.receiver, enclosingReceiver);
+				this.scope.problemReporter().illegalQualifierForExplicitThis(java.util.Objects.requireNonNull(this.receiver) /* SIG-3 */, java.util.Objects.requireNonNull(enclosingReceiver) /* SIG-3 */);
 				this.receiver.qualifyingName = null;
 			}
 		} else if (tokens != null && tokens.length > 0) {
-			this.scope.problemReporter().illegalQualifierForExplicitThis2(this.receiver);
+			this.scope.problemReporter().illegalQualifierForExplicitThis2(java.util.Objects.requireNonNull(this.receiver) /* SIG-3 */);
 			this.receiver.qualifyingName = null;
 		}
 
 		if (TypeBinding.notEquals(enclosingReceiver, resolvedReceiverType)) {
-			this.scope.problemReporter().illegalTypeForExplicitThis(this.receiver, enclosingReceiver);
+			this.scope.problemReporter().illegalTypeForExplicitThis(java.util.Objects.requireNonNull(this.receiver) /* SIG-3 */, java.util.Objects.requireNonNull(enclosingReceiver) /* SIG-3 */);
 		}
 
 		if (this.receiver.type.hasNullTypeAnnotation(AnnotationPosition.ANY)) {
-			this.scope.problemReporter().nullAnnotationUnsupportedLocation(this.receiver.type);
+			this.scope.problemReporter().nullAnnotationUnsupportedLocation(java.util.Objects.requireNonNull(this.receiver.type) /* SIG-3 */);
 		}
 		if (this.scope.compilerOptions().isAnnotationBasedResourceAnalysisEnabled && this.receiver.type.resolvedType != null) {
 			for (AnnotationBinding annotationBinding : this.receiver.type.resolvedType.getTypeAnnotations()) {
@@ -700,7 +700,7 @@ public abstract class AbstractMethodDeclaration
 
 		if (this.binding == null) return;
 		if (this.javadoc != null) {
-			this.javadoc.resolve(this.scope);
+			this.javadoc.resolve(java.util.Objects.requireNonNull(this.scope) /* SIG-3 */);
 			return;
 		}
 		if (this.binding.declaringClass != null && !this.binding.declaringClass.isLocalType()) {
@@ -726,7 +726,7 @@ public abstract class AbstractMethodDeclaration
 	public void resolveStatements() {
 
 		if (this.statements != null) {
-			resolveStatements(this.statements, this.scope);
+			resolveStatements(java.util.Objects.requireNonNull(this.statements) /* SIG-3 */, java.util.Objects.requireNonNull(this.scope) /* SIG-3 */);
 		} else if ((this.bits & UndocumentedEmptyBlock) != 0) {
 			if (!this.isConstructor() || this.arguments != null) { // https://bugs.eclipse.org/bugs/show_bug.cgi?id=319626
 				this.scope.problemReporter().undocumentedEmptyBlock(this.bodyStart-1, this.bodyEnd+1);

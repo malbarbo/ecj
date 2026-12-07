@@ -91,13 +91,13 @@ public class ForeachStatement extends Statement {
 		int initialComplaintLevel = (flowInfo.reachMode() & FlowInfo.UNREACHABLE) != 0 ? Statement.COMPLAINED_FAKE_REACHABLE : Statement.NOT_COMPLAINED;
 
 		// process the element variable and collection
-		flowInfo = this.elementVariable.analyseCode(this.scope, flowContext, flowInfo);
-		FlowInfo condInfo = this.collection.analyseCode(this.scope, flowContext, flowInfo.copy());
+		flowInfo = this.elementVariable.analyseCode(java.util.Objects.requireNonNull(this.scope) /* SIG-3 */, flowContext, flowInfo);
+		FlowInfo condInfo = this.collection.analyseCode(java.util.Objects.requireNonNull(this.scope) /* SIG-3 */, flowContext, flowInfo.copy());
 		this.collection.checkNPE(currentScope, flowContext, condInfo.copy(), 1);
 		LocalVariableBinding elementVarBinding = this.elementVariable.binding;
 
 		// element variable will be assigned when iterating
-		condInfo.markAsDefinitelyAssigned(elementVarBinding);
+		condInfo.markAsDefinitelyAssigned(java.util.Objects.requireNonNull(elementVarBinding) /* SIG-3 */);
 
 		this.postCollectionInitStateIndex = currentScope.methodScope().recordInitializationStates(condInfo);
 
@@ -105,14 +105,14 @@ public class ForeachStatement extends Statement {
 		// process the action
 		LoopingFlowContext loopingContext =
 			new LoopingFlowContext(flowContext, flowInfo, this, this.breakLabel,
-				this.continueLabel, this.scope, true);
+				this.continueLabel, java.util.Objects.requireNonNull(this.scope) /* SIG-3 */, true);
 		UnconditionalFlowInfo actionInfo =
 			condInfo.nullInfoLessUnconditionalCopy();
-		actionInfo.markAsDefinitelyUnknown(elementVarBinding);
+		actionInfo.markAsDefinitelyUnknown(java.util.Objects.requireNonNull(elementVarBinding) /* SIG-3 */);
 		if (currentScope.compilerOptions().isAnnotationBasedNullAnalysisEnabled) {
-			int elementNullStatus = NullAnnotationMatching.nullStatusFromExpressionType(this.collectionElementType);
-			int nullStatus = NullAnnotationMatching.checkAssignment(currentScope, flowContext, elementVarBinding, null, // have no useful flowinfo for element var
-																		elementNullStatus, this.collection, this.collectionElementType);
+			int elementNullStatus = NullAnnotationMatching.nullStatusFromExpressionType(java.util.Objects.requireNonNull(this.collectionElementType) /* SIG-3 */);
+			int nullStatus = NullAnnotationMatching.checkAssignment(currentScope, flowContext, java.util.Objects.requireNonNull(elementVarBinding) /* SIG-3 */, null, // have no useful flowinfo for element var
+																		elementNullStatus, java.util.Objects.requireNonNull(this.collection) /* SIG-3 */, this.collectionElementType);
 			if ((this.kind == GENERIC_ITERABLE || this.kind == RAW_ITERABLE) && !currentScope.compilerOptions().usesNullTypeAnnotations()) {
 				// respect declaration annotation on Iterator.next():
 				ReferenceBinding iterator = currentScope.getJavaUtilIterator();
@@ -131,8 +131,8 @@ public class ForeachStatement extends Statement {
 		FlowInfo exitBranch;
 		if (!(this.action == null)) {
 
-			if (this.action.complainIfUnreachable(actionInfo, this.scope, initialComplaintLevel, true) < Statement.COMPLAINED_UNREACHABLE) {
-				actionInfo = this.action.analyseCode(this.scope, loopingContext, actionInfo).unconditionalCopy();
+			if (this.action.complainIfUnreachable(actionInfo, java.util.Objects.requireNonNull(this.scope) /* SIG-3 */, initialComplaintLevel, true) < Statement.COMPLAINED_UNREACHABLE) {
+				actionInfo = this.action.analyseCode(java.util.Objects.requireNonNull(this.scope) /* SIG-3 */, loopingContext, actionInfo).unconditionalCopy();
 				FakedTrackingVariable.markForeachElementVar(this.elementVariable);
 				// action.analyseCode() missed the following check due to identical scopes of ForeachStatement and action:
 				FlowInfo actionNullInfo = condInfo.copy().addNullInfoFrom(actionInfo); // previously action did not see nullinfo from condInfo
@@ -148,7 +148,7 @@ public class ForeachStatement extends Statement {
 				this.continueLabel = null;
 			} else {
 				actionInfo = actionInfo.mergedWith(loopingContext.initsOnContinue);
-				loopingContext.complainOnDeferredFinalChecks(this.scope, actionInfo);
+				loopingContext.complainOnDeferredFinalChecks(java.util.Objects.requireNonNull(this.scope) /* SIG-3 */, actionInfo);
 				exitBranch.addPotentialInitializationsFrom(actionInfo);
 			}
 		} else {
@@ -200,7 +200,7 @@ public class ForeachStatement extends Statement {
 									exitBranch,
 									false,
 									true /*for(;;){}while(true); unreachable(); */);
-		mergedInfo.resetAssignmentInfo(this.elementVariable.binding);
+		mergedInfo.resetAssignmentInfo(java.util.Objects.requireNonNull(this.elementVariable.binding) /* SIG-3 */);
 		this.mergedInitStateIndex = currentScope.methodScope().recordInitializationStates(mergedInfo);
 		return mergedInfo;
 	}
@@ -468,17 +468,17 @@ public class ForeachStatement extends Statement {
 		// use the scope that will hold the init declarations
 		this.scope = new BlockScope(upperScope);
 		this.scope.blockStatement = this;
-		this.elementVariable.resolve(this.scope); // collection expression can see itemVariable
+		this.elementVariable.resolve(java.util.Objects.requireNonNull(this.scope) /* SIG-3 */); // collection expression can see itemVariable
 
 		TypeBinding elementType = this.elementVariable.type.resolvedType;
 		TypeBinding collectionType = this.collection == null ? null : this.collection.resolveType(upperScope);
 
 		// Patch the resolved type
 		if (this.elementVariable.isVarTyped(upperScope)) {
-			if ((elementType = getCollectionElementType(this.scope, collectionType)) == null)
+			if ((elementType = getCollectionElementType(java.util.Objects.requireNonNull(this.scope) /* SIG-3 */, collectionType)) == null)
 				elementType = this.scope.getJavaLangObject(); // error reported below.
 			else
-				elementType = this.elementVariable.patchType(this.scope, elementType);
+				elementType = this.elementVariable.patchType(java.util.Objects.requireNonNull(this.scope) /* SIG-3 */, elementType);
 
 			if (elementType instanceof ReferenceBinding) {
 				ReferenceBinding refBinding = (ReferenceBinding) elementType;
@@ -492,7 +492,7 @@ public class ForeachStatement extends Statement {
 			}
 			// additional check deferred from LocalDeclaration.resolve():
 			if (this.elementVariable.binding != null && this.elementVariable.binding.isValidBinding()) {
-				this.elementVariable.validateNullAnnotations(this.scope);
+				this.elementVariable.validateNullAnnotations(java.util.Objects.requireNonNull(this.scope) /* SIG-3 */);
 			}
 		}
 
@@ -508,9 +508,9 @@ public class ForeachStatement extends Statement {
 				this.collectionElementType = ((ArrayBinding) collectionType).elementsType();
 				if (!this.collectionElementType.isCompatibleWith(elementType)
 						&& !this.scope.isBoxingCompatibleWith(this.collectionElementType, elementType)) {
-					this.scope.problemReporter().notCompatibleTypesErrorInForeach(this.collection, this.collectionElementType, elementType);
+					this.scope.problemReporter().notCompatibleTypesErrorInForeach(this.collection, java.util.Objects.requireNonNull(this.collectionElementType) /* SIG-3 */, elementType);
 				} else if (this.collectionElementType.needsUncheckedConversion(elementType)) { // https://bugs.eclipse.org/bugs/show_bug.cgi?id=321085
-				    this.scope.problemReporter().unsafeElementTypeConversion(this.collection, this.collectionElementType, elementType);
+				    this.scope.problemReporter().unsafeElementTypeConversion(this.collection, java.util.Objects.requireNonNull(this.collectionElementType) /* SIG-3 */, elementType);
 				}
 				// in case we need to do a conversion
 				int compileTimeTypeID = this.collectionElementType.id;
@@ -521,7 +521,7 @@ public class ForeachStatement extends Statement {
 						this.elementVariableImplicitWidening = UNBOXING;
 						if (elementType.isBaseType()) {
 							this.elementVariableImplicitWidening |= (elementType.id << 4) + compileTimeTypeID;
-							this.scope.problemReporter().autoboxing(this.collection, this.collectionElementType, elementType);
+							this.scope.problemReporter().autoboxing(java.util.Objects.requireNonNull(this.collection) /* SIG-3 */, java.util.Objects.requireNonNull(this.collectionElementType) /* SIG-3 */, elementType);
 						}
 					} else {
 						this.elementVariableImplicitWidening = (elementType.id << 4) + compileTimeTypeID;
@@ -531,7 +531,7 @@ public class ForeachStatement extends Statement {
 					int boxedID = this.scope.environment().computeBoxingType(this.collectionElementType).id;
 					this.elementVariableImplicitWidening = BOXING | (compileTimeTypeID << 4) | compileTimeTypeID; // use primitive type in implicit conversion
 					compileTimeTypeID = boxedID;
-					this.scope.problemReporter().autoboxing(this.collection, this.collectionElementType, elementType);
+					this.scope.problemReporter().autoboxing(java.util.Objects.requireNonNull(this.collection) /* SIG-3 */, java.util.Objects.requireNonNull(this.collectionElementType) /* SIG-3 */, elementType);
 				} else {
 					expectedCollectionType = upperScope.createArrayType(elementType, 1);
 					this.collection.computeConversion(this.scope, expectedCollectionType, collectionType);
@@ -556,7 +556,7 @@ public class ForeachStatement extends Statement {
 							this.collectionElementType = this.scope.getJavaLangObject();
 							if (!this.collectionElementType.isCompatibleWith(elementType)
 									&& !this.scope.isBoxingCompatibleWith(this.collectionElementType, elementType)) {
-								this.scope.problemReporter().notCompatibleTypesErrorInForeach(this.collection, this.collectionElementType, elementType);
+								this.scope.problemReporter().notCompatibleTypesErrorInForeach(this.collection, java.util.Objects.requireNonNull(this.collectionElementType) /* SIG-3 */, elementType);
 							}
 							// no conversion needed as only for reference types
 							break checkIterable;
@@ -579,9 +579,9 @@ public class ForeachStatement extends Statement {
 					this.collectionElementType = arguments[0];
 					if (!this.collectionElementType.isCompatibleWith(elementType)
 							&& !this.scope.isBoxingCompatibleWith(this.collectionElementType, elementType)) {
-						this.scope.problemReporter().notCompatibleTypesErrorInForeach(this.collection, this.collectionElementType, elementType);
+						this.scope.problemReporter().notCompatibleTypesErrorInForeach(this.collection, java.util.Objects.requireNonNull(this.collectionElementType) /* SIG-3 */, elementType);
 					} else if (this.collectionElementType.needsUncheckedConversion(elementType)) { // https://bugs.eclipse.org/bugs/show_bug.cgi?id=393719
-					    this.scope.problemReporter().unsafeElementTypeConversion(this.collection, this.collectionElementType, elementType);
+					    this.scope.problemReporter().unsafeElementTypeConversion(this.collection, java.util.Objects.requireNonNull(this.collectionElementType) /* SIG-3 */, elementType);
 					}
 					int compileTimeTypeID = this.collectionElementType.id;
 					// no conversion needed as only for reference types
@@ -633,7 +633,7 @@ public class ForeachStatement extends Statement {
 			}
 		}
 		if (this.action != null) {
-			this.action.resolve(this.scope);
+			this.action.resolve(java.util.Objects.requireNonNull(this.scope) /* SIG-3 */);
 		}
 	}
 

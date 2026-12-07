@@ -134,11 +134,11 @@ public static UnconditionalFlowInfo fakeInitializedFlowInfo(int localsCount, int
 
 @Override
 public FlowInfo addInitializationsFrom(FlowInfo inits) {
-	return addInfoFrom(inits, true);
+	return addInfoFrom(java.util.Objects.requireNonNull(inits) /* SIG-3 */, true);
 }
 @Override
 public FlowInfo addNullInfoFrom(FlowInfo inits) {
-	return addInfoFrom(inits, false);
+	return addInfoFrom(java.util.Objects.requireNonNull(inits) /* SIG-3 */, false);
 }
 private FlowInfo addInfoFrom(FlowInfo inits, boolean handleInits) {
 	if (this == DEAD_END)

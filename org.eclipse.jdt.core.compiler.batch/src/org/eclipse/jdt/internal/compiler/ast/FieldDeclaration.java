@@ -96,13 +96,13 @@ public FlowInfo analyseCode(MethodScope initializationScope, FlowContext flowCon
 			this.initialization
 				.analyseCode(initializationScope, flowContext, flowInfo)
 				.unconditionalInits();
-		flowInfo.markAsDefinitelyAssigned(this.binding);
+		flowInfo.markAsDefinitelyAssigned(java.util.Objects.requireNonNull(this.binding) /* SIG-3 */);
 	}
 	CompilerOptions options = initializationScope.compilerOptions();
 	if (this.initialization != null && this.binding != null) {
 		if (options.isAnnotationBasedNullAnalysisEnabled) {
 			int nullStatus = this.initialization.nullStatus(flowInfo, flowContext);
-			NullAnnotationMatching.checkAssignment(initializationScope, flowContext, this.binding, flowInfo, nullStatus, this.initialization, this.initialization.resolvedType);
+			NullAnnotationMatching.checkAssignment(initializationScope, flowContext, java.util.Objects.requireNonNull(this.binding) /* SIG-3 */, flowInfo, nullStatus, this.initialization, this.initialization.resolvedType);
 		}
 		this.initialization.checkNPEbyUnboxing(initializationScope, flowContext, flowInfo);
 	}
@@ -273,7 +273,7 @@ public void resolve(MethodScope initializationScope) {
 		initializationScope.initializedField = this.binding;
 		initializationScope.lastVisibleFieldID = this.binding.id;
 
-		resolveAnnotations(initializationScope, this.annotations, this.binding);
+		resolveAnnotations(initializationScope, this.annotations, java.util.Objects.requireNonNull(this.binding) /* SIG-3 */);
 		// Check if this declaration should now have the type annotations bit set
 		if (this.annotations != null) {
 			for (Annotation annotation : this.annotations) {
@@ -315,13 +315,13 @@ public void resolve(MethodScope initializationScope) {
 						|| initializationType.isCompatibleWith(fieldType, classScope)) {
 					this.initialization.computeConversion(initializationScope, fieldType, initializationType);
 					if (initializationType.needsUncheckedConversion(fieldType)) {
-						    initializationScope.problemReporter().unsafeTypeConversion(this.initialization, initializationType, fieldType);
+						    initializationScope.problemReporter().unsafeTypeConversion(this.initialization, initializationType, java.util.Objects.requireNonNull(fieldType) /* SIG-3 */);
 					}
 					if (this.initialization instanceof CastExpression
 							&& (this.initialization.bits & ASTNode.UnnecessaryCast) == 0) {
 						CastExpression.checkNeedForAssignedCast(initializationScope, fieldType, (CastExpression) this.initialization);
 					}
-				} else if (isBoxingCompatible(initializationType, fieldType, this.initialization, initializationScope)) {
+				} else if (isBoxingCompatible(initializationType, fieldType, java.util.Objects.requireNonNull(this.initialization) /* SIG-3 */, initializationScope)) {
 					this.initialization.computeConversion(initializationScope, fieldType, initializationType);
 					if (this.initialization instanceof CastExpression
 							&& (this.initialization.bits & ASTNode.UnnecessaryCast) == 0) {
@@ -330,7 +330,7 @@ public void resolve(MethodScope initializationScope) {
 				} else {
 					if (((fieldType.tagBits | initializationType.tagBits) & TagBits.HasMissingType) == 0) {
 						// if problem already got signaled on either type, do not report secondary problem
-						initializationScope.problemReporter().typeMismatchError(initializationType, fieldType, this.initialization, null);
+						initializationScope.problemReporter().typeMismatchError(initializationType, fieldType, java.util.Objects.requireNonNull(this.initialization) /* SIG-3 */, null);
 					}
 				}
 				if (this.binding.isFinal()){ // cast from constant actual type to variable type
@@ -340,7 +340,7 @@ public void resolve(MethodScope initializationScope) {
 				this.binding.setConstant(Constant.NotAConstant);
 			}
 			// check for assignment with no effect
-			if (this.binding == Expression.getDirectBinding(this.initialization)) {
+			if (this.binding == Expression.getDirectBinding(java.util.Objects.requireNonNull(this.initialization) /* SIG-3 */)) {
 				initializationScope.problemReporter().assignmentHasNoEffect(this, this.name);
 			}
 		}

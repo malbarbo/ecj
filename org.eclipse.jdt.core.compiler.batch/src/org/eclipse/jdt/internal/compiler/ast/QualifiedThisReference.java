@@ -124,7 +124,7 @@ public class QualifiedThisReference extends ThisReference {
 		}
 
 		// Ensure one cannot write code like: B() { super(B.this); }
-		if (depth == 0 || JavaFeature.FLEXIBLE_CONSTRUCTOR_BODIES.isSupported(scope.compilerOptions())) {
+		if (depth == 0 || JavaFeature.FLEXIBLE_CONSTRUCTOR_BODIES.isSupported(java.util.Objects.requireNonNull(scope.compilerOptions()) /* SIG-3 */)) {
 			checkAccess(scope, null);
 		} // if depth>0, prior to JEP 513: path emulation will diagnose bad scenarii
 		else if (scope.compilerOptions().complianceLevel >= ClassFileConstants.JDK16) {

@@ -66,7 +66,7 @@ public class MemberValuePair extends ASTNode {
 		}
 
 		if (this.binding != null && isMethodUseDeprecated(this.binding, scope, false, null))
-			scope.problemReporter().deprecatedMethod(this.binding, this);
+			scope.problemReporter().deprecatedMethod(java.util.Objects.requireNonNull(this.binding) /* SIG-3 */, this);
 
 		// NULL-6: the dead `this.value == null` arm removed
 		if (requiredType == null) {
@@ -74,7 +74,7 @@ public class MemberValuePair extends ASTNode {
 			if (this.value instanceof ArrayInitializer) {
 				this.value.resolveTypeExpecting(scope, null);
 			} else {
-				this.value.resolveType(scope);
+				this.value.resolveType(java.util.Objects.requireNonNull(scope) /* SIG-3 */);
 			}
 			this.compilerElementPair = new ElementValuePair(this.name, this.value, this.binding);
 			return;
@@ -86,11 +86,11 @@ public class MemberValuePair extends ASTNode {
 			ArrayInitializer initializer = (ArrayInitializer) this.value;
 			valueType = initializer.resolveTypeExpecting(scope, this.binding.returnType);
 		} else if (this.value instanceof ArrayAllocationExpression) {
-			scope.problemReporter().annotationValueMustBeArrayInitializer(this.binding.declaringClass, this.name, this.value);
+			scope.problemReporter().annotationValueMustBeArrayInitializer(java.util.Objects.requireNonNull(this.binding.declaringClass) /* SIG-3 */, this.name, this.value);
 			this.value.resolveType(scope);
 			valueType = null; // no need to pursue
 		} else {
-			valueType = this.value.resolveType(scope);
+			valueType = this.value.resolveType(java.util.Objects.requireNonNull(scope) /* SIG-3 */);
 			// https://bugs.eclipse.org/bugs/show_bug.cgi?id=248897
 			ASTVisitor visitor = new ASTVisitor() {
 				@Override
@@ -117,7 +117,7 @@ public class MemberValuePair extends ASTNode {
 							|| valueType.isCompatibleWith(leafType)))) {
 
 				if (leafType.isAnnotationType() && !valueType.isAnnotationType()) {
-					scope.problemReporter().annotationValueMustBeAnnotation(this.binding.declaringClass, this.name, this.value, leafType);
+					scope.problemReporter().annotationValueMustBeAnnotation(java.util.Objects.requireNonNull(this.binding.declaringClass) /* SIG-3 */, this.name, this.value, leafType);
 				} else {
 					scope.problemReporter().typeMismatchError(valueType, requiredType, this.value, null);
 				}
@@ -147,15 +147,15 @@ public class MemberValuePair extends ASTNode {
 							for (Expression expression : expressions) {
 								if (expression.resolvedType == null) continue; // fault-tolerance
 								if (expression.constant == Constant.NotAConstant) {
-									scope.problemReporter().annotationValueMustBeConstant(this.binding.declaringClass, this.name, expression, false);
+									scope.problemReporter().annotationValueMustBeConstant(java.util.Objects.requireNonNull(this.binding.declaringClass) /* SIG-3 */, this.name, expression, false);
 								}
 							}
 						}
 					} else if (this.value.constant == Constant.NotAConstant) {
 						if (valueType.isArrayType()) {
-							scope.problemReporter().annotationValueMustBeArrayInitializer(this.binding.declaringClass, this.name, this.value);
+							scope.problemReporter().annotationValueMustBeArrayInitializer(java.util.Objects.requireNonNull(this.binding.declaringClass) /* SIG-3 */, this.name, this.value);
 						} else {
-							scope.problemReporter().annotationValueMustBeConstant(this.binding.declaringClass, this.name, this.value, false);
+							scope.problemReporter().annotationValueMustBeConstant(java.util.Objects.requireNonNull(this.binding.declaringClass) /* SIG-3 */, this.name, this.value, false);
 						}
 					}
 					break checkAnnotationMethodType;
@@ -166,32 +166,32 @@ public class MemberValuePair extends ASTNode {
 						if (expressions != null) {
 							for (Expression currentExpression : expressions) {
 								if (!(currentExpression instanceof ClassLiteralAccess)) {
-									scope.problemReporter().annotationValueMustBeClassLiteral(this.binding.declaringClass, this.name, currentExpression);
+									scope.problemReporter().annotationValueMustBeClassLiteral(java.util.Objects.requireNonNull(this.binding.declaringClass) /* SIG-3 */, this.name, currentExpression);
 								}
 							}
 						}
 					} else if (!(this.value instanceof ClassLiteralAccess)) {
-						scope.problemReporter().annotationValueMustBeClassLiteral(this.binding.declaringClass, this.name, this.value);
+						scope.problemReporter().annotationValueMustBeClassLiteral(java.util.Objects.requireNonNull(this.binding.declaringClass) /* SIG-3 */, this.name, this.value);
 					}
 					break checkAnnotationMethodType;
 			}
 			if (leafType.isEnum()) {
 				if (this.value instanceof NullLiteral) {
-					scope.problemReporter().annotationValueMustBeConstant(this.binding.declaringClass, this.name, this.value, true);
+					scope.problemReporter().annotationValueMustBeConstant(java.util.Objects.requireNonNull(this.binding.declaringClass) /* SIG-3 */, this.name, this.value, true);
 				} else if (this.value instanceof ArrayInitializer) {
 					ArrayInitializer initializer = (ArrayInitializer) this.value;
 					final Expression[] expressions = initializer.expressions;
 					if (expressions != null) {
 						for (Expression currentExpression : expressions) {
 							if (currentExpression instanceof NullLiteral) {
-								scope.problemReporter().annotationValueMustBeConstant(this.binding.declaringClass, this.name, currentExpression, true);
+								scope.problemReporter().annotationValueMustBeConstant(java.util.Objects.requireNonNull(this.binding.declaringClass) /* SIG-3 */, this.name, currentExpression, true);
 							} else if (currentExpression instanceof NameReference) {
 								NameReference nameReference = (NameReference) currentExpression;
 								final Binding nameReferenceBinding = nameReference.binding;
 								if (nameReferenceBinding.kind() == Binding.FIELD) {
 									FieldBinding fieldBinding = (FieldBinding) nameReferenceBinding;
 									if (!fieldBinding.declaringClass.isEnum()) {
-										scope.problemReporter().annotationValueMustBeConstant(this.binding.declaringClass, this.name, currentExpression, true);
+										scope.problemReporter().annotationValueMustBeConstant(java.util.Objects.requireNonNull(this.binding.declaringClass) /* SIG-3 */, this.name, currentExpression, true);
 									}
 								}
 							}
@@ -204,32 +204,32 @@ public class MemberValuePair extends ASTNode {
 						FieldBinding fieldBinding = (FieldBinding) nameReferenceBinding;
 						if (!fieldBinding.declaringClass.isEnum()) {
 							if (!fieldBinding.type.isArrayType()) {
-								scope.problemReporter().annotationValueMustBeConstant(this.binding.declaringClass, this.name, this.value, true);
+								scope.problemReporter().annotationValueMustBeConstant(java.util.Objects.requireNonNull(this.binding.declaringClass) /* SIG-3 */, this.name, this.value, true);
 							} else {
-								scope.problemReporter().annotationValueMustBeArrayInitializer(this.binding.declaringClass, this.name, this.value);
+								scope.problemReporter().annotationValueMustBeArrayInitializer(java.util.Objects.requireNonNull(this.binding.declaringClass) /* SIG-3 */, this.name, this.value);
 							}
 						}
 					}
 				}  else {
-					scope.problemReporter().annotationValueMustBeConstant(this.binding.declaringClass, this.name, this.value, true);
+					scope.problemReporter().annotationValueMustBeConstant(java.util.Objects.requireNonNull(this.binding.declaringClass) /* SIG-3 */, this.name, this.value, true);
 				}
 				break checkAnnotationMethodType;
 			}
 			if (leafType.isAnnotationType()) {
 				if (!valueType.leafComponentType().isAnnotationType()) { // check annotation type and also reject null literal
-					scope.problemReporter().annotationValueMustBeAnnotation(this.binding.declaringClass, this.name, this.value, leafType);
+					scope.problemReporter().annotationValueMustBeAnnotation(java.util.Objects.requireNonNull(this.binding.declaringClass) /* SIG-3 */, this.name, this.value, leafType);
 				} else if (this.value instanceof ArrayInitializer) {
 					ArrayInitializer initializer = (ArrayInitializer) this.value;
 					final Expression[] expressions = initializer.expressions;
 					if (expressions != null) {
 						for (Expression currentExpression : expressions) {
 							if (currentExpression instanceof NullLiteral || !(currentExpression instanceof Annotation)) {
-								scope.problemReporter().annotationValueMustBeAnnotation(this.binding.declaringClass, this.name, currentExpression, leafType);
+								scope.problemReporter().annotationValueMustBeAnnotation(java.util.Objects.requireNonNull(this.binding.declaringClass) /* SIG-3 */, this.name, currentExpression, leafType);
 							}
 						}
 					}
 				} else if (!(this.value instanceof Annotation)) {
-					scope.problemReporter().annotationValueMustBeAnnotation(this.binding.declaringClass, this.name, this.value, leafType);
+					scope.problemReporter().annotationValueMustBeAnnotation(java.util.Objects.requireNonNull(this.binding.declaringClass) /* SIG-3 */, this.name, this.value, leafType);
 				}
 				break checkAnnotationMethodType;
 			}

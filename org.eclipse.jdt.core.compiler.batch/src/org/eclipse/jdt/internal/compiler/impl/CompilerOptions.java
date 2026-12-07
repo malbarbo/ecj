@@ -654,7 +654,7 @@ public class CompilerOptions {
 	public CompilerOptions(Map<String, String> settings){
 		resetDefaults();
 		if (settings != null) {
-			set(settings);
+			set(java.util.Objects.requireNonNull(settings) /* SIG-3 */);
 		}
 	}
 

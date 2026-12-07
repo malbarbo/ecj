@@ -75,8 +75,8 @@ public FlowInfo analyseAssignment(BlockScope currentScope, FlowContext flowConte
 			case Binding.LOCAL : // reading a local variable
 				// check if assigning a final blank field
 				LocalVariableBinding localBinding;
-				if (!flowInfo.isDefinitelyAssigned(localBinding = (LocalVariableBinding) this.binding)) {
-					currentScope.problemReporter().uninitializedLocalVariable(localBinding, this, currentScope);
+				if (!flowInfo.isDefinitelyAssigned(java.util.Objects.requireNonNull(localBinding = (LocalVariableBinding) this.binding) /* SIG-3 */)) {
+					currentScope.problemReporter().uninitializedLocalVariable(java.util.Objects.requireNonNull(localBinding) /* SIG-3 */, this, currentScope);
 					// we could improve error msg here telling "cannot use compound assignment on final local variable"
 				}
 				if (localBinding.useFlag != LocalVariableBinding.USED) {
@@ -180,8 +180,8 @@ public FlowInfo analyseCode(BlockScope currentScope, FlowContext flowContext, Fl
 			break;
 		case Binding.LOCAL : // reading a local variable
 			LocalVariableBinding localBinding;
-			if (!flowInfo.isDefinitelyAssigned(localBinding = (LocalVariableBinding) this.binding)) {
-				currentScope.problemReporter().uninitializedLocalVariable(localBinding, this, currentScope);
+			if (!flowInfo.isDefinitelyAssigned(java.util.Objects.requireNonNull(localBinding = (LocalVariableBinding) this.binding) /* SIG-3 */)) {
+				currentScope.problemReporter().uninitializedLocalVariable(java.util.Objects.requireNonNull(localBinding) /* SIG-3 */, this, currentScope);
 			}
 			if ((flowInfo.tagBits & FlowInfo.UNREACHABLE) == 0) {
 				localBinding.useFlag = LocalVariableBinding.USED;
@@ -528,11 +528,11 @@ public void generateCompoundAssignment(BlockScope currentScope, CodeStream codeS
 		case Binding.LOCAL:
 			LocalVariableBinding localBinding = (LocalVariableBinding) this.binding;
 			// check if compound assignment is the only usage of this local
-			Reference.reportOnlyUselesslyReadLocal(currentScope, localBinding, valueRequired);
+			Reference.reportOnlyUselesslyReadLocal(currentScope, java.util.Objects.requireNonNull(localBinding) /* SIG-3 */, valueRequired);
 			break;
 		case Binding.FIELD:
 			// check if compound assignment is the only usage of a private field
-			reportOnlyUselesslyReadPrivateField(currentScope, (FieldBinding)this.binding, valueRequired);
+			reportOnlyUselesslyReadPrivateField(currentScope, java.util.Objects.requireNonNull((FieldBinding)this.binding) /* SIG-3 */, valueRequired);
 	}
 	this.generateCompoundAssignment(
 		currentScope,
@@ -707,7 +707,7 @@ public void generatePostIncrement(BlockScope currentScope, CodeStream codeStream
 			FieldBinding fieldBinding = (FieldBinding)this.binding;
 			// https://bugs.eclipse.org/bugs/show_bug.cgi?id=185682
 			// check if postIncrement is the only usage of a private field
-			reportOnlyUselesslyReadPrivateField(currentScope, fieldBinding, valueRequired);
+			reportOnlyUselesslyReadPrivateField(currentScope, java.util.Objects.requireNonNull(fieldBinding) /* SIG-3 */, valueRequired);
 			FieldBinding codegenField = fieldBinding.original();
 			if (codegenField.isStatic()) {
 				if ((this.syntheticAccessors == null) || (this.syntheticAccessors[SingleNameReference.READ] == null)) {
@@ -773,7 +773,7 @@ public void generatePostIncrement(BlockScope currentScope, CodeStream codeStream
 			LocalVariableBinding localBinding = (LocalVariableBinding) this.binding;
 			// https://bugs.eclipse.org/bugs/show_bug.cgi?id=185682
 			// check if postIncrement is the only usage of this local
-			Reference.reportOnlyUselesslyReadLocal(currentScope, localBinding, valueRequired);
+			Reference.reportOnlyUselesslyReadLocal(currentScope, java.util.Objects.requireNonNull(localBinding) /* SIG-3 */, valueRequired);
 			if (localBinding.resolvedPosition == -1) {
 				if (valueRequired) {
 					// restart code gen
@@ -980,13 +980,13 @@ public TypeBinding reportError(BlockScope scope) {
 	//=====error cases=======
 	this.constant = Constant.NotAConstant;
 	if (this.binding instanceof ProblemFieldBinding) {
-		scope.problemReporter().invalidField(this, (FieldBinding) this.binding);
+		scope.problemReporter().invalidField(this, java.util.Objects.requireNonNull((FieldBinding) this.binding) /* SIG-3 */);
 	} else if (this.binding instanceof ProblemReferenceBinding || this.binding instanceof MissingTypeBinding) {
-		scope.problemReporter().invalidType(this, (TypeBinding) this.binding);
+		scope.problemReporter().invalidType(this, java.util.Objects.requireNonNull((TypeBinding) this.binding) /* SIG-3 */);
 	} else if (this.binding instanceof ProblemLocalVariableBinding plvb && plvb.problemId() == ProblemReasons.NonStaticReferenceInStaticContext) {
 		scope.problemReporter().recordStaticReferenceToOuterLocalVariable(plvb.closestMatch, this);
 	} else {
-		scope.problemReporter().unresolvableReference(this, this.binding);
+		scope.problemReporter().unresolvableReference(this, java.util.Objects.requireNonNull(this.binding) /* SIG-3 */);
 	}
 	return null;
 }
@@ -1046,8 +1046,8 @@ public TypeBinding resolveType(BlockScope scope) {
 				this.constant = Constant.NotAConstant;
 				//deprecated test
 				TypeBinding type = (TypeBinding)this.binding;
-				if (isTypeUseDeprecated(type, scope))
-					scope.problemReporter().deprecatedType(type, this);
+				if (isTypeUseDeprecated(java.util.Objects.requireNonNull(type) /* SIG-3 */, scope))
+					scope.problemReporter().deprecatedType(java.util.Objects.requireNonNull(type) /* SIG-3 */, this);
 				type = scope.environment().convertToRawType(type, false /*do not force conversion of enclosing types*/);
 				return this.resolvedType = type;
 		}

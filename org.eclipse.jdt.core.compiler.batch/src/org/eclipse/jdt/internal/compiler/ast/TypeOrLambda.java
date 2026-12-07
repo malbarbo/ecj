@@ -35,7 +35,7 @@ public interface TypeOrLambda {
 	 * @param outerScope where to search for enclosing types to be managed
 	 */
 	default void addSyntheticArgumentsBeyondEarlyConstructionContext(boolean earlySeen, Scope outerScope) {
-		if (outerScope != null && JavaFeature.FLEXIBLE_CONSTRUCTOR_BODIES.isSupported(outerScope.compilerOptions())) {
+		if (outerScope != null && JavaFeature.FLEXIBLE_CONSTRUCTOR_BODIES.isSupported(java.util.Objects.requireNonNull(outerScope.compilerOptions()) /* SIG-3 */)) {
 			// JEP 513:
 			// This is the central location for organizing synthetic arguments and fields
 			// to serve far outer instances even in inner early construction context.

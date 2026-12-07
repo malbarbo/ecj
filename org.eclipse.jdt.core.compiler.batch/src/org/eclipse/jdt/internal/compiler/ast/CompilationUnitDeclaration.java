@@ -124,11 +124,11 @@ public void analyseCode() {
 	try {
 		if (this.types != null) {
 			for (TypeDeclaration t : this.types) {
-				t.analyseCode(this.scope);
+				t.analyseCode(java.util.Objects.requireNonNull(this.scope) /* SIG-3 */);
 			}
 		}
 		if (this.moduleDeclaration != null) {
-			this.moduleDeclaration.analyseCode(this.scope);
+			this.moduleDeclaration.analyseCode(java.util.Objects.requireNonNull(this.scope) /* SIG-3 */);
 		}
 		// request inner emulation propagation
 		propagateInnerEmulationForAllLocalTypes();
@@ -637,7 +637,7 @@ public void resolve() {
 		startingTypeIndex = 1;
 	} else if (this.moduleDeclaration != null && isModuleInfo) {
 		if (this.javadoc != null) {
-			this.javadoc.resolve(this.moduleDeclaration.scope);
+			this.javadoc.resolve(java.util.Objects.requireNonNull(this.moduleDeclaration.scope) /* SIG-3 */);
 		} else if (this.moduleDeclaration.binding != null) {
 			ProblemReporter reporter = this.scope.problemReporter();
 			int severity = reporter.computeSeverity(IProblem.JavadocMissing);
@@ -649,7 +649,7 @@ public void resolve() {
 	} else {
 		// resolve compilation unit javadoc package if any
 		if (this.javadoc != null) {
-			this.javadoc.resolve(this.scope);
+			this.javadoc.resolve(java.util.Objects.requireNonNull(this.scope) /* SIG-3 */);
 		}
 	}
 	if (this.currentPackage != null && this.currentPackage.annotations != null && !isPackageInfo) {

@@ -87,11 +87,11 @@ public class JavadocImplicitTypeReference extends TypeReference {
 			}
 		}
 		boolean hasError;
-		TypeBinding type = this.resolvedType = getTypeBinding(scope);
+		TypeBinding type = this.resolvedType = getTypeBinding(java.util.Objects.requireNonNull(scope) /* SIG-3 */);
 		if (type == null) {
 			return null; // detected cycle while resolving hierarchy
 		} else if ((hasError = !type.isValidBinding())== true) {
-			reportInvalidType(scope);
+			reportInvalidType(java.util.Objects.requireNonNull(scope) /* SIG-3 */);
 			switch (type.problemId()) {
 				case ProblemReasons.NotFound :
 				case ProblemReasons.NotVisible :
@@ -107,7 +107,7 @@ public class JavadocImplicitTypeReference extends TypeReference {
 			return null;
 		}
 		if (isTypeUseDeprecated(type, scope)) {
-			reportDeprecatedType(type, scope);
+			reportDeprecatedType(type, java.util.Objects.requireNonNull(scope) /* SIG-3 */);
 		}
 		// https://bugs.eclipse.org/bugs/show_bug.cgi?id=209936
 		// raw convert all enclosing types when dealing with Javadoc references

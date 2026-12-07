@@ -124,7 +124,7 @@ private Constant resolveConstantLabel(BlockScope scope, TypeBinding caseType, Ty
 
 	if (expression instanceof StringLiteral) {
 		if (selectorType.id == T_JavaLangString)
-			return expression.constant;
+			return java.util.Objects.requireNonNull(expression.constant) /* SIG-3 */;
 		scope.problemReporter().caseConstantIncompatible(expression.resolvedType, selectorType, expression);
 		return Constant.NotAConstant;
 	}
@@ -158,14 +158,14 @@ private Constant resolveConstantLabel(BlockScope scope, TypeBinding caseType, Ty
 	if (expression.isConstantValueOfTypeAssignableToType(caseType, selectorType) || caseType.isCompatibleWith(selectorType)) {
 		if (expression.constant == Constant.NotAConstant)
 			scope.problemReporter().caseExpressionMustBeConstant(expression);
-		return expression.constant;
+		return java.util.Objects.requireNonNull(expression.constant) /* SIG-3 */;
 	}
 
-	boolean boxing = !JavaFeature.PATTERN_MATCHING_IN_SWITCH.isSupported(options) || this.swich.integralType(selectorType);
+	boolean boxing = !JavaFeature.PATTERN_MATCHING_IN_SWITCH.isSupported(java.util.Objects.requireNonNull(options) /* SIG-3 */) || this.swich.integralType(selectorType);
 	if (boxing && isBoxingCompatible(caseType, selectorType, expression, scope)) {
 		if (expression.constant == Constant.NotAConstant)
 			scope.problemReporter().caseExpressionMustBeConstant(expression);
-		return expression.constant;
+		return java.util.Objects.requireNonNull(expression.constant) /* SIG-3 */;
 	}
 	scope.problemReporter().caseConstantIncompatible(expression.resolvedType, selectorType, expression);
 	return Constant.NotAConstant;
@@ -188,7 +188,7 @@ private Constant resolvePatternLabel(BlockScope scope, TypeBinding caseType, Typ
 			return Constant.NotAConstant;
 	} else if (caseType.isValidBinding()) { // already complained if invalid
 		if (pattern.findPrimitiveConversionRoute(caseType, selectorType, scope) == PrimitiveConversionRoute.NO_CONVERSION_ROUTE) {
-			if (caseType.isPrimitiveType() && !JavaFeature.PRIMITIVES_IN_PATTERNS.isSupported(scope.compilerOptions())) {
+			if (caseType.isPrimitiveType() && !JavaFeature.PRIMITIVES_IN_PATTERNS.isSupported(java.util.Objects.requireNonNull(scope.compilerOptions()) /* SIG-3 */)) {
 				scope.problemReporter().unexpectedTypeinSwitchPattern(caseType, pattern);
 				return Constant.NotAConstant;
 			} else if (!pattern.checkCastTypesCompatibility(scope, caseType, selectorType, null, false)) {
@@ -279,7 +279,7 @@ public void resolve(BlockScope scope) {
 				//  - if T is one of long, float, double, or boolean, the type of the case constant is T.
 				//  - if T is one of Long, Float, Double, or Boolean, the type of the case constant is, respectively, long, float, double, or boolean.
 				if (caseType.id != T_null) {
-					TypeBinding expectedCaseType = selectorType.isBoxedPrimitiveType() && JavaFeature.PRIMITIVES_IN_PATTERNS.isSupported(scope.compilerOptions()) ? selectorType.unboxedType() : selectorType;
+					TypeBinding expectedCaseType = selectorType.isBoxedPrimitiveType() && JavaFeature.PRIMITIVES_IN_PATTERNS.isSupported(java.util.Objects.requireNonNull(scope.compilerOptions()) /* SIG-3 */) ? selectorType.unboxedType() : selectorType;
 					switch (expectedCaseType.id) {
 						case TypeIds.T_long, TypeIds.T_float, TypeIds.T_double, TypeIds.T_boolean -> {
 							if (caseType.id != expectedCaseType.id) {
@@ -304,7 +304,7 @@ public void resolve(BlockScope scope) {
 
 @Override
 public FlowInfo analyseCode(BlockScope currentScope, FlowContext flowContext, FlowInfo flowInfo) {
-	if (!JavaFeature.UNNAMMED_PATTERNS_AND_VARS.isSupported(currentScope.compilerOptions()))
+	if (!JavaFeature.UNNAMMED_PATTERNS_AND_VARS.isSupported(java.util.Objects.requireNonNull(currentScope.compilerOptions()) /* SIG-3 */))
 		for (LocalVariableBinding local : bindingsWhenTrue())
 			local.useFlag = LocalVariableBinding.USED; // these are structurally required even if not touched
 

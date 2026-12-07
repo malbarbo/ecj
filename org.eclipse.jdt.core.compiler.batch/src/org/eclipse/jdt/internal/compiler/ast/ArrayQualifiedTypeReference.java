@@ -126,7 +126,7 @@ public class ArrayQualifiedTypeReference extends QualifiedTypeReference {
 	@Override
 	protected TypeBinding internalResolveType(Scope scope, int location) {
 		TypeBinding internalResolveType = super.internalResolveType(scope, location);
-		internalResolveType = ArrayTypeReference.maybeMarkArrayContentsNonNull(scope, internalResolveType, this.sourceStart, this.dimensions, null);
+		internalResolveType = ArrayTypeReference.maybeMarkArrayContentsNonNull(java.util.Objects.requireNonNull(scope) /* SIG-3 */, internalResolveType, this.sourceStart, this.dimensions, null);
 
 		return internalResolveType;
 	}

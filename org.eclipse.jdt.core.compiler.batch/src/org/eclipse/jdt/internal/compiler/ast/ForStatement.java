@@ -81,7 +81,7 @@ public class ForStatement extends Statement {
 		// process the initializations
 		if (this.initializations != null) {
 			for (Statement initialization : this.initializations) {
-				flowInfo = initialization.analyseCode(this.scope, flowContext, flowInfo);
+				flowInfo = initialization.analyseCode(java.util.Objects.requireNonNull(this.scope) /* SIG-3 */, flowContext, flowInfo);
 			}
 		}
 		this.preCondInitStateIndex =
@@ -102,10 +102,10 @@ public class ForStatement extends Statement {
 			if (!isConditionTrue) {
 				condInfo =
 					this.condition.analyseCode(
-						this.scope,
+						java.util.Objects.requireNonNull(this.scope) /* SIG-3 */,
 						(condLoopContext =
 							new LoopingFlowContext(flowContext, flowInfo, this, null,
-								null, this.scope, true)),
+								null, java.util.Objects.requireNonNull(this.scope) /* SIG-3 */, true)),
 						condInfo);
 				this.condition.checkNPEbyUnboxing(currentScope, flowContext, flowInfo);
 			}
@@ -117,7 +117,7 @@ public class ForStatement extends Statement {
 		{ // NULL-7: the dead action == null arm deleted
 			loopingContext =
 				new LoopingFlowContext(flowContext, flowInfo, this, this.breakLabel,
-					this.continueLabel, this.scope, true);
+					this.continueLabel, java.util.Objects.requireNonNull(this.scope) /* SIG-3 */, true);
 			FlowInfo initsWhenTrue = condInfo.initsWhenTrue();
 			this.condIfTrueInitStateIndex =
 				currentScope.methodScope().recordInitializationStates(initsWhenTrue);
@@ -130,10 +130,10 @@ public class ForStatement extends Statement {
 						actionInfo.setReachMode(FlowInfo.UNREACHABLE_OR_DEAD);
 					}
 				}
-			if (this.action.complainIfUnreachable(actionInfo, this.scope, initialComplaintLevel, true) < Statement.COMPLAINED_UNREACHABLE) {
+			if (this.action.complainIfUnreachable(actionInfo, java.util.Objects.requireNonNull(this.scope) /* SIG-3 */, initialComplaintLevel, true) < Statement.COMPLAINED_UNREACHABLE) {
 				if (this.condition != null)
 					this.condition.updateFlowOnBooleanResult(actionInfo, true);
-				actionInfo = this.action.analyseCode(this.scope, loopingContext, actionInfo).unconditionalInits();
+				actionInfo = this.action.analyseCode(java.util.Objects.requireNonNull(this.scope) /* SIG-3 */, loopingContext, actionInfo).unconditionalInits();
 			}
 
 			// code generation can be optimized when no need to continue in the loop
@@ -144,11 +144,11 @@ public class ForStatement extends Statement {
 			}
 			else {
 				if (condLoopContext != null) {
-					condLoopContext.complainOnDeferredFinalChecks(this.scope,
+					condLoopContext.complainOnDeferredFinalChecks(java.util.Objects.requireNonNull(this.scope) /* SIG-3 */,
 							condInfo);
 				}
 				actionInfo = actionInfo.mergedWith(loopingContext.initsOnContinue);
-				loopingContext.complainOnDeferredFinalChecks(this.scope,
+				loopingContext.complainOnDeferredFinalChecks(java.util.Objects.requireNonNull(this.scope) /* SIG-3 */,
 						actionInfo);
 			}
 		}
@@ -160,15 +160,15 @@ public class ForStatement extends Statement {
 			if (this.increments != null) {
 				incrementContext =
 					new LoopingFlowContext(flowContext, flowInfo, this, null,
-						null, this.scope, true);
+						null, java.util.Objects.requireNonNull(this.scope) /* SIG-3 */, true);
 				FlowInfo incrementInfo = actionInfo;
 				this.preIncrementsInitStateIndex =
 					currentScope.methodScope().recordInitializationStates(incrementInfo);
 				for (Statement increment : this.increments) {
 					incrementInfo = increment.
-						analyseCode(this.scope, incrementContext, incrementInfo);
+						analyseCode(java.util.Objects.requireNonNull(this.scope) /* SIG-3 */, incrementContext, incrementInfo);
 				}
-				incrementContext.complainOnDeferredFinalChecks(this.scope,
+				incrementContext.complainOnDeferredFinalChecks(java.util.Objects.requireNonNull(this.scope) /* SIG-3 */,
 						actionInfo = incrementInfo.unconditionalInits());
 			}
 			exitBranch.addPotentialInitializationsFrom(actionInfo).
@@ -216,7 +216,7 @@ public class ForStatement extends Statement {
 			for (Statement init : this.initializations) {
 				if (init instanceof LocalDeclaration) {
 					LocalVariableBinding binding = ((LocalDeclaration) init).binding;
-					mergedInfo.resetAssignmentInfo(binding);
+					mergedInfo.resetAssignmentInfo(java.util.Objects.requireNonNull(binding) /* SIG-3 */);
 				}
 			}
 		}
@@ -399,7 +399,7 @@ public class ForStatement extends Statement {
 		this.scope = (this.bits & ASTNode.NeededScope) != 0 ? new BlockScope(upperScope) : upperScope;
 		if (this.initializations != null)
 			for (Statement initialization : this.initializations)
-				initialization.resolve(this.scope);
+				initialization.resolve(java.util.Objects.requireNonNull(this.scope) /* SIG-3 */);
 		if (this.condition != null) {
 			if ((this.bits & ASTNode.NeededScope) != 0) {
 				// We have created a new scope for for-inits and the condition has to be resolved in that scope.
@@ -414,10 +414,10 @@ public class ForStatement extends Statement {
 		}
 		if (this.increments != null)
 			for (Statement increment : this.increments) {
-				increment.resolveWithBindings(patternVariablesInTrueScope, this.scope);
+				increment.resolveWithBindings(patternVariablesInTrueScope, java.util.Objects.requireNonNull(this.scope) /* SIG-3 */);
 			}
 
-		this.action.resolveWithBindings(patternVariablesInTrueScope, this.scope); // NULL-7
+		this.action.resolveWithBindings(patternVariablesInTrueScope, java.util.Objects.requireNonNull(this.scope) /* SIG-3 */); // NULL-7
 	}
 
 	@Override

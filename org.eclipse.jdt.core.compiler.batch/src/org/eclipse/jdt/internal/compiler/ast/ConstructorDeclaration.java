@@ -163,7 +163,7 @@ public void analyseCode(ClassScope classScope, InitializationFlowContext initial
 
 			// check constructor recursion, once all constructor got resolved
 			if (isRecursive(null /*lazy initialized visited list*/)) {
-				this.scope.problemReporter().recursiveConstructorInvocation(this.constructorCall);
+				this.scope.problemReporter().recursiveConstructorInvocation(java.util.Objects.requireNonNull(this.constructorCall) /* SIG-3 */);
 			}
 			// https://bugs.eclipse.org/bugs/show_bug.cgi?id=385780
 			if (this.typeParameters != null  &&
@@ -178,14 +178,14 @@ public void analyseCode(ClassScope classScope, InitializationFlowContext initial
 				new ExceptionHandlingFlowContext(
 					initializerFlowContext.parent,
 					this,
-					this.binding.thrownExceptions,
+					java.util.Objects.requireNonNull(this.binding.thrownExceptions) /* SIG-3 */,
 					initializerFlowContext,
-					this.scope,
+					java.util.Objects.requireNonNull(this.scope) /* SIG-3 */,
 					FlowInfo.DEAD_END);
 			if (mode == AnalysisMode.PROLOGUE)
 				this.prologueContext = constructorContext; // save for REST
 			initializerFlowContext.checkInitializerExceptions(
-				this.scope,
+				java.util.Objects.requireNonNull(this.scope) /* SIG-3 */,
 				constructorContext,
 				flowInfo);
 
@@ -203,7 +203,7 @@ public void analyseCode(ClassScope classScope, InitializationFlowContext initial
 			}
 
 			// nullity, owning and mark as assigned
-			analyseArguments(classScope.environment(), flowInfo, initializerFlowContext, this.arguments, this.binding);
+			analyseArguments(java.util.Objects.requireNonNull(classScope.environment()) /* SIG-3 */, flowInfo, initializerFlowContext, this.arguments, this.binding);
 
 			if (this.isCompactConstructor()) {
 				for (LocalVariableBinding local : this.scope.locals) {
@@ -212,13 +212,13 @@ public void analyseCode(ClassScope classScope, InitializationFlowContext initial
 				}
 			}
 
-			if (JavaFeature.FLEXIBLE_CONSTRUCTOR_BODIES.isSupported(this.scope.compilerOptions())) {
+			if (JavaFeature.FLEXIBLE_CONSTRUCTOR_BODIES.isSupported(java.util.Objects.requireNonNull(this.scope.compilerOptions()) /* SIG-3 */)) {
 				this.scope.enterEarlyConstructionContext();
 			}
 
 			// propagate to constructor call
 			if (this.constructorCall != null) {
-				flowInfo = this.constructorCall.analyseCode(this.scope, constructorContext, flowInfo);
+				flowInfo = this.constructorCall.analyseCode(java.util.Objects.requireNonNull(this.scope) /* SIG-3 */, constructorContext, flowInfo);
 				if (mode == AnalysisMode.PROLOGUE) {
 					if (hasArgumentNeedingAnalysis)
 						this.prologueInfo = flowInfo.copy();
@@ -241,21 +241,21 @@ public void analyseCode(ClassScope classScope, InitializationFlowContext initial
 			for (Statement stat : this.statements) {
 				if (mode == AnalysisMode.REST && !foundConstructor) {
 					if (stat == lateConstructorCall) {	// if true this is where we start analysing
-						markFieldsAsInitializedAfterThisCall(lateConstructorCall, flowInfo);
+						markFieldsAsInitializedAfterThisCall(java.util.Objects.requireNonNull(lateConstructorCall) /* SIG-3 */, flowInfo);
 						foundConstructor = true; 	// no more checking for subsequent statements
 					}
 					continue;							// skip statements already processed during PROLOGUE analysis
 				} else if (mode == AnalysisMode.PROLOGUE && stat instanceof ExplicitConstructorCall ctorCall) {
 					complainAboutInitializedFinalFields(flowInfo, ctorCall);
 				}
-				if ((complaintLevel = stat.complainIfUnreachable(flowInfo, this.scope, complaintLevel, true)) < Statement.COMPLAINED_UNREACHABLE) {
-					flowInfo = stat.analyseCode(this.scope, constructorContext, flowInfo);
+				if ((complaintLevel = stat.complainIfUnreachable(flowInfo, java.util.Objects.requireNonNull(this.scope) /* SIG-3 */, complaintLevel, true)) < Statement.COMPLAINED_UNREACHABLE) {
+					flowInfo = stat.analyseCode(java.util.Objects.requireNonNull(this.scope) /* SIG-3 */, constructorContext, flowInfo);
 				}
 				if (enableSyntacticNullAnalysisForFields) {
 					constructorContext.expireNullCheckedFieldInfo();
 				}
 				if (compilerOptions.analyseResourceLeaks) {
-					FakedTrackingVariable.cleanUpUnassigned(this.scope, stat, flowInfo, false);
+					FakedTrackingVariable.cleanUpUnassigned(java.util.Objects.requireNonNull(this.scope) /* SIG-3 */, stat, flowInfo, false);
 				}
 				if (mode == AnalysisMode.PROLOGUE && stat == lateConstructorCall) {
 					break;
@@ -290,7 +290,7 @@ public void analyseCode(ClassScope classScope, InitializationFlowContext initial
 			|| lateConstructorCall != null && lateConstructorCall.accessMode != ExplicitConstructorCall.This) {
 			flowInfo = flowInfo.mergedWith(constructorContext.initsOnReturn);
 			FieldBinding[] fields = this.binding.declaringClass.fields();
-			doFieldReachAnalysis(flowInfo, fields);
+			doFieldReachAnalysis(flowInfo, java.util.Objects.requireNonNull(fields) /* SIG-3 */);
 		}
 		// check unreachable catch blocks
 		constructorContext.complainIfUnusedExceptionHandlers(this);
@@ -340,15 +340,15 @@ protected void doFieldReachAnalysis(FlowInfo flowInfo, FieldBinding[] fields) {
 				this.scope.problemReporter().uninitializedBlankFinalField(
 						field,
 						((this.bits & ASTNode.IsDefaultConstructor) != 0)
-							? (ASTNode) this.scope.referenceType().declarationOf(field.original())
+							? java.util.Objects.requireNonNull((ASTNode) this.scope.referenceType().declarationOf(field.original())) /* SIG-3 */
 							: this);
 			} else if (field.isNonNull() || field.type.isFreeTypeVariable()) {
 				FieldDeclaration fieldDecl = this.scope.referenceType().declarationOf(field.original());
-				if (!isValueProvidedUsingAnnotation(fieldDecl))
+				if (!isValueProvidedUsingAnnotation(java.util.Objects.requireNonNull(fieldDecl) /* SIG-3 */))
 					this.scope.problemReporter().uninitializedNonNullField(
 						field,
 						((this.bits & ASTNode.IsDefaultConstructor) != 0)
-							? (ASTNode) fieldDecl
+							? java.util.Objects.requireNonNull((ASTNode) fieldDecl) /* SIG-3 */
 							: this);
 			}
 		}
@@ -542,7 +542,7 @@ private void internalGenerateCode(ClassScope classScope, ClassFile classFile) {
 			codeStream.recordPositionsFrom(0, this.bodyStart > 0 ? this.bodyStart : this.sourceStart);
 		}
 
-		if (JavaFeature.FLEXIBLE_CONSTRUCTOR_BODIES.isSupported(this.scope.compilerOptions())) {
+		if (JavaFeature.FLEXIBLE_CONSTRUCTOR_BODIES.isSupported(java.util.Objects.requireNonNull(this.scope.compilerOptions()) /* SIG-3 */)) {
 			this.scope.enterEarlyConstructionContext();
 		}
 
@@ -787,7 +787,7 @@ public void resolveStatements() {
 				&& this.constructorCall.accessMode != ExplicitConstructorCall.This) {
 			// cannot use super() in java.lang.Object
 			if (this.constructorCall.accessMode == ExplicitConstructorCall.Super) {
-				this.scope.problemReporter().cannotUseSuperInJavaLangObject(this.constructorCall);
+				this.scope.problemReporter().cannotUseSuperInJavaLangObject(java.util.Objects.requireNonNull(this.constructorCall) /* SIG-3 */);
 			}
 			this.constructorCall = null;
 		} else {
@@ -795,7 +795,7 @@ public void resolveStatements() {
 			if (getLateConstructorCall() != null) {
 				this.constructorCall = null; // not used with JEP 513, conversely, constructorCall!=null signals no JEP 513 context
 			} else {
-				this.constructorCall.resolve(this.scope);
+				this.constructorCall.resolve(java.util.Objects.requireNonNull(this.scope) /* SIG-3 */);
 			}
 		}
 	}
@@ -806,7 +806,7 @@ public void resolveStatements() {
 }
 
 ExplicitConstructorCall getLateConstructorCall() {
-	if (!JavaFeature.FLEXIBLE_CONSTRUCTOR_BODIES.isSupported(this.scope.compilerOptions()))
+	if (!JavaFeature.FLEXIBLE_CONSTRUCTOR_BODIES.isSupported(java.util.Objects.requireNonNull(this.scope.compilerOptions()) /* SIG-3 */))
 		return null;
 	if (this.constructorCall != null && !this.constructorCall.isImplicitSuper()) {
 		return null;

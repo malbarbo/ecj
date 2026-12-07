@@ -108,7 +108,7 @@ public class ExplicitConstructorCall extends Statement implements Invocation {
 				}
 				// check exceptions
 				flowContext.checkExceptionHandlers(
-					thrownExceptions,
+					java.util.Objects.requireNonNull(thrownExceptions) /* SIG-3 */,
 					(this.accessMode == ExplicitConstructorCall.ImplicitSuper)
 						? (ASTNode) currentScope.methodScope().referenceContext
 						: (ASTNode) this,
@@ -173,7 +173,7 @@ public class ExplicitConstructorCall extends Statement implements Invocation {
 					this);
 			}
 			// generate arguments
-			generateArguments(this.binding, this.arguments, currentScope, codeStream);
+			generateArguments(java.util.Objects.requireNonNull(this.binding) /* SIG-3 */, this.arguments, currentScope, codeStream);
 
 			// handling innerclass instance allocation - outer local arguments
 			if (targetType.isNestedType()) {
@@ -314,7 +314,7 @@ public class ExplicitConstructorCall extends Statement implements Invocation {
 				} else if (this.accessMode != This) {
 					// trying to invoke super() in a non-canonical record constructor
 					ASTNode location = isImplicitSuper() ? methodScope.referenceMethod() : this;
-					scope.problemReporter().missingThisCallInNonCanonicalConstructor(location);
+					scope.problemReporter().missingThisCallInNonCanonicalConstructor(java.util.Objects.requireNonNull(location) /* SIG-3 */);
 					return;
 				}
 			}
@@ -378,7 +378,7 @@ public class ExplicitConstructorCall extends Statement implements Invocation {
  				if (this.accessMode == ExplicitConstructorCall.Super &&
  						(mBinding != null && (mBinding.tagBits & TagBits.HasMissingType) == 0)
 						&& receiverType.erasure().id == TypeIds.T_JavaLangEnum) {
-					scope.problemReporter().cannotInvokeSuperConstructorInEnum(this, methodScope.referenceMethod().binding);
+					scope.problemReporter().cannotInvokeSuperConstructorInEnum(this, java.util.Objects.requireNonNull(methodScope.referenceMethod().binding) /* SIG-3 */);
 				}
 				if (!receiverType.isEnum() &&
 						this.accessMode <= ExplicitConstructorCall.Super &&
@@ -392,13 +392,13 @@ public class ExplicitConstructorCall extends Statement implements Invocation {
 				if (this.qualification != null) {
 					if (this.accessMode != ExplicitConstructorCall.Super) {
 						scope.problemReporter().unnecessaryEnclosingInstanceSpecification(
-							this.qualification,
+							java.util.Objects.requireNonNull(this.qualification) /* SIG-3 */,
 							receiverType);
 					}
 					if (!rcvHasError) {
 						ReferenceBinding enclosingType = receiverType.enclosingType();
 						if (enclosingType == null) {
-							scope.problemReporter().unnecessaryEnclosingInstanceSpecification(this.qualification, receiverType);
+							scope.problemReporter().unnecessaryEnclosingInstanceSpecification(java.util.Objects.requireNonNull(this.qualification) /* SIG-3 */, receiverType);
 							this.bits |= ASTNode.DiscardEnclosingInstance;
 						} else {
 							TypeBinding qTb = this.qualification.resolveTypeExpecting(scope, enclosingType);
@@ -488,13 +488,13 @@ public class ExplicitConstructorCall extends Statement implements Invocation {
 			if (this.binding.isValidBinding()) {
 				if ((this.binding.tagBits & TagBits.HasMissingType) != 0) {
 					if (!methodScope.enclosingSourceType().isAnonymousType()) {
-						scope.problemReporter().missingTypeInConstructor(this, this.binding);
+						scope.problemReporter().missingTypeInConstructor(this, java.util.Objects.requireNonNull(this.binding) /* SIG-3 */);
 					}
 				}
-				if (isMethodUseDeprecated(this.binding, scope, this.accessMode != ExplicitConstructorCall.ImplicitSuper, this)) {
-					scope.problemReporter().deprecatedMethod(this.binding, this);
+				if (isMethodUseDeprecated(java.util.Objects.requireNonNull(this.binding) /* SIG-3 */, scope, this.accessMode != ExplicitConstructorCall.ImplicitSuper, this)) {
+					scope.problemReporter().deprecatedMethod(java.util.Objects.requireNonNull(this.binding) /* SIG-3 */, this);
 				}
-				if (checkInvocationArguments(scope, null, receiverType, this.binding, this.arguments, argumentTypes, argsContainCast, this)) {
+				if (checkInvocationArguments(scope, null, receiverType, java.util.Objects.requireNonNull(this.binding) /* SIG-3 */, this.arguments, argumentTypes, argsContainCast, this)) {
 					this.bits |= ASTNode.Unchecked;
 				}
 				if (this.binding.isOrEnclosedByPrivateType()) {
@@ -502,7 +502,7 @@ public class ExplicitConstructorCall extends Statement implements Invocation {
 				}
 				if (this.typeArguments != null
 						&& this.binding.original().typeVariables == Binding.NO_TYPE_VARIABLES) {
-					scope.problemReporter().unnecessaryTypeArgumentsForMethodInvocation(this.binding, this.genericTypeArguments, this.typeArguments);
+					scope.problemReporter().unnecessaryTypeArgumentsForMethodInvocation(java.util.Objects.requireNonNull(this.binding) /* SIG-3 */, this.genericTypeArguments, java.util.Objects.requireNonNull(this.typeArguments) /* SIG-3 */);
 				}
 			} else {
 				if (this.binding.declaringClass == null) {
@@ -513,11 +513,11 @@ public class ExplicitConstructorCall extends Statement implements Invocation {
 				if (this.accessMode == ExplicitConstructorCall.ImplicitSuper && methodDeclaration.statements != null) {
 					for (Statement statement : methodDeclaration.statements) {
 						if (statement instanceof ExplicitConstructorCall
-								&& !JavaFeature.FLEXIBLE_CONSTRUCTOR_BODIES.isSupported(scope.compilerOptions()))
+								&& !JavaFeature.FLEXIBLE_CONSTRUCTOR_BODIES.isSupported(java.util.Objects.requireNonNull(scope.compilerOptions()) /* SIG-3 */))
 							return; // don't blame the implicit call, we have an explicit call that is illegal
 					}
 				}
-				scope.problemReporter().invalidConstructor(this, this.binding);
+				scope.problemReporter().invalidConstructor(this, java.util.Objects.requireNonNull(this.binding) /* SIG-3 */);
 			}
 		} finally {
 			methodScope.isConstructorCall = false;

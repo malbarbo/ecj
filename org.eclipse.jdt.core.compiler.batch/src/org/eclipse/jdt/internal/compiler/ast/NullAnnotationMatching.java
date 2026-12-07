@@ -167,7 +167,7 @@ public class NullAnnotationMatching {
 				return identicalStatus ? status0 : nullStatus; // if not all branches agree use the precomputed & merged nullStatus
 			}
 			lhsTagBits = var.type.tagBits & TagBits.AnnotationNullMASK;
-			NullAnnotationMatching annotationStatus = analyse(var.type, providedType, null, null, nullStatus, expression, CheckMode.COMPATIBLE, var.kind() == Binding.LOCAL);
+			NullAnnotationMatching annotationStatus = analyse(java.util.Objects.requireNonNull(var.type) /* SIG-3 */, providedType, null, null, nullStatus, expression, CheckMode.COMPATIBLE, var.kind() == Binding.LOCAL);
 			if (annotationStatus.isAnyMismatch()) {
 				flowContext.recordNullityMismatch(currentScope, expression, providedType, var.type, flowInfo, nullStatus, annotationStatus);
 				hasReported = true;
@@ -243,7 +243,7 @@ public class NullAnnotationMatching {
 			}
 			if (requiredType instanceof TypeVariableBinding && substitution != null && (mode == CheckMode.EXACT || mode == CheckMode.COMPATIBLE || mode == CheckMode.BOUND_SUPER_CHECK)) {
 				requiredType.exitRecursiveFunction();
-				requiredType = Scope.substitute(substitution, requiredType);
+				requiredType = java.util.Objects.requireNonNull(Scope.substitute(substitution, requiredType)) /* SIG-3 */;
 				if (!requiredType.enterRecursiveFunction())
 					return NullAnnotationMatching.NULL_ANNOTATIONS_OK;
 				if (areSameTypes(requiredType, providedType, providedSubstitute)) {
@@ -332,7 +332,7 @@ public class NullAnnotationMatching {
 				if (requiredBits == TagBits.AnnotationNullable && nullStatus != -1 && mode.requiredNullableMatchesAll()) {
 					// at toplevel (having a nullStatus) nullable matches all
 				} else {
-					long providedBits = providedNullTagBits(providedType);
+					long providedBits = providedNullTagBits(java.util.Objects.requireNonNull(providedType) /* SIG-3 */);
 					Severity s = computeNullProblemSeverity(requiredBits, providedBits, nullStatus, mode, originalRequiredType);
 					if (s.isAnyMismatch() && requiredType.isWildcard() && requiredBits != 0) {
 						if (((WildcardBinding) requiredType).determineNullBitsFromDeclaration(null, null) == 0) {
@@ -422,7 +422,7 @@ public class NullAnnotationMatching {
 					return new NullAnnotationMatching(Severity.LEGACY_WARNING, FlowInfo.UNKNOWN, null) {
 						@Override
 						public void report(Scope scope) {
-							scope.problemReporter().nonNullTypeVariableInUnannotatedBinary(scope.environment(), method, providedExpression, severity);
+							scope.problemReporter().nonNullTypeVariableInUnannotatedBinary(java.util.Objects.requireNonNull(scope.environment()) /* SIG-3 */, method, providedExpression, severity);
 						}
 					};
 				}
@@ -779,13 +779,13 @@ public class NullAnnotationMatching {
 			long tagBits1 = parameters1[i].tagBits;
 			long tagBits2 = parameters2[i].tagBits;
 			if ((tagBits1 & TagBits.AnnotationNullable) != 0)
-				newParameters[i] = mergeTypeAnnotations(parameters1[i], parameters2[i], true, environment);		// @Nullable must be preserved
+				newParameters[i] = mergeTypeAnnotations(java.util.Objects.requireNonNull(parameters1[i]) /* SIG-3 */, java.util.Objects.requireNonNull(parameters2[i]) /* SIG-3 */, true, environment);		// @Nullable must be preserved
 			else if ((tagBits2 & TagBits.AnnotationNullable) != 0)
-				newParameters[i] = mergeTypeAnnotations(parameters2[i], parameters1[i], true, environment);		// @Nullable must be preserved
+				newParameters[i] = mergeTypeAnnotations(java.util.Objects.requireNonNull(parameters2[i]) /* SIG-3 */, java.util.Objects.requireNonNull(parameters1[i]) /* SIG-3 */, true, environment);		// @Nullable must be preserved
 			else if ((tagBits1 & TagBits.AnnotationNonNull) == 0)
-				newParameters[i] = mergeTypeAnnotations(parameters1[i], parameters2[i], true, environment);		// unannotated must be preserved
+				newParameters[i] = mergeTypeAnnotations(java.util.Objects.requireNonNull(parameters1[i]) /* SIG-3 */, java.util.Objects.requireNonNull(parameters2[i]) /* SIG-3 */, true, environment);		// unannotated must be preserved
 			else
-				newParameters[i] = mergeTypeAnnotations(parameters2[i], parameters1[i], true, environment);		// either unannotated, or both are @NonNull
+				newParameters[i] = mergeTypeAnnotations(java.util.Objects.requireNonNull(parameters2[i]) /* SIG-3 */, java.util.Objects.requireNonNull(parameters1[i]) /* SIG-3 */, true, environment);		// either unannotated, or both are @NonNull
 		}
 		return newParameters;
 	}
@@ -803,7 +803,7 @@ public class NullAnnotationMatching {
 			TypeBinding[] otherTypeArguments = otherPTB.arguments;
 			TypeBinding[] newTypeArguments = new TypeBinding[typeArguments.length];
 			for (int i = 0; i < typeArguments.length; i++) {
-				newTypeArguments[i] = mergeTypeAnnotations(typeArguments[i], otherTypeArguments[i], false, environment);
+				newTypeArguments[i] = mergeTypeAnnotations(java.util.Objects.requireNonNull(typeArguments[i]) /* SIG-3 */, java.util.Objects.requireNonNull(otherTypeArguments[i]) /* SIG-3 */, false, environment);
 			}
 			return environment.createParameterizedType(ptb.genericType(), newTypeArguments, ptb.enclosingType());
 		}

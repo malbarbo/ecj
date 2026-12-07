@@ -54,7 +54,7 @@ public abstract class Literal extends Expression {
 		// in case of error, constant did remain null
 		computeConstant();
 		if (this.constant == null) {
-			scope.problemReporter().constantOutOfRange(this, this.resolvedType);
+			scope.problemReporter().constantOutOfRange(this, java.util.Objects.requireNonNull(this.resolvedType) /* SIG-3 */);
 			this.constant = Constant.NotAConstant;
 		}
 		return this.resolvedType;

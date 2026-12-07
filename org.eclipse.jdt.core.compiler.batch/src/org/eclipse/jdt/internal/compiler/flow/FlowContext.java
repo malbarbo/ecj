@@ -363,7 +363,7 @@ public void checkExceptionHandlers(TypeBinding raisedException, ASTNode location
 				ASTNode node = traversedContext.associatedNode;
 				if (node instanceof TryStatement) {
 					TryStatement tryStatement = (TryStatement) node;
-					flowInfo.addInitializationsFrom(tryStatement.finallyBlockInits); // collect inits
+					flowInfo.addInitializationsFrom(java.util.Objects.requireNonNull(tryStatement.finallyBlockInits) /* SIG-3 */); // collect inits
 				}
 			}
 		}
@@ -373,7 +373,7 @@ public void checkExceptionHandlers(TypeBinding raisedException, ASTNode location
 	if (isExceptionOnAutoClose) {
 		scope.problemReporter().unhandledExceptionFromAutoClose(raisedException, location);
 	} else {
-		scope.problemReporter().unhandledException(raisedException, location);
+		scope.problemReporter().unhandledException(java.util.Objects.requireNonNull(raisedException) /* SIG-3 */, location);
 	}
 }
 
@@ -514,7 +514,7 @@ public void checkExceptionHandlers(TypeBinding[] raisedExceptions, ASTNode locat
 			ASTNode node = traversedContext.associatedNode;
 			if (node instanceof TryStatement) {
 				TryStatement tryStatement = (TryStatement) node;
-				flowInfo.addInitializationsFrom(tryStatement.finallyBlockInits); // collect inits
+				flowInfo.addInitializationsFrom(java.util.Objects.requireNonNull(tryStatement.finallyBlockInits) /* SIG-3 */); // collect inits
 			}
 		}
 		traversedContext = traversedContext.getLocalParent();

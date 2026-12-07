@@ -294,7 +294,7 @@ public class ImplicitNullAnnotationVerifier {
 								}
 								if (location == null)
 									location = (ASTNode) scope.referenceContext(); // fallback just in case
-								scope.problemReporter().conflictingNullAnnotations(currentMethod, location, inheritedMethod);
+								scope.problemReporter().conflictingNullAnnotations(currentMethod, java.util.Objects.requireNonNull(location) /* SIG-3 */, inheritedMethod);
 								// 	still use the inherited bits to avoid incompatibility
 							}
 						}
@@ -335,7 +335,7 @@ public class ImplicitNullAnnotationVerifier {
 						ParameterizedGenericMethodBinding substitute = this.environment.createParameterizedGenericMethod(currentMethod, typeVariables);
 						substituteReturnType = substitute.returnType;
 					}
-					if (NullAnnotationMatching.analyse(inheritedMethod.returnType, currentMethod.returnType, substituteReturnType, null, 0, null, CheckMode.OVERRIDE_RETURN).isAnyMismatch()) {
+					if (NullAnnotationMatching.analyse(java.util.Objects.requireNonNull(inheritedMethod.returnType) /* SIG-3 */, currentMethod.returnType, substituteReturnType, null, 0, null, CheckMode.OVERRIDE_RETURN).isAnyMismatch()) {
 						if (srcMethod != null)
 							scope.problemReporter().illegalReturnRedefinition(srcMethod, inheritedMethod,
 																	this.environment.getNonNullAnnotationName());
@@ -388,7 +388,7 @@ public class ImplicitNullAnnotationVerifier {
 									&& inheritedNonNullNess == Boolean.FALSE
 									&& currentArgument != null)
 							{
-								scope.problemReporter().conflictingNullAnnotations(currentMethod, currentArgument, inheritedMethod);
+								scope.problemReporter().conflictingNullAnnotations(currentMethod, java.util.Objects.requireNonNull(currentArgument) /* SIG-3 */, inheritedMethod);
 							}
 							// 	still use the inherited info to avoid incompatibility
 						}
@@ -441,7 +441,7 @@ public class ImplicitNullAnnotationVerifier {
 					if (inheritedNonNullNess == Boolean.FALSE) {
 						if (currentArgument != null) {
 							scope.problemReporter().parameterLackingNullableAnnotation(
-									currentArgument,
+									java.util.Objects.requireNonNull(currentArgument) /* SIG-3 */,
 									inheritedMethod.declaringClass,
 									annotationName);
 						} else {
@@ -457,7 +457,7 @@ public class ImplicitNullAnnotationVerifier {
 									continue parameterLoop;
 						}
 						if (currentArgument != null) {
-							scope.problemReporter().parameterLackingNonnullAnnotation(currentArgument, inheritedMethod.declaringClass, annotationName);
+							scope.problemReporter().parameterLackingNonnullAnnotation(java.util.Objects.requireNonNull(currentArgument) /* SIG-3 */, inheritedMethod.declaringClass, annotationName);
 						} else {
 							TypeDeclaration type = scope.classScope().referenceContext;
 							ASTNode location = type.superclass != null ? type.superclass : type;
@@ -542,8 +542,8 @@ public class ImplicitNullAnnotationVerifier {
 			InheritedNonNullnessInfo nullnessInfo)
 	{
 		if (nullnessInfo.inheritedNonNullness != null && nullnessInfo.inheritedNonNullness != inheritedNonNullness) {
-			scope.problemReporter().conflictingInheritedNullAnnotations(location,
-					nullnessInfo.inheritedNonNullness.booleanValue(), nullnessInfo.annotationOrigin,
+			scope.problemReporter().conflictingInheritedNullAnnotations(java.util.Objects.requireNonNull(location) /* SIG-3 */,
+					nullnessInfo.inheritedNonNullness.booleanValue(), java.util.Objects.requireNonNull(nullnessInfo.annotationOrigin) /* SIG-3 */,
 					inheritedNonNullness.booleanValue(), inheritedMethod);
 			nullnessInfo.complained = true;
 			// leave previous info intact, so subsequent errors are reported against the same first method

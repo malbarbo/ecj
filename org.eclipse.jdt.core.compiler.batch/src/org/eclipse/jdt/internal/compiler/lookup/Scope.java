@@ -939,7 +939,7 @@ public abstract class Scope {
 						default :
 							if (((ReferenceBinding) superType).isFinal()) {
 								if (!environment().usesNullTypeAnnotations() || (superType.tagBits & TagBits.AnnotationNullable) == 0) {
-									problemReporter().finalVariableBound(typeVariable, typeRef);
+									problemReporter().finalVariableBound(java.util.Objects.requireNonNull(typeVariable) /* SIG-3 */, typeRef);
 								}
 							}
 							break;
@@ -2124,7 +2124,7 @@ public abstract class Scope {
 										if (!fieldBinding.isStatic()) {
 											if (insideConstructorCall) {
 												// in 25+ check for assignment legality is deferred to Reference.checkFieldAccessInEarlyConstructionContext()
-												if (!JavaFeature.FLEXIBLE_CONSTRUCTOR_BODIES.isSupported(compilerOptions())) {
+												if (!JavaFeature.FLEXIBLE_CONSTRUCTOR_BODIES.isSupported(java.util.Objects.requireNonNull(compilerOptions()) /* SIG-3 */)) {
 													insideProblem =
 														new ProblemFieldBinding(
 															fieldBinding, // closest match
@@ -2803,7 +2803,7 @@ public abstract class Scope {
 			return false; // target instance not needed
 		if (!insideConstructorCall && !insideStaticContext)
 			return false; // target instance available
-		if (insideConstructorCall && JavaFeature.FLEXIBLE_CONSTRUCTOR_BODIES.isSupported(compilerOptions())) {
+		if (insideConstructorCall && JavaFeature.FLEXIBLE_CONSTRUCTOR_BODIES.isSupported(java.util.Objects.requireNonNull(compilerOptions()) /* SIG-3 */)) {
 			if (!isInsideEarlyConstructionContext(methodBinding.declaringClass, false))
 				return false; // this case is excused
 		}
@@ -3754,7 +3754,7 @@ public abstract class Scope {
 				if (value instanceof TypeBinding[]) {
 					TypeBinding[] invalidInvocations = (TypeBinding[]) value;
 					if (TypeDeclaration.TESTING_GH_2158 || areSignificantlyDifferent(invalidInvocations[0], invalidInvocations[1])) {
-						problemReporter().superinterfacesCollide(invalidInvocations[0].erasure(), typeRef, invalidInvocations[0], invalidInvocations[1]);
+						problemReporter().superinterfacesCollide(java.util.Objects.requireNonNull(invalidInvocations[0].erasure()) /* SIG-3 */, typeRef, invalidInvocations[0], invalidInvocations[1]);
 						type.tagBits |= TagBits.HierarchyHasProblems;
 						return true;
 					}
@@ -4640,7 +4640,7 @@ public abstract class Scope {
 					if (invocationSite instanceof Invocation) {
 						expressions = ((Invocation)invocationSite).arguments();
 					} else {
-						expressions = ((ReferenceExpression)invocationSite).createPseudoExpressions(argumentTypes);
+						expressions = ((ReferenceExpression)invocationSite).createPseudoExpressions(java.util.Objects.requireNonNull(argumentTypes) /* SIG-3 */);
 					}
 					InferenceContext18 ic18 = new InferenceContext18(this, expressions, invocationSite);
 					if (!ic18.isMoreSpecificThan(mbj, mbk, levelj == VARARGS_COMPATIBLE, levelk == VARARGS_COMPATIBLE)) {
@@ -5410,7 +5410,7 @@ public abstract class Scope {
 			}
 		}
 		boolean isFlexibleConstructorsEnabled = methodScope != null
-				&& JavaFeature.FLEXIBLE_CONSTRUCTOR_BODIES.isSupported(methodScope.compilerOptions());
+				&& JavaFeature.FLEXIBLE_CONSTRUCTOR_BODIES.isSupported(java.util.Objects.requireNonNull(methodScope.compilerOptions()) /* SIG-3 */);
 		MethodBinding enclosingMethod = enclosingType != null ? enclosingType.enclosingMethod() : null;
 		while (methodScope != null) {
 			while (methodScope != null && methodScope.referenceContext instanceof LambdaExpression) {

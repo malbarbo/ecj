@@ -103,10 +103,10 @@ public FlowInfo analyseCode(BlockScope currentScope, FlowContext flowContext, Fl
 		if (flowInfo.reachMode() == FlowInfo.REACHABLE) {
 			CompilerOptions compilerOptions = currentScope.compilerOptions();
 			if (compilerOptions.isAnnotationBasedNullAnalysisEnabled)
-				checkAgainstNullAnnotation(currentScope, flowContext, flowInfo, this.expression, false);
+				checkAgainstNullAnnotation(currentScope, flowContext, flowInfo, java.util.Objects.requireNonNull(this.expression) /* SIG-3 */, false);
 			if (compilerOptions.analyseResourceLeaks) {
 				long owningTagBits = methodScope.referenceMethodBinding().tagBits & TagBits.AnnotationOwningMASK;
-				flowInfo = anylizeCloseableReturnExpression(this.expression, currentScope, owningTagBits, flowContext, flowInfo);
+				flowInfo = anylizeCloseableReturnExpression(java.util.Objects.requireNonNull(this.expression) /* SIG-3 */, currentScope, owningTagBits, flowContext, flowInfo);
 			}
 		}
 	}
@@ -147,7 +147,7 @@ public FlowInfo analyseCode(BlockScope currentScope, FlowContext flowContext, Fl
 				this.bits |= ASTNode.IsSynchronized;
 			} else if (node instanceof TryStatement) {
 				TryStatement tryStatement = (TryStatement) node;
-				flowInfo.addInitializationsFrom(tryStatement.finallyBlockInits); // collect inits
+				flowInfo.addInitializationsFrom(java.util.Objects.requireNonNull(tryStatement.finallyBlockInits) /* SIG-3 */); // collect inits
 				if (hasValueToSave) {
 					if (this.saveValueVariable == null){ // closest try statememt's secret variable is used
 						prepareSaveValueLocation(tryStatement);
@@ -388,28 +388,28 @@ public void resolve(BlockScope scope) {
 
 		this.expression.computeConversion(scope, methodType, expressionType);
 		if (expressionType.needsUncheckedConversion(methodType)) {
-		    scope.problemReporter().unsafeTypeConversion(this.expression, expressionType, methodType);
+		    scope.problemReporter().unsafeTypeConversion(this.expression, expressionType, java.util.Objects.requireNonNull(methodType) /* SIG-3 */);
 		}
 		if (this.expression instanceof CastExpression) {
 			if ((this.expression.bits & (ASTNode.UnnecessaryCast|ASTNode.DisableUnnecessaryCastCheck)) == 0) {
-				CastExpression.checkNeedForAssignedCast(scope, methodType, (CastExpression) this.expression);
+				CastExpression.checkNeedForAssignedCast(scope, methodType, java.util.Objects.requireNonNull((CastExpression) this.expression) /* SIG-3 */);
 			} else if (lambda != null && lambda.argumentsTypeElided() && (this.expression.bits & ASTNode.UnnecessaryCast) != 0) {
 				if (TypeBinding.equalsEquals(((CastExpression)this.expression).expression.resolvedType, methodType)) {
-					scope.problemReporter().unnecessaryCast((CastExpression)this.expression);
+					scope.problemReporter().unnecessaryCast(java.util.Objects.requireNonNull((CastExpression)this.expression) /* SIG-3 */);
 				}
 			}
 		}
 		return;
-	} else if (isBoxingCompatible(expressionType, methodType, this.expression, scope)) {
+	} else if (isBoxingCompatible(expressionType, methodType, java.util.Objects.requireNonNull(this.expression) /* SIG-3 */, scope)) {
 		this.expression.computeConversion(scope, methodType, expressionType);
 		if (this.expression instanceof CastExpression
 				&& (this.expression.bits & (ASTNode.UnnecessaryCast|ASTNode.DisableUnnecessaryCastCheck)) == 0) {
-			CastExpression.checkNeedForAssignedCast(scope, methodType, (CastExpression) this.expression);
+			CastExpression.checkNeedForAssignedCast(scope, methodType, java.util.Objects.requireNonNull((CastExpression) this.expression) /* SIG-3 */);
 		}			return;
 	}
 	if ((methodType.tagBits & TagBits.HasMissingType) == 0) {
 		// no need to complain if return type was missing (avoid secondary error : 220967)
-		scope.problemReporter().typeMismatchError(expressionType, methodType, this.expression, this);
+		scope.problemReporter().typeMismatchError(expressionType, methodType, java.util.Objects.requireNonNull(this.expression) /* SIG-3 */, this);
 	}
 }
 

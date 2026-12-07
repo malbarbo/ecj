@@ -172,7 +172,7 @@ public final void addClinit() {
 				1,
 				length);
 		}
-		Clinit clinit = new Clinit(this.compilationResult);
+		Clinit clinit = new Clinit(java.util.Objects.requireNonNull(this.compilationResult) /* SIG-3 */);
 		methodDeclarations[0] = clinit;
 		// clinit is added in first location, so as to minimize the use of ldcw (big consumer of constant inits)
 		clinit.declarationSourceStart = clinit.sourceStart = this.sourceStart;
@@ -482,7 +482,7 @@ public MethodBinding createDefaultConstructorWithBinding(MethodBinding inherited
 
 	constructor.scope = new MethodScope(this.scope, constructor, true);
 	constructor.bindArguments();
-	constructor.constructorCall.resolve(constructor.scope);
+	constructor.constructorCall.resolve(java.util.Objects.requireNonNull(constructor.scope) /* SIG-3 */);
 
 	MethodBinding[] methodBindings = sourceType.methods(); // trigger sorting
 	int length;
@@ -493,7 +493,7 @@ public MethodBinding createDefaultConstructorWithBinding(MethodBinding inherited
 	sourceType.setMethods(methodBindings);
 	//===================================================
 
-	return constructor.binding;
+	return java.util.Objects.requireNonNull(constructor.binding) /* SIG-3 */;
 }
 
 /**
@@ -741,13 +741,13 @@ private void internalAnalyseCode(FlowContext flowContext, FlowInfo flowInfo) {
 	// for local classes we use the flowContext as our parent, but never use an initialization context for this purpose
 	// see Bug 360328 - [compiler][null] detect null problems in nested code (local class inside a loop)
 	FlowContext parentContext = (flowContext instanceof InitializationFlowContext) ? null : flowContext;
-	InitializationFlowContext initializerContext = new InitializationFlowContext(parentContext, this, flowInfo, flowContext, this.initializerScope);
+	InitializationFlowContext initializerContext = new InitializationFlowContext(parentContext, this, flowInfo, flowContext, java.util.Objects.requireNonNull(this.initializerScope) /* SIG-3 */);
 	// no static initializer in local classes, thus no need to set parent:
-	InitializationFlowContext staticInitializerContext = new InitializationFlowContext(null, this, flowInfo, flowContext, this.staticInitializerScope);
+	InitializationFlowContext staticInitializerContext = new InitializationFlowContext(null, this, flowInfo, flowContext, java.util.Objects.requireNonNull(this.staticInitializerScope) /* SIG-3 */);
 	FlowInfo nonStaticFieldInfo = flowInfo.unconditionalFieldLessCopy();	// discards info about fields of inclosing classes
 	FlowInfo staticFieldInfo = flowInfo.unconditionalFieldLessCopy();
 
-	if (JavaFeature.FLEXIBLE_CONSTRUCTOR_BODIES.isSupported(this.scope.compilerOptions())) {
+	if (JavaFeature.FLEXIBLE_CONSTRUCTOR_BODIES.isSupported(java.util.Objects.requireNonNull(this.scope.compilerOptions()) /* SIG-3 */)) {
 		if (this.methods != null) {
 			// collect field initializations happening in constructor prologues
 			FlowInfo prologueInfo = null;
@@ -801,7 +801,7 @@ private void internalAnalyseCode(FlowContext flowContext, FlowInfo flowInfo) {
 				} else {*/
 				staticInitializerContext.handledExceptions = Binding.ANY_EXCEPTION; // tolerate them all, and record them
 				/*}*/
-				staticFieldInfo = field.analyseCode(this.staticInitializerScope, staticInitializerContext, staticFieldInfo);
+				staticFieldInfo = field.analyseCode(java.util.Objects.requireNonNull(this.staticInitializerScope) /* SIG-3 */, staticInitializerContext, staticFieldInfo);
 				// in case the initializer is not reachable, use a reinitialized flowInfo and enter a fake reachable
 				// branch, since the previous initializer already got the blame.
 				if (staticFieldInfo == FlowInfo.DEAD_END) {
@@ -817,7 +817,7 @@ private void internalAnalyseCode(FlowContext flowContext, FlowInfo flowInfo) {
 				} else {*/
 					initializerContext.handledExceptions = Binding.ANY_EXCEPTION; // tolerate them all, and record them
 				/*}*/
-				nonStaticFieldInfo = field.analyseCode(this.initializerScope, initializerContext, nonStaticFieldInfo);
+				nonStaticFieldInfo = field.analyseCode(java.util.Objects.requireNonNull(this.initializerScope) /* SIG-3 */, initializerContext, nonStaticFieldInfo);
 				// in case the initializer is not reachable, use a reinitialized flowInfo and enter a fake reachable
 				// branch, since the previous initializer already got the blame.
 				if (nonStaticFieldInfo == FlowInfo.DEAD_END) {
@@ -844,7 +844,7 @@ private void internalAnalyseCode(FlowContext flowContext, FlowInfo flowInfo) {
 		// synthetic final fields as modifying final fields outside of a <clinit>
 		// is disallowed in Java 9
 		if (this.methods == null || !this.methods[0].isClinit()) {
-			Clinit clinit = new Clinit(this.compilationResult);
+			Clinit clinit = new Clinit(java.util.Objects.requireNonNull(this.compilationResult) /* SIG-3 */);
 			clinit.declarationSourceStart = clinit.sourceStart = this.sourceStart;
 			clinit.declarationSourceEnd = clinit.sourceEnd = this.sourceEnd;
 			clinit.bodyEnd = this.sourceEnd;
@@ -1352,7 +1352,7 @@ public void resolve() {
 
 		for (RecordComponent rc : this.recordComponents) {
 			localMaxFieldCount++;
-			rc.resolve(this.initializerScope);
+			rc.resolve(java.util.Objects.requireNonNull(this.initializerScope) /* SIG-3 */);
 		}
 
 		if (this.fields != null) {
@@ -1371,7 +1371,7 @@ public void resolve() {
 						FieldBinding fieldBinding = field.binding;
 						if (fieldBinding == null) {
 							// still discover secondary errors
-							if (field.initialization != null) field.initialization.resolve(field.isStatic() ? this.staticInitializerScope : this.initializerScope);
+							if (field.initialization != null) field.initialization.resolve(field.isStatic() ? java.util.Objects.requireNonNull(this.staticInitializerScope) /* SIG-3 */ : java.util.Objects.requireNonNull(this.initializerScope) /* SIG-3 */);
 							this.ignoreFurtherInvestigation = true;
 							continue;
 						}
@@ -1392,7 +1392,7 @@ public void resolve() {
 				if (this.isRecord()) {
 					field.javadoc = this.javadoc;
 				}
-				field.resolve(field.isStatic() ? this.staticInitializerScope : this.initializerScope);
+				field.resolve(field.isStatic() ? java.util.Objects.requireNonNull(this.staticInitializerScope) /* SIG-3 */ : java.util.Objects.requireNonNull(this.initializerScope) /* SIG-3 */);
 				if (isDeprecated)
 					checkMemberOfDeprecated(sourceType, field.binding, field);
 			}
@@ -1492,7 +1492,7 @@ public void resolve() {
 		FieldDeclaration[] fieldsDecls = this.fields;
 		if (fieldsDecls != null) {
 			for (FieldDeclaration fieldDeclaration : fieldsDecls)
-				fieldDeclaration.resolveJavadoc(this.initializerScope);
+				fieldDeclaration.resolveJavadoc(java.util.Objects.requireNonNull(this.initializerScope) /* SIG-3 */);
 		}
 		AbstractMethodDeclaration[] methodDecls = this.methods;
 		if (methodDecls != null) {
@@ -1579,7 +1579,7 @@ checkOuterScope:while (outerScope != null) {
 
 	if (this.binding != null) {
 		// remember local types binding for innerclass emulation propagation
-		blockScope.referenceCompilationUnit().record((LocalTypeBinding)this.binding);
+		blockScope.referenceCompilationUnit().record(java.util.Objects.requireNonNull((LocalTypeBinding)this.binding) /* SIG-3 */);
 
 		// binding is not set if the receiver could not be created
 		resolve();
@@ -1596,7 +1596,7 @@ public void resolve(ClassScope upperScope) {
 
 	if (this.binding != null && this.binding instanceof LocalTypeBinding) {
 		// remember local types binding for innerclass emulation propagation
-		upperScope.referenceCompilationUnit().record((LocalTypeBinding)this.binding);
+		upperScope.referenceCompilationUnit().record(java.util.Objects.requireNonNull((LocalTypeBinding)this.binding) /* SIG-3 */);
 	}
 	resolve();
 	updateMaxFieldCount();

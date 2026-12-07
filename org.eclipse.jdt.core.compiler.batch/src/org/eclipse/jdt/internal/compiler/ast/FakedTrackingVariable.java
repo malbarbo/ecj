@@ -125,12 +125,12 @@ public class FakedTrackingVariable extends LocalDeclaration {
 	private Set<FlowContext> modificationContexts;
 
 	public FakedTrackingVariable(LocalVariableBinding original, ASTNode location, FlowInfo flowInfo, FlowContext flowContext, int nullStatus, boolean useAnnotations) {
-		this(original.name, location, original.declaringScope, flowInfo, flowContext, nullStatus, useAnnotations);
+		this(original.name, location, java.util.Objects.requireNonNull(original.declaringScope) /* SIG-3 */, flowInfo, flowContext, nullStatus, useAnnotations);
 		this.methodScope = original.declaringScope.methodScope();
 		this.originalBinding = original;
 	}
 	public FakedTrackingVariable(LocalVariableBinding original, BlockScope scope, ASTNode location, FlowInfo flowInfo, FlowContext flowContext, int nullStatus, boolean useAnnotations) {
-		this(original.name, location, original.declaringScope, flowInfo, flowContext, nullStatus, useAnnotations);
+		this(original.name, location, java.util.Objects.requireNonNull(original.declaringScope) /* SIG-3 */, flowInfo, flowContext, nullStatus, useAnnotations);
 		this.methodScope = original.declaringScope.methodScope();
 		this.originalBinding = original;
 		this.blockScope = scope;
@@ -158,7 +158,7 @@ public class FakedTrackingVariable extends LocalDeclaration {
 		}
 		resolve(scope);
 		if (nullStatus != 0)
-			flowInfo.markNullStatus(this.binding, nullStatus); // mark that this flow has seen the resource
+			flowInfo.markNullStatus(java.util.Objects.requireNonNull(this.binding) /* SIG-3 */, nullStatus); // mark that this flow has seen the resource
 	}
 
 	/* Create an unassigned tracking variable while analyzing an allocation expression: */
@@ -172,7 +172,7 @@ public class FakedTrackingVariable extends LocalDeclaration {
 		this.useAnnotations = scope.compilerOptions().isAnnotationBasedResourceAnalysisEnabled;
 		resolve(scope);
 		if (nullStatus != 0)
-			flowInfo.markNullStatus(this.binding, nullStatus); // mark that this flow has seen the resource
+			flowInfo.markNullStatus(java.util.Objects.requireNonNull(this.binding) /* SIG-3 */, nullStatus); // mark that this flow has seen the resource
 	}
 
 	private void attachTo(LocalVariableBinding local) {
@@ -266,7 +266,7 @@ public class FakedTrackingVariable extends LocalDeclaration {
 				// tracking var doesn't yet exist. This happens in finally block
 				// which is analyzed before the corresponding try block
 				Statement location = local.declaration;
-				local.closeTracker = new FakedTrackingVariable(local, location, flowInfo, flowContext, FlowInfo.UNKNOWN, useAnnotations);
+				local.closeTracker = new FakedTrackingVariable(local, java.util.Objects.requireNonNull(location) /* SIG-3 */, flowInfo, flowContext, FlowInfo.UNKNOWN, useAnnotations);
 				if (local.isParameter()) {
 					local.closeTracker.globalClosingState |= OWNED_BY_OUTSIDE;
 					// status of this tracker is now UNKNOWN
@@ -344,15 +344,15 @@ public class FakedTrackingVariable extends LocalDeclaration {
 	}
 	static void checkMethodForMissingAnnotation(MessageSend messageSend, Scope scope) {
 		if ((messageSend.binding.original().extendedTagBits & ExtendedTagBits.HasMissingOwningAnnotation) != 0)
-			scope.problemReporter().messageWithUnresolvedOwningAnnotation(messageSend, scope.environment());
+			scope.problemReporter().messageWithUnresolvedOwningAnnotation(messageSend, java.util.Objects.requireNonNull(scope.environment()) /* SIG-3 */);
 	}
 	static void checkParameterForMissingAnnotation(ASTNode location, MethodBinding method, int rank, Scope scope) {
 		if (method.parameterHasMissingOwningAnnotation(rank)) // NULL-6
-			scope.problemReporter().parameterWithUnresolvedOwningAnnotation(location, method.original(), rank, scope.environment());
+			scope.problemReporter().parameterWithUnresolvedOwningAnnotation(location, method.original(), rank, java.util.Objects.requireNonNull(scope.environment()) /* SIG-3 */);
 	}
 	static void checkFieldForMissingAnnotation(ASTNode location, FieldBinding fieldBinding, Scope scope) {
 		if ((fieldBinding.extendedTagBits & ExtendedTagBits.HasMissingOwningAnnotation) != 0) // NULL-6
-			scope.problemReporter().fieldWithUnresolvedOwningAnnotation(location, fieldBinding, scope.environment());
+			scope.problemReporter().fieldWithUnresolvedOwningAnnotation(location, fieldBinding, java.util.Objects.requireNonNull(scope.environment()) /* SIG-3 */);
 	}
 
 	private static boolean containsAllocation(SwitchExpression location) {
@@ -391,7 +391,7 @@ public class FakedTrackingVariable extends LocalDeclaration {
 			preConnectTrackerAcrossAssignment(location, local, ((CastExpression) expression).expression, flowInfo, useAnnotations);
 		} else if (expression instanceof MessageSend) {
 			if (isFluentMethod(((MessageSend) expression).binding))
-				preConnectTrackerAcrossAssignment(location, local, ((MessageSend) expression).receiver, flowInfo, useAnnotations);
+				preConnectTrackerAcrossAssignment(location, local, java.util.Objects.requireNonNull(((MessageSend) expression).receiver) /* SIG-3 */, flowInfo, useAnnotations);
 		}
 	}
 
@@ -415,7 +415,7 @@ public class FakedTrackingVariable extends LocalDeclaration {
 			// also push into nested allocations, see https://bugs.eclipse.org/368709
 			Expression firstArg = allocationExpression.arguments[0];
 			if (isCloseableNotWhiteListed(firstArg.resolvedType)) {
-				FakedTrackingVariable inner = preConnectTrackerAcrossAssignment(location, local, firstArg, flowInfo, useAnnotations);
+				FakedTrackingVariable inner = preConnectTrackerAcrossAssignment(location, local, java.util.Objects.requireNonNull(firstArg) /* SIG-3 */, flowInfo, useAnnotations);
 				if (inner != closeTracker && closeTracker.innerTracker == null)
 					closeTracker.innerTracker = inner;
 			}
@@ -465,12 +465,12 @@ public class FakedTrackingVariable extends LocalDeclaration {
 					}
 					allocation.closeTracker.innerTracker = innerTracker;
 					innerTracker.outerTracker = allocation.closeTracker;
-					flowInfo.markNullStatus(allocation.closeTracker.binding, newStatus);
+					flowInfo.markNullStatus(java.util.Objects.requireNonNull(allocation.closeTracker.binding) /* SIG-3 */, newStatus);
 					if (newStatus != FlowInfo.NULL) {
 						// propagate results from a finally block also into nested resources:
 						FakedTrackingVariable currentTracker = innerTracker;
 						while (currentTracker != null) {
-							flowInfo.markNullStatus(currentTracker.binding, newStatus);
+							flowInfo.markNullStatus(java.util.Objects.requireNonNull(currentTracker.binding) /* SIG-3 */, newStatus);
 							currentTracker.globalClosingState |= allocation.closeTracker.globalClosingState;
 							currentTracker = currentTracker.innerTracker;
 						}
@@ -507,7 +507,7 @@ public class FakedTrackingVariable extends LocalDeclaration {
 	public static FlowInfo analyseCloseableAcquisition(BlockScope scope, FlowInfo flowInfo, FlowContext flowContext, MessageSend acquisition) {
 		if (isFluentMethod(acquisition.binding)) {
 			// share the existing close tracker of the receiver (if any):
-			acquisition.closeTracker = findCloseTracker(scope, flowInfo, acquisition.receiver);
+			acquisition.closeTracker = findCloseTracker(scope, flowInfo, java.util.Objects.requireNonNull(acquisition.receiver) /* SIG-3 */);
 			return flowInfo;
 		}
 		// client has checked that the resolvedType is an AutoCloseable, hence the following cast is safe:
@@ -530,7 +530,7 @@ public class FakedTrackingVariable extends LocalDeclaration {
 							tracker = new FakedTrackingVariable(scope, acquisition, flowInfo, initialNullStatus); // no local available, closeable is unassigned
 					tracker.owningState = owningStateFromTagBits(owningTagBits, OWNED_PER_DEFAULT);
 				} else {
-					flowInfo.markNullStatus(tracker.binding, initialNullStatus);
+					flowInfo.markNullStatus(java.util.Objects.requireNonNull(tracker.binding) /* SIG-3 */, initialNullStatus);
 				}
 				tracker.acquisition = acquisition;
 				return flowInfo;
@@ -548,7 +548,7 @@ public class FakedTrackingVariable extends LocalDeclaration {
 			tracker.acquisition = acquisition;
 			tracker.globalClosingState |= SHARED_WITH_OUTSIDE;
 			FlowInfo outsideInfo = flowInfo.copy();
-			outsideInfo.markAsDefinitelyNonNull(tracker.binding);
+			outsideInfo.markAsDefinitelyNonNull(java.util.Objects.requireNonNull(tracker.binding) /* SIG-3 */);
 			tracker.markNullStatus(flowInfo, flowContext, FlowInfo.NULL);
 			return FlowInfo.conditional(outsideInfo, flowInfo);
 		}
@@ -613,7 +613,7 @@ public class FakedTrackingVariable extends LocalDeclaration {
 					boolean useAnnotations = scope.compilerOptions().isAnnotationBasedResourceAnalysisEnabled;
 					allocation.closeTracker =
 							local.closeTracker =
-							new FakedTrackingVariable(local, scope, presetTracker.currentAssignment, flowInfo, flowContext, FlowInfo.NULL, useAnnotations);
+							new FakedTrackingVariable(local, scope, java.util.Objects.requireNonNull(presetTracker.currentAssignment) /* SIG-3 */, flowInfo, flowContext, FlowInfo.NULL, useAnnotations);
 					if (useAnnotations)
 						allocation.closeTracker.owningState = OWNED;
 					// if finally closes the given local, this may affect any resource bound to the same local
@@ -626,7 +626,7 @@ public class FakedTrackingVariable extends LocalDeclaration {
 					}
 					if (enclosingFinallyInfo != null) {
 						int finallyNullStatus = enclosingFinallyInfo.nullStatus(presetTracker.binding);
-						enclosingFinallyInfo.markNullStatus(local.closeTracker.binding, finallyNullStatus);
+						enclosingFinallyInfo.markNullStatus(java.util.Objects.requireNonNull(local.closeTracker.binding) /* SIG-3 */, finallyNullStatus);
 					}
 					presetTracker.markNullStatus(flowInfo, flowContext, FlowInfo.UNKNOWN); // no longer relevant in this flow
 				}
@@ -779,7 +779,7 @@ public class FakedTrackingVariable extends LocalDeclaration {
 					}
 					// re-assigning from a fresh value, mark as not-closed again:
 					if ((previousTracker.globalClosingState & (SHARED_WITH_OUTSIDE|OWNED_BY_OUTSIDE|FOREACH_ELEMENT_VAR)) == 0
-							&& flowInfo.hasNullInfoFor(previousTracker.binding)) // avoid spilling info into a branch that doesn't see the corresponding resource
+							&& flowInfo.hasNullInfoFor(java.util.Objects.requireNonNull(previousTracker.binding) /* SIG-3 */)) // avoid spilling info into a branch that doesn't see the corresponding resource
 						previousTracker.markNullStatus(flowInfo, flowContext, FlowInfo.NULL);
 					local.closeTracker = analyseCloseableExpression(scope, flowInfo, flowContext, useAnnotations, local, location, rhs, previousTracker);
 				}
@@ -815,7 +815,7 @@ public class FakedTrackingVariable extends LocalDeclaration {
 	public int riskyNullStatusAt(FlowInfo info) {
 		if (hasDefinitelyNoResource(info))
 			return 0;
-		int nullStatus = getNullStatusAggressively(this.binding, info);
+		int nullStatus = getNullStatusAggressively(java.util.Objects.requireNonNull(this.binding) /* SIG-3 */, info);
 		if ((nullStatus & (FlowInfo.UNKNOWN | FlowInfo.NON_NULL)) == 0)
 			return nullStatus;
 		return 0;
@@ -940,10 +940,10 @@ public class FakedTrackingVariable extends LocalDeclaration {
 				initialNullStatus = getNullStatusFromMessageSend(expression, scope);
 			}
 			if (initialNullStatus != 0)
-				return new FakedTrackingVariable(local, location, flowInfo, flowContext, initialNullStatus, useAnnotations);
+				return new FakedTrackingVariable(java.util.Objects.requireNonNull(local) /* SIG-3 */, location, flowInfo, flowContext, initialNullStatus, useAnnotations);
 
 			// we *might* be responsible for the resource obtained
-			FakedTrackingVariable tracker = new FakedTrackingVariable(local, location, flowInfo, flowContext, FlowInfo.POTENTIALLY_NULL, useAnnotations); // shed some doubt
+			FakedTrackingVariable tracker = new FakedTrackingVariable(java.util.Objects.requireNonNull(local) /* SIG-3 */, location, flowInfo, flowContext, FlowInfo.POTENTIALLY_NULL, useAnnotations); // shed some doubt
 			if (!isResourceProducer && !useAnnotations)
 				tracker.globalClosingState |= SHARED_WITH_OUTSIDE;
 			return tracker;
@@ -954,14 +954,14 @@ public class FakedTrackingVariable extends LocalDeclaration {
 		{
 			if (!useAnnotations) {
 				// responsibility for this resource probably lies at a higher level
-				FakedTrackingVariable tracker = new FakedTrackingVariable(local, location, flowInfo, flowContext, FlowInfo.UNKNOWN, useAnnotations);
+				FakedTrackingVariable tracker = new FakedTrackingVariable(java.util.Objects.requireNonNull(local) /* SIG-3 */, location, flowInfo, flowContext, FlowInfo.UNKNOWN, useAnnotations);
 				tracker.globalClosingState |= OWNED_BY_OUTSIDE;
 				// leave state as UNKNOWN, the bit OWNED_BY_OUTSIDE will prevent spurious warnings
 				return tracker;
 			}
 		} else if (expression instanceof LambdaExpression) {
 			// treat fresh lambda like a fresh resource
-			return new FakedTrackingVariable(local, location, flowInfo, flowContext, FlowInfo.NULL, useAnnotations);
+			return new FakedTrackingVariable(java.util.Objects.requireNonNull(local) /* SIG-3 */, location, flowInfo, flowContext, FlowInfo.NULL, useAnnotations);
 		}
 
 		if (local.closeTracker != null)
@@ -1099,9 +1099,9 @@ public class FakedTrackingVariable extends LocalDeclaration {
 		// loop as to consider wrappers (per white list) encapsulating an inner resource.
 		while (currentTracker != null) {
 			LocalVariableBinding currentVar = currentTracker.binding;
-			int currentStatus = getNullStatusAggressively(currentVar, flowInfo);
+			int currentStatus = getNullStatusAggressively(java.util.Objects.requireNonNull(currentVar) /* SIG-3 */, flowInfo);
 			if (locationScope != null) // only check at method exit points
-				currentStatus = mergeCloseStatus(locationScope, currentStatus, currentVar, currentScope);
+				currentStatus = mergeCloseStatus(locationScope, currentStatus, java.util.Objects.requireNonNull(currentVar) /* SIG-3 */, currentScope);
 			if (currentStatus == FlowInfo.NON_NULL) {
 				status = currentStatus;
 				break; // closed -> stop searching
@@ -1177,23 +1177,23 @@ public class FakedTrackingVariable extends LocalDeclaration {
 	/** Mark that this resource is closed locally. */
 	public void markClose(FlowInfo flowInfo, FlowContext flowContext) {
 		markAllConnected(current -> {
-			flowInfo.markAsDefinitelyNonNull(current.binding);
+			flowInfo.markAsDefinitelyNonNull(java.util.Objects.requireNonNull(current.binding) /* SIG-3 */);
 			current.globalClosingState |= CLOSE_SEEN;
-			flowContext.markFinallyNullStatus(current.binding, FlowInfo.NON_NULL);
+			flowContext.markFinallyNullStatus(java.util.Objects.requireNonNull(current.binding) /* SIG-3 */, FlowInfo.NON_NULL);
 		});
 	}
 
 	public void markNullStatus(FlowInfo flowInfo, FlowContext flowContext, int status) {
 		markAllConnected(current -> {
-			flowInfo.markNullStatus(current.binding, status);
-			flowContext.markFinallyNullStatus(current.binding, status);
+			flowInfo.markNullStatus(java.util.Objects.requireNonNull(current.binding) /* SIG-3 */, status);
+			flowContext.markFinallyNullStatus(java.util.Objects.requireNonNull(current.binding) /* SIG-3 */, status);
 		});
 	}
 
 	public void markOwnedByOutside(FlowInfo flowInfo, FlowContext flowContext) {
 		markAllConnected(current -> {
-			flowInfo.markAsDefinitelyNonNull(current.binding);
-			flowContext.markFinallyNullStatus(current.binding, FlowInfo.NON_NULL);
+			flowInfo.markAsDefinitelyNonNull(java.util.Objects.requireNonNull(current.binding) /* SIG-3 */);
+			flowContext.markFinallyNullStatus(java.util.Objects.requireNonNull(current.binding) /* SIG-3 */, FlowInfo.NON_NULL);
 			current.globalClosingState = FakedTrackingVariable.OWNED_BY_OUTSIDE;
 		});
 	}
@@ -1365,7 +1365,7 @@ public class FakedTrackingVariable extends LocalDeclaration {
 		if (flowInfo.isDefinitelyNull(this.originalBinding)) {
 			return true;
 		}
-		if (!(flowInfo.isDefinitelyAssigned(this.originalBinding)
+		if (!(flowInfo.isDefinitelyAssigned(java.util.Objects.requireNonNull(this.originalBinding) /* SIG-3 */)
 				|| flowInfo.isPotentiallyAssigned(this.originalBinding))) {
 			return true;
 		}

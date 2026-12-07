@@ -142,11 +142,11 @@ public FlowInfo analyseCode(BlockScope currentScope, FlowContext flowContext, Fl
 void checkAssignment(BlockScope scope, TypeBinding lhsType, TypeBinding rhsType) {
 	FieldBinding leftField = getLastField(this.lhs);
 	if (leftField != null &&  rhsType != TypeBinding.NULL && (lhsType.kind() == Binding.WILDCARD_TYPE) && ((WildcardBinding)lhsType).boundKind != Wildcard.SUPER) {
-	    scope.problemReporter().wildcardAssignment(lhsType, rhsType, this.expression);
+	    scope.problemReporter().wildcardAssignment(lhsType, java.util.Objects.requireNonNull(rhsType) /* SIG-3 */, this.expression);
 	} else if (leftField != null && !leftField.isStatic() && leftField.declaringClass != null /*length pseudo field*/&& leftField.declaringClass.isRawType()) {
 	    scope.problemReporter().unsafeRawFieldAssignment(leftField, rhsType, this.lhs);
 	} else if (rhsType.needsUncheckedConversion(lhsType)) {
-	    scope.problemReporter().unsafeTypeConversion(this.expression, rhsType, lhsType);
+	    scope.problemReporter().unsafeTypeConversion(this.expression, rhsType, java.util.Objects.requireNonNull(lhsType) /* SIG-3 */);
 	}
 }
 
@@ -253,14 +253,14 @@ public TypeBinding resolveType(BlockScope scope) {
 		checkAssignment(scope, lhsType, rhsType);
 		if (this.expression instanceof CastExpression
 				&& (this.expression.bits & ASTNode.UnnecessaryCast) == 0) {
-			CastExpression.checkNeedForAssignedCast(scope, lhsType, (CastExpression) this.expression);
+			CastExpression.checkNeedForAssignedCast(java.util.Objects.requireNonNull(scope) /* SIG-3 */, lhsType, (CastExpression) this.expression);
 		}
 		return this.resolvedType;
-	} else if (isBoxingCompatible(rhsType, lhsType, this.expression, scope)) {
+	} else if (isBoxingCompatible(rhsType, lhsType, this.expression, java.util.Objects.requireNonNull(scope) /* SIG-3 */)) {
 		this.expression.computeConversion(scope, lhsType, rhsType);
 		if (this.expression instanceof CastExpression
 				&& (this.expression.bits & ASTNode.UnnecessaryCast) == 0) {
-			CastExpression.checkNeedForAssignedCast(scope, lhsType, (CastExpression) this.expression);
+			CastExpression.checkNeedForAssignedCast(java.util.Objects.requireNonNull(scope) /* SIG-3 */, lhsType, (CastExpression) this.expression);
 		}
 		return this.resolvedType;
 	}

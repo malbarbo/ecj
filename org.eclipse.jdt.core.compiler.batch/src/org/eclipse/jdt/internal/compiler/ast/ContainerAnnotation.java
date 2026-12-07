@@ -86,10 +86,10 @@ public class ContainerAnnotation extends SingleMemberAnnotation {
 			containerAnnotationType = (ReferenceBinding) containerAnnotationType.closestMatch();
 		Annotation repeatingAnnotation = this.containees[0];
 		ReferenceBinding repeatingAnnotationType = (ReferenceBinding) repeatingAnnotation.resolvedType;
-		if (!repeatingAnnotationType.isDeprecated() && isTypeUseDeprecated(containerAnnotationType, scope)) {
-			scope.problemReporter().deprecatedType(containerAnnotationType, repeatingAnnotation);
+		if (!repeatingAnnotationType.isDeprecated() && isTypeUseDeprecated(java.util.Objects.requireNonNull(containerAnnotationType) /* SIG-3 */, scope)) {
+			scope.problemReporter().deprecatedType(java.util.Objects.requireNonNull(containerAnnotationType) /* SIG-3 */, repeatingAnnotation);
 		}
-		checkContainerAnnotationType(repeatingAnnotation, scope, containerAnnotationType, repeatingAnnotationType, true); // true => repeated *use* site error reporting requested.
+		checkContainerAnnotationType(repeatingAnnotation, scope, java.util.Objects.requireNonNull(containerAnnotationType) /* SIG-3 */, repeatingAnnotationType, true); // true => repeated *use* site error reporting requested.
 		this.resolvedType = containerAnnotationType = repeatingAnnotationType.containerAnnotationType();
 		if (!this.resolvedType.isValidBinding())
 			return this.resolvedType;

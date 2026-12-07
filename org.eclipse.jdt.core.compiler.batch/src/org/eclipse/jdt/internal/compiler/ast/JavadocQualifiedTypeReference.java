@@ -55,7 +55,7 @@ public class JavadocQualifiedTypeReference extends QualifiedTypeReference implem
 		if (this.resolvedType != null) // is a shared type reference which was already resolved
 			return this.resolvedType.isValidBinding() ? this.resolvedType : this.resolvedType.closestMatch(); // already reported error
 
-		TypeBinding type = this.resolvedType = getTypeBinding(scope);
+		TypeBinding type = this.resolvedType = getTypeBinding(java.util.Objects.requireNonNull(scope) /* SIG-3 */);
 		// End resolution when getTypeBinding(scope) returns null. This may happen in
 		// certain circumstances, typically when an illegal access is done on a type
 		// variable (see bug https://bugs.eclipse.org/bugs/show_bug.cgi?id=204749)

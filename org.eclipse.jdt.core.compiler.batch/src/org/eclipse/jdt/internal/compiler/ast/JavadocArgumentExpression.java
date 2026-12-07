@@ -45,7 +45,7 @@ public class JavadocArgumentExpression extends Expression {
 		{ // NULL-6
 			TypeReference typeRef = this.argument.type;
 			if (typeRef != null) {
-				this.resolvedType = typeRef.getTypeBinding(scope);
+				this.resolvedType = typeRef.getTypeBinding(java.util.Objects.requireNonNull(scope) /* SIG-3 */);
 				typeRef.resolvedType = this.resolvedType;
 				// see https://bugs.eclipse.org/bugs/show_bug.cgi?id=195374
 				// reproduce javadoc 1.3.1 / 1.4.2 behavior
@@ -69,8 +69,8 @@ public class JavadocArgumentExpression extends Expression {
 					scope.problemReporter().javadocInvalidType(typeRef, this.resolvedType, scope.getDeclarationModifiers());
 					return null;
 				}
-				if (isTypeUseDeprecated(this.resolvedType, scope)) {
-					scope.problemReporter().javadocDeprecatedType(this.resolvedType, typeRef, scope.getDeclarationModifiers());
+				if (isTypeUseDeprecated(java.util.Objects.requireNonNull(this.resolvedType) /* SIG-3 */, scope)) {
+					scope.problemReporter().javadocDeprecatedType(java.util.Objects.requireNonNull(this.resolvedType) /* SIG-3 */, typeRef, scope.getDeclarationModifiers());
 				}
 				return this.resolvedType = scope.environment().convertToRawType(this.resolvedType,  true /*force the conversion of enclosing types*/);
 			}

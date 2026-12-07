@@ -189,7 +189,7 @@ public void complainIfUnusedExceptionHandlers(BlockScope scope,TryStatement tryS
 
 private ASTNode getExceptionType(int index) {
 	if (this.exceptionToCatchBlockMap == null) {
-		return this.catchArguments[index].type;
+		return java.util.Objects.requireNonNull(this.catchArguments[index].type) /* SIG-3 */;
 	}
 	int catchBlock = this.exceptionToCatchBlockMap[index];
 	ASTNode node = this.catchArguments[catchBlock].type;
@@ -199,7 +199,7 @@ private ASTNode getExceptionType(int index) {
 			if (TypeBinding.equalsEquals(typeRef.resolvedType, this.handledExceptions[index])) return typeRef;
 		}
 	}
-	return node;
+	return java.util.Objects.requireNonNull(node) /* SIG-3 */;
 }
 
 @Override

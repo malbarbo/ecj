@@ -76,7 +76,7 @@ public void resolve(BlockScope scope) {
 	this.exceptionType = this.exception.resolveType(scope);
 	if (this.exceptionType != null && this.exceptionType.isValidBinding()) {
 		if (this.exceptionType != TypeBinding.NULL && this.exceptionType.findSuperTypeOriginatingFrom(TypeIds.T_JavaLangThrowable, true) == null) {
-			scope.problemReporter().cannotThrowType(this.exception, this.exceptionType);
+			scope.problemReporter().cannotThrowType(this.exception, java.util.Objects.requireNonNull(this.exceptionType) /* SIG-3 */);
 		}
 		this.exception.computeConversion(scope, this.exceptionType, this.exceptionType);
 	}

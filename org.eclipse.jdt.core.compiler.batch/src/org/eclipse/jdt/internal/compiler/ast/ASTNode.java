@@ -339,7 +339,7 @@ public abstract class ASTNode implements Location, TypeConstants, TypeIds {
 				allocExp.typeExpected = parameterType;
 				if (!isDiamond && allocExp.resolvedType.isParameterizedTypeWithActualArguments()) {
 					ParameterizedTypeBinding pbinding = (ParameterizedTypeBinding) allocExp.resolvedType;
-					scope.problemReporter().redundantSpecificationOfTypeArguments(allocExp.type, pbinding.arguments);
+					scope.problemReporter().redundantSpecificationOfTypeArguments(java.util.Objects.requireNonNull(allocExp.type) /* SIG-3 */, java.util.Objects.requireNonNull(pbinding.arguments) /* SIG-3 */);
 				}
 			}
 		}
@@ -583,7 +583,7 @@ public abstract class ASTNode implements Location, TypeConstants, TypeIds {
 	public final boolean isTypeUseDeprecated(TypeBinding type, Scope scope) {
 
 		if (type.isArrayType()) {
-			type = ((ArrayBinding) type).leafComponentType;
+			type = java.util.Objects.requireNonNull(((ArrayBinding) type).leafComponentType) /* SIG-3 */;
 		}
 		if (type.isBaseType())
 			return false;
@@ -899,12 +899,12 @@ public abstract class ASTNode implements Location, TypeConstants, TypeIds {
 				}
 			} else {
 				annotation.recipient = recipient;
-				annotation.resolveType(scope);
+				annotation.resolveType(java.util.Objects.requireNonNull(scope) /* SIG-3 */);
 				// null if receiver is a package binding
 				if (annotations != null) {
 					annotations[i] = annotation.getCompilerAnnotation();
 				}
-				tagMissingAnalysisAnnotation(scope, recipient, annotation);
+				tagMissingAnalysisAnnotation(java.util.Objects.requireNonNull(scope) /* SIG-3 */, recipient, annotation);
 			}
 		}
 
@@ -944,7 +944,7 @@ public abstract class ASTNode implements Location, TypeConstants, TypeIds {
 								container = (ContainerAnnotation) persistibleAnnotation;
 							if (container == null) {  // first encounter with a duplicate.
 								ReferenceBinding containerAnnotationType = annotationType.containerAnnotationType();
-								container = new ContainerAnnotation(sourceAnnotations[i], containerAnnotationType, scope);
+								container = new ContainerAnnotation(sourceAnnotations[i], java.util.Objects.requireNonNull(containerAnnotationType) /* SIG-3 */, scope);
 								if (implicitContainerAnnotations == null) implicitContainerAnnotations = new HashMap(3);
 								implicitContainerAnnotations.put(containerAnnotationType, sourceAnnotations[i]);
 								Annotation.checkForInstancesOfRepeatableWithRepeatingContainerAnnotation(scope, annotationType, sourceAnnotations);
@@ -957,7 +957,7 @@ public abstract class ASTNode implements Location, TypeConstants, TypeIds {
 					}
 				}
 				if (container != null) {
-					container.resolveType(scope);
+					container.resolveType(java.util.Objects.requireNonNull(scope) /* SIG-3 */);
 				}
 				if (foundDuplicate) {
 					scope.problemReporter().duplicateAnnotation(sourceAnnotations[i], scope.compilerOptions().sourceLevel);
@@ -970,7 +970,7 @@ public abstract class ASTNode implements Location, TypeConstants, TypeIds {
 					Annotation annotation = sourceAnnotations[i];
 					ReferenceBinding annotationType = distinctAnnotations[i].getAnnotationType();
 					if (implicitContainerAnnotations.containsKey(annotationType)) {
-						scope.problemReporter().repeatedAnnotationWithContainer((Annotation) implicitContainerAnnotations.get(annotationType), annotation);
+						scope.problemReporter().repeatedAnnotationWithContainer(java.util.Objects.requireNonNull((Annotation) implicitContainerAnnotations.get(annotationType)) /* SIG-3 */, annotation);
 					}
 				}
 			}
@@ -1146,7 +1146,7 @@ public abstract class ASTNode implements Location, TypeConstants, TypeIds {
 						fieldDeclaration.bits |= HasTypeAnnotations;
 						fieldDeclaration.type.bits |= HasTypeAnnotations;
 						field.type = mergeAnnotationsIntoType(scope, se8Annotations, se8nullBits, se8NullAnnotation,
-								fieldDeclaration.type, Binding.DefaultLocationField, field.type);
+								java.util.Objects.requireNonNull(fieldDeclaration.type) /* SIG-3 */, Binding.DefaultLocationField, field.type);
 						if(scope.environment().usesNullTypeAnnotations()) {
 							field.tagBits &= ~(se8nullBits);
 						}
@@ -1158,7 +1158,7 @@ public abstract class ASTNode implements Location, TypeConstants, TypeIds {
 					if (Annotation.isTypeUseCompatible(recordComponent.type, scope)) { // discard hybrid annotations on name qualified types.
 						recordComponent.bits |= HasTypeAnnotations;
 						recordComponent.type.bits |= HasTypeAnnotations;
-						recordComponentBinding.type = mergeAnnotationsIntoType(scope, se8Annotations, se8nullBits, se8NullAnnotation, recordComponent.type,
+						recordComponentBinding.type = mergeAnnotationsIntoType(scope, se8Annotations, se8nullBits, se8NullAnnotation, java.util.Objects.requireNonNull(recordComponent.type) /* SIG-3 */,
 								Binding.DefaultLocationRecordComponent, recordComponentBinding.type);
 						if (scope.environment().usesNullTypeAnnotations()) { //TODO Bug 562478
 							recordComponentBinding.tagBits &= ~(se8nullBits);
@@ -1174,7 +1174,7 @@ public abstract class ASTNode implements Location, TypeConstants, TypeIds {
 							methodDecl.bits |= HasTypeAnnotations;
 							methodDecl.returnType.bits |= HasTypeAnnotations;
 							method.returnType = mergeAnnotationsIntoType(scope, se8Annotations, se8nullBits, se8NullAnnotation,
-									methodDecl.returnType, Binding.DefaultLocationReturnType, method.returnType);
+									java.util.Objects.requireNonNull(methodDecl.returnType) /* SIG-3 */, Binding.DefaultLocationReturnType, method.returnType);
 							if(scope.environment().usesNullTypeAnnotations()) {
 								method.tagBits &= ~(se8nullBits);
 							}
@@ -1285,7 +1285,7 @@ public abstract class ASTNode implements Location, TypeConstants, TypeIds {
 			// would merging introduce a contradiction?
 			if (!(oldLeafType instanceof TypeVariableBinding)) { // let type-use annotations override annotations on the type parameter declaration
 				if (prevNullBits != TagBits.AnnotationNullMASK && se8nullBits != TagBits.AnnotationNullMASK) { // conflict caused by the merge?
-					scope.problemReporter().contradictoryNullAnnotations(se8NullAnnotation);
+					scope.problemReporter().contradictoryNullAnnotations(java.util.Objects.requireNonNull(se8NullAnnotation) /* SIG-3 */);
 				}
 				se8nullBits = TagBits.AnnotationNullMASK;
 			}

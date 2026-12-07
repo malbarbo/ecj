@@ -67,13 +67,13 @@ public class SwitchExpression extends SwitchStatement implements IPolyExpression
 				return null;
 
 			if (SwitchExpression.this.isPolyExpression())
-				return resolveAsType(SwitchExpression.this.expectedType);
+				return resolveAsType(java.util.Objects.requireNonNull(SwitchExpression.this.expectedType) /* SIG-3 */);
 
 			if (this.allUniform) {
 				TypeBinding uniformType = null;
 				for (Expression rExpression : this.rExpressions)
 					uniformType = uniformType == null ? rExpression.resolvedType : NullAnnotationMatching.moreDangerousType(uniformType, rExpression.resolvedType);
-				return resolveAsType(uniformType);
+				return resolveAsType(java.util.Objects.requireNonNull(uniformType) /* SIG-3 */);
 			}
 
 			if (this.allBoolean)
@@ -88,7 +88,7 @@ public class SwitchExpression extends SwitchStatement implements IPolyExpression
 								if (type.id != T_char && this.rTypes.contains(TypeBinding.CHAR))
 									yield TypeBinding.INT;
 								for (Expression rExpression : this.rExpressions) {
-									if (rExpression.resolvedType.id == T_int && rExpression.constant != Constant.NotAConstant && !rExpression.isConstantValueOfTypeAssignableToType(rExpression.resolvedType, type))
+									if (rExpression.resolvedType.id == T_int && rExpression.constant != Constant.NotAConstant && !rExpression.isConstantValueOfTypeAssignableToType(java.util.Objects.requireNonNull(rExpression.resolvedType) /* SIG-3 */, type))
 										yield TypeBinding.INT;
 								}
 								yield type;
@@ -213,7 +213,7 @@ public class SwitchExpression extends SwitchStatement implements IPolyExpression
 	@Override
 	public boolean isPotentiallyCompatibleWith(TypeBinding targetType, Scope scope1) {
 		for (Expression e : this.results.rExpressions) {
-			if (!e.isPotentiallyCompatibleWith(targetType, scope1))
+			if (!e.isPotentiallyCompatibleWith(targetType, java.util.Objects.requireNonNull(scope1) /* SIG-3 */))
 				return false;
 		}
 		return true;
@@ -351,16 +351,16 @@ public class SwitchExpression extends SwitchStatement implements IPolyExpression
 	private TypeBinding resolveAsType(TypeBinding switchType) {
 		for (Expression rExpression : this.results.rExpressions) {
 			if (rExpression.resolvedType != null && rExpression.resolvedType.isValidBinding()) {
-				if (rExpression.isConstantValueOfTypeAssignableToType(rExpression.resolvedType, switchType) || rExpression.resolvedType.isCompatibleWith(switchType)) {
+				if (rExpression.isConstantValueOfTypeAssignableToType(java.util.Objects.requireNonNull(rExpression.resolvedType) /* SIG-3 */, switchType) || rExpression.resolvedType.isCompatibleWith(switchType)) {
 					rExpression.computeConversion(this.scope, switchType, rExpression.resolvedType);
 					if (rExpression.resolvedType.needsUncheckedConversion(switchType))
-						this.scope.problemReporter().unsafeTypeConversion(rExpression, rExpression.resolvedType, switchType);
+						this.scope.problemReporter().unsafeTypeConversion(rExpression, java.util.Objects.requireNonNull(rExpression.resolvedType) /* SIG-3 */, switchType);
 					if (rExpression instanceof CastExpression && (rExpression.bits & (ASTNode.UnnecessaryCast | ASTNode.DisableUnnecessaryCastCheck)) == 0)
-						CastExpression.checkNeedForAssignedCast(this.scope, switchType, (CastExpression) rExpression);
-				} else if (isBoxingCompatible(rExpression.resolvedType, switchType, rExpression, this.scope)) {
+						CastExpression.checkNeedForAssignedCast(java.util.Objects.requireNonNull(this.scope) /* SIG-3 */, switchType, (CastExpression) rExpression);
+				} else if (isBoxingCompatible(java.util.Objects.requireNonNull(rExpression.resolvedType) /* SIG-3 */, switchType, rExpression, java.util.Objects.requireNonNull(this.scope) /* SIG-3 */)) {
 					rExpression.computeConversion(this.scope, switchType, rExpression.resolvedType);
 					if (rExpression instanceof CastExpression && (rExpression.bits & (ASTNode.UnnecessaryCast | ASTNode.DisableUnnecessaryCastCheck)) == 0)
-						CastExpression.checkNeedForAssignedCast(this.scope, switchType, (CastExpression) rExpression);
+						CastExpression.checkNeedForAssignedCast(java.util.Objects.requireNonNull(this.scope) /* SIG-3 */, switchType, (CastExpression) rExpression);
 				} else {
 					this.scope.problemReporter().typeMismatchError(rExpression.resolvedType, switchType, rExpression, null);
 					return null;
@@ -428,12 +428,12 @@ public class SwitchExpression extends SwitchStatement implements IPolyExpression
 	}
 	@Override
 	public boolean sIsMoreSpecific(TypeBinding s, TypeBinding t, Scope skope) {
-		if (super.sIsMoreSpecific(s, t, skope))
+		if (super.sIsMoreSpecific(s, t, java.util.Objects.requireNonNull(skope) /* SIG-3 */))
 			return true;
 		if (!isPolyExpression())
 			return false;
 		for (Expression e : this.results.rExpressions) {
-			if (!e.sIsMoreSpecific(s, t, skope))
+			if (!e.sIsMoreSpecific(s, t, java.util.Objects.requireNonNull(skope) /* SIG-3 */))
 				return false;
 		}
 		return true;

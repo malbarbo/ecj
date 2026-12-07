@@ -1665,7 +1665,7 @@ void nonRecursiveResolveTypeUpwards(BlockScope scope) {
 	if ((rightIsCast = this.right instanceof CastExpression) == true) {
 		this.right.bits |= ASTNode.DisableUnnecessaryCastCheck; // will check later on
 	}
-	TypeBinding rightType = this.right.resolveType(scope);
+	TypeBinding rightType = this.right.resolveType(java.util.Objects.requireNonNull(scope) /* SIG-3 */);
 
 	// use the id of the type to navigate into the table
 	if (leftType == null || rightType == null) {
@@ -1758,7 +1758,7 @@ void nonRecursiveResolveTypeUpwards(BlockScope scope) {
 	// check need for operand cast
 	if ((leftIsCast = (this.left instanceof CastExpression)) == true ||
 			rightIsCast) {
-		CastExpression.checkNeedForArgumentCasts(scope, operator, operatorSignature, this.left, leftTypeID, leftIsCast, this.right, rightTypeID, rightIsCast);
+		CastExpression.checkNeedForArgumentCasts(java.util.Objects.requireNonNull(scope) /* SIG-3 */, operator, operatorSignature, this.left, leftTypeID, leftIsCast, this.right, rightTypeID, rightIsCast);
 	}
 	// compute the constant when valid
 	computeConstant(scope, leftTypeID, rightTypeID);
@@ -1961,7 +1961,7 @@ public TypeBinding resolveType(BlockScope scope) {
 
 	// check need for operand cast
 	if (leftIsCast || rightIsCast) {
-		CastExpression.checkNeedForArgumentCasts(scope, operator, operatorSignature, this.left, leftTypeID, leftIsCast, this.right, rightTypeID, rightIsCast);
+		CastExpression.checkNeedForArgumentCasts(java.util.Objects.requireNonNull(scope) /* SIG-3 */, operator, operatorSignature, this.left, leftTypeID, leftIsCast, this.right, rightTypeID, rightIsCast);
 	}
 	// compute the constant when valid
 	computeConstant(scope, leftTypeID, rightTypeID);

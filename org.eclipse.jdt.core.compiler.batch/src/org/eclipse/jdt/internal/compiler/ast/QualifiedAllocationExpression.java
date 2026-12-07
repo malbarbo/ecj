@@ -127,7 +127,7 @@ public class QualifiedAllocationExpression extends AllocationExpression {
 			}
 			// check exception handling
 			flowContext.checkExceptionHandlers(
-				thrownExceptions,
+				java.util.Objects.requireNonNull(thrownExceptions) /* SIG-3 */,
 				this,
 				flowInfo.unconditionalCopy(),
 				currentScope);
@@ -183,7 +183,7 @@ public class QualifiedAllocationExpression extends AllocationExpression {
 				this);
 		}
 		// generate the arguments for constructor
-		generateArguments(this.binding, this.arguments, currentScope, codeStream);
+		generateArguments(java.util.Objects.requireNonNull(this.binding) /* SIG-3 */, this.arguments, currentScope, codeStream);
 		// handling innerclass instance allocation - outer local arguments
 		if (allocatedType.hasEnclosingInstanceContext()) {
 			codeStream.generateSyntheticOuterArgumentValues(
@@ -276,7 +276,7 @@ public class QualifiedAllocationExpression extends AllocationExpression {
 		if (this.anonymousType == null && this.enclosingInstance == null) {
 			return super.resolveType(scope);
 		}
-		TypeBinding result = resolveTypeForQualifiedAllocationExpression(scope);
+		TypeBinding result = resolveTypeForQualifiedAllocationExpression(java.util.Objects.requireNonNull(scope) /* SIG-3 */);
 		if (result != null && !result.isPolyType() && this.binding != null) {
 			final CompilerOptions compilerOptions = scope.compilerOptions();
 			if (compilerOptions.isAnnotationBasedNullAnalysisEnabled) {
@@ -285,7 +285,7 @@ public class QualifiedAllocationExpression extends AllocationExpression {
 					if (this.binding instanceof ParameterizedGenericMethodBinding && this.typeArguments != null) {
 						TypeVariableBinding[] typeVariables = this.binding.original().typeVariables();
 						for (int i = 0; i < this.typeArguments.length; i++)
-							this.typeArguments[i].checkNullConstraints(scope, (ParameterizedGenericMethodBinding) this.binding, typeVariables, i);
+							this.typeArguments[i].checkNullConstraints(scope, java.util.Objects.requireNonNull((ParameterizedGenericMethodBinding) this.binding) /* SIG-3 */, typeVariables, i);
 					}
 					if (this.resolvedType.isValidBinding()) {
 						this.resolvedType = scope.environment().createNonNullAnnotatedType(this.resolvedType);
@@ -296,7 +296,7 @@ public class QualifiedAllocationExpression extends AllocationExpression {
 				this.resolvedType = scope.environment().createAnnotatedType(this.resolvedType, this.binding.getTypeAnnotations());
 			}
 		}
-		checkEarlyConstructionContext(scope);
+		checkEarlyConstructionContext(java.util.Objects.requireNonNull(scope) /* SIG-3 */);
 		return result;
 	}
 
@@ -324,10 +324,10 @@ public class QualifiedAllocationExpression extends AllocationExpression {
 				} else if (enclosingInstanceType.isBaseType() || enclosingInstanceType.isArrayType()) {
 					scope.problemReporter().illegalPrimitiveOrArrayTypeForEnclosingInstance(
 							enclosingInstanceType,
-							this.enclosingInstance);
+							java.util.Objects.requireNonNull(this.enclosingInstance) /* SIG-3 */);
 					hasError = true;
 				} else if (this.type instanceof QualifiedTypeReference) {
-					scope.problemReporter().illegalUsageOfQualifiedTypeReference((QualifiedTypeReference)this.type);
+					scope.problemReporter().illegalUsageOfQualifiedTypeReference(java.util.Objects.requireNonNull((QualifiedTypeReference)this.type) /* SIG-3 */);
 					hasError = true;
 				} else if (!(enclosingInstanceReference = (ReferenceBinding) enclosingInstanceType).canBeSeenBy(scope)) {
 					// https://bugs.eclipse.org/bugs/show_bug.cgi?id=317212
@@ -335,13 +335,13 @@ public class QualifiedAllocationExpression extends AllocationExpression {
 							enclosingInstanceReference.compoundName,
 							enclosingInstanceReference,
 							ProblemReasons.NotVisible);
-					scope.problemReporter().invalidType(this.enclosingInstance, enclosingInstanceType);
+					scope.problemReporter().invalidType(java.util.Objects.requireNonNull(this.enclosingInstance) /* SIG-3 */, enclosingInstanceType);
 					hasError = true;
 				} else {
 					this.resolvedType = receiverType = ((SingleTypeReference) this.type).resolveTypeEnclosing(scope, (ReferenceBinding) enclosingInstanceType);
 					checkIllegalNullAnnotation(scope, receiverType);
 					if (receiverType != null && enclosingInstanceContainsCast) {
-						CastExpression.checkNeedForEnclosingInstanceCast(scope, this.enclosingInstance, enclosingInstanceType, receiverType);
+						CastExpression.checkNeedForEnclosingInstanceCast(scope, java.util.Objects.requireNonNull(this.enclosingInstance) /* SIG-3 */, enclosingInstanceType, receiverType);
 					}
 				}
 			} else {
@@ -363,7 +363,7 @@ public class QualifiedAllocationExpression extends AllocationExpression {
 							ParameterizedQualifiedTypeReference qRef = (ParameterizedQualifiedTypeReference) this.type;
 							for (int i = qRef.typeArguments.length - 2; i >= 0; i--) {
 								if (qRef.typeArguments[i] != null) {
-									scope.problemReporter().illegalQualifiedParameterizedTypeAllocation(this.type, receiverType);
+									scope.problemReporter().illegalQualifiedParameterizedTypeAllocation(java.util.Objects.requireNonNull(this.type) /* SIG-3 */, receiverType);
 									break;
 								}
 							}
@@ -390,7 +390,7 @@ public class QualifiedAllocationExpression extends AllocationExpression {
 					}
 				}
 				if (isDiamond) {
-					scope.problemReporter().diamondNotWithExplicitTypeArguments(this.typeArguments);
+					scope.problemReporter().diamondNotWithExplicitTypeArguments(java.util.Objects.requireNonNull(this.typeArguments) /* SIG-3 */);
 					return null;
 				}
 				if (this.argumentsHaveErrors) {
@@ -508,12 +508,12 @@ public class QualifiedAllocationExpression extends AllocationExpression {
 			}
 			this.resolvedType = this.type.resolvedType = receiverType = this.binding.declaringClass;
 			if (this.anonymousType != null) {
-				constructorBinding = getAnonymousConstructorBinding((ReferenceBinding) receiverType, scope);
+				constructorBinding = getAnonymousConstructorBinding(java.util.Objects.requireNonNull((ReferenceBinding) receiverType) /* SIG-3 */, scope);
 				if (constructorBinding == null)
 					return null;
 				this.resolvedType = this.anonymousType.binding;
 				// Check that inferred type is valid
-				if (!validate((ParameterizedTypeBinding) receiverType, scope)) {
+				if (!validate(java.util.Objects.requireNonNull((ParameterizedTypeBinding) receiverType) /* SIG-3 */, scope)) {
 					return this.resolvedType;
 				}
 			} else {
@@ -529,12 +529,12 @@ public class QualifiedAllocationExpression extends AllocationExpression {
 			this.binding = resolvePolyExpressionArguments(this, this.binding, this.argumentTypes, scope);
 		} else {
 			if (this.anonymousType != null) {
-				constructorBinding = getAnonymousConstructorBinding((ReferenceBinding) receiverType, scope);
+				constructorBinding = getAnonymousConstructorBinding(java.util.Objects.requireNonNull((ReferenceBinding) receiverType) /* SIG-3 */, scope);
 				if (constructorBinding == null)
 					return null;
 				this.resolvedType = this.anonymousType.binding;
 			} else {
-				this.binding = constructorBinding = findConstructorBinding(scope, this, (ReferenceBinding) receiverType, this.argumentTypes);
+				this.binding = constructorBinding = findConstructorBinding(scope, this, java.util.Objects.requireNonNull((ReferenceBinding) receiverType) /* SIG-3 */, this.argumentTypes);
 			}
 		}
 		ReferenceBinding receiver = (ReferenceBinding) receiverType;
@@ -549,7 +549,7 @@ public class QualifiedAllocationExpression extends AllocationExpression {
 			}
 			if (this.typeArguments != null && constructorBinding.original().typeVariables == Binding.NO_TYPE_VARIABLES) {
 				scope.problemReporter().unnecessaryTypeArgumentsForMethodInvocation(constructorBinding,
-						this.genericTypeArguments, this.typeArguments);
+						this.genericTypeArguments, java.util.Objects.requireNonNull(this.typeArguments) /* SIG-3 */);
 			}
 		} else {
 			if (constructorBinding.declaringClass == null) {
@@ -569,17 +569,17 @@ public class QualifiedAllocationExpression extends AllocationExpression {
 			ReferenceBinding targetEnclosing =
 					!constructorBinding.declaringClass.isNestedType() || constructorBinding.declaringClass.isStatic() ? null : constructorBinding.declaringClass.enclosingType();
 			if (targetEnclosing == null) {
-				scope.problemReporter().unnecessaryEnclosingInstanceSpecification(this.enclosingInstance, receiver);
+				scope.problemReporter().unnecessaryEnclosingInstanceSpecification(java.util.Objects.requireNonNull(this.enclosingInstance) /* SIG-3 */, receiver);
 				return this.resolvedType;
 			} else if (!enclosingInstanceType.isCompatibleWith(targetEnclosing) && !scope.isBoxingCompatibleWith(enclosingInstanceType, targetEnclosing)) {
-				scope.problemReporter().typeMismatchError(enclosingInstanceType, targetEnclosing, this.enclosingInstance, null);
+				scope.problemReporter().typeMismatchError(enclosingInstanceType, targetEnclosing, java.util.Objects.requireNonNull(this.enclosingInstance) /* SIG-3 */, null);
 				return this.resolvedType;
 			}
 			this.enclosingInstance.computeConversion(scope, targetEnclosing, enclosingInstanceType);
 		}
 		if (!isDiamond && receiverType.isParameterizedTypeWithActualArguments() &&
 				(this.anonymousType == null || sourceLevel >= ClassFileConstants.JDK9)) {
-			checkTypeArgumentRedundancy((ParameterizedTypeBinding) receiverType, scope);
+			checkTypeArgumentRedundancy((ParameterizedTypeBinding) java.util.Objects.requireNonNull(receiverType) /* SIG-3 */, scope);
 		}
 		if (this.anonymousType != null) {
 			// anonymous type scenario
@@ -606,13 +606,13 @@ public class QualifiedAllocationExpression extends AllocationExpression {
 			@Override
 			public boolean visit(IntersectionTypeBinding18 intersectionTypeBinding18) {
 				Arrays.sort(intersectionTypeBinding18.intersectingTypes, (t1, t2) -> t1.id - t2.id);
-				scope.problemReporter().anonymousDiamondWithNonDenotableTypeArguments(QualifiedAllocationExpression.this.type, allocationType);
+				scope.problemReporter().anonymousDiamondWithNonDenotableTypeArguments(java.util.Objects.requireNonNull(QualifiedAllocationExpression.this.type) /* SIG-3 */, allocationType);
 				return this.noErrors = false;  // stop traversal
 			}
 			@Override
 			public boolean visit(TypeVariableBinding typeVariable) {
 				if (typeVariable.isCapture()) {
-					scope.problemReporter().anonymousDiamondWithNonDenotableTypeArguments(QualifiedAllocationExpression.this.type, allocationType);
+					scope.problemReporter().anonymousDiamondWithNonDenotableTypeArguments(java.util.Objects.requireNonNull(QualifiedAllocationExpression.this.type) /* SIG-3 */, allocationType);
 					return this.noErrors = false;  // stop traversal
 				}
 				return true; // continue traversal
@@ -620,7 +620,7 @@ public class QualifiedAllocationExpression extends AllocationExpression {
 			@Override
 			public boolean visit(ReferenceBinding ref) {
 				if (!ref.canBeSeenBy(scope)) {
-					scope.problemReporter().invalidType(QualifiedAllocationExpression.this.anonymousType, new ProblemReferenceBinding(ref.compoundName, ref, ProblemReasons.NotVisible));
+					scope.problemReporter().invalidType(java.util.Objects.requireNonNull(QualifiedAllocationExpression.this.anonymousType) /* SIG-3 */, new ProblemReferenceBinding(ref.compoundName, ref, ProblemReasons.NotVisible));
 					return this.noErrors = false;
 				}
 				return true;
@@ -673,7 +673,7 @@ public class QualifiedAllocationExpression extends AllocationExpression {
 	@Override
 	protected void reportTypeArgumentRedundancyProblem(ParameterizedTypeBinding allocationType, final BlockScope scope) {
 		if (diamondOperatorCanbeDeployed(scope)) {
-			scope.problemReporter().redundantSpecificationOfTypeArguments(this.type, allocationType.arguments);
+			scope.problemReporter().redundantSpecificationOfTypeArguments(java.util.Objects.requireNonNull(this.type) /* SIG-3 */, java.util.Objects.requireNonNull(allocationType.arguments) /* SIG-3 */);
 		}
 	}
 	private boolean diamondOperatorCanbeDeployed(final BlockScope scope) {

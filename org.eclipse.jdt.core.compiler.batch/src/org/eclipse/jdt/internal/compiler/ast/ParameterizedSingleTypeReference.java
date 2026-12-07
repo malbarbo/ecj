@@ -174,7 +174,7 @@ public class ParameterizedSingleTypeReference extends ArrayTypeReference {
 
 		// handle three different outcomes:
 		if (type == null) {
-			this.resolvedType = createArrayType(scope, this.resolvedType);
+			this.resolvedType = createArrayType(scope, java.util.Objects.requireNonNull(this.resolvedType) /* SIG-3 */);
 			resolveAnnotations(scope, 0); // no defaultNullness for buggy type
 			return null;							// (1) no useful type, but still captured dimensions into this.resolvedType
 		} else {
@@ -378,12 +378,12 @@ public class ParameterizedSingleTypeReference extends ArrayTypeReference {
 	@Override
 	public void updateWithAnnotations(Scope scope, int location) {
 		this.resolvedType = updateParameterizedTypeWithAnnotations(scope, this.resolvedType, this.typeArguments);
-		resolveAnnotations(scope, location); // see comment in super TypeReference.updateWithAnnotations()
+		resolveAnnotations(java.util.Objects.requireNonNull(scope) /* SIG-3 */, location); // see comment in super TypeReference.updateWithAnnotations()
 	}
 
 	@Override
 	public TypeBinding resolveType(BlockScope scope, boolean checkBounds, int location) {
-	    return internalResolveType(scope, null, checkBounds, location);
+	    return internalResolveType(java.util.Objects.requireNonNull(scope) /* SIG-3 */, null, checkBounds, location);
 	}
 
 	@Override

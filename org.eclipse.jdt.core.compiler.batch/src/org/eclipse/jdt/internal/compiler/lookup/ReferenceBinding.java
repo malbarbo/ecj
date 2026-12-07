@@ -2436,8 +2436,8 @@ public MethodBinding getSingleAbstractMethod(Scope scope, boolean replaceWildcar
 			if (!MethodVerifier.isSubstituteParameterSubsignature(method, otherMethod, environment) || !MethodVerifier.areReturnTypesCompatible(method, otherMethod, environment))
 				continue next;
 			if (analyseNullAnnotations) {
-				returnType = NullAnnotationMatching.strongerType(returnType, otherMethod.returnType, environment);
-				parameters = NullAnnotationMatching.weakerTypes(parameters, otherMethod.parameters, environment);
+				returnType = NullAnnotationMatching.strongerType(java.util.Objects.requireNonNull(returnType) /* SIG-3 */, java.util.Objects.requireNonNull(otherMethod.returnType) /* SIG-3 */, environment);
+				parameters = NullAnnotationMatching.weakerTypes(java.util.Objects.requireNonNull(parameters) /* SIG-3 */, java.util.Objects.requireNonNull(otherMethod.parameters) /* SIG-3 */, environment);
 			}
 		}
 		// If we reach here, we found a method that is override equivalent with every other method and is also return type substitutable. Compute kosher exceptions now ...

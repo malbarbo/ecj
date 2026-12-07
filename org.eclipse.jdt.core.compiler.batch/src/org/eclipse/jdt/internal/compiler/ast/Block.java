@@ -47,8 +47,8 @@ public FlowInfo analyseCode(BlockScope currentScope, FlowContext flowContext, Fl
 		CompilerOptions compilerOptions = currentScope.compilerOptions();
 		boolean enableSyntacticNullAnalysisForFields = compilerOptions.enableSyntacticNullAnalysisForFields;
 		for (Statement stat : this.statements) {
-			if ((complaintLevel = stat.complainIfUnreachable(flowInfo, this.scope, complaintLevel, true)) < Statement.COMPLAINED_UNREACHABLE) {
-				flowInfo = stat.analyseCode(this.scope, flowContext, flowInfo);
+			if ((complaintLevel = stat.complainIfUnreachable(flowInfo, java.util.Objects.requireNonNull(this.scope) /* SIG-3 */, complaintLevel, true)) < Statement.COMPLAINED_UNREACHABLE) {
+				flowInfo = stat.analyseCode(java.util.Objects.requireNonNull(this.scope) /* SIG-3 */, flowContext, flowInfo);
 			}
 			// record the effect of stat on the finally block of an enclosing try-finally, if any:
 			flowContext.mergeFinallyNullInfo(flowInfo);
@@ -56,7 +56,7 @@ public FlowInfo analyseCode(BlockScope currentScope, FlowContext flowContext, Fl
 				flowContext.expireNullCheckedFieldInfo();
 			}
 			if (compilerOptions.analyseResourceLeaks) {
-				FakedTrackingVariable.cleanUpUnassigned(this.scope, stat, flowInfo, false);
+				FakedTrackingVariable.cleanUpUnassigned(java.util.Objects.requireNonNull(this.scope) /* SIG-3 */, stat, flowInfo, false);
 			}
 		}
 		if (this.scope != currentScope) {
@@ -140,7 +140,7 @@ public void resolve(BlockScope upperScope) {
 			this.explicitDeclarations == 0
 				? upperScope
 				: new BlockScope(upperScope, this.explicitDeclarations);
-		resolveStatements(this.statements, this.scope);
+		resolveStatements(java.util.Objects.requireNonNull(this.statements) /* SIG-3 */, java.util.Objects.requireNonNull(this.scope) /* SIG-3 */);
 	}
 }
 

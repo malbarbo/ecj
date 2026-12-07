@@ -988,7 +988,7 @@ public class EqualExpression extends BinaryExpression {
 				TypeBinding alternateLeftType = unnecessaryLeftCast ? ((CastExpression)this.left).expression.resolvedType : leftType;
 				TypeBinding alternateRightType = unnecessaryRightCast ? ((CastExpression)this.right).expression.resolvedType : rightType;
 				// Bug 543727 - check if either cast is really needed
-				if (!isCastNeeded(alternateLeftType, alternateRightType)) {
+				if (!isCastNeeded(java.util.Objects.requireNonNull(alternateLeftType) /* SIG-3 */, java.util.Objects.requireNonNull(alternateRightType) /* SIG-3 */)) {
 					if (checkCastTypesCompatibility(scope, alternateLeftType, alternateRightType, null, false)
 							|| checkCastTypesCompatibility(scope, alternateRightType, alternateLeftType, null, false)) {
 						if (unnecessaryLeftCast) scope.problemReporter().unnecessaryCast((CastExpression)this.left);

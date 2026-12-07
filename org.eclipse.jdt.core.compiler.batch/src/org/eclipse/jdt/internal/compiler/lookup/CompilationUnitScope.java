@@ -1085,8 +1085,8 @@ private int checkAndRecordImportBinding(
 			ReferenceBinding typeToCheck = referenceBinding.problemId() == ProblemReasons.Ambiguous
 				? ((ProblemReferenceBinding) referenceBinding).closestMatch
 				: referenceBinding;
-			if (importReference.isTypeUseDeprecated(typeToCheck, this))
-				problemReporter().deprecatedType(typeToCheck, importReference);
+			if (importReference.isTypeUseDeprecated(java.util.Objects.requireNonNull(typeToCheck) /* SIG-3 */, this))
+				problemReporter().deprecatedType(java.util.Objects.requireNonNull(typeToCheck) /* SIG-3 */, importReference);
 		}
 
 		ReferenceBinding existingType = typesBySimpleNames.get(name);

@@ -79,7 +79,7 @@ public class PolyTypeBinding extends TypeBinding {
 
 	@Override
 	public boolean sIsMoreSpecific(TypeBinding s, TypeBinding t, Scope scope) {
-		return this.expression.sIsMoreSpecific(s, t, scope);
+		return this.expression.sIsMoreSpecific(java.util.Objects.requireNonNull(s) /* SIG-3 */, t, scope);
 	}
 
 	@Override

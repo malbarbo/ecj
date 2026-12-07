@@ -61,7 +61,7 @@ class ConstraintExpressionFormula extends ConstraintFormula {
 			   otherwise cause ambiguity errors.
 			*/
 
-			return  this.left.isPotentiallyCompatibleWith(this.right, inferenceContext.scope) ? TRUE: FALSE;
+			return  this.left.isPotentiallyCompatibleWith(java.util.Objects.requireNonNull(this.right) /* SIG-3 */, java.util.Objects.requireNonNull(inferenceContext.scope) /* SIG-3 */) ? TRUE: FALSE;
 		}
 
 		// JLS 18.2.1
@@ -213,7 +213,7 @@ class ConstraintExpressionFormula extends ConstraintFormula {
 							TypeBinding exprType = expr.resolvedType;
 							// "not compatible in an assignment context with R"?
 							if (!(expr.isConstantValueOfTypeAssignableToType(exprType, r)
-									|| exprType.isCompatibleWith(r) || expr.isBoxingCompatible(exprType, r, expr, scope)))
+									|| exprType.isCompatibleWith(r) || expr.isBoxingCompatible(exprType, r, expr, java.util.Objects.requireNonNull(scope) /* SIG-3 */)))
 								return FALSE;
 						} else {
 							result.add(new ConstraintExpressionFormula(expr, r, COMPATIBLE, this.isSoft));
@@ -268,7 +268,7 @@ class ConstraintExpressionFormula extends ConstraintFormula {
 		if (functionType == null)
 			return FALSE;
 		// potentially-applicable method for the method reference when targeting T (15.13.1),
-		reference = reference.resolveExpressionExpecting(t, inferenceContext.scope);
+		reference = reference.resolveExpressionExpecting(t, java.util.Objects.requireNonNull(inferenceContext.scope) /* SIG-3 */);
 		MethodBinding potentiallyApplicable = reference != null ? reference.binding : null;
 		if (potentiallyApplicable == null)
 			return FALSE;
@@ -318,7 +318,7 @@ class ConstraintExpressionFormula extends ConstraintFormula {
 				} else {
 					argumentTypes = functionType.parameters;
 				}
-				SuspendedInferenceRecord prevInvocation = inferenceContext.enterPolyInvocation(reference, reference.createPseudoExpressions(argumentTypes));
+				SuspendedInferenceRecord prevInvocation = inferenceContext.enterPolyInvocation(reference, reference.createPseudoExpressions(java.util.Objects.requireNonNull(argumentTypes) /* SIG-3 */));
 
 				// Invocation Applicability Inference: 18.5.1 & Invocation Type Inference: 18.5.2
 				InferenceContext18 innerContext = null;
@@ -519,7 +519,7 @@ class ConstraintExpressionFormula extends ConstraintFormula {
 				if (sam.returnType != TypeBinding.VOID) {
 					// ii)
 					final TypeBinding r = sam.returnType;
-					LambdaExpression resolved = lambda.resolveExpressionExpecting(this.right, context.scope);
+					LambdaExpression resolved = lambda.resolveExpressionExpecting(java.util.Objects.requireNonNull(this.right) /* SIG-3 */, context.scope);
 					Expression[] resultExpressions = resolved != null ? resolved.resultExpressions() : Expression.NO_EXPRESSIONS; // NULL-6
 					for (int i = 0, length = resultExpressions.length; i < length; i++) { // NULL-6
 						variables.addAll(new ConstraintExpressionFormula(resultExpressions[i], r, COMPATIBLE).inputVariables(context));

@@ -96,7 +96,7 @@ public class JavadocMessageSend extends MessageSend {
 
 		// base type cannot receive any message
 		if (this.actualReceiverType.isBaseType()) {
-			scope.problemReporter().javadocErrorNoMethodFor(this, this.actualReceiverType, this.argumentTypes, scope.getDeclarationModifiers());
+			scope.problemReporter().javadocErrorNoMethodFor(this, java.util.Objects.requireNonNull(this.actualReceiverType) /* SIG-3 */, this.argumentTypes, scope.getDeclarationModifiers());
 			return null;
 		}
 		this.binding = scope.getMethod(this.actualReceiverType, this.selector, this.argumentTypes, this);
@@ -150,11 +150,11 @@ public class JavadocMessageSend extends MessageSend {
 				if (this.actualReceiverType instanceof ReferenceBinding) {
 					this.binding.declaringClass = (ReferenceBinding) this.actualReceiverType;
 				} else {
-					scope.problemReporter().javadocErrorNoMethodFor(this, this.actualReceiverType, this.argumentTypes, scope.getDeclarationModifiers());
+					scope.problemReporter().javadocErrorNoMethodFor(this, java.util.Objects.requireNonNull(this.actualReceiverType) /* SIG-3 */, this.argumentTypes, scope.getDeclarationModifiers());
 					return null;
 				}
 			}
-			scope.problemReporter().javadocInvalidMethod(this, this.binding, scope.getDeclarationModifiers());
+			scope.problemReporter().javadocInvalidMethod(this, java.util.Objects.requireNonNull(this.binding) /* SIG-3 */, scope.getDeclarationModifiers());
 			// record the closest match, for clients who may still need hint about possible method match
 			if (this.binding instanceof ProblemMethodBinding) {
 				MethodBinding closestMatch = ((ProblemMethodBinding)this.binding).closestMatch;
@@ -180,8 +180,8 @@ public class JavadocMessageSend extends MessageSend {
 				}
 			}
 		}
-		if (isMethodUseDeprecated(this.binding, scope, true, this)) {
-			scope.problemReporter().javadocDeprecatedMethod(this.binding, this, scope.getDeclarationModifiers());
+		if (isMethodUseDeprecated(java.util.Objects.requireNonNull(this.binding) /* SIG-3 */, scope, true, this)) {
+			scope.problemReporter().javadocDeprecatedMethod(java.util.Objects.requireNonNull(this.binding) /* SIG-3 */, this, scope.getDeclarationModifiers());
 		}
 
 		return this.resolvedType = this.binding.returnType;

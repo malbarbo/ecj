@@ -2344,9 +2344,9 @@ public void generateStringConcatenationAppend(BlockScope blockScope, Expression 
 			arguments.add(blockScope.getJavaLangString());
 			recipe.append(TypeConstants.STRING_CONCAT_FACTORY_TAG_ARG);
 		} else {
-			oper1.buildStringForConcatenation(blockScope, this, oper1.implicitConversion & TypeIds.COMPILE_TYPE_MASK, recipe, arguments);
+			oper1.buildStringForConcatenation(blockScope, this, oper1.implicitConversion & TypeIds.COMPILE_TYPE_MASK, recipe, java.util.Objects.requireNonNull(arguments) /* SIG-3 */);
 		}
-		oper2.buildStringForConcatenation(blockScope, this, oper2.implicitConversion & TypeIds.COMPILE_TYPE_MASK, recipe, arguments);
+		oper2.buildStringForConcatenation(blockScope, this, oper2.implicitConversion & TypeIds.COMPILE_TYPE_MASK, recipe, java.util.Objects.requireNonNull(arguments) /* SIG-3 */);
 		invokeDynamicForStringConcat(recipe, arguments);
 	} else {
 		int pc;
@@ -3072,7 +3072,7 @@ public void generateSyntheticEnclosingInstanceValues(BlockScope currentScope, Re
 	boolean hasExtraEnclosingInstance = enclosingInstance != null;
 	if (hasExtraEnclosingInstance
 			&& (!checkedTargetType.isNestedType() || checkedTargetType.isStatic())) {
-		currentScope.problemReporter().unnecessaryEnclosingInstanceSpecification(enclosingInstance, checkedTargetType);
+		currentScope.problemReporter().unnecessaryEnclosingInstanceSpecification(java.util.Objects.requireNonNull(enclosingInstance) /* SIG-3 */, checkedTargetType);
 		return;
 	}
 
@@ -3113,7 +3113,7 @@ public void generateSyntheticEnclosingInstanceValues(BlockScope currentScope, Re
 			}
 		}
 		if (hasExtraEnclosingInstance){
-			currentScope.problemReporter().unnecessaryEnclosingInstanceSpecification(enclosingInstance, checkedTargetType);
+			currentScope.problemReporter().unnecessaryEnclosingInstanceSpecification(java.util.Objects.requireNonNull(enclosingInstance) /* SIG-3 */, checkedTargetType);
 		}
 	}
 }

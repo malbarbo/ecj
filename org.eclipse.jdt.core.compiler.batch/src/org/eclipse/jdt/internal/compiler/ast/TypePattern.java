@@ -68,9 +68,9 @@ public class TypePattern extends Pattern implements IGenerateTypeCheck {
 		if (this.isUnnamed())
 			return patternInfo; // exclude anonymous blokes from flow analysis.
 
-		patternInfo.markAsDefinitelyAssigned(this.local.binding);
+		patternInfo.markAsDefinitelyAssigned(java.util.Objects.requireNonNull(this.local.binding) /* SIG-3 */);
 		if (this.getEnclosingPattern() == null)
-			patternInfo.markAsDefinitelyNonNull(this.local.binding); // can't say the same for members of a record being deconstructed.
+			patternInfo.markAsDefinitelyNonNull(java.util.Objects.requireNonNull(this.local.binding) /* SIG-3 */); // can't say the same for members of a record being deconstructed.
 		return patternInfo;
 	}
 
@@ -92,7 +92,7 @@ public class TypePattern extends Pattern implements IGenerateTypeCheck {
 
 			if (!this.isTotalTypeNode) {
 				boolean checkCast = TypeBinding.notEquals(this.local.binding.type, this.outerExpressionType) &&
-											(JavaFeature.PRIMITIVES_IN_PATTERNS.isSupported(currentScope.compilerOptions()) ? !this.local.binding.type.isBaseType() : true);
+											(JavaFeature.PRIMITIVES_IN_PATTERNS.isSupported(java.util.Objects.requireNonNull(currentScope.compilerOptions()) /* SIG-3 */) ? !this.local.binding.type.isBaseType() : true);
 				if (checkCast)
 					codeStream.checkcast(this.local.binding.type);
 			}
@@ -102,7 +102,7 @@ public class TypePattern extends Pattern implements IGenerateTypeCheck {
 
 	public void generateTypeCheck(BlockScope scope, CodeStream codeStream) {
 		generateTypeCheck(this.outerExpressionType, getType(), scope, codeStream,
-				findPrimitiveConversionRoute(this.resolvedType, this.accessorMethod.returnType, scope));
+				findPrimitiveConversionRoute(this.resolvedType, this.accessorMethod.returnType, java.util.Objects.requireNonNull(scope) /* SIG-3 */));
 	}
 
 	@Override
@@ -113,7 +113,7 @@ public class TypePattern extends Pattern implements IGenerateTypeCheck {
 	public void generateTestingConversion(BlockScope scope, CodeStream codeStream) {
 		TypeBinding provided = this.outerExpressionType;
 		TypeBinding expected = this.resolvedType;
-		PrimitiveConversionRoute route = findPrimitiveConversionRoute(expected, provided, scope);
+		PrimitiveConversionRoute route = findPrimitiveConversionRoute(expected, provided, java.util.Objects.requireNonNull(scope) /* SIG-3 */);
 		switch (route) {
 			case IDENTITY_CONVERSION:
 				// Do nothing
@@ -167,7 +167,7 @@ public class TypePattern extends Pattern implements IGenerateTypeCheck {
 		// * a boxing conversion followed by a widening reference conversion
 		if (TypeBinding.equalsEquals(t, this.resolvedType))
 			return true;
-		PrimitiveConversionRoute route = findPrimitiveConversionRoute(this.resolvedType, t, scope);
+		PrimitiveConversionRoute route = findPrimitiveConversionRoute(this.resolvedType, t, java.util.Objects.requireNonNull(scope) /* SIG-3 */);
 		return switch(route) {
 			case IDENTITY_CONVERSION,
 				BOXING_CONVERSION,
@@ -218,7 +218,7 @@ public class TypePattern extends Pattern implements IGenerateTypeCheck {
 					if (components.length > this.index) {
 						RecordComponentBinding rcb = components[this.index];
 						if (rcb.type != null && (rcb.tagBits & TagBits.HasMissingType) != 0) {
-							scope.problemReporter().invalidType(this, rcb.type);
+							scope.problemReporter().invalidType(this, java.util.Objects.requireNonNull(rcb.type) /* SIG-3 */);
 						}
 						TypeVariableBinding[] mentionedTypeVariables = rcb.type != null ? rcb.type.syntheticTypeVariablesMentioned() : Binding.NO_TYPE_VARIABLES;
 						this.resolvedType = mentionedTypeVariables.length > 0 ? rcb.type.upwardsProjection(scope, mentionedTypeVariables) : rcb.type;

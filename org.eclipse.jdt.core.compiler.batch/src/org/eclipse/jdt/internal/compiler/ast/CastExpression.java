@@ -84,7 +84,7 @@ public static void checkNeedForAssignedCast(BlockScope scope, TypeBinding expect
 	if (castedExpressionType.isCompatibleWith(expectedType, scope)) {
 		if (scope.environment().usesNullTypeAnnotations()) {
 			// are null annotations compatible, too?
-			if (NullAnnotationMatching.analyse(expectedType, castedExpressionType, -1).isAnyMismatch())
+			if (NullAnnotationMatching.analyse(java.util.Objects.requireNonNull(expectedType) /* SIG-3 */, castedExpressionType, -1).isAnyMismatch())
 				return; // already reported unchecked cast (nullness), say no more.
 		}
 		scope.problemReporter().unnecessaryCast(rhs);
@@ -103,7 +103,7 @@ public static void checkNeedForCastCast(BlockScope scope, CastExpression enclosi
 	if ((nestedCast.bits & ASTNode.UnnecessaryCast) == 0) return;
 	if (nestedCast.losesPrecision(scope)) return;
 	// check if could cast directly to enclosing cast type, without intermediate type cast
-	CastExpression alternateCast = new CastExpression(null, enclosingCast.type);
+	CastExpression alternateCast = new CastExpression(nestedCast.expression /* SIG-3: never read */, enclosingCast.type);
 	alternateCast.resolvedType = enclosingCast.resolvedType;
 	if (!alternateCast.checkCastTypesCompatibility(scope, enclosingCast.resolvedType, nestedCast.expression.resolvedType, null /* no expr to avoid side-effects*/, true)) return;
 	scope.problemReporter().unnecessaryCast(nestedCast);
@@ -382,11 +382,11 @@ private static boolean preventsUnlikelyTypeWarning(TypeBinding castedType, TypeB
 		return false;
 	// would using the uncastedType be considered as dangerous?
 	UnlikelyArgumentCheck argumentChecks = UnlikelyArgumentCheck.determineCheckForNonStaticSingleArgumentMethod(
-			uncastedType, scope, binding.selector, receiverType, binding.parameters);
+			uncastedType, scope, binding.selector, receiverType, java.util.Objects.requireNonNull(binding.parameters) /* SIG-3 */);
 	if (argumentChecks != null && argumentChecks.isDangerous(scope)) {
 		// does the cast help?
 		argumentChecks = UnlikelyArgumentCheck.determineCheckForNonStaticSingleArgumentMethod(
-				castedType, scope, binding.selector, receiverType, binding.parameters);
+				castedType, scope, binding.selector, receiverType, java.util.Objects.requireNonNull(binding.parameters) /* SIG-3 */);
 		if (argumentChecks == null || !argumentChecks.isDangerous(scope))
 			return true;
 	}
@@ -639,7 +639,7 @@ public TypeBinding resolveType(BlockScope scope) {
 
 	boolean exprContainCast = false;
 
-	TypeBinding castType = this.resolvedType = this.type.resolveType(scope);
+	TypeBinding castType = this.resolvedType = this.type.resolveType(java.util.Objects.requireNonNull(scope) /* SIG-3 */);
 	this.expression.setExpressionContext(CASTING_CONTEXT);
 	if (this.expression instanceof FunctionalExpression) {
 		this.expression.setExpectedType(this.resolvedType);
@@ -703,7 +703,7 @@ public TypeBinding resolveType(BlockScope scope) {
 		}
 		this.resolvedType = castType.capture(scope, this.type.sourceStart, this.type.sourceEnd); // make it unique, a cast expression shares source end with the expression.
 		if (exprContainCast) {
-			checkNeedForCastCast(scope, this);
+			checkNeedForCastCast(java.util.Objects.requireNonNull(scope) /* SIG-3 */, this);
 		}
 	}
 	return this.resolvedType;

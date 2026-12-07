@@ -2323,7 +2323,7 @@ private boolean scanMethodForOwningAnnotations(IBinaryMethod method, MethodBindi
 public static int evaluateTypeQualifierDefault(ReferenceBinding annotationType, ProblemReporter reporter) {
 	for (AnnotationBinding annotationOnAnnotation : annotationType.getAnnotations()) {
 		if (annotationOnAnnotation == null) {
-			reporter.cyclicNonNullByDefault(annotationType);
+			reporter.cyclicNonNullByDefault(java.util.Objects.requireNonNull(annotationType) /* SIG-3 */);
 			continue;
 		}
 		if(CharOperation.equals(annotationOnAnnotation.getAnnotationType().compoundName[annotationOnAnnotation.type.compoundName.length-1], TYPE_QUALIFIER_DEFAULT)) {

@@ -1365,7 +1365,7 @@ public class ClassScope extends Scope {
 				if (knownComponents.containsKey(name)) {
 					RecordComponentBinding clash =  knownComponents.get(name);
 					if (clash != null)
-						problemReporter().duplicateRecordComponent(clash.sourceRecordComponent());
+						problemReporter().duplicateRecordComponent(java.util.Objects.requireNonNull(clash.sourceRecordComponent()) /* SIG-3 */);
 					knownComponents.put(name, null); // ensure that the duplicate field is found & removed
 					problemReporter().duplicateRecordComponent(component);
 					component.binding = null;
@@ -1477,7 +1477,7 @@ public class ClassScope extends Scope {
 		// by this point the superType must be a binary or source type
 
 		if (TypeBinding.equalsEquals(sourceType, superType)) {
-			problemReporter().hierarchyCircularity(sourceType, superType, reference);
+			problemReporter().hierarchyCircularity(java.util.Objects.requireNonNull(sourceType) /* SIG-3 */, superType, reference);
 			sourceType.tagBits |= TagBits.HierarchyHasProblems;
 			return true;
 		}
@@ -1486,7 +1486,7 @@ public class ClassScope extends Scope {
 			ReferenceBinding current = superType.enclosingType();
 			do {
 				if (current.isHierarchyBeingActivelyConnected()) {
-					problemReporter().hierarchyCircularity(sourceType, current, reference);
+					problemReporter().hierarchyCircularity(java.util.Objects.requireNonNull(sourceType) /* SIG-3 */, current, reference);
 					sourceType.tagBits |= TagBits.HierarchyHasProblems;
 					current.tagBits |= TagBits.HierarchyHasProblems;
 					return true;
@@ -1507,7 +1507,7 @@ public class ClassScope extends Scope {
 			ReferenceBinding parentType = superType.superclass();
 			if (parentType != null) {
 				if (TypeBinding.equalsEquals(sourceType, parentType)) {
-					problemReporter().hierarchyCircularity(sourceType, superType, reference);
+					problemReporter().hierarchyCircularity(java.util.Objects.requireNonNull(sourceType) /* SIG-3 */, superType, reference);
 					sourceType.tagBits |= TagBits.HierarchyHasProblems;
 					superType.tagBits |= TagBits.HierarchyHasProblems;
 					return true;
@@ -1525,7 +1525,7 @@ public class ClassScope extends Scope {
 			if (itsInterfaces != null && itsInterfaces != Binding.NO_SUPERINTERFACES) {
 				for (ReferenceBinding anInterface : itsInterfaces) {
 					if (TypeBinding.equalsEquals(sourceType, anInterface)) {
-						problemReporter().hierarchyCircularity(sourceType, superType, reference);
+						problemReporter().hierarchyCircularity(java.util.Objects.requireNonNull(sourceType) /* SIG-3 */, superType, reference);
 						sourceType.tagBits |= TagBits.HierarchyHasProblems;
 						superType.tagBits |= TagBits.HierarchyHasProblems;
 						return true;
@@ -1550,7 +1550,7 @@ public class ClassScope extends Scope {
 				ReferenceBinding s = (ReferenceBinding) ref.resolvedType;
 				do {
 					if (s.isHierarchyBeingActivelyConnected()) {
-						problemReporter().hierarchyCircularity(sourceType, superType, reference);
+						problemReporter().hierarchyCircularity(java.util.Objects.requireNonNull(sourceType) /* SIG-3 */, superType, reference);
 						sourceType.tagBits |= TagBits.HierarchyHasProblems;
 						superType.tagBits |= TagBits.HierarchyHasProblems;
 						return true;
@@ -1563,7 +1563,7 @@ public class ClassScope extends Scope {
 				char [] referredName = ref.getLastToken();
 				for (SourceTypeBinding type : environment().typesBeingConnected) {
 					if (CharOperation.equals(referredName, type.sourceName())) {
-						problemReporter().hierarchyCircularity(sourceType, superType, reference);
+						problemReporter().hierarchyCircularity(java.util.Objects.requireNonNull(sourceType) /* SIG-3 */, superType, reference);
 						sourceType.tagBits |= TagBits.HierarchyHasProblems;
 						superType.tagBits |= TagBits.HierarchyHasProblems;
 						return true;

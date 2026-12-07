@@ -844,11 +844,11 @@ public void generateOptimizedStringConcatenationCreation(BlockScope blockScope, 
 }
 private void addArgumentToRecipe(BlockScope blockScope, CodeStream codeStream, StringBuilder recipe, TypeBinding argType, List<TypeBinding> args) {
 	recipe.append(STRING_CONCAT_FACTORY_TAG_ARG);
-	args.add(argType);
+	args.add(java.util.Objects.requireNonNull(argType) /* SIG-3 */);
 	if (args.size() > 190) {
 		// StringConcatFactory#makeConcatWithConstants() can take only 200 arguments. Commit whatever we have accumulated so far
 		// Get the intermediate result pushed to the stack and to be used as an operand for the subsequent concat operation
-		codeStream.invokeDynamicForStringConcat(recipe, args);
+		codeStream.invokeDynamicForStringConcat(recipe, java.util.Objects.requireNonNull(args) /* SIG-3 */);
 		// Clear the arguments for the next batch
 		args.clear();
 		recipe.delete(0, recipe.length());
@@ -1100,7 +1100,7 @@ public TypeBinding resolveType(ClassScope scope) {
 
 public TypeBinding resolveTypeExpecting(BlockScope scope, TypeBinding expectedType) {
 	setExpectedType(expectedType); // needed in case of generic method invocation
-	TypeBinding expressionType = this.resolveType(scope);
+	TypeBinding expressionType = this.resolveType(java.util.Objects.requireNonNull(scope) /* SIG-3 */);
 	if (expressionType == null) return null;
 	if (TypeBinding.equalsEquals(expressionType, expectedType)) return expressionType;
 
@@ -1108,7 +1108,7 @@ public TypeBinding resolveTypeExpecting(BlockScope scope, TypeBinding expectedTy
 		if (scope.isBoxingCompatibleWith(expressionType, expectedType)) {
 			computeConversion(scope, expectedType, expressionType);
 		} else {
-			scope.problemReporter().typeMismatchError(expressionType, expectedType, this, null);
+			scope.problemReporter().typeMismatchError(expressionType, java.util.Objects.requireNonNull(expectedType) /* SIG-3 */, this, null);
 			return null;
 		}
 	}
@@ -1210,7 +1210,7 @@ public boolean isCompatibleWith(TypeBinding left, Scope scope) {
 }
 
 public boolean isBoxingCompatibleWith(TypeBinding left, Scope scope) {
-	return this.resolvedType != null && isBoxingCompatible(this.resolvedType, left, this, scope);
+	return this.resolvedType != null && isBoxingCompatible(java.util.Objects.requireNonNull(this.resolvedType) /* SIG-3 */, left, this, java.util.Objects.requireNonNull(scope) /* SIG-3 */);
 }
 
 public boolean sIsMoreSpecific(TypeBinding s, TypeBinding t, Scope scope) {
