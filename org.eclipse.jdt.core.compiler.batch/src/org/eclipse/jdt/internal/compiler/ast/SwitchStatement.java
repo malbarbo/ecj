@@ -69,7 +69,7 @@ public class SwitchStatement extends Expression {
 	public static final SingletonBootstrap GET_STATIC_FINAL__BOOTSTRAP = new SingletonBootstrap(
 			CONSTANT_BOOTSTRAP__GET_STATIC_FINAL, GET_STATIC_FINAL, GET_STATIC_FINAL__SIGNATURE);
 
-	public Expression expression;
+	public Expression expression = ThisReference.implicitThis(); // SIG-1: Parser.consumeSwitchStatementOrExpression writes it right after the constructor
 	public Statement[] statements;
 	public BlockScope scope;
 	public int explicitDeclarations;

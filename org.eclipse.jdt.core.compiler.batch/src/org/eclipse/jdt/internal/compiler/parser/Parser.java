@@ -104,7 +104,7 @@ public class Parser implements ParserBasicInformation, ConflictedParser, Operato
 	private static final String INVALID_CHARACTER = "Invalid Character" ; //$NON-NLS-1$
 	public static char lhs[] =  null;
 
-	public static String name[] = null;
+	public static String name[] = new String[0]; // SIG-1: initTables writes it
 	public static char nasb[] = null;
 	public static char nasr[] = null;
 	public static char non_terminal_index[] = null;
@@ -925,7 +925,7 @@ private boolean reparsingFunctionalExpression = false;
 protected boolean parsingRecordComponents = false;
 
 public Parser () {
-	// Caveat Emptor: For inheritance purposes and then only in very special needs. Only minimal state is initialized !
+	this.problemReporter = NoProblemReporter.INSTANCE; /* SIG-1: the vanguard parser never reads it */ // Caveat Emptor: For inheritance purposes and then only in very special needs. Only minimal state is initialized !
 }
 public Parser(ProblemReporter problemReporter, boolean optimizeStringLiterals) {
 
@@ -950,7 +950,7 @@ public void arrayInitializer(int length) {
 	ArrayInitializer ai = new ArrayInitializer();
 	if (length != 0) {
 		this.expressionPtr -= length;
-		System.arraycopy(this.expressionStack, this.expressionPtr + 1, ai.expressions = new Expression[length], 0, length);
+		copyNonNull(this.expressionStack, this.expressionPtr + 1, ai.expressions = new Expression[length], 0, length);
 	}
 	pushOnExpressionStack(ai);
 	//positionning
@@ -976,7 +976,7 @@ public RecoveredElement buildInitialRecoveryState(){
 
 	RecoveredElement element = null;
 	if (this.referenceContext instanceof CompilationUnitDeclaration){
-		element = new RecoveredUnit(this.compilationUnit, 0, this);
+		element = new RecoveredUnit(java.util.Objects.requireNonNull(this.compilationUnit) /* SIG-1 */, 0, this);
 
 		/* ignore current stack state, since restarting from the beginnning
 		   since could not trust simple brace count */
@@ -1109,7 +1109,7 @@ public RecoveredElement buildInitialRecoveryState(){
 		if (this.pendingRecoveredType != null &&
 				this.scanner.startPosition - 1 <= this.pendingRecoveredType.declarationSourceEnd) {
 			// Add the pending type to the AST if this type isn't already added in the AST.
-			element = element.add(this.pendingRecoveredType, 0);
+			element = element.add(java.util.Objects.requireNonNull(this.pendingRecoveredType) /* SIG-1 */, 0);
 			this.lastCheckPoint = this.pendingRecoveredType.declarationSourceEnd + 1;
 			this.pendingRecoveredType = null;
 		}
@@ -1210,7 +1210,7 @@ protected void classInstanceCreation(boolean isQualified) {
 
 		if ((length = this.expressionLengthStack[this.expressionLengthPtr--]) != 0) {
 			this.expressionPtr -= length;
-			System.arraycopy(
+			copyNonNull(
 				this.expressionStack,
 				this.expressionPtr + 1,
 				alloc.arguments = new Expression[length],
@@ -1318,7 +1318,7 @@ protected ParameterizedQualifiedTypeReference computeQualifiedGenericsFromRightS
 	int currentTypeArgumentsLength = this.genericsLengthStack[this.genericsLengthPtr--];
 	TypeReference[] currentTypeArguments = new TypeReference[currentTypeArgumentsLength];
 	this.genericsPtr -= currentTypeArgumentsLength;
-	System.arraycopy(this.genericsStack, this.genericsPtr + 1, currentTypeArguments, 0, currentTypeArgumentsLength);
+	copyNonNull(this.genericsStack, this.genericsPtr + 1, currentTypeArguments, 0, currentTypeArgumentsLength);
 
 	if (nameSize == 1) {
 		tokens[0] = this.identifierStack[this.identifierPtr];
@@ -1561,7 +1561,7 @@ protected void consumeAnnotationTypeDeclarationHeaderNameWithTypeParameters() {
 	// consume type parameters
 	int length = this.genericsLengthStack[this.genericsLengthPtr--];
 	this.genericsPtr -= length;
-	System.arraycopy(this.genericsStack, this.genericsPtr + 1, annotationTypeDeclaration.typeParameters = new TypeParameter[length], 0, length);
+	copyNonNull(this.genericsStack, this.genericsPtr + 1, annotationTypeDeclaration.typeParameters = new TypeParameter[length], 0, length);
 
 	problemReporter().invalidUsageOfTypeParametersForAnnotationDeclaration(annotationTypeDeclaration);
 
@@ -1767,7 +1767,7 @@ protected void consumeArrayTypeWithTypeArgumentsName() {
 protected void consumeAssertStatement() {
 	// AssertStatement ::= 'assert' Expression ':' Expression ';'
 	this.expressionLengthPtr-=2;
-	pushOnAstStack(new AssertStatement(this.expressionStack[this.expressionPtr--], this.expressionStack[this.expressionPtr--], this.intStack[this.intPtr--]));
+	pushOnAstStack(new AssertStatement(java.util.Objects.requireNonNull(this.expressionStack[this.expressionPtr--]), java.util.Objects.requireNonNull(this.expressionStack[this.expressionPtr--]), this.intStack[this.intPtr--]));
 }
 protected void consumeAssignment() {
 	// Assignment ::= LeftHandSide AssignmentOperator AssignmentExpression
@@ -2161,7 +2161,7 @@ protected void consumeCastExpressionLL1WithBounds() {
 	exp = this.expressionStack[this.expressionPtr--];
 	this.expressionLengthPtr --;
 	TypeReference[] bounds = new TypeReference[length = this.expressionLengthStack[this.expressionLengthPtr]];
-	System.arraycopy(this.expressionStack, this.expressionPtr -= (length - 1), bounds, 0, length);
+	copyNonNull(this.expressionStack, this.expressionPtr -= (length - 1), bounds, 0, length);
 	this.expressionStack[this.expressionPtr] =
 		cast = new CastExpression(
 			exp,
@@ -2178,7 +2178,7 @@ protected void consumeCastExpressionWithGenericsArray() {
 	if (additionalBoundsLength > 0) {
 		bounds = new TypeReference[additionalBoundsLength + 1];
 		this.genericsPtr -= additionalBoundsLength;
-		System.arraycopy(this.genericsStack, this.genericsPtr + 1, bounds, 1, additionalBoundsLength);
+		copyNonNull(this.genericsStack, this.genericsPtr + 1, bounds, 1, additionalBoundsLength);
 	}
 	Expression exp;
 	Expression cast;
@@ -2212,7 +2212,7 @@ protected void consumeCastExpressionWithNameArray() {
 	if (additionalBoundsLength > 0) {
 		bounds = new TypeReference[additionalBoundsLength + 1];
 		this.genericsPtr -= additionalBoundsLength;
-		System.arraycopy(this.genericsStack, this.genericsPtr + 1, bounds, 1, additionalBoundsLength);
+		copyNonNull(this.genericsStack, this.genericsPtr + 1, bounds, 1, additionalBoundsLength);
 	}
 	// handle type arguments
 	pushOnGenericsLengthStack(0);
@@ -2239,7 +2239,7 @@ protected void consumeCastExpressionWithPrimitiveType() {
 	if (additionalBoundsLength > 0) {
 		bounds = new TypeReference[additionalBoundsLength + 1];
 		this.genericsPtr -= additionalBoundsLength;
-		System.arraycopy(this.genericsStack, this.genericsPtr + 1, bounds, 1, additionalBoundsLength);
+		copyNonNull(this.genericsStack, this.genericsPtr + 1, bounds, 1, additionalBoundsLength);
 	}
 
 	//optimize the push/pop
@@ -2266,7 +2266,7 @@ protected void consumeCastExpressionWithQualifiedGenericsArray() {
 	if (additionalBoundsLength > 0) {
 		bounds = new TypeReference[additionalBoundsLength + 1];
 		this.genericsPtr -= additionalBoundsLength;
-		System.arraycopy(this.genericsStack, this.genericsPtr + 1, bounds, 1, additionalBoundsLength);
+		copyNonNull(this.genericsStack, this.genericsPtr + 1, bounds, 1, additionalBoundsLength);
 	}
 
 	Expression exp;
@@ -2368,7 +2368,7 @@ protected void consumeCatchType() {
 	int length = this.astLengthStack[this.astLengthPtr--];
 	if (length != 1) {
 		TypeReference[] typeReferences;
-		System.arraycopy(
+		copyNonNull(
 				this.astStack,
 				(this.astPtr -= length) + 1,
 				(typeReferences = new TypeReference[length]),
@@ -2500,7 +2500,7 @@ protected void consumeClassHeaderImplements() {
 	this.astPtr -= length;
 	// There is a class declaration on the top of stack
 	TypeDeclaration typeDecl = (TypeDeclaration) this.astStack[this.astPtr];
-	System.arraycopy(
+	copyNonNull(
 		this.astStack,
 		this.astPtr + 1,
 		typeDecl.superInterfaces = new TypeReference[length],
@@ -2632,7 +2632,7 @@ protected void consumeClassInstanceCreationExpressionQualifiedWithTypeArguments(
 
 		if ((length = this.expressionLengthStack[this.expressionLengthPtr--]) != 0) {
 			this.expressionPtr -= length;
-			System.arraycopy(
+			copyNonNull(
 				this.expressionStack,
 				this.expressionPtr + 1,
 				alloc.arguments = new Expression[length],
@@ -2643,7 +2643,7 @@ protected void consumeClassInstanceCreationExpressionQualifiedWithTypeArguments(
 		checkForDiamond(alloc.type);
 		length = this.genericsLengthStack[this.genericsLengthPtr--];
 		this.genericsPtr -= length;
-		System.arraycopy(this.genericsStack, this.genericsPtr + 1, alloc.typeArguments = new TypeReference[length], 0, length);
+		copyNonNull(this.genericsStack, this.genericsPtr + 1, alloc.typeArguments = new TypeReference[length], 0, length);
 		this.intPtr--;
 
 		//the default constructor with the correct number of argument
@@ -2667,7 +2667,7 @@ protected void consumeClassInstanceCreationExpressionQualifiedWithTypeArguments(
 			// handle type arguments
 			length = this.genericsLengthStack[this.genericsLengthPtr--];
 			this.genericsPtr -= length;
-			System.arraycopy(this.genericsStack, this.genericsPtr + 1, allocationExpression.typeArguments = new TypeReference[length], 0, length);
+			copyNonNull(this.genericsStack, this.genericsPtr + 1, allocationExpression.typeArguments = new TypeReference[length], 0, length);
 			allocationExpression.sourceStart = this.intStack[this.intPtr--];
 			checkForDiamond(allocationExpression.type);
 		}
@@ -2698,7 +2698,7 @@ protected void consumeClassInstanceCreationExpressionWithTypeArguments() {
 
 		if ((length = this.expressionLengthStack[this.expressionLengthPtr--]) != 0) {
 			this.expressionPtr -= length;
-			System.arraycopy(
+			copyNonNull(
 				this.expressionStack,
 				this.expressionPtr + 1,
 				alloc.arguments = new Expression[length],
@@ -2710,7 +2710,7 @@ protected void consumeClassInstanceCreationExpressionWithTypeArguments() {
 
 		length = this.genericsLengthStack[this.genericsLengthPtr--];
 		this.genericsPtr -= length;
-		System.arraycopy(this.genericsStack, this.genericsPtr + 1, alloc.typeArguments = new TypeReference[length], 0, length);
+		copyNonNull(this.genericsStack, this.genericsPtr + 1, alloc.typeArguments = new TypeReference[length], 0, length);
 		this.intPtr--;
 
 		//the default constructor with the correct number of argument
@@ -2734,7 +2734,7 @@ protected void consumeClassInstanceCreationExpressionWithTypeArguments() {
 			// handle type arguments
 			length = this.genericsLengthStack[this.genericsLengthPtr--];
 			this.genericsPtr -= length;
-			System.arraycopy(this.genericsStack, this.genericsPtr + 1, allocationExpression.typeArguments = new TypeReference[length], 0, length);
+			copyNonNull(this.genericsStack, this.genericsPtr + 1, allocationExpression.typeArguments = new TypeReference[length], 0, length);
 			allocationExpression.sourceStart = this.intStack[this.intPtr--];
 			checkForDiamond(allocationExpression.type);
 		}
@@ -3005,7 +3005,7 @@ private void helperConstructorHeaderNameWithTypeParameters(ConstructorDeclaratio
 	// consume type parameters
 	int length = this.genericsLengthStack[this.genericsLengthPtr--];
 	this.genericsPtr -= length;
-	System.arraycopy(this.genericsStack, this.genericsPtr + 1, cd.typeParameters = new TypeParameter[length], 0, length);
+	copyNonNull(this.genericsStack, this.genericsPtr + 1, cd.typeParameters = new TypeParameter[length], 0, length);
 
 	//modifiers
 	cd.declarationSourceStart = this.intStack[this.intPtr--];
@@ -3318,7 +3318,7 @@ protected void consumeEnterAnonymousClassBody(boolean qualified) {
 	int argumentLength;
 	if ((argumentLength = this.expressionLengthStack[this.expressionLengthPtr--]) != 0) {
 		this.expressionPtr -= argumentLength;
-		System.arraycopy(
+		copyNonNull(
 			this.expressionStack,
 			this.expressionPtr + 1,
 			alloc.arguments = new Expression[argumentLength],
@@ -3521,7 +3521,7 @@ protected void consumeEnumConstantHeader() {
       int length;
       if ((length = this.expressionLengthStack[this.expressionLengthPtr--]) != 0) {
          this.expressionPtr -= length;
-         System.arraycopy(
+         copyNonNull(
                this.expressionStack,
                this.expressionPtr + 1,
                allocationExpression.arguments = new Expression[length],
@@ -3536,7 +3536,7 @@ protected void consumeEnumConstantHeader() {
       int length;
       if ((length = this.expressionLengthStack[this.expressionLengthPtr--]) != 0) {
          this.expressionPtr -= length;
-         System.arraycopy(
+         copyNonNull(
                this.expressionStack,
                this.expressionPtr + 1,
                allocationExpression.arguments = new Expression[length],
@@ -3787,7 +3787,7 @@ protected void consumeEnumHeaderNameWithTypeParameters() {
 	// consume type parameters
 	int length = this.genericsLengthStack[this.genericsLengthPtr--];
 	this.genericsPtr -= length;
-	System.arraycopy(this.genericsStack, this.genericsPtr + 1, enumDeclaration.typeParameters = new TypeParameter[length], 0, length);
+	copyNonNull(this.genericsStack, this.genericsPtr + 1, enumDeclaration.typeParameters = new TypeParameter[length], 0, length);
 
 	problemReporter().invalidUsageOfTypeParametersForEnumDeclaration(enumDeclaration);
 
@@ -3945,7 +3945,7 @@ protected void consumeExplicitConstructorInvocation(int flag, int recFlag) {
 	int length;
 	if ((length = this.expressionLengthStack[this.expressionLengthPtr--]) != 0) {
 		this.expressionPtr -= length;
-		System.arraycopy(this.expressionStack, this.expressionPtr + 1, ecc.arguments = new Expression[length], 0, length);
+		copyNonNull(this.expressionStack, this.expressionPtr + 1, ecc.arguments = new Expression[length], 0, length);
 	}
 	switch (flag) {
 		case 0 :
@@ -3980,11 +3980,11 @@ protected void consumeExplicitConstructorInvocationWithTypeArguments(int flag, i
 	int length;
 	if ((length = this.expressionLengthStack[this.expressionLengthPtr--]) != 0) {
 		this.expressionPtr -= length;
-		System.arraycopy(this.expressionStack, this.expressionPtr + 1, ecc.arguments = new Expression[length], 0, length);
+		copyNonNull(this.expressionStack, this.expressionPtr + 1, ecc.arguments = new Expression[length], 0, length);
 	}
 	length = this.genericsLengthStack[this.genericsLengthPtr--];
 	this.genericsPtr -= length;
-	System.arraycopy(this.genericsStack, this.genericsPtr + 1, ecc.typeArguments = new TypeReference[length], 0, length);
+	copyNonNull(this.genericsStack, this.genericsPtr + 1, ecc.typeArguments = new TypeReference[length], 0, length);
 	ecc.typeArgumentsSourceStart = this.intStack[this.intPtr--];
 
 	switch (flag) {
@@ -4287,7 +4287,7 @@ protected void consumeInsideCastExpressionLL1WithBounds() {
 	int additionalBoundsLength = this.genericsLengthStack[this.genericsLengthPtr--];
 	TypeReference[] bounds = new TypeReference[additionalBoundsLength + 1];
 	this.genericsPtr -= additionalBoundsLength;
-	System.arraycopy(this.genericsStack, this.genericsPtr + 1, bounds, 1, additionalBoundsLength);
+	copyNonNull(this.genericsStack, this.genericsPtr + 1, bounds, 1, additionalBoundsLength);
 
 	pushOnGenericsLengthStack(0); // handle type arguments
 	pushOnGenericsIdentifiersLengthStack(this.identifierLengthStack[this.identifierLengthPtr]);
@@ -4459,7 +4459,7 @@ protected void consumeInterfaceHeaderExtends() {
 	//super interfaces
 	this.astPtr -= length;
 	TypeDeclaration typeDecl = (TypeDeclaration) this.astStack[this.astPtr];
-	System.arraycopy(
+	copyNonNull(
 		this.astStack,
 		this.astPtr + 1,
 		typeDecl.superInterfaces = new TypeReference[length],
@@ -4546,7 +4546,7 @@ protected void consumePermittedTypes() {
 	this.astPtr -= length;
 	TypeDeclaration typeDecl = (TypeDeclaration) this.astStack[this.astPtr];
 	typeDecl.restrictedIdentifierStart = this.intStack[this.intPtr--];
-	System.arraycopy(
+	copyNonNull(
 		this.astStack,
 		this.astPtr + 1,
 		typeDecl.permittedTypes = new TypeReference[length],
@@ -5182,7 +5182,7 @@ protected void consumeMethodHeaderNameWithTypeParameters(boolean isAnnotationMet
 	// consume type parameters
 	int length = this.genericsLengthStack[this.genericsLengthPtr--];
 	this.genericsPtr -= length;
-	System.arraycopy(this.genericsStack, this.genericsPtr + 1, md.typeParameters = new TypeParameter[length], 0, length);
+	copyNonNull(this.genericsStack, this.genericsPtr + 1, md.typeParameters = new TypeParameter[length], 0, length);
 
 	//modifiers
 	md.declarationSourceStart = this.intStack[this.intPtr--];
@@ -5238,7 +5238,7 @@ protected void consumeMethodHeaderRightParen() {
 		if (arg.isReceiver()) {
 			md.receiver = (Receiver) arg;
 			if (length > 1) {
-				System.arraycopy(
+				copyNonNull(
 					this.astStack,
 					this.astPtr + 2,
 					md.arguments = new Argument[length - 1],
@@ -5263,7 +5263,7 @@ protected void consumeMethodHeaderRightParen() {
 			}
 			md.bits |= (arg.type.bits & ASTNode.HasTypeAnnotations);
 		} else {
-			System.arraycopy(
+			copyNonNull(
 					this.astStack,
 					this.astPtr + 1,
 					md.arguments = new Argument[length],
@@ -5300,7 +5300,7 @@ protected void consumeMethodHeaderThrowsClause() {
 	int length = this.astLengthStack[this.astLengthPtr--];
 	this.astPtr -= length;
 	AbstractMethodDeclaration md = (AbstractMethodDeclaration) this.astStack[this.astPtr];
-	System.arraycopy(
+	copyNonNull(
 		this.astStack,
 		this.astPtr + 1,
 		md.thrownExceptions = new TypeReference[length],
@@ -5364,7 +5364,7 @@ protected void consumeMethodInvocationNameWithTypeArguments() {
 	// handle type arguments
 	int length = this.genericsLengthStack[this.genericsLengthPtr--];
 	this.genericsPtr -= length;
-	System.arraycopy(this.genericsStack, this.genericsPtr + 1, m.typeArguments = new TypeReference[length], 0, length);
+	copyNonNull(this.genericsStack, this.genericsPtr + 1, m.typeArguments = new TypeReference[length], 0, length);
 	this.intPtr--;  // consume position of '<'
 
 	m.receiver = getUnspecifiedReference();
@@ -5400,7 +5400,7 @@ protected void consumeMethodInvocationPrimaryWithTypeArguments() {
 	// handle type arguments
 	int length = this.genericsLengthStack[this.genericsLengthPtr--];
 	this.genericsPtr -= length;
-	System.arraycopy(this.genericsStack, this.genericsPtr + 1, m.typeArguments = new TypeReference[length], 0, length);
+	copyNonNull(this.genericsStack, this.genericsPtr + 1, m.typeArguments = new TypeReference[length], 0, length);
 	this.intPtr--; // consume position of '<'
 
 	m.receiver = this.expressionStack[this.expressionPtr];
@@ -5435,7 +5435,7 @@ protected void consumeMethodInvocationSuperWithTypeArguments() {
 	// handle type arguments
 	int length = this.genericsLengthStack[this.genericsLengthPtr--];
 	this.genericsPtr -= length;
-	System.arraycopy(this.genericsStack, this.genericsPtr + 1, m.typeArguments = new TypeReference[length], 0, length);
+	copyNonNull(this.genericsStack, this.genericsPtr + 1, m.typeArguments = new TypeReference[length], 0, length);
 	m.sourceStart = this.intStack[this.intPtr--]; // start position of the super keyword
 
 	m.receiver = new SuperReference(m.sourceStart, this.endPosition);
@@ -5699,7 +5699,7 @@ protected void consumeTargetModuleList() {
 	this.astPtr -= length;
 	PackageVisibilityStatement node = (PackageVisibilityStatement) this.astStack[this.astPtr];
 	if (length > 0) {
-	System.arraycopy(
+	copyNonNull(
 		this.astStack,
 		this.astPtr + 1,
 		node.targets = new ModuleReference[length],
@@ -5842,7 +5842,7 @@ protected void consumeWithClause() {
 	this.astPtr -= length;
 
 	ProvidesStatement service = (ProvidesStatement) this.astStack[this.astPtr];
-	System.arraycopy(
+	copyNonNull(
 		this.astStack,
 		this.astPtr + 1,
 		service.implementations = new TypeReference[length],
@@ -6374,7 +6374,7 @@ protected void consumeReduceImports() {
 	int length;
 	if ((length = this.astLengthStack[this.astLengthPtr--]) != 0) {
 		this.astPtr -= length;
-		System.arraycopy(
+		copyNonNull(
 			this.astStack,
 			this.astPtr + 1,
 			this.compilationUnit.imports = new ImportReference[length],
@@ -8234,7 +8234,7 @@ protected void consumeLambdaHeader() {
 	this.astPtr -= length;
 	//arguments
 	if (length != 0) {
-		System.arraycopy(
+		copyNonNull(
 			this.astStack,
 			this.astPtr + 1,
 			arguments = new Argument[length],
@@ -8394,7 +8394,7 @@ protected void consumeReferenceExpressionTypeForm(boolean isPrimitive) { // actu
 	int length = this.genericsLengthStack[this.genericsLengthPtr--];
 	if (length > 0) {
 		this.genericsPtr -= length;
-		System.arraycopy(this.genericsStack, this.genericsPtr + 1, typeArguments = new TypeReference[length], 0, length);
+		copyNonNull(this.genericsStack, this.genericsPtr + 1, typeArguments = new TypeReference[length], 0, length);
 		this.intPtr--;  // pop type arguments source start.
 	}
 
@@ -8438,7 +8438,7 @@ protected void consumeReferenceExpressionPrimaryForm() {
 	int length = this.genericsLengthStack[this.genericsLengthPtr--];
 	if (length > 0) {
 		this.genericsPtr -= length;
-		System.arraycopy(this.genericsStack, this.genericsPtr + 1, typeArguments = new TypeReference[length], 0, length);
+		copyNonNull(this.genericsStack, this.genericsPtr + 1, typeArguments = new TypeReference[length], 0, length);
 		this.intPtr--;  // pop type arguments source start.
 	}
 
@@ -8463,7 +8463,7 @@ protected void consumeReferenceExpressionSuperForm() {
 	int length = this.genericsLengthStack[this.genericsLengthPtr--];
 	if (length > 0) {
 		this.genericsPtr -= length;
-		System.arraycopy(this.genericsStack, this.genericsPtr + 1, typeArguments = new TypeReference[length], 0, length);
+		copyNonNull(this.genericsStack, this.genericsPtr + 1, typeArguments = new TypeReference[length], 0, length);
 		this.intPtr--;  // pop type arguments source start.
 	}
 
@@ -8501,7 +8501,7 @@ protected void consumeReferenceExpressionGenericTypeForm() {
 	int length = this.genericsLengthStack[this.genericsLengthPtr--];
 	if (length > 0) {
 		this.genericsPtr -= length;
-		System.arraycopy(this.genericsStack, this.genericsPtr + 1, typeArguments = new TypeReference[length], 0, length);
+		copyNonNull(this.genericsStack, this.genericsPtr + 1, typeArguments = new TypeReference[length], 0, length);
 		this.intPtr--;  // pop type arguments source start.
 	}
 
@@ -8686,7 +8686,7 @@ protected void consumeStatementYield() {
 
 	// add the compliance check
 		if (this.expressionLengthStack[this.expressionLengthPtr--] != 0) {
-			Expression expr = this.expressionStack[this.expressionPtr--];
+			Expression expr = java.util.Objects.requireNonNull(this.expressionStack[this.expressionPtr--]);
 			YieldStatement yieldStatement = new YieldStatement(
 					expr,
 					false,
@@ -8734,11 +8734,11 @@ protected void consumeStatementDo() {
 	//the 'while' pushes a value on this.intStack that we need to remove
 	this.intPtr--;
 
-	Statement statement = (Statement) this.astStack[this.astPtr];
+	Statement statement = java.util.Objects.requireNonNull((Statement) this.astStack[this.astPtr]);
 	this.expressionLengthPtr--;
 	this.astStack[this.astPtr] =
 		new DoStatement(
-			this.expressionStack[this.expressionPtr--],
+			java.util.Objects.requireNonNull(this.expressionStack[this.expressionPtr--]),
 			statement,
 			this.intStack[this.intPtr--],
 			this.endStatementPosition);
@@ -8758,7 +8758,7 @@ protected void consumeStatementFor() {
 
 	//statements
 	this.astLengthPtr--;
-	Statement statement = (Statement) this.astStack[this.astPtr--];
+	Statement statement = java.util.Objects.requireNonNull((Statement) this.astStack[this.astPtr--]);
 
 	//updates are on the expresion stack
 	if ((length = this.expressionLengthStack[this.expressionLengthPtr--]) == 0) {
@@ -8816,10 +8816,10 @@ protected void consumeStatementIfNoElse() {
 
 	//optimize the push/pop
 	this.expressionLengthPtr--;
-	Statement thenStatement = (Statement) this.astStack[this.astPtr];
+	Statement thenStatement = java.util.Objects.requireNonNull((Statement) this.astStack[this.astPtr]);
 	this.astStack[this.astPtr] =
 		new IfStatement(
-			this.expressionStack[this.expressionPtr--],
+			java.util.Objects.requireNonNull(this.expressionStack[this.expressionPtr--]),
 			thenStatement,
 			this.intStack[this.intPtr--],
 			this.endStatementPosition);
@@ -8836,8 +8836,8 @@ protected void consumeStatementIfWithElse() {
 	//optimize the push/pop
 	this.astStack[--this.astPtr] =
 		new IfStatement(
-			this.expressionStack[this.expressionPtr--],
-			(Statement) this.astStack[this.astPtr],
+			java.util.Objects.requireNonNull(this.expressionStack[this.expressionPtr--]),
+			java.util.Objects.requireNonNull((Statement) this.astStack[this.astPtr]),
 			(Statement) this.astStack[this.astPtr + 1],
 			this.intStack[this.intPtr--],
 			this.endStatementPosition);
@@ -8847,7 +8847,7 @@ protected void consumeStatementLabel() {
 	// LabeledStatementNoShortIf ::= 'Identifier' ':' StatementNoShortIf
 
 	//optimize push/pop
-	Statement statement = (Statement) this.astStack[this.astPtr];
+	Statement statement = java.util.Objects.requireNonNull((Statement) this.astStack[this.astPtr]);
 	this.astStack[this.astPtr] =
 		new LabeledStatement(
 			this.identifierStack[this.identifierPtr],
@@ -8881,7 +8881,7 @@ protected void consumeSwitchStatementOrExpression(boolean isStmt) {
 	int length;
 	SwitchStatement switchStatement = isStmt ? new SwitchStatement() : new SwitchExpression();
 	this.expressionLengthPtr--;
-	switchStatement.expression = this.expressionStack[this.expressionPtr--];
+	switchStatement.expression = java.util.Objects.requireNonNull(this.expressionStack[this.expressionPtr--]);
 	if ((length = this.astLengthStack[this.astLengthPtr--]) != 0) {
 		this.astPtr -= length;
 		System.arraycopy(
@@ -8916,7 +8916,7 @@ protected void consumeStatementSynchronized() {
 		this.expressionLengthPtr--;
 		this.astStack[++this.astPtr] =
 			new SynchronizedStatement(
-				this.expressionStack[this.expressionPtr--],
+				java.util.Objects.requireNonNull(this.expressionStack[this.expressionPtr--]),
 				null,
 				this.intStack[this.intPtr--],
 				this.endStatementPosition);
@@ -8924,7 +8924,7 @@ protected void consumeStatementSynchronized() {
 		this.expressionLengthPtr--;
 		this.astStack[this.astPtr] =
 			new SynchronizedStatement(
-				this.expressionStack[this.expressionPtr--],
+				java.util.Objects.requireNonNull(this.expressionStack[this.expressionPtr--]),
 				(Block) this.astStack[this.astPtr],
 				this.intStack[this.intPtr--],
 				this.endStatementPosition);
@@ -8935,7 +8935,7 @@ protected void consumeStatementSynchronized() {
 protected void consumeStatementThrow() {
 	// ThrowStatement ::= 'throw' Expression ';'
 	this.expressionLengthPtr--;
-	pushOnAstStack(new ThrowStatement(this.expressionStack[this.expressionPtr--], this.intStack[this.intPtr--], this.endStatementPosition));
+	pushOnAstStack(new ThrowStatement(java.util.Objects.requireNonNull(this.expressionStack[this.expressionPtr--]), this.intStack[this.intPtr--], this.endStatementPosition));
 }
 protected void consumeStatementTry(boolean withFinally, boolean hasResources) {
 	// TryStatement ::= 'try'  Block Catches
@@ -8953,20 +8953,20 @@ protected void consumeStatementTry(boolean withFinally, boolean hasResources) {
 	//catches are handle by two <argument-block> [see statementCatch]
 	if ((length = this.astLengthStack[this.astLengthPtr--]) != 0) {
 		if (length == 1) {
-			tryStmt.catchBlocks = new Block[] {(Block) this.astStack[this.astPtr--]};
-			tryStmt.catchArguments = new Argument[] {(Argument) this.astStack[this.astPtr--]};
+			tryStmt.catchBlocks = new Block[] {java.util.Objects.requireNonNull((Block) this.astStack[this.astPtr--])};
+			tryStmt.catchArguments = new Argument[] {java.util.Objects.requireNonNull((Argument) this.astStack[this.astPtr--])};
 		} else {
 			Block[] bks = (tryStmt.catchBlocks = new Block[length]);
 			Argument[] args = (tryStmt.catchArguments = new Argument[length]);
 			while (length-- > 0) {
-				bks[length] = (Block) this.astStack[this.astPtr--];
-				args[length] = (Argument) this.astStack[this.astPtr--];
+				bks[length] = java.util.Objects.requireNonNull((Block) this.astStack[this.astPtr--]);
+				args[length] = java.util.Objects.requireNonNull((Argument) this.astStack[this.astPtr--]);
 			}
 		}
 	}
 	//try
 	this.astLengthPtr--;
-	tryStmt.tryBlock = (Block) this.astStack[this.astPtr--];
+	tryStmt.tryBlock = java.util.Objects.requireNonNull((Block) this.astStack[this.astPtr--]);
 
 	if (hasResources) {
 		// get the resources
@@ -9000,10 +9000,10 @@ protected void consumeStatementWhile() {
 	// WhileStatementNoShortIf ::= 'while' '(' Expression ')' StatementNoShortIf
 
 	this.expressionLengthPtr--;
-	Statement statement = (Statement) this.astStack[this.astPtr];
+	Statement statement = java.util.Objects.requireNonNull((Statement) this.astStack[this.astPtr]);
 	this.astStack[this.astPtr] =
 		new WhileStatement(
-			this.expressionStack[this.expressionPtr--],
+			java.util.Objects.requireNonNull(this.expressionStack[this.expressionPtr--]),
 			statement,
 			this.intStack[this.intPtr--],
 			this.endStatementPosition);
@@ -9127,7 +9127,7 @@ protected void consumeSwitchLabels(boolean shouldConcat, boolean isSwitchRule) {
 	int length = 0;
 	if ((length = this.expressionLengthStack[this.expressionLengthPtr--]) > 0) {
 		this.expressionPtr -= length;
-		System.arraycopy(
+		copyNonNull(
 			this.expressionStack,
 			this.expressionPtr + 1,
 			labelExpressions = new Expression[length],
@@ -9670,7 +9670,7 @@ protected void consumeTypeHeaderNameWithTypeParameters() {
 	// consume type parameters
 	int length = this.genericsLengthStack[this.genericsLengthPtr--];
 	this.genericsPtr -= length;
-	System.arraycopy(this.genericsStack, this.genericsPtr + 1, typeDecl.typeParameters = new TypeParameter[length], 0, length);
+	copyNonNull(this.genericsStack, this.genericsPtr + 1, typeDecl.typeParameters = new TypeParameter[length], 0, length);
 
 	typeDecl.bodyStart = typeDecl.typeParameters[length-1].declarationSourceEnd + 1;
 
@@ -9739,7 +9739,7 @@ protected void consumeTypeParameter1WithExtendsAndBounds() {
 	int additionalBoundsLength = this.genericsLengthStack[this.genericsLengthPtr--];
 	TypeReference[] bounds = new TypeReference[additionalBoundsLength];
 	this.genericsPtr -= additionalBoundsLength;
-	System.arraycopy(this.genericsStack, this.genericsPtr + 1, bounds, 0, additionalBoundsLength);
+	copyNonNull(this.genericsStack, this.genericsPtr + 1, bounds, 0, additionalBoundsLength);
 	TypeReference superType = getTypeReference(this.intStack[this.intPtr--]);
 	TypeParameter typeParameter = (TypeParameter) this.genericsStack[this.genericsPtr];
 	typeParameter.declarationSourceEnd = bounds[additionalBoundsLength - 1].sourceEnd;
@@ -9791,7 +9791,7 @@ protected void consumeTypeParameters() {
 	if(this.currentElement instanceof RecoveredType recoveredType) {
 		int length = this.genericsLengthStack[this.genericsLengthPtr];
 		TypeParameter[] typeParameters = new TypeParameter[length];
-		System.arraycopy(this.genericsStack, this.genericsPtr - length + 1, typeParameters, 0, length);
+		copyNonNull(this.genericsStack, this.genericsPtr - length + 1, typeParameters, 0, length);
 
 		recoveredType.add(typeParameters, startPos);
 	}
@@ -9809,7 +9809,7 @@ protected void consumeTypeParameterWithExtendsAndBounds() {
 	int additionalBoundsLength = this.genericsLengthStack[this.genericsLengthPtr--];
 	TypeReference[] bounds = new TypeReference[additionalBoundsLength];
 	this.genericsPtr -= additionalBoundsLength;
-	System.arraycopy(this.genericsStack, this.genericsPtr + 1, bounds, 0, additionalBoundsLength);
+	copyNonNull(this.genericsStack, this.genericsPtr + 1, bounds, 0, additionalBoundsLength);
 	TypeReference superType = getTypeReference(this.intStack[this.intPtr--]);
 	TypeParameter typeParameter = (TypeParameter) this.genericsStack[this.genericsPtr];
 	typeParameter.type = superType;
@@ -10358,7 +10358,7 @@ protected void dispatchDeclarationInto(int length) {
 			switch (flagI) {
 				case 1 :
 					size1 += (length2 = end - start);
-					System.arraycopy(
+					copyNonNull(
 						this.astStack,
 						this.astPtr + start + 1,
 						typeDecl.fields,
@@ -10448,7 +10448,7 @@ protected void dispatchDeclarationIntoEnumDeclaration(int length) {
 			switch (flagI) {
 				case 1 :
 					size1 += (length2 = end - start);
-					System.arraycopy(
+					copyNonNull(
 							this.astStack,
 							this.astPtr + start + 1,
 							enumDeclaration.fields,
@@ -10678,7 +10678,7 @@ public int[] getJavaDocPositions() {
 public void getMethodBodies(CompilationUnitDeclaration unit) {
 	//fill the methods bodies in order for the code to be generated
 
-	if (unit == null) return;
+	// SIG-1: unit is never null
 
 	if (unit.ignoreMethodBodies) {
 		unit.ignoreFurtherInvestigation = true;
@@ -10868,7 +10868,7 @@ protected TypeReference getTypeReferenceForGenericType(int dim, int identifierLe
 		} else {
 			typeArguments = new TypeReference[currentTypeArgumentsLength];
 			this.genericsPtr -= currentTypeArgumentsLength;
-			System.arraycopy(this.genericsStack, this.genericsPtr + 1, typeArguments, 0, currentTypeArgumentsLength);
+			copyNonNull(this.genericsStack, this.genericsPtr + 1, typeArguments, 0, currentTypeArgumentsLength);
 		}
 		ParameterizedSingleTypeReference parameterizedSingleTypeReference = new ParameterizedSingleTypeReference(this.identifierStack[this.identifierPtr], typeArguments, dim, annotationsOnDimensions, this.identifierPositionStack[this.identifierPtr--]);
 		if (dim != 0) {
@@ -10890,7 +10890,7 @@ protected TypeReference getTypeReferenceForGenericType(int dim, int identifierLe
 			int currentTypeArgumentsLength = this.genericsLengthStack[this.genericsLengthPtr--];
 			if (currentTypeArgumentsLength > 0) {
 				this.genericsPtr -= currentTypeArgumentsLength;
-				System.arraycopy(this.genericsStack, this.genericsPtr + 1, typeArguments[index - 1] = new TypeReference[currentTypeArgumentsLength], 0, currentTypeArgumentsLength);
+				copyNonNull(this.genericsStack, this.genericsPtr + 1, typeArguments[index - 1] = new TypeReference[currentTypeArgumentsLength], 0, currentTypeArgumentsLength);
 			} else if (currentTypeArgumentsLength < 0) {
 				// diamond case for qualified type reference (java.util.ArrayList<>)
 				typeArguments[index - 1] = TypeReference.NO_TYPE_ARGUMENTS;
@@ -11461,7 +11461,7 @@ protected MessageSend newMessageSend() {
 	int length;
 	if ((length = this.expressionLengthStack[this.expressionLengthPtr--]) != 0) {
 		this.expressionPtr -= length;
-		System.arraycopy(
+		copyNonNull(
 			this.expressionStack,
 			this.expressionPtr + 1,
 			m.arguments = new Expression[length],
@@ -11475,7 +11475,7 @@ protected MessageSend newMessageSendWithTypeArguments() {
 	int length;
 	if ((length = this.expressionLengthStack[this.expressionLengthPtr--]) != 0) {
 		this.expressionPtr -= length;
-		System.arraycopy(
+		copyNonNull(
 			this.expressionStack,
 			this.expressionPtr + 1,
 			m.arguments = new Expression[length],
@@ -11736,7 +11736,7 @@ try {
 			RecoveryScannerData data = this.referenceContext.compilationResult().recoveryScannerData;
 
 			if(this.recoveryScanner == null) {
-				this.recoveryScanner = new RecoveryScanner(this.scanner, data);
+				this.recoveryScanner = new RecoveryScanner(java.util.Objects.requireNonNull(this.scanner) /* SIG-1 */, data);
 			} else {
 				this.recoveryScanner.setData(data);
 			}
@@ -11929,7 +11929,7 @@ public CompilationUnitDeclaration parse(
 
 		var problemReporterContext = this.problemReporter.referenceContext;
 		this.problemReporter.referenceContext = this.referenceContext;
-		if (this.problemReporter != null && this.options != null && this.options.requestedSourceVersion != null && !this.options.requestedSourceVersion.isBlank()) {
+		if (/* SIG-1: never null */ this.options != null && this.options.requestedSourceVersion != null && !this.options.requestedSourceVersion.isBlank()) {
 			try {
 				var requestedVersion = Version.parse(this.options.requestedSourceVersion);
 				var latestVersion = Version.parse(CompilerOptions.getLatestVersion());
@@ -11968,7 +11968,7 @@ public CompilationUnitDeclaration parse(
 		// tag unit has having read bodies
 		if (!this.diet) unit.bits |= ASTNode.HasAllMethodBodies;
 	}
-	return unit;
+	return java.util.Objects.requireNonNull(unit); // SIG-1
 }
 // A P I
 
@@ -12385,7 +12385,7 @@ public ProblemReporter problemReporter(){
 		this.compilationUnit.compilationResult.lineSeparatorPositions = this.scanner.getLineEnds();
 	}
 	this.problemReporter.referenceContext = this.referenceContext;
-	return this.problemReporter;
+	return java.util.Objects.requireNonNull(this.problemReporter); // SIG-1
 }
 protected void pushIdentifier(char [] identifier, long position) {
 	int stackLength = this.identifierStack.length;
@@ -13307,6 +13307,18 @@ protected boolean isParsingJava17Plus() {
 protected boolean isPreviewEnabled() {
 	return this.options != null && this.options.sourceLevel == ClassFileConstants.getLatestJDKLevel()
 			&& this.options.enablePreviewFeatures;
+}
+/** SIG-1: {@code System.arraycopy} out of a parser stack, for slots the grammar always fills: a null one is a NullPointerException. */
+static void copyNonNull(ASTNode[] stack, int from, Object nodes, int to, int length) {
+	for (int i = 0; i < length; i++) java.util.Objects.requireNonNull(stack[from + i]);
+	System.arraycopy(stack, from, nodes, to, length);
+}
+/** SIG-1: the reporter of a {@link #Parser()}, which nothing reads. */
+private static final class NoProblemReporter {
+	static final ProblemReporter INSTANCE = new ProblemReporter(
+			org.eclipse.jdt.internal.compiler.DefaultErrorHandlingPolicies.exitAfterAllProblems(),
+			new CompilerOptions(),
+			new org.eclipse.jdt.internal.compiler.problem.DefaultProblemFactory());
 }
 }
 

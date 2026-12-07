@@ -325,7 +325,7 @@ private static void checkAlternateBinding(BlockScope scope, Expression receiver,
 				int argc = arguments.length; // NULL-6
 				Expression [] newArguments = new Expression[argc];
 				for (int i = 0; i < argc; i++)
-					newArguments[i] = arguments[i] instanceof CastExpression castExpression ? castExpression.expression : arguments[i];
+					newArguments[i] = arguments[i] instanceof CastExpression castExpression ? java.util.Objects.requireNonNull(castExpression.expression) /* SIG-1 */ : arguments[i];
 				fic.invocationArguments = newArguments;
 				return fic;
 			}

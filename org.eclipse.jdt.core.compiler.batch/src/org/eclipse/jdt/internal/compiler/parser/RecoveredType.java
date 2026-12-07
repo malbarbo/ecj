@@ -762,7 +762,7 @@ public void updateFromParserState(){
 			}
 			if(canConsume) {
 				TypeDeclaration typeDecl = (TypeDeclaration)parser.astStack[parser.astPtr];
-				System.arraycopy(parser.genericsStack, genericsPtr - length + 1, typeDecl.typeParameters = new TypeParameter[length], 0, length);
+				Parser.copyNonNull(parser.genericsStack, genericsPtr - length + 1, typeDecl.typeParameters = new TypeParameter[length], 0, length);
 				typeDecl.bodyStart = typeDecl.typeParameters[length-1].declarationSourceEnd + 1;
 				parser.listTypeParameterLength = 0;
 				parser.lastCheckPoint = typeDecl.bodyStart;

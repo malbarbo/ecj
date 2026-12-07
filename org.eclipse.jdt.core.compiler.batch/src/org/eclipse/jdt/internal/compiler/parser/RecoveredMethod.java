@@ -94,7 +94,7 @@ public RecoveredElement add(Block nestedBlockDeclaration, int bracketBalanceValu
 	} else {
 		this.methodBody = new RecoveredBlock(nestedBlockDeclaration, this, bracketBalanceValue);
 	}
-	if (nestedBlockDeclaration.sourceEnd == 0) return this.methodBody;
+	if (nestedBlockDeclaration.sourceEnd == 0) return java.util.Objects.requireNonNull(this.methodBody); // SIG-1
 	return this;
 }
 /*

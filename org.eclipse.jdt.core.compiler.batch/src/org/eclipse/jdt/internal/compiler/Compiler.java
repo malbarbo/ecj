@@ -962,7 +962,7 @@ public class Compiler implements ITypeRequestor, ProblemSeverities {
 				this.lookupEnvironment.completeTypeBindings();
 			}
 			this.lookupEnvironment.unitBeingCompleted = unit;
-			this.parser.getMethodBodies(unit);
+			this.parser.getMethodBodies(java.util.Objects.requireNonNull(unit)); // SIG-1
 			if (unit.scope != null) {
 				// fault in fields & methods
 				unit.scope.faultInTypes();

@@ -69,7 +69,7 @@ public RecoveredElement add(Block nestedBlockDeclaration, int bracketBalanceValu
 		return this.initializerBody = new RecoveredBlock(nestedBlockDeclaration, this, bracketBalanceValue);
 	}
 	this.initializerBody.blockDeclaration.sourceEnd = 0; /* needed to allow adding more elements to the existing initializerBody */
-	if (nestedBlockDeclaration.sourceEnd == 0) return this.initializerBody;
+	if (nestedBlockDeclaration.sourceEnd == 0) return java.util.Objects.requireNonNull(this.initializerBody); // SIG-1
 	return this.initializerBody.add(nestedBlockDeclaration, bracketBalanceValue, true);
 }
 /*

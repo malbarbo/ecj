@@ -3105,7 +3105,7 @@ private IModule extractModuleDesc(String fileName, Supplier<CompilationUnit> cuS
 		Parser parser = new Parser(new ProblemReporter(getHandlingPolicy(),
 				new CompilerOptions(opts), getProblemFactory()), false);
 
-		ICompilationUnit cu = cuSupplier.get();
+		ICompilationUnit cu = java.util.Objects.requireNonNull(cuSupplier.get()); // SIG-1
 		CompilationResult compilationResult = new CompilationResult(cu, 0, 1, 10);
 		CompilationUnitDeclaration unit = parser.parse(cu, compilationResult);
 		if (unit.isModuleInfo() && unit.moduleDeclaration != null) {

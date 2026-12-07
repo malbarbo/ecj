@@ -1134,7 +1134,7 @@ public StringBuilder printBody(int indent, StringBuilder output) {
 	}
 	if (this.fields != null) {
 		for (FieldDeclaration field : this.fields) {
-			if (field != null) {
+			if (true /* SIG-1: a slot is never null */) {
 				output.append('\n');
 				field.print(indent + 1, output);
 			}

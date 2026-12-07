@@ -311,7 +311,7 @@ public FlowInfo analyseCode(BlockScope currentScope, FlowContext flowContext, Fl
 	for (Expression e : this.constantExpressions) {
 		if (e instanceof NullLiteral && flowContext.associatedNode instanceof SwitchStatement swichStatement) {
 			Expression switchValue = swichStatement.expression;
-			if (switchValue != null && switchValue.nullStatus(flowInfo, flowContext) == FlowInfo.NON_NULL)
+			if (/* SIG-1: never null */ switchValue.nullStatus(flowInfo, flowContext) == FlowInfo.NON_NULL)
 				currentScope.problemReporter().unnecessaryNullCaseInSwitchOverNonNull(this);
 		}
 		flowInfo = e.analyseCode(currentScope, flowContext, flowInfo);

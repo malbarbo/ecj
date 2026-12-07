@@ -346,7 +346,7 @@ public ReferenceBinding askForType(char[][] compoundName, /*@NonNull*/ModuleBind
 			} else if (answer.isCompilationUnit()) {
 				// the type was found as a .java file, try to build it then search the cache
 				memento = stashGlobalData();
-				this.typeRequestor.accept(answer.getCompilationUnit(), answer.getAccessRestriction());
+				this.typeRequestor.accept(java.util.Objects.requireNonNull(answer.getCompilationUnit()) /* SIG-1 */, answer.getAccessRestriction());
 			} else if (answer.isSourceType()) {
 				// the type was found as a source model
 				PackageBinding pkg = answerModule.environment.computePackageFrom(compoundName, false /* valid pkg */);
@@ -421,7 +421,7 @@ ReferenceBinding askForType(PackageBinding packageBinding, char[] name, ModuleBi
 				// the type was found as a .java file, try to build it then search the cache
 				try {
 					memento = stashGlobalData();
-					this.typeRequestor.accept(answer.getCompilationUnit(), answer.getAccessRestriction());
+					this.typeRequestor.accept(java.util.Objects.requireNonNull(answer.getCompilationUnit()) /* SIG-1 */, answer.getAccessRestriction());
 				} catch (AbortCompilation abort) {
 					if (CharOperation.equals(name, TypeConstants.PACKAGE_INFO_NAME))
 						return null; // silently, requestor may not be able to handle compilation units (HierarchyResolver)

@@ -135,7 +135,7 @@ public class RangeUtil {
 			//members
 			TypeDeclaration[] memberTypeDeclarations = type.memberTypes;
 			if(memberTypeDeclarations != null && memberTypeDeclarations.length > 0) {
-				computeDietRange0(type.memberTypes, result);
+				computeDietRange0(memberTypeDeclarations, result);
 			}
 			//methods
 			AbstractMethodDeclaration[] methods = type.methods;

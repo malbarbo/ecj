@@ -1812,7 +1812,7 @@ public abstract class AbstractCommentParser implements JavadocTagConstants {
 										textToBeAdded = textToBeAdded.substring(iindex+1);
 									}
 									if (!textToBeAdded.isBlank()) {
-										pushSnippetText(this.source, this.textStart, this.index-1, false, snippetTag);
+										pushSnippetText(java.util.Objects.requireNonNull(this.source) /* SIG-1 */, this.textStart, this.index-1, false, snippetTag);
 										this.nonRegionTagCount = 0;
 										this.inlineTagCount = 0;
 									}
@@ -1845,7 +1845,7 @@ public abstract class AbstractCommentParser implements JavadocTagConstants {
 											}
 										}
 									}
-									pushSnippetText(this.source, this.textStart, textEndPosition, true, snippetTag);
+									pushSnippetText(java.util.Objects.requireNonNull(this.source) /* SIG-1 */, this.textStart, textEndPosition, true, snippetTag);
 									this.nonRegionTagCount = 0;
 									this.inlineTagCount = 0;
 								}
@@ -1886,7 +1886,7 @@ public abstract class AbstractCommentParser implements JavadocTagConstants {
 								this.textStart = previousPosition;
 							}
 							if (this.textStart != -1 && this.textStart < this.index) {
-								pushSnippetText(this.source, this.textStart,(innerTag!=null &&  indexOfLastComment >=0) ? textPos+indexOfLastComment+2:textPos, lvalid, snippetTag);
+								pushSnippetText(java.util.Objects.requireNonNull(this.source) /* SIG-1 */, this.textStart,(innerTag!=null &&  indexOfLastComment >=0) ? textPos+indexOfLastComment+2:textPos, lvalid, snippetTag);
 								if (handleNow) {
 									this.nonRegionTagCount = 0;
 									this.inlineTagCount = 0;
@@ -2040,7 +2040,7 @@ public abstract class AbstractCommentParser implements JavadocTagConstants {
 
 				if (tokenType == TokenNameEOF) {
 					if (!resetTextStartPos) {
-						pushExternalSnippetText(snippetScanner.source, textStartPosition, textEndPosition, false, snippetTag);
+						pushExternalSnippetText(java.util.Objects.requireNonNull(snippetScanner.source) /* SIG-1 */, textStartPosition, textEndPosition, false, snippetTag);
 					}
 					break;
 				}
@@ -2055,7 +2055,7 @@ public abstract class AbstractCommentParser implements JavadocTagConstants {
 				switch (tokenType) {
 					case TokenNameWHITESPACE:
 						if (containsNewLine(snippetScanner.getCurrentTokenString())) {
-							pushExternalSnippetText(snippetScanner.source, textStartPosition, textEndPosition, false, snippetTag);
+							pushExternalSnippetText(java.util.Objects.requireNonNull(snippetScanner.source) /* SIG-1 */, textStartPosition, textEndPosition, false, snippetTag);
 							resetTextStartPos = true;
 							newLineStarted = false;
 						}
@@ -2091,7 +2091,7 @@ public abstract class AbstractCommentParser implements JavadocTagConstants {
 								textStartPosition = previousPosition;
 							}
 							if (textStartPosition != -1 && textStartPosition < indexPos) {
-								pushExternalSnippetText(snippetScanner.source, textStartPosition,(innerTag!=null &&  indexOfLastComment >=0) ? textPos+indexOfLastComment+2:textPos, true, snippetTag);
+								pushExternalSnippetText(java.util.Objects.requireNonNull(snippetScanner.source) /* SIG-1 */, textStartPosition,(innerTag!=null &&  indexOfLastComment >=0) ? textPos+indexOfLastComment+2:textPos, true, snippetTag);
 								resetTextStartPos = true;
 								newLineStarted = false;
 								if (handleNow) {

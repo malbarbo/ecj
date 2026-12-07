@@ -461,11 +461,11 @@ public char[] getCurrentIdentifierSource() {
 	//return the token REAL source (aka unicodes are precomputed)
 	if (this.withoutUnicodePtr != 0) {
 //		//0 is used as a fast test flag so the real first char is in position 1
-		return getIdentifierIgnoringIgnorable(this.withoutUnicodeBuffer, 1, this.withoutUnicodePtr);
+		return getIdentifierIgnoringIgnorable(java.util.Objects.requireNonNull(this.withoutUnicodeBuffer) /* SIG-1 */, 1, this.withoutUnicodePtr);
 	}
 	int length = this.currentPosition - this.startPosition;
-	if (length == this.eofPosition) return this.source;
-	return getIdentifierIgnoringIgnorable(this.source, this.startPosition, this.currentPosition - this.startPosition);
+	if (length == this.eofPosition) return java.util.Objects.requireNonNull(this.source); // SIG-1
+	return getIdentifierIgnoringIgnorable(java.util.Objects.requireNonNull(this.source) /* SIG-1 */, this.startPosition, this.currentPosition - this.startPosition);
 }
 public char[] getIdentifierIgnoringIgnorable(char[] originalSource, int start, int length) {
 
@@ -2837,7 +2837,7 @@ private void parseTags() {
 				NLSTag currentTag = null;
 				final int currentLine = currentLinePtr + 1;
 				try {
-					currentTag = new NLSTag(pos + sourceDelta, end + sourceDelta, currentLine, extractInt(s, start, end));
+					currentTag = new NLSTag(pos + sourceDelta, end + sourceDelta, currentLine, extractInt(java.util.Objects.requireNonNull(s) /* SIG-1 */, start, end));
 				} catch (NumberFormatException e) {
 					currentTag = new NLSTag(pos + sourceDelta, end + sourceDelta, currentLine, -1);
 				}
@@ -3218,7 +3218,7 @@ public TerminalToken scanIdentifierOrKeywordWithBoundCheck() {
 		index = 1;
 	}
 
-	return internalScanIdentifierOrKeyword(index, length, data);
+	return internalScanIdentifierOrKeyword(index, length, java.util.Objects.requireNonNull(data)); // SIG-1
 }
 public TerminalToken scanIdentifierOrKeyword() {
 	//test keywords
@@ -3289,7 +3289,7 @@ public TerminalToken scanIdentifierOrKeyword() {
 		index = 1;
 	}
 
-	return internalScanIdentifierOrKeyword(index, length, data);
+	return internalScanIdentifierOrKeyword(index, length, java.util.Objects.requireNonNull(data)); // SIG-1
 }
 private TerminalToken internalScanIdentifierOrKeyword(int index, int length, char[] data) {
 	switch (data[index]) {
@@ -4997,7 +4997,7 @@ private VanguardParser getVanguardParser() {
 	}
 	this.vanguardScanner.setSource(this.source);
 	this.vanguardScanner.resetTo(this.startPosition, this.eofPosition - 1, isInModuleDeclaration(), this.scanContext);
-	return this.vanguardParser;
+	return java.util.Objects.requireNonNull(this.vanguardParser); // SIG-1
 }
 private VanguardParser getNewVanguardParser() {
 	VanguardScanner vs = getNewVanguardScanner();
