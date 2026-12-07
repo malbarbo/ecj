@@ -265,7 +265,7 @@ public void transferConstantPoolNameTo(TypeBinding substType) {
 		LocalTypeBinding substLocalType = (LocalTypeBinding) substType;
 		if (substLocalType.constantPoolName == null) {
 			substLocalType.setConstantPoolName(this.constantPoolName);
-			this.scope.compilationUnitScope().constantPoolNameUsage.put(substLocalType.constantPoolName, substLocalType);
+			this.scope.compilationUnitScope().constantPoolNameUsage.put(java.util.Objects.requireNonNull(substLocalType.constantPoolName) /* SIG-2 */, substLocalType);
 		}
 	}
 }

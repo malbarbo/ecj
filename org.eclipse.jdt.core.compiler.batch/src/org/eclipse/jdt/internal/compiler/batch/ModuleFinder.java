@@ -301,7 +301,7 @@ public class ModuleFinder {
 		CompilationUnitDeclaration unit = parser.parse(cu, compilationResult);
 		if (unit.isModuleInfo() && unit.moduleDeclaration != null) {
 			cu.module = unit.moduleDeclaration.moduleName;
-			return new BasicModule(unit.moduleDeclaration, pathEntry);
+			return new BasicModule(java.util.Objects.requireNonNull(unit.moduleDeclaration) /* SIG-2 */, pathEntry);
 		}
 		return null;
 	}

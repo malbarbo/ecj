@@ -73,7 +73,7 @@ public class OperandStack {
 		TypeBinding erasure = type.erasure();
 		if (erasure instanceof ArrayBinding array && array.leafComponentType instanceof IntersectionTypeBinding18)
 			erasure = this.scope.createArrayType(this.scope.getJavaLangObject(), array.dimensions);
-		return erasure;
+		return java.util.Objects.requireNonNull(erasure) /* SIG-2 */;
 	}
 
 	public void push(int localSlot) {

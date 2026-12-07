@@ -189,8 +189,8 @@ public class ReferenceExpression extends FunctionalExpression implements IPolyEx
 		if (isMethodReference()) {
 			if (generateSecretReceiverVariable) {
 				this.lhs.generateCode(currentScope, codeStream, true);
-				codeStream.store(this.receiverVariable, false);
-				codeStream.addVariable(this.receiverVariable);
+				codeStream.store(java.util.Objects.requireNonNull(this.receiverVariable) /* SIG-2 */, false);
+				codeStream.addVariable(java.util.Objects.requireNonNull(this.receiverVariable) /* SIG-2 */);
 			}
 			MessageSend message = new MessageSend();
 			message.selector = this.selector;

@@ -283,7 +283,7 @@ public void generateStoreSaveValueIfNecessary(Scope scope, CodeStream codeStream
 	if (this.saveValueVariable != null) {
 		codeStream.store(this.saveValueVariable, false);
 		// the variable is visible as soon as the local is stored
-		codeStream.addVariable(this.saveValueVariable);
+		codeStream.addVariable(java.util.Objects.requireNonNull(this.saveValueVariable) /* SIG-2 */);
 	}
 }
 

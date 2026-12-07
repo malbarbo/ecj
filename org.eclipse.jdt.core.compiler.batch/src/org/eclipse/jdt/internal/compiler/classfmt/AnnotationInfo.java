@@ -179,7 +179,7 @@ Object decodeDefaultValue() {
 			this.readOffset += 2;
 			break;
 		case '@':
-			value = new AnnotationInfo(this.reference, this.constantPoolOffsets, this.readOffset + this.structOffset, false, true);
+			value = new AnnotationInfo(java.util.Objects.requireNonNull(this.reference) /* SIG-2 */, java.util.Objects.requireNonNull(this.constantPoolOffsets) /* SIG-2 */, this.readOffset + this.structOffset, false, true);
 			this.readOffset += ((AnnotationInfo) value).readOffset;
 			break;
 		case '[':
@@ -204,11 +204,11 @@ Object decodeDefaultValue() {
 public IBinaryElementValuePair[] getElementValuePairs() {
 	if (this.pairs == null)
 		lazyInitialize();
-	return this.pairs;
+	return java.util.Objects.requireNonNull(this.pairs) /* SIG-2 */;
 }
 @Override
 public char[] getTypeName() {
-	return this.typename;
+	return java.util.Objects.requireNonNull(this.typename) /* SIG-2 */;
 }
 @Override
 public boolean isDeprecatedAnnotation() {

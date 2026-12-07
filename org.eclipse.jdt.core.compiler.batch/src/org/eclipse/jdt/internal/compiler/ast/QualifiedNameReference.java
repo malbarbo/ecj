@@ -369,7 +369,7 @@ public void generateCode(BlockScope currentScope, CodeStream codeStream, boolean
 					} else {
 						SyntheticMethodBinding accessor = this.syntheticReadAccessors == null ? null : this.syntheticReadAccessors[this.syntheticReadAccessors.length - 1];
 						if (accessor == null) {
-							TypeBinding constantPoolDeclaringClass = CodeStream.getConstantPoolDeclaringClass(currentScope, lastFieldBinding, getFinalReceiverType(), isFirst);
+							TypeBinding constantPoolDeclaringClass = CodeStream.getConstantPoolDeclaringClass(currentScope, lastFieldBinding, java.util.Objects.requireNonNull(getFinalReceiverType()) /* SIG-2 */, isFirst);
 							if (isStatic) {
 								codeStream.fieldAccess(Opcodes.OPC_getstatic, lastFieldBinding, constantPoolDeclaringClass);
 							} else {
@@ -419,7 +419,7 @@ public void generateCompoundAssignment(BlockScope currentScope, CodeStream codeS
 	boolean isFirst = lastFieldBinding == this.binding
 		&& (this.indexOfFirstFieldBinding == 1 || TypeBinding.equalsEquals(lastFieldBinding.declaringClass, currentScope.enclosingReceiverType()))
 		&& this.otherBindings == null; // could be dup: next.next.next
-	TypeBinding constantPoolDeclaringClass = CodeStream.getConstantPoolDeclaringClass(currentScope, lastFieldBinding, getFinalReceiverType(), isFirst);
+	TypeBinding constantPoolDeclaringClass = CodeStream.getConstantPoolDeclaringClass(currentScope, java.util.Objects.requireNonNull(lastFieldBinding) /* SIG-2 */, java.util.Objects.requireNonNull(getFinalReceiverType()) /* SIG-2 */, isFirst);
 	SyntheticMethodBinding accessor = this.syntheticReadAccessors == null ? null : this.syntheticReadAccessors[this.syntheticReadAccessors.length - 1];
 	if (lastFieldBinding.isStatic()) {
 		if (accessor == null) {
@@ -473,7 +473,7 @@ public void generatePostIncrement(BlockScope currentScope, CodeStream codeStream
 	boolean isFirst = lastFieldBinding == this.binding
 		&& (this.indexOfFirstFieldBinding == 1 || TypeBinding.equalsEquals(lastFieldBinding.declaringClass, currentScope.enclosingReceiverType()))
 		&& this.otherBindings == null; // could be dup: next.next.next
-	TypeBinding constantPoolDeclaringClass = CodeStream.getConstantPoolDeclaringClass(currentScope, lastFieldBinding, getFinalReceiverType(), isFirst);
+	TypeBinding constantPoolDeclaringClass = CodeStream.getConstantPoolDeclaringClass(currentScope, java.util.Objects.requireNonNull(lastFieldBinding) /* SIG-2 */, java.util.Objects.requireNonNull(getFinalReceiverType()) /* SIG-2 */, isFirst);
 	SyntheticMethodBinding accessor = this.syntheticReadAccessors == null
 			? null
 			: this.syntheticReadAccessors[this.syntheticReadAccessors.length - 1];
@@ -616,7 +616,7 @@ public FieldBinding generateReadSequence(BlockScope currentScope, CodeStream cod
 					if (needValue || (i > 0) || lastGenericCast != null) {
 						MethodBinding accessor = this.syntheticReadAccessors == null ? null : this.syntheticReadAccessors[i];
 						if (accessor == null) {
-							TypeBinding constantPoolDeclaringClass = CodeStream.getConstantPoolDeclaringClass(currentScope, lastFieldBinding, lastReceiverType, i == 0 && this.indexOfFirstFieldBinding == 1);
+							TypeBinding constantPoolDeclaringClass = CodeStream.getConstantPoolDeclaringClass(currentScope, lastFieldBinding, java.util.Objects.requireNonNull(lastReceiverType) /* SIG-2 */, i == 0 && this.indexOfFirstFieldBinding == 1);
 							if (lastFieldBinding.isStatic()) {
 								codeStream.fieldAccess(Opcodes.OPC_getstatic, lastFieldBinding, constantPoolDeclaringClass);
 							} else {
@@ -639,7 +639,7 @@ public FieldBinding generateReadSequence(BlockScope currentScope, CodeStream cod
 								if (TypeBinding.notEquals(initialFieldBinding.declaringClass, this.actualReceiverType.erasure())) {
 									MethodBinding accessor = this.syntheticReadAccessors == null ? null : this.syntheticReadAccessors[i];
 									if (accessor == null) {
-										TypeBinding constantPoolDeclaringClass = CodeStream.getConstantPoolDeclaringClass(currentScope, lastFieldBinding, lastReceiverType, i == 0 && this.indexOfFirstFieldBinding == 1);
+										TypeBinding constantPoolDeclaringClass = CodeStream.getConstantPoolDeclaringClass(currentScope, lastFieldBinding, java.util.Objects.requireNonNull(lastReceiverType) /* SIG-2 */, i == 0 && this.indexOfFirstFieldBinding == 1);
 										codeStream.fieldAccess(Opcodes.OPC_getstatic, lastFieldBinding, constantPoolDeclaringClass);
 									} else {
 										codeStream.invoke(Opcodes.OPC_invokestatic, accessor, null /* default declaringClass */);

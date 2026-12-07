@@ -653,7 +653,7 @@ public class SwitchStatement extends Expression {
 		// location (the argument label).
 		// we know at this point that the breakLabel already got placed
 		if (this.breakLabel.forwardReferenceCount() > 0) {
-			label.becomeDelegateFor(this.breakLabel);
+			label.becomeDelegateFor(java.util.Objects.requireNonNull(this.breakLabel) /* SIG-2 */);
 		}
 	}
 
@@ -814,9 +814,9 @@ public class SwitchStatement extends Expression {
 				int max = localKeysCopy[this.constantCount - 1];
 				int min = localKeysCopy[0];
 				if ((long) (this.constantCount * 2.5) > ((long) max - (long) min))
-					codeStream.tableswitch(this.swich.defaultLabel, min, max, this.constants, sortedIndexes, (CaseLabel[]) this.caseLabels);
+					codeStream.tableswitch(java.util.Objects.requireNonNull(this.swich.defaultLabel) /* SIG-2 */, min, max, java.util.Objects.requireNonNull(this.constants) /* SIG-2 */, sortedIndexes, java.util.Objects.requireNonNull((CaseLabel[]) this.caseLabels) /* SIG-2 */);
 				else
-					codeStream.lookupswitch(this.swich.defaultLabel, this.constants, sortedIndexes, (CaseLabel[]) this.caseLabels);
+					codeStream.lookupswitch(java.util.Objects.requireNonNull(this.swich.defaultLabel) /* SIG-2 */, java.util.Objects.requireNonNull(this.constants) /* SIG-2 */, sortedIndexes, java.util.Objects.requireNonNull((CaseLabel[]) this.caseLabels) /* SIG-2 */);
 				codeStream.recordPositionsFrom(codeStream.position, this.swich.expression.sourceEnd);
 			} else {
 				codeStream.pop();
@@ -971,8 +971,8 @@ public class SwitchStatement extends Expression {
 			@Override
 			protected void generateSelectorExpression(BlockScope currentScope, CodeStream codeStream) {
 				this.swich.expression.generateCode(currentScope, codeStream, true);
-				codeStream.store(this.swich.selector, true);  // leaves string on operand stack
-				codeStream.addVariable(this.swich.selector);
+				codeStream.store(java.util.Objects.requireNonNull(this.swich.selector) /* SIG-2 */, true);  // leaves string on operand stack
+				codeStream.addVariable(java.util.Objects.requireNonNull(this.swich.selector) /* SIG-2 */);
 				codeStream.invokeStringHashCode();
 			}
 
@@ -982,7 +982,7 @@ public class SwitchStatement extends Expression {
 				for (int i = 0; i < this.constantCount; i++)
 					sortedIndexes[i] = i;
 				int lastHashCode = 0;
-				codeStream.lookupswitch(this.swich.defaultLabel, this.constants, sortedIndexes, (CaseLabel[]) this.caseLabels);
+				codeStream.lookupswitch(java.util.Objects.requireNonNull(this.swich.defaultLabel) /* SIG-2 */, java.util.Objects.requireNonNull(this.constants) /* SIG-2 */, sortedIndexes, java.util.Objects.requireNonNull((CaseLabel[]) this.caseLabels) /* SIG-2 */);
 				for (int i = 0, j = 0; i < this.swich.nConstants; i++) {
 					int hashCode = this.stringCaseConstants[i].hashKode;
 					if (i == 0 || hashCode != lastHashCode) {
@@ -991,7 +991,7 @@ public class SwitchStatement extends Expression {
 							codeStream.goto_(this.swich.defaultLabel);
 						this.caseLabels[j++].place();
 					}
-					codeStream.load(this.swich.selector);
+					codeStream.load(java.util.Objects.requireNonNull(this.swich.selector) /* SIG-2 */);
 					codeStream.ldc(this.stringCaseConstants[i].string);
 					codeStream.invokeStringEquals();
 					codeStream.ifne(this.stringCaseConstants[i].label);
@@ -1009,7 +1009,7 @@ public class SwitchStatement extends Expression {
 			@Override
 			protected void generateSelectorExpression(BlockScope currentScope, CodeStream codeStream) {
 				// go through the translation table in order to guarantee binary compatibility promises of "13.4.26 Evolution of Enum Classes"
-				codeStream.invoke(Opcodes.OPC_invokestatic, this.swich.synthetic, null /* default declaringClass */);
+				codeStream.invoke(Opcodes.OPC_invokestatic, java.util.Objects.requireNonNull(this.swich.synthetic) /* SIG-2 */, null /* default declaringClass */);
 				this.swich.expression.generateCode(currentScope, codeStream, true);
 				codeStream.invokeEnumOrdinal(this.swich.expression.resolvedType.constantPoolName());
 				codeStream.iaload();
@@ -1035,7 +1035,7 @@ public class SwitchStatement extends Expression {
 							labelExpression.primitivesBootstrapIdx = codeStream.classFile.recordSingletonBootstrapMethod(descriptor);
 					} else if (labelExpression.isQualifiedEnum()) {
 						labelExpression.enumDescIdx = codeStream.classFile.recordBootstrapMethod(labelExpression);
-						labelExpression.classDescIdx = codeStream.classFile.recordBootstrapMethod(labelExpression.type);
+						labelExpression.classDescIdx = codeStream.classFile.recordBootstrapMethod(java.util.Objects.requireNonNull(labelExpression.type) /* SIG-2 */);
 					} else if (labelExpression.expression instanceof NullLiteral) {
 						j = 1;  // since we yank null out to -1, shift down everything beyond.
 					}
@@ -1070,12 +1070,12 @@ public class SwitchStatement extends Expression {
 					codeStream.pop();
 				}
 
-				codeStream.store(this.swich.selector, false);
-				codeStream.addVariable(this.swich.selector);
+				codeStream.store(java.util.Objects.requireNonNull(this.swich.selector) /* SIG-2 */, false);
+				codeStream.addVariable(java.util.Objects.requireNonNull(this.swich.selector) /* SIG-2 */);
 
 				int invokeDynamicNumber = codeStream.classFile.recordBootstrapMethod(this.swich);
 
-				codeStream.load(this.swich.selector);
+				codeStream.load(java.util.Objects.requireNonNull(this.swich.selector) /* SIG-2 */);
 				codeStream.loadInt(0); // restartIndex
 				this.swich.switchPatternRestartTarget = new BranchLabel(codeStream);
 				this.swich.switchPatternRestartTarget.place();

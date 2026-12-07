@@ -336,7 +336,7 @@ public ReferenceBinding askForType(char[][] compoundName, /*@NonNull*/ModuleBind
 				// the type was found as a .class file
 				PackageBinding pkg = answerModule.environment.computePackageFrom(compoundName, false /* valid pkg */);
 				memento = stashGlobalData();
-				this.typeRequestor.accept(answer.getBinaryType(), pkg, answer.getAccessRestriction());
+				this.typeRequestor.accept(java.util.Objects.requireNonNull(answer.getBinaryType()) /* SIG-2 */, pkg, answer.getAccessRestriction());
 				ReferenceBinding binding = pkg.getType0(compoundName[compoundName.length - 1]);
 				if (binding instanceof BinaryTypeBinding) {
 					((BinaryTypeBinding) binding).module = answerModule;
@@ -351,7 +351,7 @@ public ReferenceBinding askForType(char[][] compoundName, /*@NonNull*/ModuleBind
 				// the type was found as a source model
 				PackageBinding pkg = answerModule.environment.computePackageFrom(compoundName, false /* valid pkg */);
 				memento = stashGlobalData();
-				this.typeRequestor.accept(answer.getSourceTypes(), pkg, answer.getAccessRestriction());
+				this.typeRequestor.accept(java.util.Objects.requireNonNull(answer.getSourceTypes()) /* SIG-2 */, pkg, answer.getAccessRestriction());
 				ReferenceBinding binding = pkg.getType0(compoundName[compoundName.length - 1]);
 				if (binding instanceof SourceTypeBinding) {
 					((SourceTypeBinding) binding).module = answerModule;
@@ -412,7 +412,7 @@ ReferenceBinding askForType(PackageBinding packageBinding, char[] name, ModuleBi
 			} else if (answer.isBinaryType()) {
 				// the type was found as a .class file
 				memento = stashGlobalData();
-				this.typeRequestor.accept(answer.getBinaryType(), answerPackage, answer.getAccessRestriction());
+				this.typeRequestor.accept(java.util.Objects.requireNonNull(answer.getBinaryType()) /* SIG-2 */, answerPackage, answer.getAccessRestriction());
 				ReferenceBinding binding = answerPackage.getType0(name);
 				if (binding instanceof BinaryTypeBinding) {
 					((BinaryTypeBinding) binding).module = answerModule;
@@ -430,7 +430,7 @@ ReferenceBinding askForType(PackageBinding packageBinding, char[] name, ModuleBi
 			} else if (answer.isSourceType()) {
 				// the type was found as a source model
 				memento = stashGlobalData();
-				this.typeRequestor.accept(answer.getSourceTypes(), answerPackage, answer.getAccessRestriction());
+				this.typeRequestor.accept(java.util.Objects.requireNonNull(answer.getSourceTypes()) /* SIG-2 */, answerPackage, answer.getAccessRestriction());
 				ReferenceBinding binding = answerPackage.getType0(name);
 				if (binding instanceof SourceTypeBinding) {
 					((SourceTypeBinding) binding).module = answerModule;
@@ -2491,7 +2491,7 @@ public boolean containsNullTypeAnnotation(IBinaryAnnotation[] typeAnnotations) {
 	for (IBinaryAnnotation typeAnnotation : typeAnnotations) {
 		char[] typeName = typeAnnotation.getTypeName();
 		// typeName must be "Lfoo/X;"
-		if (typeName == null || typeName.length < 3 || typeName[0] != 'L') continue;
+		if (false /* SIG-2: typeName == null */ || typeName.length < 3 || typeName[0] != 'L') continue;
 		char[][] name = CharOperation.splitOn('/', typeName, 1, typeName.length-1);
 		if (getAnalysisAnnotationBit(name) != 0)
 			return true;

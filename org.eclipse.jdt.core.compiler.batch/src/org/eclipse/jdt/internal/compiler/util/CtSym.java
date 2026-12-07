@@ -207,7 +207,7 @@ public class CtSym {
 			}
 			return Collections.unmodifiableList(rootDirs);
 		});
-		return list;
+		return java.util.Objects.requireNonNull(list) /* SIG-2 */;
 	}
 
 	/**
@@ -356,7 +356,7 @@ public class CtSym {
 			}
 			return Collections.unmodifiableMap(allReleaseFiles);
 		});
-		return result;
+		return java.util.Objects.requireNonNull(result) /* SIG-2 */;
 	}
 
 	public byte[] getFileBytes(Path path) throws IOException {

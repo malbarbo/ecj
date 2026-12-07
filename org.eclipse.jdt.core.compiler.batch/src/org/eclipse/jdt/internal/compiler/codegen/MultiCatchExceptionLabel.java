@@ -32,7 +32,7 @@ public class MultiCatchExceptionLabel extends ExceptionLabel {
 		int length = typeReferences.length;
 		this.exceptionLabels = new ExceptionLabel[length];
 		for (int i = 0; i < length; i++) {
-			this.exceptionLabels[i] = new ExceptionLabel(this.codeStream, typeReferences[i].resolvedType, typeReferences[i], i == 0 ? annotations : null);
+			this.exceptionLabels[i] = new ExceptionLabel(java.util.Objects.requireNonNull(this.codeStream) /* SIG-2 */, typeReferences[i].resolvedType, typeReferences[i], i == 0 ? annotations : null);
 		}
 	}
 

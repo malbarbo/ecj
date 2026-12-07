@@ -104,7 +104,7 @@ public class ExternalAnnotationProvider {
 				String rawSig = null, annotSig = null;
 				// selector:
 				String selector = line;
-				if (!Character.isJavaIdentifierStart(selector.charAt(0)) && !new String(TypeConstants.INIT).equals(trimTail(selector))) {
+				if (!Character.isJavaIdentifierStart(selector.charAt(0)) && !new String(TypeConstants.INIT).equals(trimTail(java.util.Objects.requireNonNull(selector) /* SIG-2 */))) {
 					throw new IOException("Illegal selector in external annotation file for "+this.typeName+" at line "+reader.getLineNumber()+": \""+selector+'"'); //$NON-NLS-1$ //$NON-NLS-2$ //$NON-NLS-3$
 				}
 				boolean isSuper = selector.startsWith(SUPER_PREFIX);
@@ -238,7 +238,7 @@ public class ExternalAnnotationProvider {
 		} else {
 			throw new IOException("missing class header in annotation file for "+typeName); //$NON-NLS-1$
 		}
-		if (!trimTail(line).equals(typeName)) {
+		if (!trimTail(java.util.Objects.requireNonNull(line) /* SIG-2 */).equals(typeName)) {
 			throw new IOException("mismatching class name in annotation file, expected "+typeName+", but header said "+line); //$NON-NLS-1$ //$NON-NLS-2$
 		}
 	}
@@ -412,7 +412,7 @@ public class ExternalAnnotationProvider {
 				this.wrapper = new SignatureWrapper(this.source);
 			this.wrapper.start = start;
 			this.wrapper.bracket = -1;
-			return this.wrapper;
+			return java.util.Objects.requireNonNull(this.wrapper) /* SIG-2 */;
 		}
 
 		@Override

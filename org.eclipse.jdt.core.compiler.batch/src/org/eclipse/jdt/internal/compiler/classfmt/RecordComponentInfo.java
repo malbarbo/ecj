@@ -119,7 +119,7 @@ private AnnotationInfo[] decodeAnnotations(int offset, boolean runtimeVisible) {
 		int newInfoCount = 0;
 		for (int i = 0; i < numberOfAnnotations; i++) {
 			// With the last parameter being 'false', the data structure will not be flushed out
-			AnnotationInfo newInfo = new AnnotationInfo(this.reference, this.constantPoolOffsets,
+			AnnotationInfo newInfo = new AnnotationInfo(java.util.Objects.requireNonNull(this.reference) /* SIG-2 */, java.util.Objects.requireNonNull(this.constantPoolOffsets) /* SIG-2 */,
 				readOffset + this.structOffset, runtimeVisible, false);
 			readOffset += newInfo.readOffset;
 			long standardTagBits = newInfo.standardAnnotationTagBits;
@@ -147,7 +147,7 @@ TypeAnnotationInfo[] decodeTypeAnnotations(int offset, boolean runtimeVisible) {
 		int readOffset = offset + 8;
 		TypeAnnotationInfo[] typeAnnos = new TypeAnnotationInfo[numberOfAnnotations];
 		for (int i = 0; i < numberOfAnnotations; i++) {
-			TypeAnnotationInfo newInfo = new TypeAnnotationInfo(this.reference, this.constantPoolOffsets, readOffset + this.structOffset, runtimeVisible, false);
+			TypeAnnotationInfo newInfo = new TypeAnnotationInfo(java.util.Objects.requireNonNull(this.reference) /* SIG-2 */, java.util.Objects.requireNonNull(this.constantPoolOffsets) /* SIG-2 */, readOffset + this.structOffset, runtimeVisible, false);
 			readOffset += newInfo.readOffset;
 			typeAnnos[i] = newInfo;
 		}
@@ -217,7 +217,7 @@ public char[] getTypeName() {
 		int utf8Offset = this.constantPoolOffsets[u2At(2)] - this.structOffset;
 		this.descriptor = CharDeduplication.intern(utf8At(utf8Offset + 3, u2At(utf8Offset + 1)));
 	}
-	return this.descriptor;
+	return java.util.Objects.requireNonNull(this.descriptor) /* SIG-2 */;
 }
 /**
  * @return the annotations or null if there is none.

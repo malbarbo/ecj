@@ -113,7 +113,7 @@ ReferenceBinding resolve(LookupEnvironment environment, boolean convertGenericTo
 			if (this.fPackage instanceof SplitPackageBinding) // leverage SplitPackageBinding to avoid duplicate creation of BinaryTypeBinding
 				targetType = environment.askForType(this.fPackage, typeName, this.fPackage.enclosingModule);
 			else if (targetType == this) //$IDENTITY-COMPARISON$
-				targetType = environment.askForType(this.compoundName, this.fPackage.enclosingModule);
+				targetType = environment.askForType(java.util.Objects.requireNonNull(this.compoundName) /* SIG-2 */, this.fPackage.enclosingModule);
 		}
 		if ((targetType == null || targetType == this) && CharOperation.contains('.', typeName)) { //$IDENTITY-COMPARISON$
 			// bug 491354: this complements the NameLookup#seekTypes(..), which performs the same adaptation

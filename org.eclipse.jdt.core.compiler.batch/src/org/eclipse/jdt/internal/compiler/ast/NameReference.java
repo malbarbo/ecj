@@ -54,7 +54,7 @@ public NameReference() {
  */
 public void emitDeclaringClassOfConstant(CodeStream codeStream) {
 	if (this.constant != Constant.NotAConstant && this.binding instanceof FieldBinding f) {
-		codeStream.constantPool.literalIndexForType(f.declaringClass);
+		codeStream.constantPool.literalIndexForType(java.util.Objects.requireNonNull(f.declaringClass) /* SIG-2 */);
 	}
 }
 /**

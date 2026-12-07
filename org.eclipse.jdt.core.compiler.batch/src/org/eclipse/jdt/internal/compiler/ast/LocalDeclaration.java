@@ -178,7 +178,7 @@ public FlowInfo analyseCode(BlockScope currentScope, FlowContext flowContext, Fl
 						codeStream.checkcast(this.binding.type);
 				}
 			}
-			codeStream.store(this.binding, false);
+			codeStream.store(java.util.Objects.requireNonNull(this.binding) /* SIG-2 */, false);
 			if ((this.bits & ASTNode.FirstAssignmentToLocal) != 0) {
 				/* Variable may have been initialized during the code initializing it
 					e.g. int i = (i = 1);

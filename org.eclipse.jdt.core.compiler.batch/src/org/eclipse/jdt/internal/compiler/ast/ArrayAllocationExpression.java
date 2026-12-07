@@ -95,10 +95,10 @@ public class ArrayAllocationExpression extends Expression {
 		// array allocation
 		if (explicitDimCount == 1) {
 			// Mono-dimensional array
-			codeStream.newArray(this.type, this, (ArrayBinding)this.resolvedType);
+			codeStream.newArray(this.type, this, java.util.Objects.requireNonNull((ArrayBinding)this.resolvedType) /* SIG-2 */);
 		} else {
 			// Multi-dimensional array
-			codeStream.multianewarray(this.type, this.resolvedType, explicitDimCount, this);
+			codeStream.multianewarray(this.type, java.util.Objects.requireNonNull(this.resolvedType) /* SIG-2 */, explicitDimCount, this);
 		}
 		if (valueRequired) {
 			codeStream.generateImplicitConversion(this.implicitConversion);

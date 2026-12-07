@@ -239,16 +239,16 @@ public class ForeachStatement extends Statement {
 		switch(this.kind) {
 			case ARRAY :
 				this.collection.generateCode(this.scope, codeStream, true);
-				codeStream.store(this.collectionVariable, true);
-				codeStream.addVariable(this.collectionVariable);
+				codeStream.store(java.util.Objects.requireNonNull(this.collectionVariable) /* SIG-2 */, true);
+				codeStream.addVariable(java.util.Objects.requireNonNull(this.collectionVariable) /* SIG-2 */);
 				if (this.continueLabel != null) {
 					// int length = (collectionVariable = [collection]).length;
 					codeStream.arraylength();
-					codeStream.store(this.maxVariable, false);
-					codeStream.addVariable(this.maxVariable);
+					codeStream.store(java.util.Objects.requireNonNull(this.maxVariable) /* SIG-2 */, false);
+					codeStream.addVariable(java.util.Objects.requireNonNull(this.maxVariable) /* SIG-2 */);
 					codeStream.iconst_0();
-					codeStream.store(this.indexVariable, false);
-					codeStream.addVariable(this.indexVariable);
+					codeStream.store(java.util.Objects.requireNonNull(this.indexVariable) /* SIG-2 */, false);
+					codeStream.addVariable(java.util.Objects.requireNonNull(this.indexVariable) /* SIG-2 */);
 				} else {
 					// leave collectionVariable on execution stack (will be consumed when swapping condition further down)
 				}
@@ -257,9 +257,9 @@ public class ForeachStatement extends Statement {
 			case GENERIC_ITERABLE :
 				this.collection.generateCode(this.scope, codeStream, true);
 				// declaringClass.iterator();
-				codeStream.invokeIterableIterator(this.iteratorReceiverType);
-				codeStream.store(this.indexVariable, false);
-				codeStream.addVariable(this.indexVariable);
+				codeStream.invokeIterableIterator(java.util.Objects.requireNonNull(this.iteratorReceiverType) /* SIG-2 */);
+				codeStream.store(java.util.Objects.requireNonNull(this.indexVariable) /* SIG-2 */, false);
+				codeStream.addVariable(java.util.Objects.requireNonNull(this.indexVariable) /* SIG-2 */);
 				break;
 		}
 		// label management
@@ -275,13 +275,13 @@ public class ForeachStatement extends Statement {
 					// inline the arraylength call
 					// collectionVariable is already on execution stack
 					codeStream.arraylength();
-					codeStream.ifeq(this.breakLabel);
+					codeStream.ifeq(java.util.Objects.requireNonNull(this.breakLabel) /* SIG-2 */);
 					break;
 				case RAW_ITERABLE :
 				case GENERIC_ITERABLE :
-					codeStream.load(this.indexVariable);
+					codeStream.load(java.util.Objects.requireNonNull(this.indexVariable) /* SIG-2 */);
 					codeStream.invokeJavaUtilIteratorHasNext();
-					codeStream.ifeq(this.breakLabel);
+					codeStream.ifeq(java.util.Objects.requireNonNull(this.breakLabel) /* SIG-2 */);
 					break;
 			}
 			codeStream.recordPositionsFrom(conditionPC, this.elementVariable.sourceStart);
@@ -298,17 +298,17 @@ public class ForeachStatement extends Statement {
 		switch(this.kind) {
 			case ARRAY :
 				if (this.elementVariable.binding.resolvedPosition != -1) {
-					codeStream.load(this.collectionVariable);
+					codeStream.load(java.util.Objects.requireNonNull(this.collectionVariable) /* SIG-2 */);
 					if (this.continueLabel == null) {
 						codeStream.iconst_0(); // no continue, thus simply hardcode offset 0
 					} else {
-						codeStream.load(this.indexVariable);
+						codeStream.load(java.util.Objects.requireNonNull(this.indexVariable) /* SIG-2 */);
 					}
 					codeStream.arrayAt(this.collectionElementType.id);
 					if (this.elementVariableImplicitWidening != -1) {
 						codeStream.generateImplicitConversion(this.elementVariableImplicitWidening);
 					}
-					codeStream.store(this.elementVariable.binding, false);
+					codeStream.store(java.util.Objects.requireNonNull(this.elementVariable.binding) /* SIG-2 */, false);
 					codeStream.addVisibleLocalVariable(this.elementVariable.binding);
 					if (this.postCollectionInitStateIndex != -1) {
 						codeStream.addDefinitelyAssignedVariables(
@@ -319,7 +319,7 @@ public class ForeachStatement extends Statement {
 				break;
 			case RAW_ITERABLE :
 			case GENERIC_ITERABLE :
-				codeStream.load(this.indexVariable);
+				codeStream.load(java.util.Objects.requireNonNull(this.indexVariable) /* SIG-2 */);
 				codeStream.invokeJavaUtilIteratorNext();
 				if (this.elementVariable.binding.type.id != T_JavaLangObject) {
 					if (this.elementVariableImplicitWidening != -1) {
@@ -340,7 +340,7 @@ public class ForeachStatement extends Statement {
 							break;
 					}
 				} else {
-					codeStream.store(this.elementVariable.binding, false);
+					codeStream.store(java.util.Objects.requireNonNull(this.elementVariable.binding) /* SIG-2 */, false);
 					codeStream.addVisibleLocalVariable(this.elementVariable.binding);
 					if (this.postCollectionInitStateIndex != -1) {
 						codeStream.addDefinitelyAssignedVariables(
@@ -370,15 +370,15 @@ public class ForeachStatement extends Statement {
 					}
 					// generate the condition
 					conditionLabel.place();
-					codeStream.load(this.indexVariable);
-					codeStream.load(this.maxVariable);
+					codeStream.load(java.util.Objects.requireNonNull(this.indexVariable) /* SIG-2 */);
+					codeStream.load(java.util.Objects.requireNonNull(this.maxVariable) /* SIG-2 */);
 					codeStream.if_icmplt(actionLabel);
 					break;
 				case RAW_ITERABLE :
 				case GENERIC_ITERABLE :
 					// generate the condition
 					conditionLabel.place();
-					codeStream.load(this.indexVariable);
+					codeStream.load(java.util.Objects.requireNonNull(this.indexVariable) /* SIG-2 */);
 					codeStream.invokeJavaUtilIteratorHasNext();
 					codeStream.ifne(actionLabel);
 					break;

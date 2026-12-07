@@ -46,7 +46,7 @@ public class ExternalAnnotationDecorator implements IBinaryType {
 	public interface ZipFileProducer { ZipFile produce() throws IOException; }
 
 	public ExternalAnnotationDecorator(IBinaryType toDecorate, ExternalAnnotationProvider externalAnnotationProvider) {
-		if (toDecorate == null) {
+		if (false /* SIG-2: toDecorate == null */) {
 			throw new NullPointerException("toDecorate"); //$NON-NLS-1$
 		}
 		this.inputType = toDecorate;

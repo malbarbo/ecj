@@ -332,7 +332,7 @@ public void generateCode(BlockScope currentScope, CodeStream codeStream) {
 		BranchLabel patternMatchLabel = new BranchLabel(codeStream);
 		BranchLabel matchFailLabel = new BranchLabel(codeStream);
 
-		codeStream.load(this.swich.selector);
+		codeStream.load(java.util.Objects.requireNonNull(this.swich.selector) /* SIG-2 */);
 		pattern.generateCode(currentScope, codeStream, patternMatchLabel, matchFailLabel);
 		codeStream.goto_(patternMatchLabel);
 		if (matchFailLabel.forwardReferenceCount() > 0) { // bother with generation of restart trampoline IFF match fail is possible
@@ -343,7 +343,7 @@ public void generateCode(BlockScope currentScope, CodeStream codeStream) {
 		    */
 			final LocalVariableBinding[] bindingsWhenTrue = pattern.bindingsWhenTrue();
 			Stream.of(bindingsWhenTrue).forEach(v -> v.recordInitializationEndPC(codeStream.position));
-			codeStream.load(this.swich.selector);
+			codeStream.load(java.util.Objects.requireNonNull(this.swich.selector) /* SIG-2 */);
 			int caseIndex = this.labelExpressionOrdinal + pattern.getAlternatives().length;
 			codeStream.loadInt(this.swich.nullProcessed ? caseIndex - 1 : caseIndex);
 			codeStream.goto_(this.swich.switchPatternRestartTarget);

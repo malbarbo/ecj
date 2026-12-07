@@ -537,7 +537,7 @@ public void generateCode(BlockScope currentScope, CodeStream codeStream) {
 			Argument argument = this.catchArguments[i];
 			ExceptionLabel exceptionLabel = null;
 			if ((argument.binding.tagBits & TagBits.MultiCatchParameter) != 0) {
-				MultiCatchExceptionLabel multiCatchExceptionLabel = new MultiCatchExceptionLabel(codeStream, argument.binding.type, (UnionTypeReference) argument.type, argument.annotations); // NULL-6
+				MultiCatchExceptionLabel multiCatchExceptionLabel = new MultiCatchExceptionLabel(codeStream, argument.binding.type, java.util.Objects.requireNonNull((UnionTypeReference) argument.type) /* SIG-2 */, argument.annotations); // NULL-6
 				exceptionLabel = multiCatchExceptionLabel;
 			} else {
 				exceptionLabel = new ExceptionLabel(codeStream, argument.binding.type, argument.type, argument.annotations);
@@ -561,11 +561,11 @@ public void generateCode(BlockScope currentScope, CodeStream codeStream) {
 			// Please see https://bugs.eclipse.org/bugs/show_bug.cgi?id=338402#c16
 			this.resourceExceptionLabels = new ExceptionLabel[resourceCount + 1];
 			codeStream.aconst_null();
-			codeStream.store(this.primaryExceptionVariable, false /* value not required */);
-			codeStream.addVariable(this.primaryExceptionVariable);
+			codeStream.store(java.util.Objects.requireNonNull(this.primaryExceptionVariable) /* SIG-2 */, false /* value not required */);
+			codeStream.addVariable(java.util.Objects.requireNonNull(this.primaryExceptionVariable) /* SIG-2 */);
 			codeStream.aconst_null();
-			codeStream.store(this.caughtThrowableVariable, false /* value not required */);
-			codeStream.addVariable(this.caughtThrowableVariable);
+			codeStream.store(java.util.Objects.requireNonNull(this.caughtThrowableVariable) /* SIG-2 */, false /* value not required */);
+			codeStream.addVariable(java.util.Objects.requireNonNull(this.caughtThrowableVariable) /* SIG-2 */);
 			for (int i = 0; i <= resourceCount; i++) {
 				// put null for the exception type to treat them as any exception handlers (equivalent to a try/finally)
 				this.resourceExceptionLabels[i] = new ExceptionLabel(codeStream, null);
@@ -617,22 +617,22 @@ public void generateCode(BlockScope currentScope, CodeStream codeStream) {
 				this.resourceExceptionLabels[i].place();
 				if (i == resourceCount) {
 					// inner most try's catch/finally can be a lot simpler.
-					codeStream.store(this.primaryExceptionVariable, false);
+					codeStream.store(java.util.Objects.requireNonNull(this.primaryExceptionVariable) /* SIG-2 */, false);
 					// fall through, invoke close() and re-throw.
 				} else {
 					BranchLabel elseLabel = new BranchLabel(codeStream), postElseLabel = new BranchLabel(codeStream);
-					codeStream.store(this.caughtThrowableVariable, false);
-					codeStream.load(this.primaryExceptionVariable);
+					codeStream.store(java.util.Objects.requireNonNull(this.caughtThrowableVariable) /* SIG-2 */, false);
+					codeStream.load(java.util.Objects.requireNonNull(this.primaryExceptionVariable) /* SIG-2 */);
 					codeStream.ifnonnull(elseLabel);
-					codeStream.load(this.caughtThrowableVariable);
-					codeStream.store(this.primaryExceptionVariable, false);
+					codeStream.load(java.util.Objects.requireNonNull(this.caughtThrowableVariable) /* SIG-2 */);
+					codeStream.store(java.util.Objects.requireNonNull(this.primaryExceptionVariable) /* SIG-2 */, false);
 					codeStream.goto_(postElseLabel);
 					elseLabel.place();
-					codeStream.load(this.primaryExceptionVariable);
-					codeStream.load(this.caughtThrowableVariable);
+					codeStream.load(java.util.Objects.requireNonNull(this.primaryExceptionVariable) /* SIG-2 */);
+					codeStream.load(java.util.Objects.requireNonNull(this.caughtThrowableVariable) /* SIG-2 */);
 					codeStream.if_acmpeq(postElseLabel);
-					codeStream.load(this.primaryExceptionVariable);
-					codeStream.load(this.caughtThrowableVariable);
+					codeStream.load(java.util.Objects.requireNonNull(this.primaryExceptionVariable) /* SIG-2 */);
+					codeStream.load(java.util.Objects.requireNonNull(this.caughtThrowableVariable) /* SIG-2 */);
 					codeStream.invokeThrowableAddSuppressed();
 					postElseLabel.place();
 				}
@@ -642,7 +642,7 @@ public void generateCode(BlockScope currentScope, CodeStream codeStream) {
 					generateCodeSnippet(stmt, codeStream, postCloseLabel, true /* record */, i, codeStream.position);
 					postCloseLabel.place();
 				}
-				codeStream.load(this.primaryExceptionVariable);
+				codeStream.load(java.util.Objects.requireNonNull(this.primaryExceptionVariable) /* SIG-2 */);
 				codeStream.athrow();
 				exitLabel.place();
 			}
@@ -781,12 +781,12 @@ public void generateCode(BlockScope currentScope, CodeStream codeStream) {
 			switch(finallyMode) {
 				case FINALLY_INLINE :
 					// any exception handler
-					codeStream.store(this.anyExceptionVariable, false);
-					codeStream.addVariable(this.anyExceptionVariable);
+					codeStream.store(java.util.Objects.requireNonNull(this.anyExceptionVariable) /* SIG-2 */, false);
+					codeStream.addVariable(java.util.Objects.requireNonNull(this.anyExceptionVariable) /* SIG-2 */);
 					codeStream.recordPositionsFrom(finallySequenceStartPC, this.finallyBlock.sourceStart);
 					this.finallyBlock.generateCode(currentScope, codeStream);
 					int position = codeStream.position;
-					codeStream.throwAnyException(this.anyExceptionVariable);
+					codeStream.throwAnyException(java.util.Objects.requireNonNull(this.anyExceptionVariable) /* SIG-2 */);
 					codeStream.removeVariable(this.anyExceptionVariable);
 					if (this.preTryInitStateIndex != -1) {
 						codeStream.removeNotDefinitelyAssignedVariables(currentScope, this.preTryInitStateIndex);
@@ -872,17 +872,17 @@ private void generateCodeSnippet(Reference reference, CodeStream codeStream, Bra
 	reference.generateCode(this.scope, codeStream, true);
 	codeStream.ifnull(postCloseLabel);
 	reference.generateCode(this.scope, codeStream, true);
-	codeStream.invokeAutoCloseableClose(reference.resolvedType);
+	codeStream.invokeAutoCloseableClose(java.util.Objects.requireNonNull(reference.resolvedType) /* SIG-2 */);
 	if (!record) return;
 	codeStream.recordPositionsFrom(invokeCloseStartPc, this.tryBlock.sourceEnd);
 	isDuplicateResourceReference(i);
 }
 private void generateCodeSnippet(LocalDeclaration localDeclaration, CodeStream codeStream, BranchLabel postCloseLabel, boolean record, int i, int invokeCloseStartPc) {
 	LocalVariableBinding variableBinding = localDeclaration.binding;
-	codeStream.load(variableBinding);
+	codeStream.load(java.util.Objects.requireNonNull(variableBinding) /* SIG-2 */);
 	codeStream.ifnull(postCloseLabel);
-	codeStream.load(variableBinding);
-	codeStream.invokeAutoCloseableClose(variableBinding.type);
+	codeStream.load(java.util.Objects.requireNonNull(variableBinding) /* SIG-2 */);
+	codeStream.invokeAutoCloseableClose(java.util.Objects.requireNonNull(variableBinding.type) /* SIG-2 */);
 	if (!record) return;
 	codeStream.recordPositionsFrom(invokeCloseStartPc, this.tryBlock.sourceEnd);
 	if (!isDuplicateResourceReference(i)) // do not remove duplicate variable now

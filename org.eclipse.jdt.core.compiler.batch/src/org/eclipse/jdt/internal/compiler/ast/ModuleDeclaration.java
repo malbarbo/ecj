@@ -122,13 +122,13 @@ public class ModuleDeclaration extends ASTNode implements ReferenceContext {
 		try {
 			// create the result for a compiled type
 			LookupEnvironment env = this.scope.environment();
-			ClassFile classFile = env.classFilePool.acquireForModule(this.binding, env.globalOptions);
+			ClassFile classFile = env.classFilePool.acquireForModule(java.util.Objects.requireNonNull(this.binding) /* SIG-2 */, env.globalOptions);
 			if (this.compilationResult.usesPreview)
 				classFile.targetJDK |= ClassFileConstants.MINOR_VERSION_PREVIEW;
-			classFile.initializeForModule(this.binding);
+			classFile.initializeForModule(java.util.Objects.requireNonNull(this.binding) /* SIG-2 */);
 
 			// finalize the compiled type result
-			classFile.addModuleAttributes(this.binding, this.annotations, this.scope.referenceCompilationUnit());
+			classFile.addModuleAttributes(java.util.Objects.requireNonNull(this.binding) /* SIG-2 */, this.annotations, this.scope.referenceCompilationUnit());
 			this.scope.referenceCompilationUnit().compilationResult.record(
 				this.binding.moduleName,
 				classFile);

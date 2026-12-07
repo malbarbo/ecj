@@ -139,7 +139,7 @@ static AnnotationInfo[] decodeAnnotations(int offset, boolean runtimeVisible, in
 	AnnotationInfo[] result = new AnnotationInfo[numberOfAnnotations];
 	int readOffset = offset;
 	for (int i = 0; i < numberOfAnnotations; i++) {
-		result[i] = new AnnotationInfo(methodInfo.reference, methodInfo.constantPoolOffsets,
+		result[i] = new AnnotationInfo(java.util.Objects.requireNonNull(methodInfo.reference) /* SIG-2 */, java.util.Objects.requireNonNull(methodInfo.constantPoolOffsets) /* SIG-2 */,
 			readOffset + methodInfo.structOffset, runtimeVisible, false);
 		readOffset += result[i].readOffset;
 	}
@@ -186,7 +186,7 @@ static TypeAnnotationInfo[] decodeTypeAnnotations(int offset, boolean runtimeVis
 		int readOffset = offset + 8;
 		TypeAnnotationInfo[] typeAnnos = new TypeAnnotationInfo[numberOfAnnotations];
 		for (int i = 0; i < numberOfAnnotations; i++) {
-			TypeAnnotationInfo newInfo = new TypeAnnotationInfo(methodInfo.reference, methodInfo.constantPoolOffsets, readOffset + methodInfo.structOffset, runtimeVisible, false);
+			TypeAnnotationInfo newInfo = new TypeAnnotationInfo(java.util.Objects.requireNonNull(methodInfo.reference) /* SIG-2 */, java.util.Objects.requireNonNull(methodInfo.constantPoolOffsets) /* SIG-2 */, readOffset + methodInfo.structOffset, runtimeVisible, false);
 			readOffset += newInfo.readOffset;
 			typeAnnos[i] = newInfo;
 		}
@@ -261,7 +261,7 @@ public char[][] getArgumentNames() {
 	if (this.argumentNames == null) {
 		readCodeAttribute();
 	}
-	return this.argumentNames;
+	return java.util.Objects.requireNonNull(this.argumentNames) /* SIG-2 */;
 }
 @Override
 public Object getDefaultValue() {
@@ -273,7 +273,7 @@ public char[][] getExceptionTypeNames() {
 	if (this.exceptionNames == null) {
 		readExceptionAttributes();
 	}
-	return this.exceptionNames;
+	return java.util.Objects.requireNonNull(this.exceptionNames) /* SIG-2 */;
 }
 @Override
 public char[] getGenericSignature() {
@@ -294,7 +294,7 @@ public char[] getMethodDescriptor() {
 		int utf8Offset = this.constantPoolOffsets[u2At(4)] - this.structOffset;
 		this.descriptor = CharDeduplication.intern(utf8At(utf8Offset + 3, u2At(utf8Offset + 1)));
 	}
-	return this.descriptor;
+	return java.util.Objects.requireNonNull(this.descriptor) /* SIG-2 */;
 }
 /**
  * Answer an int whose bits are set according the access constants

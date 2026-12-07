@@ -10697,7 +10697,7 @@ public void getMethodBodies(CompilationUnitDeclaration unit) {
 	//real parse of the method....
 	CompilationResult compilationResult = unit.compilationResult;
 	char[] contents = this.readManager != null
-		? this.readManager.getContents(compilationResult.compilationUnit)
+		? this.readManager.getContents(java.util.Objects.requireNonNull(compilationResult.compilationUnit) /* SIG-2 */)
 		: compilationResult.getContents();
 	this.scanner.setSource(contents, compilationResult);
 

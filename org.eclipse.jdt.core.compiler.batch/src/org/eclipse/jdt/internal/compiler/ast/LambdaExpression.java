@@ -1236,9 +1236,9 @@ public class LambdaExpression extends FunctionalExpression implements IPolyExpre
 	}
 
 	public void generateCode(ClassFile classFile) {
-		classFile.generateMethodInfoHeader(this.binding);
+		classFile.generateMethodInfoHeader(java.util.Objects.requireNonNull(this.binding) /* SIG-2 */);
 		int methodAttributeOffset = classFile.contentsOffset;
-		int attributeNumber = classFile.generateMethodInfoAttributes(this.binding);
+		int attributeNumber = classFile.generateMethodInfoAttributes(java.util.Objects.requireNonNull(this.binding) /* SIG-2 */);
 		int codeAttributeOffset = classFile.contentsOffset;
 		classFile.generateCodeAttributeHeader();
 		CodeStream codeStream = classFile.codeStream;
@@ -1301,7 +1301,7 @@ public class LambdaExpression extends FunctionalExpression implements IPolyExpre
 		}
 		attributeNumber++;
 
-		classFile.completeMethodInfo(this.binding, methodAttributeOffset, attributeNumber);
+		classFile.completeMethodInfo(java.util.Objects.requireNonNull(this.binding) /* SIG-2 */, methodAttributeOffset, attributeNumber);
 	}
 
 	public void addSyntheticArgument(LocalVariableBinding actualOuterLocalVariable) {

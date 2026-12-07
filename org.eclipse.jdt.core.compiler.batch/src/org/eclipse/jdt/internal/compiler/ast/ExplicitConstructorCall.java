@@ -190,7 +190,7 @@ public class ExplicitConstructorCall extends Statement implements Invocation {
 					i++) {
 					codeStream.aconst_null();
 				}
-				codeStream.invoke(Opcodes.OPC_invokespecial, this.syntheticAccessor, null /* default declaringClass */, this.typeArguments);
+				codeStream.invoke(Opcodes.OPC_invokespecial, java.util.Objects.requireNonNull(this.syntheticAccessor) /* SIG-2 */, null /* default declaringClass */, this.typeArguments);
 			} else {
 				codeStream.invoke(Opcodes.OPC_invokespecial, codegenBinding, null /* default declaringClass */, this.typeArguments);
 			}

@@ -51,7 +51,7 @@ public class ClassLiteralAccess extends Expression {
 
 		// in interface case, no caching occurs, since cannot make a cache field for interface
 		if (valueRequired) {
-			codeStream.generateClassLiteralAccessForType(currentScope, this.type.resolvedType);
+			codeStream.generateClassLiteralAccessForType(currentScope, java.util.Objects.requireNonNull(this.type.resolvedType) /* SIG-2 */);
 			codeStream.generateImplicitConversion(this.implicitConversion);
 		}
 		codeStream.recordPositionsFrom(pc, this.sourceStart);

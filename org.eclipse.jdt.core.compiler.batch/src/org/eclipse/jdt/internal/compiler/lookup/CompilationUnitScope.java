@@ -445,7 +445,7 @@ void faultInImports() {
 		if ((this.referenceContext.imports[i].bits & ASTNode.OnDemand) == 0) {
 			typesBySimpleNames = new HashtableOfType(this.topLevelTypes.length + numberOfStatements);
 			for (SourceTypeBinding topLevelType : this.topLevelTypes)
-				typesBySimpleNames.put(topLevelType.sourceName, topLevelType);
+				typesBySimpleNames.put(java.util.Objects.requireNonNull(topLevelType.sourceName) /* SIG-2 */, topLevelType);
 			break;
 		}
 	}

@@ -41,7 +41,7 @@ public synchronized ClassFile acquire(SourceTypeBinding typeBinding) {
 			return newClassFile;
 		}
 		if (!classFile.isShared) {
-			classFile.reset(typeBinding, typeBinding.scope.compilerOptions());
+			classFile.reset(typeBinding, java.util.Objects.requireNonNull(typeBinding.scope.compilerOptions()) /* SIG-2 */);
 			classFile.isShared = true;
 			return classFile;
 		}

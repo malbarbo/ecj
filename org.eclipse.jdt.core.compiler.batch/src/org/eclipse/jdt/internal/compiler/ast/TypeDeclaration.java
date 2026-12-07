@@ -601,10 +601,10 @@ public void generateCode(ClassFile enclosingClassFile) {
 	}
 	try {
 		// create the result for a compiled type
-		ClassFile classFile = ClassFile.getNewInstance(this.binding);
+		ClassFile classFile = ClassFile.getNewInstance(java.util.Objects.requireNonNull(this.binding) /* SIG-2 */);
 		if (this.compilationResult.usesPreview)
 			classFile.targetJDK |= ClassFileConstants.MINOR_VERSION_PREVIEW;
-		classFile.initialize(this.binding, enclosingClassFile, false);
+		classFile.initialize(java.util.Objects.requireNonNull(this.binding) /* SIG-2 */, enclosingClassFile, false);
 		if (this.binding.isMemberType()) {
 			classFile.recordInnerClasses(this.binding);
 		} else if (this.binding.isLocalType()) {

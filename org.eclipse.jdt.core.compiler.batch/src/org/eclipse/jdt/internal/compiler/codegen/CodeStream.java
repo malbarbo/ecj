@@ -689,7 +689,7 @@ public void checkcast(TypeReference typeReference, TypeBinding typeBinding, int 
 	}
 	this.position++;
 	this.bCodeStream[this.classFileOffset++] = Opcodes.OPC_checkcast;
-	writeUnsignedShort(this.constantPool.literalIndexForType(typeBinding));
+	writeUnsignedShort(this.constantPool.literalIndexForType(java.util.Objects.requireNonNull(typeBinding) /* SIG-2 */));
 	this.operandStack.pop(OperandCategory.ONE);
 	this.operandStack.push(typeBinding);
 }
@@ -1339,7 +1339,7 @@ public void fieldAccess(byte opcode, VariableBinding fieldBinding, TypeBinding d
 			returnTypeSize = 1;
 			break;
 	}
-	this.fieldAccess(opcode, returnTypeSize, declaringClass.constantPoolName(), fieldBinding.name, returnType.signature(), returnType);
+	this.fieldAccess(opcode, returnTypeSize, declaringClass.constantPoolName(), fieldBinding.name, java.util.Objects.requireNonNull(returnType.signature()) /* SIG-2 */, returnType);
 }
 
 private void fieldAccess(byte opcode, int returnTypeSize, char[] declaringClass, char[] fieldName, char[] signature, TypeBinding fieldType) {
@@ -1787,14 +1787,14 @@ public void generateEmulatedReadAccessForField(FieldBinding fieldBinding) {
 	generateEmulationForField(fieldBinding);
 	// swap  the field with the receiver
 	this.swap();
-	invokeJavaLangReflectFieldGetter(fieldBinding.type);
+	invokeJavaLangReflectFieldGetter(java.util.Objects.requireNonNull(fieldBinding.type) /* SIG-2 */);
 	if (!fieldBinding.type.isBaseType()) {
 		this.checkcast(fieldBinding.type);
 	}
 }
 
 public void generateEmulatedWriteAccessForField(FieldBinding fieldBinding) {
-	invokeJavaLangReflectFieldSetter(fieldBinding.type);
+	invokeJavaLangReflectFieldSetter(java.util.Objects.requireNonNull(fieldBinding.type) /* SIG-2 */);
 }
 
 public void generateEmulationForConstructor(Scope scope, MethodBinding methodBinding) {
@@ -1814,7 +1814,7 @@ public void generateEmulationForConstructor(Scope scope, MethodBinding methodBin
 			} else if (parameter.isArrayType()) {
 				ArrayBinding array = (ArrayBinding)parameter;
 				if (array.leafComponentType.isBaseType()) {
-					getClass(array.leafComponentType);
+					getClass(java.util.Objects.requireNonNull(array.leafComponentType) /* SIG-2 */);
 				} else {
 					this.ldc(String.valueOf(array.leafComponentType.constantPoolName()).replace('/', '.'));
 					invokeClassForName();
@@ -1870,7 +1870,7 @@ public void generateEmulationForMethod(Scope scope, MethodBinding methodBinding)
 			} else if (parameter.isArrayType()) {
 				ArrayBinding array = (ArrayBinding)parameter;
 				if (array.leafComponentType.isBaseType()) {
-					getClass(array.leafComponentType);
+					getClass(java.util.Objects.requireNonNull(array.leafComponentType) /* SIG-2 */);
 				} else {
 					this.ldc(String.valueOf(array.leafComponentType.constantPoolName()).replace('/', '.'));
 					invokeClassForName();
@@ -2441,7 +2441,7 @@ public void generateSyntheticBodyForConstructorAccess(SyntheticMethodBinding acc
 }
 public void generateSyntheticBodyForArrayConstructor(SyntheticMethodBinding methodBinding) {
 	iload_0();
-	newArray(null, null, (ArrayBinding) methodBinding.returnType);
+	newArray(null, null, java.util.Objects.requireNonNull((ArrayBinding) methodBinding.returnType) /* SIG-2 */);
 	areturn();
 }
 public void generateSyntheticBodyForArrayClone(SyntheticMethodBinding methodBinding) {
@@ -2463,7 +2463,7 @@ public void generateSyntheticBodyForFactoryMethod(SyntheticMethodBinding methodB
 	TypeBinding[] parameters = methodBinding.parameters;
 	int length = parameters.length;
 
-	new_(constructorBinding.declaringClass);
+	new_(java.util.Objects.requireNonNull(constructorBinding.declaringClass) /* SIG-2 */);
 	dup();
 
 	int resolvedPosition = 0;
@@ -2491,9 +2491,9 @@ public void generateSyntheticBodyForFactoryMethod(SyntheticMethodBinding methodB
 //}
 public void generateSyntheticBodyForEnumValueOf(SyntheticMethodBinding methodBinding) {
 	final ReferenceBinding declaringClass = methodBinding.declaringClass;
-	generateClassLiteralAccessForType(((SourceTypeBinding) methodBinding.declaringClass).scope, declaringClass);
+	generateClassLiteralAccessForType(((SourceTypeBinding) methodBinding.declaringClass).scope, java.util.Objects.requireNonNull(declaringClass) /* SIG-2 */);
 	aload_0();
-	invokeJavaLangEnumvalueOf(declaringClass);
+	invokeJavaLangEnumvalueOf(java.util.Objects.requireNonNull(declaringClass) /* SIG-2 */);
 	this.checkcast(declaringClass);
 	areturn();
 }
@@ -2817,7 +2817,7 @@ public void loadInt(int value) {
 public void generateSyntheticBodyForEnumValues(SyntheticMethodBinding methodBinding) {
 	ClassScope scope = ((SourceTypeBinding)methodBinding.declaringClass).scope;
 	TypeBinding enumArray = methodBinding.returnType;
-	fieldAccess(Opcodes.OPC_getstatic, scope.referenceContext.enumValuesSyntheticfield, null /* default declaringClass */);
+	fieldAccess(Opcodes.OPC_getstatic, java.util.Objects.requireNonNull(scope.referenceContext.enumValuesSyntheticfield) /* SIG-2 */, null /* default declaringClass */);
 	dup();
 	astore_0();
 	iconst_0();
@@ -2825,7 +2825,7 @@ public void generateSyntheticBodyForEnumValues(SyntheticMethodBinding methodBind
 	arraylength();
 	dup();
 	istore_1();
-	newArray((ArrayBinding) enumArray);
+	newArray(java.util.Objects.requireNonNull((ArrayBinding) enumArray) /* SIG-2 */);
 	dup();
 	astore_2();
 	iconst_0();
@@ -3015,16 +3015,16 @@ public void generateSyntheticBodyForSwitchTable(SyntheticMethodBinding methodBin
 	ClassScope scope = ((SourceTypeBinding)methodBinding.declaringClass).scope;
 	final BranchLabel nullLabel = new BranchLabel(this);
 	VariableBinding syntheticFieldBinding = methodBinding.targetReadField;
-	fieldAccess(Opcodes.OPC_getstatic, syntheticFieldBinding, null /* default declaringClass */);
+	fieldAccess(Opcodes.OPC_getstatic, java.util.Objects.requireNonNull(syntheticFieldBinding) /* SIG-2 */, null /* default declaringClass */);
 	dup();
 	ifnull(nullLabel);
 	areturn();
-	pushOnStack(syntheticFieldBinding.type);
+	pushOnStack(java.util.Objects.requireNonNull(syntheticFieldBinding.type) /* SIG-2 */);
 	nullLabel.place();
 	pop();
 	ReferenceBinding enumBinding = (ReferenceBinding) methodBinding.targetEnumType;
 	ArrayBinding arrayBinding = scope.createArrayType(enumBinding, 1);
-	invokeJavaLangEnumValues(enumBinding, arrayBinding);
+	invokeJavaLangEnumValues(java.util.Objects.requireNonNull(enumBinding) /* SIG-2 */, arrayBinding);
 	arraylength();
 	newarray(ClassFileConstants.INT_ARRAY);
 	astore_0();
@@ -3139,7 +3139,7 @@ public void generateSyntheticBodyForRecordCanonicalConstructor(SyntheticMethodBi
 	ReferenceBinding superClass = declaringClass.superclass();
 	MethodBinding superCons = superClass.getExactConstructor(new TypeBinding[0]);
 	aload_0();
-	invoke(Opcodes.OPC_invokespecial, superCons, superClass);
+	invoke(Opcodes.OPC_invokespecial, java.util.Objects.requireNonNull(superCons) /* SIG-2 */, superClass);
 	int resolvedPosition;
 	VariableBinding[] fields =  declaringClass.components();
 	int len = fields.length; // NULL-5
@@ -3508,7 +3508,7 @@ public void goto_(BranchLabel label) {
 	if (this.classFileOffset >= this.bCodeStream.length) {
 		resizeByteArray();
 	}
-	boolean chained = inlineForwardReferencesFromLabelsTargeting(label, this.position);
+	boolean chained = inlineForwardReferencesFromLabelsTargeting(java.util.Objects.requireNonNull(label) /* SIG-2 */, this.position);
 	/*
 	 Possible optimization for code such as:
 	 public Object foo() {
@@ -4268,7 +4268,7 @@ public void instance_of(TypeReference typeReference, TypeBinding typeBinding) {
 	}
 	this.position++;
 	this.bCodeStream[this.classFileOffset++] = Opcodes.OPC_instanceof;
-	writeUnsignedShort(this.constantPool.literalIndexForType(typeBinding));
+	writeUnsignedShort(this.constantPool.literalIndexForType(java.util.Objects.requireNonNull(typeBinding) /* SIG-2 */));
 	this.operandStack.pop(TypeIds.getCategory(typeBinding.id));
 	this.operandStack.push(TypeBinding.INT);
 }
@@ -4430,7 +4430,7 @@ public void invoke(byte opcode, MethodBinding methodBinding, TypeBinding declari
 			declaringClass.constantPoolName(),
 			declaringClass.isInterface(),
 			methodBinding.selector,
-			methodBinding.signature(this.classFile),
+			java.util.Objects.requireNonNull(methodBinding.signature(this.classFile)) /* SIG-2 */,
 			methodBinding.returnType);
 }
 
@@ -6314,7 +6314,7 @@ public void new_(TypeReference typeReference, TypeBinding typeBinding) {
 	}
 	this.position++;
 	this.bCodeStream[this.classFileOffset++] = Opcodes.OPC_new;
-	writeUnsignedShort(this.constantPool.literalIndexForType(typeBinding));
+	writeUnsignedShort(this.constantPool.literalIndexForType(java.util.Objects.requireNonNull(typeBinding) /* SIG-2 */));
 }
 
 public void newarray(int arrayTypeCode) {
@@ -6809,7 +6809,7 @@ public void reset(AbstractMethodDeclaration referenceMethod, ClassFile targetCla
 	this.methodDeclaration = referenceMethod;
 	this.lambdaExpression = null;
 
-	this.operandStack = createOperandStack(referenceMethod.scope.compilerOptions());
+	this.operandStack = createOperandStack(java.util.Objects.requireNonNull(referenceMethod.scope.compilerOptions()) /* SIG-2 */);
 
 	int[] lineSeparatorPositions2 = this.lineSeparatorPositions;
 	if (lineSeparatorPositions2 != null) {
@@ -6845,7 +6845,7 @@ public void reset(LambdaExpression lambda, ClassFile targetClassFile) {
 	init(targetClassFile);
 	this.lambdaExpression = lambda;
 	this.methodDeclaration = null;
-	this.operandStack = createOperandStack(lambda.scope.compilerOptions());
+	this.operandStack = createOperandStack(java.util.Objects.requireNonNull(lambda.scope.compilerOptions()) /* SIG-2 */);
 	int[] lineSeparatorPositions2 = this.lineSeparatorPositions;
 	if (lineSeparatorPositions2 != null) {
 		int length = lineSeparatorPositions2.length;

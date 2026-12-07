@@ -97,7 +97,7 @@ interface IGenerateTypeCheck {
 
 	/* Overridden in InstanceOfExpression */
 	default void consumeProvidedValue(TypeBinding provided, CodeStream codeStream) {
-		codeStream.pop(provided);
+		codeStream.pop(java.util.Objects.requireNonNull(provided) /* SIG-2 */);
 	}
 
 	void setPatternIsTotalType();

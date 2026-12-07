@@ -317,7 +317,7 @@ public class Compiler implements ITypeRequestor, ProblemSeverities {
 		this.stats.startTime = System.currentTimeMillis();
 		try {
 			// build and record parsed units
-			reportProgress(Messages.compilation_beginningToCompile);
+			reportProgress(java.util.Objects.requireNonNull(Messages.compilation_beginningToCompile) /* SIG-2 */);
 
 			if (this.options.complianceLevel >= ClassFileConstants.JDK9) {
 				// in Java 9 the compiler must never ask the oracle for a module that is contained in the input units:

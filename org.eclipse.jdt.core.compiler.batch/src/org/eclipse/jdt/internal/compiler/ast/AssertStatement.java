@@ -122,7 +122,7 @@ public void generateCode(BlockScope currentScope, CodeStream codeStream) {
 
 	if (this.assertionSyntheticFieldBinding != null) {
 		BranchLabel assertionActivationLabel = new BranchLabel(codeStream);
-		codeStream.fieldAccess(Opcodes.OPC_getstatic, this.assertionSyntheticFieldBinding, null /* default declaringClass */);
+		codeStream.fieldAccess(Opcodes.OPC_getstatic, java.util.Objects.requireNonNull(this.assertionSyntheticFieldBinding) /* SIG-2 */, null /* default declaringClass */);
 		codeStream.ifne(assertionActivationLabel);
 
 		BranchLabel falseLabel;

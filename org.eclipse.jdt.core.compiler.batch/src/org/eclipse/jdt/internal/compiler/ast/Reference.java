@@ -94,7 +94,7 @@ public void fieldStore(Scope currentScope, CodeStream codeStream, FieldBinding f
 			}
 		}
 		if (syntheticWriteAccessor == null) {
-			TypeBinding constantPoolDeclaringClass = CodeStream.getConstantPoolDeclaringClass(currentScope, fieldBinding, receiverType, isImplicitThisReceiver);
+			TypeBinding constantPoolDeclaringClass = CodeStream.getConstantPoolDeclaringClass(currentScope, fieldBinding, java.util.Objects.requireNonNull(receiverType) /* SIG-2 */, isImplicitThisReceiver);
 			codeStream.fieldAccess(Opcodes.OPC_putstatic, fieldBinding, constantPoolDeclaringClass);
 		} else {
 			codeStream.invoke(Opcodes.OPC_invokestatic, syntheticWriteAccessor, null /* default declaringClass */);
@@ -112,7 +112,7 @@ public void fieldStore(Scope currentScope, CodeStream codeStream, FieldBinding f
 			}
 		}
 		if (syntheticWriteAccessor == null) {
-			TypeBinding constantPoolDeclaringClass = CodeStream.getConstantPoolDeclaringClass(currentScope, fieldBinding, receiverType, isImplicitThisReceiver);
+			TypeBinding constantPoolDeclaringClass = CodeStream.getConstantPoolDeclaringClass(currentScope, fieldBinding, java.util.Objects.requireNonNull(receiverType) /* SIG-2 */, isImplicitThisReceiver);
 			codeStream.fieldAccess(Opcodes.OPC_putfield, fieldBinding, constantPoolDeclaringClass);
 		} else {
 			codeStream.invoke(Opcodes.OPC_invokestatic, syntheticWriteAccessor, null /* default declaringClass */);

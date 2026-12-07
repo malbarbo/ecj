@@ -1279,7 +1279,7 @@ public class EclipseFileManager implements StandardJavaFileManager {
 								currentClasspathName));
 			}
 		FileSystem.Classpath currentClasspath = FileSystem.getClasspath(
-				currentClasspathName,
+				java.util.Objects.requireNonNull(currentClasspathName) /* SIG-2 */,
 				customEncoding,
 				isSourceOnly,
 				accessRuleSet,

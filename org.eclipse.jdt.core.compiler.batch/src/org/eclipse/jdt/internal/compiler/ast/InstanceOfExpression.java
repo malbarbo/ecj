@@ -169,7 +169,7 @@ public void generateOptimizedBoolean(BlockScope currentScope, CodeStream codeStr
 	this.expression.generateCode(currentScope, codeStream, true);
 	if (this.secretExpressionValue != null) {
 		codeStream.store(this.secretExpressionValue, true);
-		codeStream.addVariable(this.secretExpressionValue);
+		codeStream.addVariable(java.util.Objects.requireNonNull(this.secretExpressionValue) /* SIG-2 */);
 	}
 
 	BranchLabel internalFalseLabel = falseLabel != null ? falseLabel : this.pattern != null ? new BranchLabel(codeStream) : null;
@@ -182,7 +182,7 @@ public void generateOptimizedBoolean(BlockScope currentScope, CodeStream codeStr
 	generateTypeCheck(providedType, this.type, currentScope, codeStream, route);
 
 	if (this.pattern != null) {
-		codeStream.ifeq(internalFalseLabel);
+		codeStream.ifeq(java.util.Objects.requireNonNull(internalFalseLabel) /* SIG-2 */);
 		if (this.secretExpressionValue != null) {
 			codeStream.load(this.secretExpressionValue);
 			codeStream.removeVariable(this.secretExpressionValue);

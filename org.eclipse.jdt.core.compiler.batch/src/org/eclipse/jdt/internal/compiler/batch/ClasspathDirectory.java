@@ -370,7 +370,7 @@ public char[] normalizedPath() {
 			CharOperation.replace(this.normalizedPath, '\\', '/');
 		}
 	}
-	return this.normalizedPath;
+	return java.util.Objects.requireNonNull(this.normalizedPath) /* SIG-2 */;
 }
 @Override
 public String getPath() {

@@ -19,7 +19,7 @@ public class FieldInfoWithAnnotation extends FieldInfo {
 	private final AnnotationInfo[] annotations;
 
 FieldInfoWithAnnotation(FieldInfo info, AnnotationInfo[] annos) {
-	super(info.reference, info.constantPoolOffsets, info.structOffset, info.version);
+	super(java.util.Objects.requireNonNull(info.reference) /* SIG-2 */, java.util.Objects.requireNonNull(info.constantPoolOffsets) /* SIG-2 */, info.structOffset, info.version);
 	this.accessFlags = info.accessFlags;
 	this.attributeBytes = info.attributeBytes;
 	this.constant = info.constant;

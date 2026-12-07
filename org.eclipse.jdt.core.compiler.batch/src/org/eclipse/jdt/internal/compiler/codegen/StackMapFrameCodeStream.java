@@ -352,7 +352,7 @@ public class StackMapFrameCodeStream extends CodeStream {
 	@Override
 	public void pushExceptionOnStack(TypeBinding binding) {
 		super.pushExceptionOnStack(binding);
-		addExceptionMarker(this.position, binding);
+		addExceptionMarker(this.position, java.util.Objects.requireNonNull(binding) /* SIG-2 */);
 	}
 
 	@Override

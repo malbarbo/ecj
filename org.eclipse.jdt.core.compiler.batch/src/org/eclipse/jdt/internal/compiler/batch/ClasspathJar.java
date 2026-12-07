@@ -112,7 +112,7 @@ public NameEnvironmentAnswer findClass(char[] typeName, String qualifiedPackageN
 		return null; // most common case
 
 	try {
-		IBinaryType reader = ClassFileReader.read(this.zipFile, qualifiedBinaryFileName);
+		IBinaryType reader = ClassFileReader.read(java.util.Objects.requireNonNull(this.zipFile) /* SIG-2 */, qualifiedBinaryFileName);
 		if (reader != null) {
 			char[] modName = this.module == null ? null : this.module.name();
 			if (reader instanceof ClassFileReader) {
@@ -311,7 +311,7 @@ public String getPath() {
 	if (this.path == null) {
 		this.path = this.file.toPath().normalize().toAbsolutePath().toString();
 	}
-	return this.path;
+	return java.util.Objects.requireNonNull(this.path) /* SIG-2 */;
 }
 @Override
 public int getMode() {

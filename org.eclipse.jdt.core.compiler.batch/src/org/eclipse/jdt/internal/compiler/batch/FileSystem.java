@@ -449,10 +449,10 @@ private NameEnvironmentAnswer findClass(String qualifiedTypeName, char[] typeNam
 				boolean shouldClose = false;
 				try {
 					if (zip == null) {
-						zip = ExternalAnnotationDecorator.getAnnotationZipFile(classpathEntry.getPath(), null);
+						zip = ExternalAnnotationDecorator.getAnnotationZipFile(java.util.Objects.requireNonNull(classpathEntry.getPath()) /* SIG-2 */, null);
 						shouldClose = true;
 					}
-					answer.setBinaryType(ExternalAnnotationDecorator.create(answer.getBinaryType(), classpathEntry.getPath(),
+					answer.setBinaryType(ExternalAnnotationDecorator.create(java.util.Objects.requireNonNull(answer.getBinaryType()) /* SIG-2 */, java.util.Objects.requireNonNull(classpathEntry.getPath()) /* SIG-2 */,
 							qualifiedTypeName, zip));
 					return notify(answer);
 				} catch (IOException e) {
@@ -466,7 +466,7 @@ private NameEnvironmentAnswer findClass(String qualifiedTypeName, char[] typeNam
 			}
 		}
 		// globally configured (annotationsFromClasspath), but no .eea found, decorate in order to answer NO_EEA_FILE:
-		answer.setBinaryType(new ExternalAnnotationDecorator(answer.getBinaryType(), null));
+		answer.setBinaryType(new ExternalAnnotationDecorator(java.util.Objects.requireNonNull(answer.getBinaryType()) /* SIG-2 */, null));
 	}
 	return notify(answer);
 }
@@ -546,7 +546,7 @@ private NameEnvironmentAnswer internalFindClass(String qualifiedTypeName, char[]
 
 @Override
 public NameEnvironmentAnswer findType(char[][] compoundName, char[] moduleName) {
-	if (compoundName != null)
+	if (true /* SIG-2: compoundName != null */)
 		return findClass(
 			new String(CharOperation.concatWith(compoundName, '/')),
 			compoundName[compoundName.length - 1],
@@ -598,7 +598,7 @@ public char[][][] findTypeNames(char[][] packageName) {
 
 @Override
 public NameEnvironmentAnswer findType(char[] typeName, char[][] packageName, char[] moduleName) {
-	if (typeName != null)
+	if (true /* SIG-2: typeName != null */)
 		return findClass(
 			new String(CharOperation.concatWith(packageName, typeName, '/')),
 			typeName,

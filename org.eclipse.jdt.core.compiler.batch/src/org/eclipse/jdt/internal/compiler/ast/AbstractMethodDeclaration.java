@@ -316,7 +316,7 @@ public abstract class AbstractMethodDeclaration
 				this.scope.referenceCompilationUnit().compilationResult.getProblems();
 			CategorizedProblem[] problemsCopy = new CategorizedProblem[problemsLength = problems.length];
 			System.arraycopy(problems, 0, problemsCopy, 0, problemsLength);
-			classFile.addProblemMethod(this, this.binding, problemsCopy);
+			classFile.addProblemMethod(this, java.util.Objects.requireNonNull(this.binding) /* SIG-2 */, problemsCopy);
 			return;
 		}
 		int problemResetPC = 0;
@@ -375,15 +375,15 @@ public abstract class AbstractMethodDeclaration
 			problems = this.scope.referenceCompilationUnit().compilationResult.getAllProblems();
 			CategorizedProblem[] problemsCopy = new CategorizedProblem[problemsLength = problems.length];
 			System.arraycopy(problems, 0, problemsCopy, 0, problemsLength);
-			classFile.addProblemMethod(this, this.binding, problemsCopy, problemResetPC);
+			classFile.addProblemMethod(this, java.util.Objects.requireNonNull(this.binding) /* SIG-2 */, problemsCopy, problemResetPC);
 		}
 	}
 
 	public void generateCode(ClassFile classFile) {
 
-		classFile.generateMethodInfoHeader(this.binding);
+		classFile.generateMethodInfoHeader(java.util.Objects.requireNonNull(this.binding) /* SIG-2 */);
 		int methodAttributeOffset = classFile.contentsOffset;
-		int attributeNumber = classFile.generateMethodInfoAttributes(this.binding);
+		int attributeNumber = classFile.generateMethodInfoAttributes(java.util.Objects.requireNonNull(this.binding) /* SIG-2 */);
 		if ((!this.binding.isNative()) && (!this.binding.isAbstract())) {
 			int codeAttributeOffset = classFile.contentsOffset;
 			classFile.generateCodeAttributeHeader();
@@ -431,7 +431,7 @@ public abstract class AbstractMethodDeclaration
 		} else {
 			checkArgumentsSize();
 		}
-		classFile.completeMethodInfo(this.binding, methodAttributeOffset, attributeNumber);
+		classFile.completeMethodInfo(java.util.Objects.requireNonNull(this.binding) /* SIG-2 */, methodAttributeOffset, attributeNumber);
 	}
 
 	public void getAllAnnotationContexts(int targetType, List allAnnotationContexts) {

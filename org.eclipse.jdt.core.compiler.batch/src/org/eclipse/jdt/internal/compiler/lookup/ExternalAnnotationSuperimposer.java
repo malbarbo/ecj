@@ -67,7 +67,7 @@ class ExternalAnnotationSuperimposer extends TypeBindingVisitor {
 	}
 
 	static void annotateType(SourceTypeBinding binding, ExternalAnnotationProvider provider, LookupEnvironment environment) {
-		ITypeAnnotationWalker typeWalker = provider.forTypeHeader(environment);
+		ITypeAnnotationWalker typeWalker = provider.forTypeHeader(java.util.Objects.requireNonNull(environment) /* SIG-2 */);
 		if (typeWalker != ITypeAnnotationWalker.EMPTY_ANNOTATION_WALKER) { // NULL-6
 			ExternalAnnotationSuperimposer visitor = new ExternalAnnotationSuperimposer(environment);
 			TypeVariableBinding[] typeParameters = binding.typeVariables();
@@ -84,7 +84,7 @@ class ExternalAnnotationSuperimposer extends TypeBindingVisitor {
 		if (componentSignature == null && componentBinding.type != null)
 			componentSignature = componentBinding.type.signature();
 		// TODO: check - do we need a provider.forRecordComponent; won't the field be sufficient - SH?
-		ITypeAnnotationWalker walker = provider.forField(componentBinding.name, componentSignature, environment);
+		ITypeAnnotationWalker walker = provider.forField(componentBinding.name, componentSignature, java.util.Objects.requireNonNull(environment) /* SIG-2 */);
 		ExternalAnnotationSuperimposer visitor = new ExternalAnnotationSuperimposer(environment);
 		if (visitor.go(walker))
 			componentBinding.type = visitor.superimpose(componentBinding.type, TypeBinding.class);
@@ -94,7 +94,7 @@ class ExternalAnnotationSuperimposer extends TypeBindingVisitor {
 		char[] fieldSignature = field.genericSignature();
 		if (fieldSignature == null && field.type != null)
 			fieldSignature = field.type.signature();
-		ITypeAnnotationWalker walker = provider.forField(field.name, fieldSignature, environment);
+		ITypeAnnotationWalker walker = provider.forField(field.name, fieldSignature, java.util.Objects.requireNonNull(environment) /* SIG-2 */);
 		ExternalAnnotationSuperimposer visitor = new ExternalAnnotationSuperimposer(environment);
 		if (visitor.go(walker))
 			field.type = visitor.superimpose(field.type, TypeBinding.class);
@@ -104,7 +104,7 @@ class ExternalAnnotationSuperimposer extends TypeBindingVisitor {
 		char[] methodSignature = method.genericSignature();
 		if (methodSignature == null)
 			methodSignature = method.signature();
-		ITypeAnnotationWalker walker = provider.forMethod(method.selector, methodSignature, environment);
+		ITypeAnnotationWalker walker = provider.forMethod(method.selector, java.util.Objects.requireNonNull(methodSignature) /* SIG-2 */, java.util.Objects.requireNonNull(environment) /* SIG-2 */);
 		if (walker != ITypeAnnotationWalker.EMPTY_ANNOTATION_WALKER) { // NULL-6
 			ExternalAnnotationSuperimposer visitor = new ExternalAnnotationSuperimposer(environment);
 			TypeVariableBinding[] typeParams = method.typeVariables;

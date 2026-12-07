@@ -372,7 +372,7 @@ public ClassFileReader(byte[] classFileBytes, char[] fileName, boolean fullyInit
 			FieldInfo field;
 			this.fields = new FieldInfo[this.fieldsCount];
 			for (int i = 0; i < this.fieldsCount; i++) {
-				field = FieldInfo.createField(this.reference, this.constantPoolOffsets, readOffset, this.version);
+				field = FieldInfo.createField(java.util.Objects.requireNonNull(this.reference) /* SIG-2 */, java.util.Objects.requireNonNull(this.constantPoolOffsets) /* SIG-2 */, readOffset, this.version);
 				this.fields[i] = field;
 				readOffset += field.sizeInBytes();
 			}
@@ -385,8 +385,8 @@ public ClassFileReader(byte[] classFileBytes, char[] fileName, boolean fullyInit
 			boolean isAnnotationType = (accessFlag & ClassFileConstants.AccAnnotation) != 0;
 			for (int i = 0; i < this.methodsCount; i++) {
 				this.methods[i] = isAnnotationType
-					? AnnotationMethodInfo.createAnnotationMethod(this.reference, this.constantPoolOffsets, readOffset, this.version)
-					: MethodInfo.createMethod(this.reference, this.constantPoolOffsets, readOffset, this.version);
+					? AnnotationMethodInfo.createAnnotationMethod(java.util.Objects.requireNonNull(this.reference) /* SIG-2 */, java.util.Objects.requireNonNull(this.constantPoolOffsets) /* SIG-2 */, readOffset, this.version)
+					: MethodInfo.createMethod(java.util.Objects.requireNonNull(this.reference) /* SIG-2 */, java.util.Objects.requireNonNull(this.constantPoolOffsets) /* SIG-2 */, readOffset, this.version);
 				readOffset += this.methods[i].sizeInBytes();
 			}
 		}
@@ -428,7 +428,7 @@ public ClassFileReader(byte[] classFileBytes, char[] fileName, boolean fullyInit
 							this.innerInfos = new InnerClassInfo[number_of_classes];
 							for (int j = 0; j < number_of_classes; j++) {
 								this.innerInfos[j] =
-									new InnerClassInfo(this.reference, this.constantPoolOffsets, innerOffset);
+									new InnerClassInfo(java.util.Objects.requireNonNull(this.reference) /* SIG-2 */, java.util.Objects.requireNonNull(this.constantPoolOffsets) /* SIG-2 */, innerOffset);
 								if (this.classNameIndex == this.innerInfos[j].innerClassNameIndex) {
 									this.innerInfo = this.innerInfos[j];
 								}
@@ -549,7 +549,7 @@ private void decodeRecords(int readOffset, char[] attributeName) {
 			offset += 2;
 			this.recordComponents = new RecordComponentInfo[this.recordComponentsCount];
 			for (int j = 0; j < this.recordComponentsCount; j++) {
-				RecordComponentInfo component = RecordComponentInfo.createComponent(this.reference, this.constantPoolOffsets, offset, this.version);
+				RecordComponentInfo component = RecordComponentInfo.createComponent(java.util.Objects.requireNonNull(this.reference) /* SIG-2 */, java.util.Objects.requireNonNull(this.constantPoolOffsets) /* SIG-2 */, offset, this.version);
 				this.recordComponents[j] = component;
 				offset += component.sizeInBytes();
 			}
@@ -588,7 +588,7 @@ private void decodeAnnotations(int offset, boolean runtimeVisible) {
 		int newInfoCount = 0;
 		for (int i = 0; i < numberOfAnnotations; i++) {
 			// With the last parameter being 'false', the data structure will not be flushed out
-			AnnotationInfo newInfo = new AnnotationInfo(this.reference, this.constantPoolOffsets, readOffset, runtimeVisible, false);
+			AnnotationInfo newInfo = new AnnotationInfo(java.util.Objects.requireNonNull(this.reference) /* SIG-2 */, java.util.Objects.requireNonNull(this.constantPoolOffsets) /* SIG-2 */, readOffset, runtimeVisible, false);
 			readOffset += newInfo.readOffset;
 			long standardTagBits = newInfo.standardAnnotationTagBits;
 			if (standardTagBits != 0) {
@@ -626,7 +626,7 @@ private void decodeTypeAnnotations(int offset, boolean runtimeVisible) {
 		newInfos = new TypeAnnotationInfo[numberOfAnnotations];
 		for (int i = 0; i < numberOfAnnotations; i++) {
 			// With the last parameter being 'false', the data structure will not be flushed out
-			TypeAnnotationInfo newInfo = new TypeAnnotationInfo(this.reference, this.constantPoolOffsets, readOffset, runtimeVisible, false);
+			TypeAnnotationInfo newInfo = new TypeAnnotationInfo(java.util.Objects.requireNonNull(this.reference) /* SIG-2 */, java.util.Objects.requireNonNull(this.constantPoolOffsets) /* SIG-2 */, readOffset, runtimeVisible, false);
 			readOffset += newInfo.readOffset;
 			newInfos[i] = newInfo;
 		}

@@ -284,7 +284,7 @@ public class Main implements ProblemSeverities, SuffixConstants {
 				|| ((startPosition < 0) && (endPosition < 0))
 				|| (unitSource == null)
 				|| (length = unitSource.length) == 0)
-				return Messages.problem_noSourceInformation;
+				return java.util.Objects.requireNonNull(Messages.problem_noSourceInformation) /* SIG-2 */;
 
 			StringBuilder errorBuffer = new StringBuilder();
 			if ((bits & Main.Logger.EMACS) == 0) {
@@ -452,7 +452,7 @@ public class Main implements ProblemSeverities, SuffixConstants {
 			if ((this.tagBits & Logger.XML) != 0) {
 				String fileName = null;
 				if (generatePackagesStructure) {
-					fileName = buildFileName(outputPath, relativeFileName);
+					fileName = buildFileName(java.util.Objects.requireNonNull(outputPath) /* SIG-2 */, relativeFileName);
 				} else {
 					char fileSeparatorChar = File.separatorChar;
 					String fileSeparator = File.separator;
@@ -495,7 +495,7 @@ public class Main implements ProblemSeverities, SuffixConstants {
 						File f = new File(classpath);
 						String id = null;
 						if (f.isFile()) {
-							int kind = Util.archiveFormat(classpath);
+							int kind = Util.archiveFormat(java.util.Objects.requireNonNull(classpath) /* SIG-2 */);
 							switch (kind) {
 								case Util.ZIP_FILE:
 									id = Logger.CLASSPATH_JAR;
@@ -1427,7 +1427,7 @@ public static File[][] getLibrariesFiles(File[] files) {
 	FilenameFilter filter = new FilenameFilter() {
 		@Override
 		public boolean accept(File dir, String name) {
-			return Util.archiveFormat(name) > -1;
+			return Util.archiveFormat(java.util.Objects.requireNonNull(name) /* SIG-2 */) > -1;
 		}
 	};
 	final int filesLength = files.length;
@@ -1583,13 +1583,13 @@ protected void addNewEntry(ArrayList<FileSystem.Classpath> paths, String current
 	}
 
 	if (rejectDestinationPathOnJars && destPath != null &&
-			Util.archiveFormat(currentClasspathName) > -1) {
+			Util.archiveFormat(java.util.Objects.requireNonNull(currentClasspathName) /* SIG-2 */) > -1) {
 		throw new IllegalArgumentException(
 			this.bind("configure.unexpectedDestinationPathEntryFile", //$NON-NLS-1$
 						currentClasspathName));
 	}
 	FileSystem.Classpath currentClasspath = FileSystem.getClasspath(
-			currentClasspathName,
+			java.util.Objects.requireNonNull(currentClasspathName) /* SIG-2 */,
 			customEncoding,
 			isSourceOnly,
 			accessRuleSet,
@@ -3385,7 +3385,7 @@ public File getJavaHome() {
 }
 
 public FileSystem getLibraryAccess() {
-	FileSystem nameEnvironment = new FileSystem(this.checkedClasspaths, this.filenames,
+	FileSystem nameEnvironment = new FileSystem(java.util.Objects.requireNonNull(this.checkedClasspaths) /* SIG-2 */, this.filenames,
 					this.annotationsFromClasspath && CompilerOptions.ENABLED.equals(this.options.get(CompilerOptions.OPTION_AnnotationBasedNullAnalysis)),
 					this.limitedModules);
 	nameEnvironment.module = this.module;
@@ -4619,7 +4619,7 @@ public void outputClassFiles(CompilationResult unitResult) {
 			if (compilationUnit.module != null) {
 				// correlate patch-module to the corresponding destination path
 				for (Classpath classpath : this.checkedClasspaths) {
-					if (classpath.servesModule(compilationUnit.module)) {
+					if (classpath.servesModule(java.util.Objects.requireNonNull(compilationUnit.module) /* SIG-2 */)) {
 						currentDestinationPath = classpath.getDestinationPath();
 						generateClasspathStructure = true;
 						break findDestination;
@@ -5153,7 +5153,7 @@ public void relocalize() {
 private void relocalize(Locale locale) {
 	this.compilerLocale = locale;
 	try {
-		this.bundle = ResourceBundleFactory.getBundle(locale);
+		this.bundle = ResourceBundleFactory.getBundle(java.util.Objects.requireNonNull(locale) /* SIG-2 */);
 	} catch(MissingResourceException e) {
 		System.out.println("Missing resource : " + Main.bundleName.replace('.', '/') + ".properties for locale " + locale); //$NON-NLS-1$//$NON-NLS-2$
 		throw e;
@@ -5196,7 +5196,7 @@ protected void setPaths(ArrayList<String> bootclasspaths,
 		// TODO: Revisit for access rules
 		allPaths = new ArrayList<>();
 		allPaths.add(
-				FileSystem.getOlderSystemRelease(this.javaHomeCache.getAbsolutePath(), this.releaseVersion, null));
+				FileSystem.getOlderSystemRelease(this.javaHomeCache.getAbsolutePath(), java.util.Objects.requireNonNull(this.releaseVersion) /* SIG-2 */, null));
 	} else {
 		allPaths = handleBootclasspath(bootclasspaths, customEncoding);
 	}

@@ -519,13 +519,13 @@ public class TypeSystem {
 	   We may return a resolved annotation when requested for unresolved one, but not vice versa.
 	*/
 	public final AnnotationBinding getAnnotationType(ReferenceBinding annotationType, boolean requiredResolved) {
-		AnnotationBinding annotation = (AnnotationBinding) this.annotationTypes.get(annotationType);
+		AnnotationBinding annotation = (AnnotationBinding) this.annotationTypes.get(java.util.Objects.requireNonNull(annotationType) /* SIG-2 */);
 		if (annotation == null) {
 			if (requiredResolved)
 				annotation = new AnnotationBinding(annotationType, Binding.NO_ELEMENT_VALUE_PAIRS);
 			else
 				annotation = new UnresolvedAnnotationBinding(annotationType, Binding.NO_ELEMENT_VALUE_PAIRS, this.environment);
-			this.annotationTypes.put(annotationType, annotation);
+			this.annotationTypes.put(java.util.Objects.requireNonNull(annotationType) /* SIG-2 */, annotation);
 		}
 		if (requiredResolved)
 			annotation.resolve();

@@ -148,9 +148,9 @@ public void generateCode(BlockScope currentScope, CodeStream codeStream) {
 		this.initialization.generateCode(currentScope, codeStream, true);
 		// store into field
 		if (isStatic) {
-			codeStream.fieldAccess(Opcodes.OPC_putstatic, this.binding, null /* default declaringClass */);
+			codeStream.fieldAccess(Opcodes.OPC_putstatic, java.util.Objects.requireNonNull(this.binding) /* SIG-2 */, null /* default declaringClass */);
 		} else {
-			codeStream.fieldAccess(Opcodes.OPC_putfield, this.binding, null /* default declaringClass */);
+			codeStream.fieldAccess(Opcodes.OPC_putfield, java.util.Objects.requireNonNull(this.binding) /* SIG-2 */, null /* default declaringClass */);
 		}
 	}
 	// The fields escape CodeStream#exitUserScope(), and as a result end PC wouldn't be set.

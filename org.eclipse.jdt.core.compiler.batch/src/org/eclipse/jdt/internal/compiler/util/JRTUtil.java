@@ -120,7 +120,7 @@ public class JRTUtil {
 					throw new UncheckedIOException(errorMessage, e);
 				}
 			});
-			return system;
+			return java.util.Objects.requireNonNull(system) /* SIG-2 */;
 		} catch (UncheckedIOException e) {
 			throw e.getCause();
 		}
@@ -142,7 +142,7 @@ public class JRTUtil {
 					throw new UncheckedIOException(e);
 				}
 			});
-			return fs;
+			return java.util.Objects.requireNonNull(fs) /* SIG-2 */;
 		} catch (UncheckedIOException e) {
 			throw e.getCause();
 		}
@@ -233,7 +233,7 @@ public class JRTUtil {
 
 	public static InputStream getContentFromJrt(File jrt, String fileName, String module) throws IOException {
 		JrtFileSystem system = getJrtSystem(jrt, null);
-		if (system == null) {
+		if (false /* SIG-2: system == null */) {
 			throw new FileNotFoundException(String.valueOf(jrt));
 		}
 		return system.getContentFromJrt(fileName, module);
@@ -241,7 +241,7 @@ public class JRTUtil {
 
 	public static byte[] getClassfileContent(File jrt, String fileName, String module) throws IOException {
 		JrtFileSystem system = getJrtSystem(jrt, null);
-		if (system == null) {
+		if (false /* SIG-2: system == null */) {
 			throw new FileNotFoundException(String.valueOf(system));
 		}
 		return getClassfileContent(system,fileName, module);
@@ -254,7 +254,7 @@ public class JRTUtil {
 
 	public static ClassFileReader getClassfile(File jrt, String fileName, String module) throws IOException, ClassFormatException {
 		JrtFileSystem system = getJrtSystem(jrt, null);
-		if (system == null) {
+		if (false /* SIG-2: system == null */) {
 			throw new FileNotFoundException(String.valueOf(jrt));
 		}
 		return system.getClassfile(fileName, module);
@@ -262,7 +262,7 @@ public class JRTUtil {
 
 	public static ClassFileReader getClassfile(File jrt, String fileName, String module, Predicate<String> moduleNameFilter) throws IOException, ClassFormatException {
 		JrtFileSystem jrtSystem = getJrtSystem(jrt, null);
-		if (jrtSystem == null) {
+		if (false /* SIG-2: jrtSystem == null */) {
 			throw new FileNotFoundException(String.valueOf(jrt));
 		}
 		return getClassfile(jrtSystem, fileName, module, moduleNameFilter);
@@ -341,7 +341,7 @@ public class JRTUtil {
 	 */
 	public static String getJdkRelease(File image) throws IOException {
 		JrtFileSystem jrt = getJrtSystem(image, null);
-		return jrt == null ? null : jrt.getJdkRelease();
+		return /* SIG-2: jrt == null ? null : */ jrt.getJdkRelease();
 	}
 }
 
@@ -358,7 +358,7 @@ class JrtFileSystemWithOlderRelease extends JrtFileSystem {
 	 */
 	JrtFileSystemWithOlderRelease(Jdk jdkHome, String release) throws IOException {
 		super(jdkHome, release);
-		String releaseCode = CtSym.getReleaseCode(this.release);
+		String releaseCode = CtSym.getReleaseCode(java.util.Objects.requireNonNull(this.release) /* SIG-2 */);
 		this.ctSym = JRTUtil.getCtSym(this.jdk.path);
 		this.fs = this.ctSym.getFs();
 		if (!Files.exists(this.fs.getPath(releaseCode))

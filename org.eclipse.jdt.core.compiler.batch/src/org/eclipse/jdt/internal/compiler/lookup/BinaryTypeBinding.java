@@ -708,7 +708,7 @@ private boolean hasValueBasedTypeAnnotation(IBinaryAnnotation[] declAnnotations)
 	if (declAnnotations.length > 0) { // NARROW-4: was `declAnnotations != null &&`, every caller passes a non-null array
 		for (IBinaryAnnotation annot : declAnnotations) {
 			char[] typeName= annot.getTypeName();
-			if ( typeName == null || typeName.length < 25 || typeName[0] != 'L')
+			if ( false /* SIG-2: typeName == null */ || typeName.length < 25 || typeName[0] != 'L')
 				continue;
 			char[][] name = CharOperation.splitOn('/', typeName, 1, typeName.length-1);
 			try {
@@ -951,7 +951,7 @@ private MethodBinding createMethod(IBinaryMethod method, IBinaryType binaryType,
 		}
 
 		char[][] exceptionTypes = method.getExceptionTypeNames();
-		if (exceptionTypes != null) {
+		if (true /* SIG-2: exceptionTypes != null */) {
 			size = exceptionTypes.length;
 			if (size > 0) {
 				exceptions = new ReferenceBinding[size];
@@ -1034,7 +1034,7 @@ private MethodBinding createMethod(IBinaryMethod method, IBinaryType binaryType,
 			types.toArray(exceptions);
 		} else { // get the exceptions the old way
 			char[][] exceptionTypes = method.getExceptionTypeNames();
-			if (exceptionTypes != null) {
+			if (true /* SIG-2: exceptionTypes != null */) {
 				int size = exceptionTypes.length;
 				if (size > 0) {
 					exceptions = new ReferenceBinding[size];

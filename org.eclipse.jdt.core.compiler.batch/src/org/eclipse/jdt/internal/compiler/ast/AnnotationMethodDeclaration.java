@@ -34,10 +34,10 @@ public class AnnotationMethodDeclaration extends MethodDeclaration {
 
 	@Override
 	public void generateCode(ClassFile classFile) {
-		classFile.generateMethodInfoHeader(this.binding);
+		classFile.generateMethodInfoHeader(java.util.Objects.requireNonNull(this.binding) /* SIG-2 */);
 		int methodAttributeOffset = classFile.contentsOffset;
-		int attributeNumber = classFile.generateMethodInfoAttributes(this.binding, this);
-		classFile.completeMethodInfo(this.binding, methodAttributeOffset, attributeNumber);
+		int attributeNumber = classFile.generateMethodInfoAttributes(java.util.Objects.requireNonNull(this.binding) /* SIG-2 */, this);
+		classFile.completeMethodInfo(java.util.Objects.requireNonNull(this.binding) /* SIG-2 */, methodAttributeOffset, attributeNumber);
 	}
 
 	@Override

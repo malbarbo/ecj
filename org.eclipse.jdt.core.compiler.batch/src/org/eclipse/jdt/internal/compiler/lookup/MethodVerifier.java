@@ -624,7 +624,7 @@ void computeInheritedMethods(ReferenceBinding superclass, ReferenceBinding[] sup
 		superInterfaces = new ReferenceBinding[] { (ReferenceBinding) superIfcList.get(0) };
 	} else {
 		superInterfaces = (ReferenceBinding[]) superIfcList.toArray(new ReferenceBinding[superIfcList.size()]);
-		superInterfaces = Sorting.sortTypes(superInterfaces);
+		superInterfaces = Sorting.sortTypes(java.util.Objects.requireNonNull(superInterfaces) /* SIG-2 */);
 	}
 
 	SimpleSet skip = findSuperinterfaceCollisions(superclass, superInterfaces);

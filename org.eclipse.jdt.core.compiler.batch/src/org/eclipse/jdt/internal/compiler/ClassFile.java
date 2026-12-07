@@ -154,8 +154,8 @@ public class ClassFile implements TypeConstants, TypeIds {
 
 	private static void createProblemType(TypeDeclaration typeDeclaration, ClassFile parentClassFile, CompilationResult unitResult) {
 		SourceTypeBinding typeBinding = typeDeclaration.binding;
-		ClassFile classFile = ClassFile.getNewInstance(typeBinding);
-		classFile.initialize(typeBinding, parentClassFile, true);
+		ClassFile classFile = ClassFile.getNewInstance(java.util.Objects.requireNonNull(typeBinding) /* SIG-2 */);
+		classFile.initialize(java.util.Objects.requireNonNull(typeBinding) /* SIG-2 */, parentClassFile, true);
 
 		if (typeBinding.hasMemberTypes()) {
 			// see bug 180109
@@ -366,7 +366,7 @@ public class ClassFile implements TypeConstants, TypeIds {
 		}
 		// Functional expression, lambda bootstrap methods and record bootstrap methods
 		if (this.bootstrapMethods != null && !this.bootstrapMethods.isEmpty()) {
-			attributesNumber += generateBootstrapMethods(this.bootstrapMethods);
+			attributesNumber += generateBootstrapMethods(java.util.Objects.requireNonNull(this.bootstrapMethods) /* SIG-2 */);
 		}
 		if (this.targetJDK >= ClassFileConstants.JDK17) {
 			attributesNumber += generatePermittedSubclassesAttribute();
@@ -444,7 +444,7 @@ public class ClassFile implements TypeConstants, TypeIds {
 			}
 			attributesNumber += generateSourceAttribute(fullFileName);
 		}
-		attributesNumber += generateModuleAttribute(cud.moduleDeclaration);
+		attributesNumber += generateModuleAttribute(java.util.Objects.requireNonNull(cud.moduleDeclaration) /* SIG-2 */);
 		if (annotations != null) {
 			long targetMask = TagBits.AnnotationForModule;
 			attributesNumber += generateRuntimeAnnotations(annotations, targetMask);
@@ -586,7 +586,7 @@ public class ClassFile implements TypeConstants, TypeIds {
 		this.contents[this.contentsOffset++] = (byte) (nameIndex >> 8);
 		this.contents[this.contentsOffset++] = (byte) nameIndex;
 		// Then the descriptorIndex
-		int descriptorIndex = this.constantPool.literalIndex(recordComponentBinding.type);
+		int descriptorIndex = this.constantPool.literalIndex(java.util.Objects.requireNonNull(recordComponentBinding.type) /* SIG-2 */);
 		this.contents[this.contentsOffset++] = (byte) (descriptorIndex >> 8);
 		this.contents[this.contentsOffset++] = (byte) descriptorIndex;
 		int attributesCountOffset = this.contentsOffset;
@@ -621,7 +621,7 @@ public class ClassFile implements TypeConstants, TypeIds {
 		this.contents[this.contentsOffset++] = (byte) (nameIndex >> 8);
 		this.contents[this.contentsOffset++] = (byte) nameIndex;
 		// Then the descriptorIndex
-		int descriptorIndex = this.constantPool.literalIndex(fieldBinding.type);
+		int descriptorIndex = this.constantPool.literalIndex(java.util.Objects.requireNonNull(fieldBinding.type) /* SIG-2 */);
 		this.contents[this.contentsOffset++] = (byte) (descriptorIndex >> 8);
 		this.contents[this.contentsOffset++] = (byte) descriptorIndex;
 		int fieldAttributeOffset = this.contentsOffset;
@@ -1560,7 +1560,7 @@ public class ClassFile implements TypeConstants, TypeIds {
 							/* represents ClassNotFoundException, see class literal access*/
 							nameIndex = this.constantPool.literalIndexForType(ConstantPool.JavaLangClassNotFoundExceptionConstantPoolName);
 						} else {
-							nameIndex = this.constantPool.literalIndexForType(exceptionLabel.exceptionType);
+							nameIndex = this.constantPool.literalIndexForType(java.util.Objects.requireNonNull(exceptionLabel.exceptionType) /* SIG-2 */);
 						}
 						this.contents[localContentsOffset++] = (byte) (nameIndex >> 8);
 						this.contents[localContentsOffset++] = (byte) nameIndex;
@@ -1736,7 +1736,7 @@ public class ClassFile implements TypeConstants, TypeIds {
 							/* represents denote ClassNotFoundException, see class literal access*/
 							nameIndex = this.constantPool.literalIndexForType(ConstantPool.JavaLangClassNotFoundExceptionConstantPoolName);
 						} else {
-							nameIndex = this.constantPool.literalIndexForType(exceptionLabel.exceptionType);
+							nameIndex = this.constantPool.literalIndexForType(java.util.Objects.requireNonNull(exceptionLabel.exceptionType) /* SIG-2 */);
 						}
 						this.contents[localContentsOffset++] = (byte) (nameIndex >> 8);
 						this.contents[localContentsOffset++] = (byte) nameIndex;
@@ -2152,7 +2152,7 @@ public class ClassFile implements TypeConstants, TypeIds {
 									nameIndex = this.constantPool.literalIndexForType(ConstantPool.JavaLangNoSuchFieldErrorConstantPoolName);
 									break;
 								default:
-									nameIndex = this.constantPool.literalIndexForType(exceptionLabel.exceptionType);
+									nameIndex = this.constantPool.literalIndexForType(java.util.Objects.requireNonNull(exceptionLabel.exceptionType) /* SIG-2 */);
 							}
 							this.contents[localContentsOffset++] = (byte) (nameIndex >> 8);
 							this.contents[localContentsOffset++] = (byte) nameIndex;
@@ -2525,7 +2525,7 @@ public class ClassFile implements TypeConstants, TypeIds {
 			} else {
 				int memberValuePairOffset = this.contentsOffset;
 				try {
-					generateElementValue(singleMemberAnnotation.memberValue, methodBinding.returnType, memberValuePairOffset);
+					generateElementValue(java.util.Objects.requireNonNull(singleMemberAnnotation.memberValue) /* SIG-2 */, methodBinding.returnType, memberValuePairOffset);
 					if (this.contentsOffset == memberValuePairOffset) {
 						// completely remove the annotation as its value is invalid
 						this.contentsOffset = startingContentsOffset;
@@ -2553,7 +2553,7 @@ public class ClassFile implements TypeConstants, TypeIds {
 		this.contents[this.contentsOffset++] = (byte) annotationDefaultNameIndex;
 		int attributeLengthOffset = this.contentsOffset;
 		this.contentsOffset += 4;
-		generateElementValue(declaration.defaultValue, declaration.binding.returnType, attributeOffset);
+		generateElementValue(java.util.Objects.requireNonNull(declaration.defaultValue) /* SIG-2 */, declaration.binding.returnType, attributeOffset);
 		if (this.contentsOffset != attributeOffset) {
 			int attributeLength = this.contentsOffset - attributeLengthOffset - 4;
 			this.contents[attributeLengthOffset++] = (byte) (attributeLength >> 24);
@@ -3147,7 +3147,7 @@ public class ClassFile implements TypeConstants, TypeIds {
 				this.contents[this.contentsOffset++] = (byte) 1;
 			}
 			if (constant != null && constant != Constant.NotAConstant) {
-				generateElementValue(attributeOffset, defaultValue, constant, memberValuePairReturnType.leafComponentType());
+				generateElementValue(attributeOffset, defaultValue, constant, java.util.Objects.requireNonNull(memberValuePairReturnType.leafComponentType()) /* SIG-2 */);
 			} else {
 				generateElementValueForNonConstantExpression(defaultValue, attributeOffset, defaultValueBinding);
 			}
@@ -3326,7 +3326,7 @@ public class ClassFile implements TypeConstants, TypeIds {
 		if (this.referenceBinding instanceof LocalTypeBinding) {
 			MethodBinding methodBinding = ((LocalTypeBinding) this.referenceBinding).enclosingMethod;
 			if (methodBinding != null) {
-				int enclosingMethodIndex = this.constantPool.literalIndexForNameAndType(methodBinding.selector, methodBinding.signature(this));
+				int enclosingMethodIndex = this.constantPool.literalIndexForNameAndType(methodBinding.selector, java.util.Objects.requireNonNull(methodBinding.signature(this)) /* SIG-2 */);
 				methodIndexByte1 = (byte) (enclosingMethodIndex >> 8);
 				methodIndexByte2 = (byte) enclosingMethodIndex;
 			}
@@ -3564,7 +3564,7 @@ public class ClassFile implements TypeConstants, TypeIds {
 			this.contents[localContentsOffset++] = (byte) (4 + (markerInterfaces==null?0:1+markerInterfaces.length) +
 					                                                   (bridges == null ? 0 : 1 + bridges.length));
 
-			int functionalDescriptorIndex = this.constantPool.literalIndexForMethodType(functional.descriptor.original().signature());
+			int functionalDescriptorIndex = this.constantPool.literalIndexForMethodType(java.util.Objects.requireNonNull(functional.descriptor.original().signature()) /* SIG-2 */);
 			this.contents[localContentsOffset++] = (byte) (functionalDescriptorIndex >> 8);
 			this.contents[localContentsOffset++] = (byte) functionalDescriptorIndex;
 
@@ -3573,7 +3573,7 @@ public class ClassFile implements TypeConstants, TypeIds {
 			this.contents[localContentsOffset++] = (byte) methodHandleIndex;
 
 			char [] instantiatedSignature = functional.descriptor.signature();
-			int methodTypeIndex = this.constantPool.literalIndexForMethodType(instantiatedSignature);
+			int methodTypeIndex = this.constantPool.literalIndexForMethodType(java.util.Objects.requireNonNull(instantiatedSignature) /* SIG-2 */);
 			this.contents[localContentsOffset++] = (byte) (methodTypeIndex >> 8);
 			this.contents[localContentsOffset++] = (byte) methodTypeIndex;
 
@@ -3608,7 +3608,7 @@ public class ClassFile implements TypeConstants, TypeIds {
 				this.contents[localContentsOffset++] = (byte) (bridgeCountIndex);
 				for (MethodBinding bridge : bridges) {
 					char [] bridgeSignature = bridge.signature();
-					int bridgeMethodTypeIndex = this.constantPool.literalIndexForMethodType(bridgeSignature);
+					int bridgeMethodTypeIndex = this.constantPool.literalIndexForMethodType(java.util.Objects.requireNonNull(bridgeSignature) /* SIG-2 */);
 					this.contents[localContentsOffset++] = (byte) (bridgeMethodTypeIndex >> 8);
 					this.contents[localContentsOffset++] = (byte) bridgeMethodTypeIndex;
 				}
@@ -3630,7 +3630,7 @@ public class ClassFile implements TypeConstants, TypeIds {
 			this.contents[localContentsOffset++] = 0;
 			this.contents[localContentsOffset++] = (byte) 3;
 
-			int functionalDescriptorIndex = this.constantPool.literalIndexForMethodType(functional.descriptor.original().signature());
+			int functionalDescriptorIndex = this.constantPool.literalIndexForMethodType(java.util.Objects.requireNonNull(functional.descriptor.original().signature()) /* SIG-2 */);
 			this.contents[localContentsOffset++] = (byte) (functionalDescriptorIndex >> 8);
 			this.contents[localContentsOffset++] = (byte) functionalDescriptorIndex;
 
@@ -3639,7 +3639,7 @@ public class ClassFile implements TypeConstants, TypeIds {
 			this.contents[localContentsOffset++] = (byte) methodHandleIndex;
 
 			char [] instantiatedSignature = functional.descriptor.signature();
-			int methodTypeIndex = this.constantPool.literalIndexForMethodType(instantiatedSignature);
+			int methodTypeIndex = this.constantPool.literalIndexForMethodType(java.util.Objects.requireNonNull(instantiatedSignature) /* SIG-2 */);
 			this.contents[localContentsOffset++] = (byte) (methodTypeIndex >> 8);
 			this.contents[localContentsOffset++] = (byte) methodTypeIndex;
 		}
@@ -3693,7 +3693,7 @@ public class ClassFile implements TypeConstants, TypeIds {
 		for (RecordComponentBinding component : recordComponents) {
 			int methodHandleIndex = this.constantPool.literalIndexForMethodHandleFieldRef(
 					ClassFileConstants.MethodHandleRefKindGetField,
-					recordName, component.name, component.type.signature());
+					recordName, component.name, java.util.Objects.requireNonNull(component.type.signature()) /* SIG-2 */);
 
 			this.contents[localContentsOffset++] = (byte) (methodHandleIndex >> 8);
 			this.contents[localContentsOffset++] = (byte) methodHandleIndex;
@@ -3852,7 +3852,7 @@ public class ClassFile implements TypeConstants, TypeIds {
 				if (c.expression.resolvedType.isPrimitiveType()) {
 					// Dynamic for Class.getPrimitiveClass(Z) or such
 					typeOrDynIndex = this.constantPool.literalIndexForDynamic(c.primitivesBootstrapIdx,
-							c.type.signature(),
+							java.util.Objects.requireNonNull(c.type.signature()) /* SIG-2 */,
 							ConstantPool.JavaLangClassSignature);
 				} else {
 					char[] typeName = c.type.constantPoolName();
@@ -4245,7 +4245,7 @@ public class ClassFile implements TypeConstants, TypeIds {
 		if ((thrownsExceptions = methodBinding.thrownExceptions) != Binding.NO_EXCEPTIONS) {
 			// The method has a throw clause. So we need to add an exception attribute
 			// check that there is enough space to write all the bytes for the exception attribute
-			attributesNumber += generateExceptionsAttribute(thrownsExceptions);
+			attributesNumber += generateExceptionsAttribute(java.util.Objects.requireNonNull(thrownsExceptions) /* SIG-2 */);
 		}
 		if (methodBinding.isDeprecated()) {
 			// Deprecated attribute
@@ -4423,7 +4423,7 @@ public class ClassFile implements TypeConstants, TypeIds {
 		attributeNumber++; // add code attribute
 		generateCodeAttributeHeader();
 		this.codeStream.reset(methodBinding, this);
-		this.codeStream.generateSyntheticBodyForDeserializeLambda(methodBinding, syntheticMethodBindings);
+		this.codeStream.generateSyntheticBodyForDeserializeLambda(methodBinding, java.util.Objects.requireNonNull(syntheticMethodBindings) /* SIG-2 */);
 		int code_length = this.codeStream.position;
 		if (code_length > 65535) {
 			this.referenceBinding.scope.problemReporter().bytecodeExceeds64KLimit(
@@ -5115,7 +5115,7 @@ public class ClassFile implements TypeConstants, TypeIds {
 		stackMapFrameCodeStream.removeFramePosition(code_length);
 		if (stackMapFrameCodeStream.hasFramePositions()) {
 			Map<Integer, StackMapFrame> frames = new HashMap<>();
-			List<StackMapFrame> realFrames = traverse(isClinit ? null: methodBinding, max_locals, this.contents, codeAttributeOffset + 14, code_length, frames, isClinit, scope);
+			List<StackMapFrame> realFrames = traverse(isClinit ? null: methodBinding, max_locals, java.util.Objects.requireNonNull(this.contents) /* SIG-2 */, codeAttributeOffset + 14, code_length, frames, isClinit, scope);
 			int numberOfFrames = realFrames.size();
 			if (numberOfFrames > 1) {
 				int stackMapTableAttributeOffset = localContentsOffset;
@@ -5534,7 +5534,7 @@ public class ClassFile implements TypeConstants, TypeIds {
 			System.arraycopy(this.header, 0, this.bytes, 0, this.headerOffset);
 			System.arraycopy(this.contents, 0, this.bytes, this.headerOffset, this.contentsOffset);
 		}
-		return this.bytes;
+		return java.util.Objects.requireNonNull(this.bytes) /* SIG-2 */;
 	}
 
 	/**
@@ -5696,7 +5696,7 @@ public class ClassFile implements TypeConstants, TypeIds {
 				 if ((aType.superclass.tagBits & TagBits.HasMissingType) != 0) {
 						superclassNameIndex = this.constantPool.literalIndexForType(ConstantPool.JavaLangObjectConstantPoolName);
 				 } else {
-						superclassNameIndex = this.constantPool.literalIndexForType(aType.superclass);
+						superclassNameIndex = this.constantPool.literalIndexForType(java.util.Objects.requireNonNull(aType.superclass) /* SIG-2 */);
 				 }
 			} else {
 				superclassNameIndex = 0;
@@ -6383,7 +6383,7 @@ public class ClassFile implements TypeConstants, TypeIds {
 		int pc = codeOffset;
 		int index;
 		int[] constantPoolOffsets = this.constantPool.offsets;
-		byte[] poolContents = this.constantPool.poolContent;
+		byte[] poolContents = java.util.Objects.requireNonNull(this.constantPool.poolContent); // SIG-2
 
 		// set initial values for frame positions
 		int indexInFramePositions = 0;

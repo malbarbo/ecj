@@ -174,7 +174,7 @@ protected void trackStackDepth(boolean branch) {
 	} else {
 		// Stack depth known at label having encountered a previous branch and/or having fallen through to label
 		if (sourceDepthKnown) {
-			if (this.targetStackDepth != this.codeStream.stackDepth || !compatibleOperandStacks(this.codeStream.operandStack, this.operandStack)) {
+			if (this.targetStackDepth != this.codeStream.stackDepth || !compatibleOperandStacks(java.util.Objects.requireNonNull(this.codeStream.operandStack) /* SIG-2 */, java.util.Objects.requireNonNull(this.operandStack) /* SIG-2 */)) {
 				this.codeStream.classFile.referenceBinding.scope.problemReporter().operandStackSizeInappropriate(
 						this.codeStream.classFile.referenceBinding.scope.referenceContext);
 				if (this.targetStackDepth < this.codeStream.stackDepth) {

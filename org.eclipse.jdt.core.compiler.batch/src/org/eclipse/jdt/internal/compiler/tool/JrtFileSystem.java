@@ -60,7 +60,7 @@ public class JrtFileSystem extends Archive {
 			return;
 		}
 
-		org.eclipse.jdt.internal.compiler.util.JRTUtil.walkModuleImage(this.file,
+		org.eclipse.jdt.internal.compiler.util.JRTUtil.walkModuleImage(java.util.Objects.requireNonNull(this.file) /* SIG-2 */,
 				new org.eclipse.jdt.internal.compiler.util.JRTUtil.JrtFileVisitor<Path>() {
 			@Override
 			public FileVisitResult visitModule(Path path, String name) throws IOException {
@@ -127,7 +127,7 @@ public class JrtFileSystem extends Archive {
 		protected ClassFileReader getClassReader() {
 			ClassFileReader reader = null;
 			try {
-				byte[] content = JRTUtil.getClassfileContent(this.file, this.entryName, this.module);
+				byte[] content = JRTUtil.getClassfileContent(java.util.Objects.requireNonNull(this.file) /* SIG-2 */, this.entryName, this.module);
 				if (content == null) return null;
 				return new ClassFileReader(this.path.toUri(), content, this.entryName.toCharArray());
 			} catch (ClassFormatException e) {
@@ -145,7 +145,7 @@ public class JrtFileSystem extends Archive {
 		@Override
 		public CharSequence getCharContent(boolean ignoreEncodingErrors) throws IOException {
 			return Util.getCharContents(this, ignoreEncodingErrors,
-					org.eclipse.jdt.internal.compiler.util.JRTUtil.getClassfileContent(this.file, this.entryName, this.module),
+					org.eclipse.jdt.internal.compiler.util.JRTUtil.getClassfileContent(java.util.Objects.requireNonNull(this.file) /* SIG-2 */, this.entryName, this.module),
 					this.charset.name());
 		}
 

@@ -114,7 +114,7 @@ public class ClasspathJep247Jdk12 extends ClasspathJep247 {
 			super.initialize();
 			return;
 		}
-		this.releaseInHex = CtSym.getReleaseCode(this.compliance);
+		this.releaseInHex = CtSym.getReleaseCode(java.util.Objects.requireNonNull(this.compliance) /* SIG-2 */);
 		Path filePath = this.jdkHome.toPath().resolve("lib").resolve("ct.sym"); //$NON-NLS-1$ //$NON-NLS-2$
 		if (!Files.exists(filePath)) {
 			return;

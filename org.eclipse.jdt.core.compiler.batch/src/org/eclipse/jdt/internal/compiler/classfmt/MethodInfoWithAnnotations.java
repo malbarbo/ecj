@@ -19,7 +19,7 @@ public class MethodInfoWithAnnotations extends MethodInfo {
 	protected AnnotationInfo[] annotations;
 
 MethodInfoWithAnnotations(MethodInfo methodInfo, AnnotationInfo[] annotations) {
-	super(methodInfo.reference, methodInfo.constantPoolOffsets, methodInfo.structOffset, methodInfo.version);
+	super(java.util.Objects.requireNonNull(methodInfo.reference) /* SIG-2 */, java.util.Objects.requireNonNull(methodInfo.constantPoolOffsets) /* SIG-2 */, methodInfo.structOffset, methodInfo.version);
 	this.annotations = annotations;
 
 	this.accessFlags = methodInfo.accessFlags;

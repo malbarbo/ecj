@@ -103,7 +103,7 @@ TypeAnnotationInfo(byte[] classFileBytes, int[] contantPoolOffsets, int offset, 
 			this.typePath[index++] = u1At(this.readOffset++); // type argument index
 		}
 	}
-	this.annotation = new AnnotationInfo(classFileBytes, this.constantPoolOffsets, this.structOffset + this.readOffset, runtimeVisible, populate);
+	this.annotation = new AnnotationInfo(classFileBytes, java.util.Objects.requireNonNull(this.constantPoolOffsets) /* SIG-2 */, this.structOffset + this.readOffset, runtimeVisible, populate);
 	this.readOffset += this.annotation.readOffset;
 }
 

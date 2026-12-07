@@ -404,7 +404,7 @@ public class ConstantPool implements ClassFileConstants, TypeIds {
 	 */
 	public byte[] dumpBytes() {
 		System.arraycopy(this.poolContent, 0, (this.poolContent = new byte[this.currentOffset]), 0, this.currentOffset);
-		return this.poolContent;
+		return java.util.Objects.requireNonNull(this.poolContent) /* SIG-2 */;
 	}
 	public int literalIndex(byte[] utf8encoding, char[] stringCharArray) {
 		int index;
@@ -929,7 +929,7 @@ public class ConstantPool implements ClassFileConstants, TypeIds {
 			: binding.isPrivate() ? MethodHandleRefKindInvokeSpecial
 			: MethodHandleRefKindInvokeVirtual;
 
-		return literalIndexForMethodHandle(referenceKind, binding.declaringClass, binding.selector, binding.signature(), isInterface);
+		return literalIndexForMethodHandle(referenceKind, java.util.Objects.requireNonNull(binding.declaringClass) /* SIG-2 */, binding.selector, java.util.Objects.requireNonNull(binding.signature()) /* SIG-2 */, isInterface);
 	}
 
 	public int literalIndexForMethodHandle(int referenceKind, TypeBinding declaringClass, char[] selector, char[] signature, boolean isInterface) {

@@ -200,7 +200,7 @@ public class Clinit extends AbstractMethodDeclaration {
 			// generate code related to the activation of assertion for this class
 			codeStream.generateClassLiteralAccessForType(
 					classScope,
-					classScope.outerMostClassScope().enclosingSourceType());
+					java.util.Objects.requireNonNull(classScope.outerMostClassScope().enclosingSourceType()) /* SIG-2 */);
 			codeStream.invokeJavaLangClassDesiredAssertionStatus();
 			BranchLabel falseLabel = new BranchLabel(codeStream);
 			codeStream.ifne(falseLabel);
@@ -210,7 +210,7 @@ public class Clinit extends AbstractMethodDeclaration {
 			falseLabel.place();
 			codeStream.iconst_0();
 			jumpLabel.place();
-			codeStream.fieldAccess(Opcodes.OPC_putstatic, this.assertionSyntheticFieldBinding, null /* default declaringClass */);
+			codeStream.fieldAccess(Opcodes.OPC_putstatic, java.util.Objects.requireNonNull(this.assertionSyntheticFieldBinding) /* SIG-2 */, null /* default declaringClass */);
 		}
 		boolean isJava9 = classScope.compilerOptions().complianceLevel >= ClassFileConstants.JDK9;
 		// generate static fields/initializers/enum constants
@@ -264,7 +264,7 @@ public class Clinit extends AbstractMethodDeclaration {
 			// enum need to initialize $VALUES synthetic cache of enum constants
 			// $VALUES := new <EnumType>[<enumCount>]
 			codeStream.generateInlinedValue(enumCount);
-			codeStream.anewarray(declaringType.binding);
+			codeStream.anewarray(java.util.Objects.requireNonNull(declaringType.binding) /* SIG-2 */);
 			if (enumCount > 0) {
 				if (fieldDeclarations != null) {
 					for (FieldDeclaration fieldDecl : fieldDeclarations) {
@@ -272,13 +272,13 @@ public class Clinit extends AbstractMethodDeclaration {
 						if (fieldDecl.getKind() == AbstractVariableDeclaration.ENUM_CONSTANT) {
 							codeStream.dup();
 							codeStream.generateInlinedValue(fieldDecl.binding.id);
-							codeStream.fieldAccess(Opcodes.OPC_getstatic, fieldDecl.binding, null /* default declaringClass */);
+							codeStream.fieldAccess(Opcodes.OPC_getstatic, java.util.Objects.requireNonNull(fieldDecl.binding) /* SIG-2 */, null /* default declaringClass */);
 							codeStream.aastore();
 						}
 					}
 				}
 			}
-			codeStream.fieldAccess(Opcodes.OPC_putstatic, declaringType.enumValuesSyntheticfield, null /* default declaringClass */);
+			codeStream.fieldAccess(Opcodes.OPC_putstatic, java.util.Objects.requireNonNull(declaringType.enumValuesSyntheticfield) /* SIG-2 */, null /* default declaringClass */);
 			if (remainingFieldCount != 0) {
 				// if fields that are not enum constants need to be generated (static initializer/static field)
 				for (int i = 0, max = fieldDeclarations.length; i < max && remainingFieldCount >= 0; i++) {

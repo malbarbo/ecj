@@ -37,7 +37,7 @@ public static MethodInfo createAnnotationMethod(byte classFileBytes[], int offse
 						// readOffset + 6 so the offset is at the start of the 'member_value' entry
 						// u2 attribute_name_index + u4 attribute_length = + 6
 						AnnotationInfo info =
-							new AnnotationInfo(methodInfo.reference, methodInfo.constantPoolOffsets, readOffset + 6 + methodInfo.structOffset);
+							new AnnotationInfo(java.util.Objects.requireNonNull(methodInfo.reference) /* SIG-2 */, java.util.Objects.requireNonNull(methodInfo.constantPoolOffsets) /* SIG-2 */, readOffset + 6 + methodInfo.structOffset);
 						defaultValue = info.decodeDefaultValue();
 					}
 					break;
@@ -101,7 +101,7 @@ public static MethodInfo createAnnotationMethod(byte classFileBytes[], int offse
 }
 
 AnnotationMethodInfo(MethodInfo methodInfo, Object defaultValue) {
-	super(methodInfo.reference, methodInfo.constantPoolOffsets, methodInfo.structOffset, methodInfo.version);
+	super(java.util.Objects.requireNonNull(methodInfo.reference) /* SIG-2 */, java.util.Objects.requireNonNull(methodInfo.constantPoolOffsets) /* SIG-2 */, methodInfo.structOffset, methodInfo.version);
 	this.defaultValue = defaultValue;
 
 	this.accessFlags = methodInfo.accessFlags;

@@ -37,7 +37,7 @@ public class CharDelegateMap<P> implements CharArrayMapper<P> {
 	}
 
 	private CharArrayMapper<P> getDelegate() {
-		return this.smallDelegate == null ? this.bigDelegate : this.smallDelegate;
+		return this.smallDelegate == null ? java.util.Objects.requireNonNull(this.bigDelegate) /* SIG-2 */ : this.smallDelegate;
 	}
 
 	public CharDelegateMap(int estimatedSize) {

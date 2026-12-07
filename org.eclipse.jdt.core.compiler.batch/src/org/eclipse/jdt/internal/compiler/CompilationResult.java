@@ -267,7 +267,7 @@ public CategorizedProblem[] getProblems() {
 		}
 
 		if (this.maxProblemPerUnit > 0 && this.problemCount > this.maxProblemPerUnit){
-			quickPrioritize(this.problems, 0, this.problemCount - 1);
+			quickPrioritize(java.util.Objects.requireNonNull(this.problems) /* SIG-2 */, 0, this.problemCount - 1);
 			this.problemCount = this.maxProblemPerUnit;
 			System.arraycopy(this.problems, 0, (this.problems = new CategorizedProblem[this.problemCount]), 0, this.problemCount);
 		}
@@ -302,7 +302,7 @@ public CategorizedProblem[] getCUProblems() {
 		}
 		this.problems = filteredProblems;
 		if (this.maxProblemPerUnit > 0 && this.problemCount > this.maxProblemPerUnit){
-			quickPrioritize(this.problems, 0, this.problemCount - 1);
+			quickPrioritize(java.util.Objects.requireNonNull(this.problems) /* SIG-2 */, 0, this.problemCount - 1);
 			this.problemCount = this.maxProblemPerUnit;
 			System.arraycopy(this.problems, 0, (this.problems = new CategorizedProblem[this.problemCount]), 0, this.problemCount);
 		}

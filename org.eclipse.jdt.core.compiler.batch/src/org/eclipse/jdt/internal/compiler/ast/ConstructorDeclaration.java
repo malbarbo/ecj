@@ -403,7 +403,7 @@ public void generateCode(ClassScope classScope, ClassFile classFile) {
 			this.scope.referenceCompilationUnit().compilationResult.getProblems();
 		CategorizedProblem[] problemsCopy = new CategorizedProblem[problemsLength = problems.length];
 		System.arraycopy(problems, 0, problemsCopy, 0, problemsLength);
-		classFile.addProblemConstructor(this, this.binding, problemsCopy);
+		classFile.addProblemConstructor(this, java.util.Objects.requireNonNull(this.binding) /* SIG-2 */, problemsCopy);
 		return;
 	}
 	boolean restart = false;
@@ -454,7 +454,7 @@ public void generateCode(ClassScope classScope, ClassFile classFile) {
 				this.scope.referenceCompilationUnit().compilationResult.getAllProblems();
 		CategorizedProblem[] problemsCopy = new CategorizedProblem[problemsLength = problems.length];
 		System.arraycopy(problems, 0, problemsCopy, 0, problemsLength);
-		classFile.addProblemConstructor(this, this.binding, problemsCopy, problemResetPC);
+		classFile.addProblemConstructor(this, java.util.Objects.requireNonNull(this.binding) /* SIG-2 */, problemsCopy, problemResetPC);
 	}
 }
 
@@ -469,7 +469,7 @@ public void generateSyntheticFieldInitializationsIfNecessary(MethodScope methodS
 			if (syntheticArg.matchingField != null) {
 				codeStream.aload_0();
 				codeStream.load(syntheticArg);
-				codeStream.fieldAccess(Opcodes.OPC_putfield, syntheticArg.matchingField, null /* default declaringClass */);
+				codeStream.fieldAccess(Opcodes.OPC_putfield, java.util.Objects.requireNonNull(syntheticArg.matchingField) /* SIG-2 */, null /* default declaringClass */);
 			}
 		}
 	}
@@ -479,16 +479,16 @@ public void generateSyntheticFieldInitializationsIfNecessary(MethodScope methodS
 			if (syntheticArg.matchingField != null) {
 				codeStream.aload_0();
 				codeStream.load(syntheticArg);
-				codeStream.fieldAccess(Opcodes.OPC_putfield, syntheticArg.matchingField, null /* default declaringClass */);
+				codeStream.fieldAccess(Opcodes.OPC_putfield, java.util.Objects.requireNonNull(syntheticArg.matchingField) /* SIG-2 */, null /* default declaringClass */);
 			}
 		}
 	}
 }
 
 private void internalGenerateCode(ClassScope classScope, ClassFile classFile) {
-	classFile.generateMethodInfoHeader(this.binding);
+	classFile.generateMethodInfoHeader(java.util.Objects.requireNonNull(this.binding) /* SIG-2 */);
 	int methodAttributeOffset = classFile.contentsOffset;
-	int attributeNumber = classFile.generateMethodInfoAttributes(this.binding);
+	int attributeNumber = classFile.generateMethodInfoAttributes(java.util.Objects.requireNonNull(this.binding) /* SIG-2 */);
 	if ((!this.binding.isNative()) && (!this.binding.isAbstract())) {
 
 		TypeDeclaration declaringType = classScope.referenceContext;
@@ -582,7 +582,7 @@ private void internalGenerateCode(ClassScope classScope, ClassFile classFile) {
 					LocalVariableBinding parameter = this.scope.findVariable(rc.name);
 					FieldBinding field = classScope.referenceContext.binding.getField(rc.name, true).original();
 					codeStream.aload_0();
-					codeStream.load(parameter);
+					codeStream.load(java.util.Objects.requireNonNull(parameter) /* SIG-2 */);
 					codeStream.fieldAccess(Opcodes.OPC_putfield, field, classScope.referenceContext.binding);
 				}
 			}
@@ -606,7 +606,7 @@ private void internalGenerateCode(ClassScope classScope, ClassFile classFile) {
 			((StackMapFrameCodeStream) codeStream).resetSecretLocals();
 		}
 	}
-	classFile.completeMethodInfo(this.binding, methodAttributeOffset, attributeNumber);
+	classFile.completeMethodInfo(java.util.Objects.requireNonNull(this.binding) /* SIG-2 */, methodAttributeOffset, attributeNumber);
 }
 private void generateFieldInitializations(TypeDeclaration declaringType, CodeStream codeStream, MethodScope initializerScope) {
 	if (declaringType.fields != null) {

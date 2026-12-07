@@ -16,7 +16,7 @@ public class ComponentInfoWithAnnotation extends RecordComponentInfo {
 	private final AnnotationInfo[] annotations;
 
 	ComponentInfoWithAnnotation(RecordComponentInfo info, AnnotationInfo[] annos) {
-	super(info.reference, info.constantPoolOffsets, info.structOffset, info.version);
+	super(java.util.Objects.requireNonNull(info.reference) /* SIG-2 */, java.util.Objects.requireNonNull(info.constantPoolOffsets) /* SIG-2 */, info.structOffset, info.version);
 	this.attributeBytes = info.attributeBytes;
 	this.constantPoolOffsets = info.constantPoolOffsets;
 	this.descriptor = info.descriptor;

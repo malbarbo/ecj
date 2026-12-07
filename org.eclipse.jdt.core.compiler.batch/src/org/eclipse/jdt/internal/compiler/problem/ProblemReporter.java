@@ -1415,7 +1415,7 @@ public void cannotReadSource(CompilationUnitDeclaration unit, AbortCompilationUn
 		return;
 	}
 	if (verbose) {
-		System.err.println(Util.getStackTrace(abortException.exception));
+		System.err.println(Util.getStackTrace(java.util.Objects.requireNonNull(abortException.exception) /* SIG-2 */));
 	}
 	String exceptionTrace = abortException.exception.getClass().getName() + ':' + abortException.exception.getMessage();
 	String[] arguments = new String[]{ fileName, exceptionTrace };

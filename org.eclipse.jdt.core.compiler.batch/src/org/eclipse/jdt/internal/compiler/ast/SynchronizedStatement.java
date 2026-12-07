@@ -128,8 +128,8 @@ public void generateCode(BlockScope currentScope, CodeStream codeStream) {
 		}
 	} else {
 		// enter the monitor
-		codeStream.store(this.synchroVariable, true);
-		codeStream.addVariable(this.synchroVariable);
+		codeStream.store(java.util.Objects.requireNonNull(this.synchroVariable) /* SIG-2 */, true);
+		codeStream.addVariable(java.util.Objects.requireNonNull(this.synchroVariable) /* SIG-2 */);
 		codeStream.monitorenter();
 
 		// generate  the body of the synchronized block
@@ -142,7 +142,7 @@ public void generateCode(BlockScope currentScope, CodeStream codeStream) {
 
 		BranchLabel endLabel = new BranchLabel(codeStream);
 		if ((this.bits & ASTNode.BlockExit) == 0) {
-			codeStream.load(this.synchroVariable);
+			codeStream.load(java.util.Objects.requireNonNull(this.synchroVariable) /* SIG-2 */);
 			codeStream.monitorexit();
 			exitAnyExceptionHandler();
 			codeStream.goto_(endLabel);
@@ -154,7 +154,7 @@ public void generateCode(BlockScope currentScope, CodeStream codeStream) {
 			codeStream.removeNotDefinitelyAssignedVariables(currentScope, this.preSynchronizedInitStateIndex);
 		}
 		placeAllAnyExceptionHandler();
-		codeStream.load(this.synchroVariable);
+		codeStream.load(java.util.Objects.requireNonNull(this.synchroVariable) /* SIG-2 */);
 		codeStream.monitorexit();
 		exitAnyExceptionHandler();
 		codeStream.athrow();
@@ -178,7 +178,7 @@ public void generateCode(BlockScope currentScope, CodeStream codeStream) {
  */
 @Override
 public boolean generateFinallyBlock(BlockScope currentScope, CodeStream codeStream, int stateIndex) {
-	codeStream.load(this.synchroVariable);
+	codeStream.load(java.util.Objects.requireNonNull(this.synchroVariable) /* SIG-2 */);
 	codeStream.monitorexit();
 	exitAnyExceptionHandler();
 	return false;
