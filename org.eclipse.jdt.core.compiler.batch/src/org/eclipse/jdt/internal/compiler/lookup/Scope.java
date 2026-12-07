@@ -1530,7 +1530,7 @@ public abstract class Scope {
 				? memberType.canBeSeenBy(currentPackage)
 				: memberType.canBeSeenBy(enclosingType, enclosingSourceType))
 					return memberType;
-			return new ProblemReferenceBinding(typeName == null ? null /* NARROW-11 */ : new char[][]{typeName}, memberType, ProblemReasons.NotVisible);
+			return new ProblemReferenceBinding(new char[][]{typeName}, memberType, ProblemReasons.NotVisible);
 		}
 
 		// collect all superinterfaces of receiverType until the memberType is found in a supertype
@@ -1583,7 +1583,7 @@ public abstract class Scope {
 						if (visibleMemberType == null)
 							visibleMemberType = memberType;
 						else
-							return new ProblemReferenceBinding(typeName == null ? null /* NARROW-11 */ : new char[][]{typeName}, visibleMemberType, ProblemReasons.Ambiguous);
+							return new ProblemReferenceBinding(new char[][]{typeName}, visibleMemberType, ProblemReasons.Ambiguous);
 				} else {
 					notVisible = memberType;
 				}
@@ -1600,7 +1600,7 @@ public abstract class Scope {
 					if (visibleMemberType == null) {
 						visibleMemberType = memberType;
 					} else {
-						ambiguous = new ProblemReferenceBinding(typeName == null ? null /* NARROW-11 */ : new char[][]{typeName}, visibleMemberType, ProblemReasons.Ambiguous);
+						ambiguous = new ProblemReferenceBinding(new char[][]{typeName}, visibleMemberType, ProblemReasons.Ambiguous);
 						break done;
 					}
 				} else {
@@ -1624,7 +1624,7 @@ public abstract class Scope {
 		if (visibleMemberType != null)
 			return visibleMemberType;
 		if (notVisible != null)
-			return new ProblemReferenceBinding(typeName == null ? null /* NARROW-11 */ : new char[][]{typeName}, notVisible, ProblemReasons.NotVisible);
+			return new ProblemReferenceBinding(new char[][]{typeName}, notVisible, ProblemReasons.NotVisible);
 		return null;
 	}
 
@@ -3064,7 +3064,7 @@ public abstract class Scope {
 			}
 		}
 		if (memberType != null) return memberType;
-		char[][] compoundName = typeName == null ? null : new char[][] { typeName }; // NARROW-11: only CastExpression:146 passes a null name, and it drops the answer
+		char[][] compoundName = new char[][] { typeName };
 		return new ProblemReferenceBinding(compoundName, null, ProblemReasons.NotFound);
 	}
 

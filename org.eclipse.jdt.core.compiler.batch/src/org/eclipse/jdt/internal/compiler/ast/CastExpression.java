@@ -143,7 +143,7 @@ public static void checkNeedForEnclosingInstanceCast(BlockScope scope, Expressio
 	} else {
 		TypeBinding alternateEnclosingInstanceType = castedExpressionType;
 		if (castedExpressionType.isBaseType() || castedExpressionType.isArrayType()) return; // error case
-		if (TypeBinding.equalsEquals(memberType, scope.getMemberType(memberType.sourceName(), (ReferenceBinding) alternateEnclosingInstanceType))) {
+		if (TypeBinding.equalsEquals(memberType, scope.getMemberType(java.util.Objects.requireNonNull(memberType.sourceName()) /* NARROW-13 */, (ReferenceBinding) alternateEnclosingInstanceType))) {
 			scope.problemReporter().unnecessaryCast((CastExpression)enclosingInstance);
 		}
 	}

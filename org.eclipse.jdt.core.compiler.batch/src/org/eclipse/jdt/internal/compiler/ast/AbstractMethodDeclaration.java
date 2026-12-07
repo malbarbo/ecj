@@ -67,7 +67,7 @@ public abstract class AbstractMethodDeclaration
 	public MethodScope scope;
 	//it is not relevent for constructor but it helps to have the name of the constructor here
 	//which is always the name of the class.....parsing do extra work to fill it up while it do not have to....
-	public char[] selector;
+	public char[] selector = CharOperation.NO_CHAR; // NARROW-13: was null; every producer writes it before a read
 	public int declarationSourceStart;
 	public int declarationSourceEnd;
 	public int modifiers;

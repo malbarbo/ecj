@@ -56,7 +56,7 @@ import org.eclipse.jdt.internal.compiler.util.Util;
 public class MethodBinding extends Binding {
 
 	public int modifiers;
-	public char[] selector;
+	public char[] selector = CharOperation.NO_CHAR; // NARROW-13: was null; every producer writes it before a read
 	public TypeBinding returnType;
 	public TypeBinding[] parameters;
 	public TypeBinding receiver;  // JSR308 - explicit this parameter
@@ -1284,7 +1284,7 @@ public String toString() {
 	ASTNode.printModifiers(this.modifiers, output);
 	output.append(this.returnType != null ? this.returnType.debugName() : "<no type>"); //$NON-NLS-1$
 	output.append(" "); //$NON-NLS-1$
-	output.append(this.selector != null ? new String(this.selector) : "<no selector>"); //$NON-NLS-1$
+	output.append(true /* NARROW-13 */ ? new String(this.selector) : "<no selector>"); //$NON-NLS-1$
 	output.append("("); //$NON-NLS-1$
 	if (this.parameters != null) {
 		if (this.parameters != Binding.NO_PARAMETERS) {

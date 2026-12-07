@@ -4852,7 +4852,7 @@ protected void consumeLocalVariableDeclarationStatement() {
 			if (localDeclaration.type instanceof QualifiedTypeReference qtr) {
 				left = new QualifiedNameReference(qtr.tokens, qtr.sourcePositions, 0, 0);
 			} else {
-				left = new SingleNameReference(localDeclaration.type.getLastToken(), 0L);
+				left = new SingleNameReference(java.util.Objects.requireNonNull(localDeclaration.type.getLastToken()) /* NARROW-13 */, 0L);
 			}
 			left.sourceStart = localDeclaration.type.sourceStart;
 			left.sourceEnd = localDeclaration.type.sourceEnd;

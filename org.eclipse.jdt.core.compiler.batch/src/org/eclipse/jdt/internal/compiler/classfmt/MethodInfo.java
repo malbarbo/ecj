@@ -325,12 +325,12 @@ public IBinaryTypeAnnotation[] getTypeAnnotations() {
 
 @Override
 public char[] getSelector() {
-	if (this.name == null) {
+	char[] selector = this.name; if (selector == null) { // NARROW-13: a local, so that the getter is seen to answer non-null
 		// read the name
 		int utf8Offset = this.constantPoolOffsets[u2At(2)] - this.structOffset;
-		this.name = CharDeduplication.intern(utf8At(utf8Offset + 3, u2At(utf8Offset + 1)));
+		this.name = selector = CharDeduplication.intern(utf8At(utf8Offset + 3, u2At(utf8Offset + 1)));
 	}
-	return this.name;
+	return selector;
 }
 @Override
 public long getTagBits() {

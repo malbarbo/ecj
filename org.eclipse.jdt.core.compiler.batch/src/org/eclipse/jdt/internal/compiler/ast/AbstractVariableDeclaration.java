@@ -45,7 +45,7 @@ public abstract class AbstractVariableDeclaration extends Statement implements I
 	public int modifiersSourceStart;
 	public Annotation[] annotations;
 
-	public char[] name;
+	public char[] name = org.eclipse.jdt.core.compiler.CharOperation.NO_CHAR; // NARROW-13: was null; only an Initializer keeps it, and nobody reads its name
 
 	public TypeReference type;
 
