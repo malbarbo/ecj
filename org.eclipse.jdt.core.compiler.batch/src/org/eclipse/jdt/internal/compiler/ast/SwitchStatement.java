@@ -192,7 +192,7 @@ public class SwitchStatement extends Expression {
 			}
 			if (child == null) {
 				child = new PatternNode(childType);
-				if (this.type.isSubtypeOf(java.util.Objects.requireNonNull(childType) /* SIG-4 */, false))
+				if (this.type.isSubtypeOf(childType, false))
 					this.children.add(0, child);
 				else
 					this.children.add(child);
@@ -261,10 +261,10 @@ public class SwitchStatement extends Expression {
 			List<TypeBinding> availableTypes = new ArrayList<>();
 			{ // NULL-6
 				for (Node child : node.children) {
-					if (node.type.isSubtypeOf(java.util.Objects.requireNonNull(child.type) /* SIG-4 */, false))
+					if (node.type.isSubtypeOf(child.type, false))
 						this.covers = true;
 					child.traverse(this);
-					if (node.type.isSubtypeOf(java.util.Objects.requireNonNull(child.type) /* SIG-4 */, false) && this.covers)
+					if (node.type.isSubtypeOf(child.type, false) && this.covers)
 						return false; // no further visit required - covering!
 					availableTypes.add(child.type);
 				}
