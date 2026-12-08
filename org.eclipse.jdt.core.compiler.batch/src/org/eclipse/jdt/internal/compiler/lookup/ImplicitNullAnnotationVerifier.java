@@ -155,9 +155,9 @@ public class ImplicitNullAnnotationVerifier {
 					if (!info.complained && info.inheritedNonNullness != null) {
 						Argument currentArg = srcMethod == null ? null : srcMethod.arguments[i];
 						if (!usesTypeAnnotations)
-							recordArgNonNullness(currentMethod, paramLen, i, currentArg, info.inheritedNonNullness);
+							recordArgNonNullness(currentMethod, paramLen, i, currentArg, java.util.Objects.requireNonNull(info.inheritedNonNullness) /* SIG-4 */);
 						else
-							recordArgNonNullness18(currentMethod, i, currentArg, info.inheritedNonNullness, scope.environment());
+							recordArgNonNullness18(currentMethod, i, currentArg, java.util.Objects.requireNonNull(info.inheritedNonNullness) /* SIG-4 */, java.util.Objects.requireNonNull(scope.environment()) /* SIG-4 */);
 					}
 				}
 
@@ -166,7 +166,7 @@ public class ImplicitNullAnnotationVerifier {
 				if (!usesTypeAnnotations)
 					currentMethod.fillInDefaultNonNullness(srcMethod, needToApplyReturnNonNullDefault, needToApplyParameterNonNullDefault);
 				else
-					currentMethod.fillInDefaultNonNullness18(srcMethod, scope.environment());
+					currentMethod.fillInDefaultNonNullness18(srcMethod, java.util.Objects.requireNonNull(scope.environment()) /* SIG-4 */);
 			}
 		} finally {
 			currentMethod.tagBits |= TagBits.IsNullnessKnown;
@@ -398,9 +398,9 @@ public class ImplicitNullAnnotationVerifier {
 						} else {
 							// no need to defer, record this info now:
 							if (!useTypeAnnotations)
-								recordArgNonNullness(currentMethod, length, i, currentArgument, inheritedNonNullNess);
+								recordArgNonNullness(currentMethod, length, i, currentArgument, java.util.Objects.requireNonNull(inheritedNonNullNess) /* SIG-4 */);
 							else
-								recordArgNonNullness18(currentMethod, i, currentArgument, inheritedNonNullNess, this.environment);
+								recordArgNonNullness18(currentMethod, i, currentArgument, java.util.Objects.requireNonNull(inheritedNonNullNess) /* SIG-4 */, this.environment);
 						}
 						continue; // compatible by construction, skip complain phase below
 					}

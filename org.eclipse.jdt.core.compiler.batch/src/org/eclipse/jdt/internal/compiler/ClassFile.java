@@ -5812,7 +5812,7 @@ public class ClassFile implements TypeConstants, TypeIds {
 					}
 
 					TypeBinding[] arguments;
-					if ((arguments = methodBinding.parameters) != null) {
+					arguments = methodBinding.parameters; { // SIG-4
 						for (final TypeBinding typeBinding : arguments) {
 							frame.putLocal(resolvedPosition,
 									new VerificationTypeInfo(typeBinding));
@@ -5851,7 +5851,7 @@ public class ClassFile implements TypeConstants, TypeIds {
 					}
 				} else {
 					TypeBinding[] arguments;
-					if ((arguments = methodBinding.parameters) != null) {
+					arguments = methodBinding.parameters; { // SIG-4
 						for (final TypeBinding typeBinding : arguments) {
 							frame.putLocal(resolvedPosition,
 									new VerificationTypeInfo(typeBinding));
@@ -5876,7 +5876,7 @@ public class ClassFile implements TypeConstants, TypeIds {
 					lvb.recordInitializationEndPC(codeLength);
 				}
 				TypeBinding[] arguments;
-				if ((arguments = methodBinding.parameters) != null) {
+				arguments = methodBinding.parameters; { // SIG-4
 					for (int i = 0, max = arguments.length; i < max; i++) {
 						final TypeBinding typeBinding = arguments[i];
 						frame.putLocal(resolvedPosition,
@@ -6209,7 +6209,7 @@ public class ClassFile implements TypeConstants, TypeIds {
 					case 'V':
 						baseType = TypeBinding.VOID;
 				}
-				return scope.createArrayType(baseType, dimensions);
+				return scope.createArrayType(java.util.Objects.requireNonNull(baseType) /* SIG-4 */, dimensions);
 			} else {
 				// array of object types
 				char[] typeName = CharOperation.subarray(typeConstantPoolName, dimensions + 1, typeConstantPoolName.length - 1);
@@ -6230,7 +6230,7 @@ public class ClassFile implements TypeConstants, TypeIds {
 						}
 					}
 				}
-				return scope.createArrayType(type, dimensions);
+				return scope.createArrayType(java.util.Objects.requireNonNull(type) /* SIG-4 */, dimensions);
 			}
 		} else {
 			char[] typeName = checkcast ? typeConstantPoolName : CharOperation.subarray(typeConstantPoolName, 1, typeConstantPoolName.length - 1);
@@ -6320,7 +6320,7 @@ public class ClassFile implements TypeConstants, TypeIds {
 					case 'V':
 						baseType = TypeBinding.VOID;
 				}
-				return scope.createArrayType(baseType, dimensions);
+				return scope.createArrayType(java.util.Objects.requireNonNull(baseType) /* SIG-4 */, dimensions);
 			} else {
 				// array of object types
 				char[] elementTypeClassName = CharOperation.subarray(typeConstantPoolName, dimensions + 1, typeConstantPoolName.length - 1);
@@ -6342,7 +6342,7 @@ public class ClassFile implements TypeConstants, TypeIds {
 						}
 					}
 				}
-				return scope.createArrayType(type, dimensions);
+				return scope.createArrayType(java.util.Objects.requireNonNull(type) /* SIG-4 */, dimensions);
 			}
 		} else {
 			TypeBinding type = (TypeBinding) scope.getTypeOrPackage(

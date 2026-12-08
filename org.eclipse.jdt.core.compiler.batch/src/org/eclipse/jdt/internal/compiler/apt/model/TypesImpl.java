@@ -234,7 +234,7 @@ public class TypesImpl implements Types {
     public TypeElement boxedClass(PrimitiveType p) {
         PrimitiveTypeImpl primitiveTypeImpl = (PrimitiveTypeImpl) p;
         BaseTypeBinding baseTypeBinding = (BaseTypeBinding)primitiveTypeImpl._binding;
-        TypeBinding boxed = this._env.getLookupEnvironment().computeBoxingType(baseTypeBinding);
+        TypeBinding boxed = this._env.getLookupEnvironment().computeBoxingType(java.util.Objects.requireNonNull(baseTypeBinding) /* SIG-4 */);
         return (TypeElement) this._env.getFactory().newElement(boxed);
     }
 
@@ -562,7 +562,7 @@ public class TypesImpl implements Types {
             throw new IllegalArgumentException("Given type mirror cannot be unboxed"); //$NON-NLS-1$
         }
         ReferenceBinding boxed = (ReferenceBinding)((TypeMirrorImpl)t)._binding;
-        TypeBinding unboxed = this._env.getLookupEnvironment().computeBoxingType(boxed);
+        TypeBinding unboxed = this._env.getLookupEnvironment().computeBoxingType(java.util.Objects.requireNonNull(boxed) /* SIG-4 */);
         if (unboxed.kind() != Binding.BASE_TYPE) {
             // No boxing conversion was found
             throw new IllegalArgumentException();

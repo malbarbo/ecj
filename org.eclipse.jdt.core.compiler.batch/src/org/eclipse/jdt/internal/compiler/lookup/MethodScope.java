@@ -457,7 +457,7 @@ MethodBinding createMethod(AbstractMethodDeclaration method) {
 		method.binding.typeVariables = createTypeVariables(typeParameters, method.binding);
 		method.binding.modifiers |= ExtraCompilerModifiers.AccGenericSignature;
 	}
-    return method.binding;
+    return java.util.Objects.requireNonNull(method.binding) /* SIG-4 */;
 }
 
 /**

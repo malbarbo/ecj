@@ -885,7 +885,7 @@ class BoundSet {
 	private ConstraintTypeFormula incorporateIntoParameterizedDependencyIfAllArgumentsAreProperTypes(
 			TypeBound typeBound, Map<InferenceVariable, TypeBound> properTypesByInferenceVariable) {
 		Collection<TypeBound> properTypesForAllInferenceVariables = getProperTypesForAllInferenceVariablesOrNull(
-				(ParameterizedTypeBinding) typeBound.right, properTypesByInferenceVariable);
+				java.util.Objects.requireNonNull((ParameterizedTypeBinding) typeBound.right) /* SIG-4 */, properTypesByInferenceVariable);
 		if (null != properTypesForAllInferenceVariables) {
 			return combineWithProperTypes(properTypesForAllInferenceVariables, typeBound);
 		}
@@ -947,7 +947,7 @@ class BoundSet {
 			final InferenceVariable alpha = boundLeft.left;
 			final TypeBinding u = boundLeft.right;
 			isAnyLeftSoft |= boundLeft.isSoft;
-			right = right.substituteInferenceVariable(alpha, u);
+			right = right.substituteInferenceVariable(alpha, java.util.Objects.requireNonNull(u) /* SIG-4 */);
 		}
 		return ConstraintTypeFormula.create(left, right, boundRight.relation, isAnyLeftSoft||boundRight.isSoft);
 	}
@@ -1168,7 +1168,7 @@ class BoundSet {
 				TypeBinding s1 = superBounds.get(i).right;
 				for (int j=i+1; j<len; j++) {
 					TypeBinding s2 = superBounds.get(j).right;
-					List<Pair<TypeBinding>> pairs = allSuperPairsWithCommonGenericType(s1, s2);
+					List<Pair<TypeBinding>> pairs = allSuperPairsWithCommonGenericType(java.util.Objects.requireNonNull(s1) /* SIG-4 */, java.util.Objects.requireNonNull(s2) /* SIG-4 */);
 					for (Pair<TypeBinding> pair : pairs) {
 						/* HashMap<K#8,V#9> and HashMap<K#8,ArrayList<T>> with an instantiation for V9 = ArrayList<T> already in the
 						   bound set should not be seen as two different parameterizations of the same generic class or interface.
@@ -1198,7 +1198,7 @@ class BoundSet {
 			boundIterator = ts.sameBounds.iterator();
 			while (boundIterator.hasNext()) {
 				TypeBound b = boundIterator.next();
-				if (superOnlyRaw(g, b.right, ctx18.environment))
+				if (superOnlyRaw(g, java.util.Objects.requireNonNull(b.right) /* SIG-4 */, ctx18.environment))
 					return true;
 			}
 		}
@@ -1206,7 +1206,7 @@ class BoundSet {
 			boundIterator = ts.superBounds.iterator();
 			while (boundIterator.hasNext()) {
 				TypeBound b = boundIterator.next();
-				if (superOnlyRaw(g, b.right, ctx18.environment))
+				if (superOnlyRaw(g, java.util.Objects.requireNonNull(b.right) /* SIG-4 */, ctx18.environment))
 					return true;
 			}
 		}

@@ -108,7 +108,7 @@ private static AnnotationBinding buildMarkerAnnotationForMemberType(char[][] com
 	if (!type.isValidBinding()) {
 		type = ((ProblemReferenceBinding) type).closestMatch;
 	}
-	return env.createAnnotation(type, Binding.NO_ELEMENT_VALUE_PAIRS);
+	return env.createAnnotation(java.util.Objects.requireNonNull(type) /* SIG-4 */, Binding.NO_ELEMENT_VALUE_PAIRS);
 }
 
 private static AnnotationBinding buildMarkerAnnotation(char[][] compoundName, ModuleBinding module, LookupEnvironment env) {

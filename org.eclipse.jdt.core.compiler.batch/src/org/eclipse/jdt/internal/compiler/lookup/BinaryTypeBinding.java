@@ -340,7 +340,7 @@ public BinaryTypeBinding(PackageBinding packageBinding, IBinaryType binaryType, 
 @Override
 public boolean canBeSeenBy(Scope sco) {
 	ModuleBinding mod = sco.module();
-	return mod.canAccess(this.fPackage) && super.canBeSeenBy(sco);
+	return mod.canAccess(java.util.Objects.requireNonNull(this.fPackage) /* SIG-4 */) && super.canBeSeenBy(sco);
 }
 /**
  * @see org.eclipse.jdt.internal.compiler.lookup.ReferenceBinding#availableFields()
@@ -353,13 +353,13 @@ public FieldBinding[] availableFields() {
 	}
 
 	if ((this.tagBits & TagBits.AreFieldsComplete) != 0)
-		return this.fields;
+		return java.util.Objects.requireNonNull(this.fields) /* SIG-4 */;
 
 	// lazily sort fields
 	if ((this.tagBits & TagBits.AreFieldsSorted) == 0) {
 		int length = this.fields.length;
 		if (length > 1)
-			ReferenceBinding.sortFields(this.fields, 0, length);
+			ReferenceBinding.sortFields(java.util.Objects.requireNonNull(this.fields) /* SIG-4 */, 0, length);
 		this.tagBits |= TagBits.AreFieldsSorted;
 	}
 	FieldBinding[] availableFields = new FieldBinding[this.fields.length];
@@ -383,7 +383,7 @@ private TypeVariableBinding[] addMethodTypeVariables(TypeVariableBinding[] metho
 		return methodTypeVars;
 	}
 	if (methodTypeVars == Binding.NO_TYPE_VARIABLES) { // NULL-6
-		return this.typeVariables;
+		return java.util.Objects.requireNonNull(this.typeVariables) /* SIG-4 */;
 	}
 	// uniq-merge both the arrays
 	int total = this.typeVariables.length + methodTypeVars.length;
@@ -414,13 +414,13 @@ public MethodBinding[] availableMethods() {
 	}
 
 	if ((this.tagBits & TagBits.AreMethodsComplete) != 0)
-		return this.methods;
+		return java.util.Objects.requireNonNull(this.methods) /* SIG-4 */;
 
 	// lazily sort methods
 	if ((this.tagBits & TagBits.AreMethodsSorted) == 0) {
 		int length = this.methods.length;
 		if (length > 1)
-			ReferenceBinding.sortMethods(this.methods, 0, length);
+			ReferenceBinding.sortMethods(java.util.Objects.requireNonNull(this.methods) /* SIG-4 */, 0, length);
 		this.tagBits |= TagBits.AreMethodsSorted;
 	}
 	MethodBinding[] availableMethods = new MethodBinding[this.methods.length];
@@ -469,7 +469,7 @@ private void cachePartsFrom2(IBinaryType binaryType, boolean needFieldsAndMethod
 				this.memberTypes = new ReferenceBinding[size];
 				for (int i = 0; i < size; i++) {
 					// attempt to find each member type if it exists in the cache (otherwise - resolve it when requested)
-					this.memberTypes[i] = this.environment.getTypeFromConstantPoolName(memberTypeStructures[i].getName(), 0, -1, false, null /* could not be missing */);
+					this.memberTypes[i] = this.environment.getTypeFromConstantPoolName(java.util.Objects.requireNonNull(memberTypeStructures[i].getName()) /* SIG-4 */, 0, -1, false, null /* could not be missing */);
 				}
 				this.tagBits |= TagBits.HasUnresolvedMemberTypes;
 			}
@@ -484,7 +484,7 @@ private void cachePartsFrom2(IBinaryType binaryType, boolean needFieldsAndMethod
 		 */
 		if (this.environment.globalOptions.isAnnotationBasedNullAnalysisEnabled) {
 			// need annotations on the type before processing null annotations on members respecting any @NonNullByDefault:
-			scanTypeForNullDefaultAnnotation(binaryType, this.fPackage);
+			scanTypeForNullDefaultAnnotation(binaryType, java.util.Objects.requireNonNull(this.fPackage) /* SIG-4 */);
 		}
 		if (this.environment.globalOptions.isAnnotationBasedResourceAnalysisEnabled && binaryType.getAnnotations() != null) {
 			this.tagBits |= scanForOwningAnnotation(binaryType.getAnnotations());
@@ -1158,7 +1158,7 @@ private IBinaryMethod[] createMethods(IBinaryMethod[] iMethods, IBinaryType bina
 				methods1[i] = method;
 			}
 			this.methods = methods1;
-			return iMethods;
+			return java.util.Objects.requireNonNull(iMethods) /* SIG-4 */;
 		} else {
 			IBinaryMethod[] mappedBinaryMethods = new IBinaryMethod[total];
 			for (int i = 0, index = 0; i < initialTotal; i++) {
@@ -1243,7 +1243,7 @@ public ReferenceBinding enclosingType() {  // should not delegate to prototype.
 		return this.enclosingType;
 
 	// finish resolving the type
-	this.enclosingType = (ReferenceBinding) resolveType(this.enclosingType, this.environment, false /* no raw conversion */);
+	this.enclosingType = (ReferenceBinding) resolveType(java.util.Objects.requireNonNull(this.enclosingType) /* SIG-4 */, this.environment, false /* no raw conversion */);
 	this.tagBits &= ~TagBits.HasUnresolvedEnclosingType;
 	return this.enclosingType;
 }
@@ -1255,13 +1255,13 @@ public RecordComponentBinding[] components() {
 		return this.components = this.prototype.components();
 	}
 	if ((this.tagBits & TagBits.HasUnresolvedComponents) == 0)
-		return this.components;
+		return java.util.Objects.requireNonNull(this.components) /* SIG-4 */;
 
 	for (int i = this.components.length; --i >= 0;) {
 		resolveTypeFor(this.components[i]);
 	}
 	this.tagBits &= ~TagBits.HasUnresolvedComponents;
-	return this.components;
+	return java.util.Objects.requireNonNull(this.components) /* SIG-4 */;
 }
 // NOTE: the type of each field of a binary type is resolved when needed
 @Override
@@ -1272,19 +1272,19 @@ public FieldBinding[] fields() {
 	}
 
 	if ((this.tagBits & TagBits.AreFieldsComplete) != 0)
-		return this.fields;
+		return java.util.Objects.requireNonNull(this.fields) /* SIG-4 */;
 
 	// lazily sort fields
 	if ((this.tagBits & TagBits.AreFieldsSorted) == 0) {
 		int length = this.fields.length;
 		if (length > 1)
-			ReferenceBinding.sortFields(this.fields, 0, length);
+			ReferenceBinding.sortFields(java.util.Objects.requireNonNull(this.fields) /* SIG-4 */, 0, length);
 		this.tagBits |= TagBits.AreFieldsSorted;
 	}
 	for (int i = this.fields.length; --i >= 0;)
 		resolveTypeFor(this.fields[i]);
 	this.tagBits |= TagBits.AreFieldsComplete;
-	return this.fields;
+	return java.util.Objects.requireNonNull(this.fields) /* SIG-4 */;
 }
 
 private MethodBinding findMethod(char[] methodDescriptor, char[][][] missingTypeNames) {
@@ -1349,8 +1349,8 @@ private MethodBinding findMethod(char[] methodDescriptor, char[][][] missingType
 @Override
 public char[] genericTypeSignature() {
 	if (!isPrototype())
-		return this.prototype.computeGenericTypeSignature(this.typeVariables);
-	return computeGenericTypeSignature(this.typeVariables);
+		return this.prototype.computeGenericTypeSignature(java.util.Objects.requireNonNull(this.typeVariables) /* SIG-4 */);
+	return computeGenericTypeSignature(java.util.Objects.requireNonNull(this.typeVariables) /* SIG-4 */);
 }
 
 //NOTE: the return type, arg & exception types of each method of a binary type are resolved when needed
@@ -1364,7 +1364,7 @@ public MethodBinding getExactConstructor(TypeBinding[] argumentTypes) {
 	if ((this.tagBits & TagBits.AreMethodsSorted) == 0) {
 		int length = this.methods.length;
 		if (length > 1)
-			ReferenceBinding.sortMethods(this.methods, 0, length);
+			ReferenceBinding.sortMethods(java.util.Objects.requireNonNull(this.methods) /* SIG-4 */, 0, length);
 		this.tagBits |= TagBits.AreMethodsSorted;
 	}
 	int argCount = argumentTypes.length;
@@ -1398,7 +1398,7 @@ public MethodBinding getExactMethod(char[] selector, TypeBinding[] argumentTypes
 	if ((this.tagBits & TagBits.AreMethodsSorted) == 0) {
 		int length = this.methods.length;
 		if (length > 1)
-			ReferenceBinding.sortMethods(this.methods, 0, length);
+			ReferenceBinding.sortMethods(java.util.Objects.requireNonNull(this.methods) /* SIG-4 */, 0, length);
 		this.tagBits |= TagBits.AreMethodsSorted;
 	}
 
@@ -1447,7 +1447,7 @@ public FieldBinding getField(char[] fieldName, boolean needResolve) {
 	if ((this.tagBits & TagBits.AreFieldsSorted) == 0) {
 		int length = this.fields.length;
 		if (length > 1)
-			ReferenceBinding.sortFields(this.fields, 0, length);
+			ReferenceBinding.sortFields(java.util.Objects.requireNonNull(this.fields) /* SIG-4 */, 0, length);
 		this.tagBits |= TagBits.AreFieldsSorted;
 	}
 	FieldBinding field = ReferenceBinding.binarySearch(fieldName, this.fields);
@@ -1522,7 +1522,7 @@ public MethodBinding[] getMethods(char[] selector) {
 	if ((this.tagBits & TagBits.AreMethodsSorted) == 0) {
 		int length = this.methods.length;
 		if (length > 1)
-			ReferenceBinding.sortMethods(this.methods, 0, length);
+			ReferenceBinding.sortMethods(java.util.Objects.requireNonNull(this.methods) /* SIG-4 */, 0, length);
 		this.tagBits |= TagBits.AreMethodsSorted;
 	}
 	long range;
@@ -1551,7 +1551,7 @@ public MethodBinding[] getMethods(char[] selector, int suggestedParameterLength)
 	if ((this.tagBits & TagBits.AreMethodsSorted) == 0) {
 		int length = this.methods.length;
 		if (length > 1)
-			ReferenceBinding.sortMethods(this.methods, 0, length);
+			ReferenceBinding.sortMethods(java.util.Objects.requireNonNull(this.methods) /* SIG-4 */, 0, length);
 		this.tagBits |= TagBits.AreMethodsSorted;
 	}
 	long range;
@@ -1723,21 +1723,21 @@ public int kind() {
 public ReferenceBinding[] memberTypes() {
  	if (!isPrototype()) {
 		if ((this.tagBits & TagBits.HasUnresolvedMemberTypes) == 0)
-			return this.memberTypes;
+			return java.util.Objects.requireNonNull(this.memberTypes) /* SIG-4 */;
 		/*
 		 * The members obtained from the prototype are already sorted
 		 * thus we can safely assume that our local copy of the member types
 		 * is sorted, too.
 		 */
 		ReferenceBinding [] members = this.prototype.memberTypes();
-		if (members != null) {
+		{ // SIG-4
 			this.memberTypes = new ReferenceBinding[members.length];
 			for (int i = 0; i < members.length; i++)
 				this.memberTypes[i] = this.environment.createMemberType(members[i], this);
 		}
 		this.tagBits &= ~TagBits.HasUnresolvedMemberTypes;
 		this.memberTypesSorted = true;
-		return this.memberTypes;
+		return java.util.Objects.requireNonNull(this.memberTypes) /* SIG-4 */;
 	}
 
 	if ((this.tagBits & TagBits.HasUnresolvedMemberTypes) == 0) {
@@ -1752,7 +1752,7 @@ public ReferenceBinding[] memberTypes() {
 private ReferenceBinding[] maybeSortedMemberTypes() {
 	// do not try to sort while we are still resolving
 	if ((this.tagBits & TagBits.HasUnresolvedMemberTypes) != 0) {
-		return this.memberTypes;
+		return java.util.Objects.requireNonNull(this.memberTypes) /* SIG-4 */;
 	}
 	if (!this.memberTypesSorted) {
 		// lazily sort member types
@@ -1761,7 +1761,7 @@ private ReferenceBinding[] maybeSortedMemberTypes() {
 			sortMemberTypes(this.memberTypes, 0, length);
 		this.memberTypesSorted = true;
 	}
-	return this.memberTypes;
+	return java.util.Objects.requireNonNull(this.memberTypes) /* SIG-4 */;
 }
 
 /**
@@ -1775,7 +1775,7 @@ public MethodBinding[] methodsInOriginalOrder() {
 	if ((this.tagBits & TagBits.AreMethodsComplete) == 0) {
 		methods();
 	}
-	return this.methodsInOriginalOrder == null ? this.methods : this.methodsInOriginalOrder;
+	return this.methodsInOriginalOrder == null ? java.util.Objects.requireNonNull(this.methods) /* SIG-4 */ : this.methodsInOriginalOrder;
 }
 // NOTE: the return type, arg & exception types of each method of a binary type are resolved when needed
 @Override
@@ -1786,7 +1786,7 @@ public MethodBinding[] methods() {
 	}
 
 	if ((this.tagBits & TagBits.AreMethodsComplete) != 0)
-		return this.methods;
+		return java.util.Objects.requireNonNull(this.methods) /* SIG-4 */;
 
 	// lazily sort methods
 	if ((this.tagBits & TagBits.AreMethodsSorted) == 0) {
@@ -1795,14 +1795,14 @@ public MethodBinding[] methods() {
 			if (this.environment.globalOptions.processAnnotations) {
 				this.methodsInOriginalOrder = Arrays.copyOf(this.methods, this.methods.length);
 			}
-			ReferenceBinding.sortMethods(this.methods, 0, length);
+			ReferenceBinding.sortMethods(java.util.Objects.requireNonNull(this.methods) /* SIG-4 */, 0, length);
 		}
 		this.tagBits |= TagBits.AreMethodsSorted;
 	}
 	for (int i = this.methods.length; --i >= 0;)
 		resolveTypesFor(this.methods[i]);
 	this.tagBits |= TagBits.AreMethodsComplete;
-	return this.methods;
+	return java.util.Objects.requireNonNull(this.methods) /* SIG-4 */;
 }
 @Override
 public void setHierarchyCheckDone() {
@@ -1823,7 +1823,7 @@ public MethodBinding getRecordComponentAccessor(char[] name) {
 	if (isRecord()) {
 		for (MethodBinding m : this.getMethods(name)) {
 			if (CharOperation.equals(m.selector, name)) {
-				if (m.parameters == null || m.parameters.length == 0)
+				if (m.parameters.length == 0)
 					return m;
 			}
 		}
@@ -1846,7 +1846,7 @@ private RecordComponentBinding resolveTypeFor(RecordComponentBinding component) 
 	if ((component.modifiers & ExtraCompilerModifiers.AccUnresolved) == 0)
 		return component;
 
-	TypeBinding resolvedType = resolveType(component.type, this.environment, true /* raw conversion */);
+	TypeBinding resolvedType = resolveType(java.util.Objects.requireNonNull(component.type) /* SIG-4 */, this.environment, true /* raw conversion */);
 	component.type = resolvedType;
 	if ((resolvedType.tagBits & TagBits.HasMissingType) != 0) {
 		component.tagBits |= TagBits.HasMissingType;
@@ -1862,7 +1862,7 @@ private FieldBinding resolveTypeFor(FieldBinding field) {
 	if ((field.modifiers & ExtraCompilerModifiers.AccUnresolved) == 0)
 		return field;
 
-	TypeBinding resolvedType = resolveType(field.type, this.environment, true /* raw conversion */);
+	TypeBinding resolvedType = resolveType(java.util.Objects.requireNonNull(field.type) /* SIG-4 */, this.environment, true /* raw conversion */);
 	field.type = resolvedType;
 	if ((resolvedType.tagBits & TagBits.HasMissingType) != 0) {
 		field.tagBits |= TagBits.HasMissingType;
@@ -1882,7 +1882,7 @@ MethodBinding resolveTypesFor(MethodBinding method) {
 	try {
 
 		if (!method.isConstructor()) {
-			TypeBinding resolvedType = resolveType(method.returnType, this.environment, true /* raw conversion */);
+			TypeBinding resolvedType = resolveType(java.util.Objects.requireNonNull(method.returnType) /* SIG-4 */, this.environment, true /* raw conversion */);
 			method.returnType = resolvedType;
 			if ((resolvedType.tagBits & TagBits.HasMissingType) != 0) {
 				method.tagBits |= TagBits.HasMissingType;
@@ -2052,7 +2052,7 @@ private void scanMethodForNullAnnotation(IBinaryMethod method, MethodBinding met
 				methodBinding.tagBits |= TagBits.AnnotationNonNull;
 				if (this.environment.usesNullTypeAnnotations()) {
 					if (methodBinding.returnType != null && !methodBinding.returnType.hasNullTypeAnnotations()) {
-						methodBinding.returnType = this.environment.createNonNullAnnotatedType(methodBinding.returnType);
+						methodBinding.returnType = this.environment.createNonNullAnnotatedType(java.util.Objects.requireNonNull(methodBinding.returnType) /* SIG-4 */);
 					}
 				}
 			} else if (typeBit == TypeIds.BitNullableAnnotation) {
@@ -2215,11 +2215,11 @@ static int getNonNullByDefaultValue(IBinaryAnnotation annotation, LookupEnvironm
 		if (annotationType == null) return 0;
 		if (annotationType.isUnresolvedType())
 			annotationType = ((UnresolvedReferenceBinding) annotationType).resolve(environment, false);
-		int nullness = evaluateTypeQualifierDefault(annotationType, environment.problemReporter);
+		int nullness = evaluateTypeQualifierDefault(java.util.Objects.requireNonNull(annotationType) /* SIG-4 */, environment.problemReporter);
 		if (nullness != 0)
 			return nullness;
 		MethodBinding[] annotationMethods = annotationType.methods();
-		if (annotationMethods != null && annotationMethods.length == 1) {
+		if (annotationMethods.length == 1) {
 			Object value = annotationMethods[0].getDefaultValue();
 			return Annotation.nullLocationBitsFromAnnotationValue(value);
 		}
@@ -2395,7 +2395,7 @@ public ReferenceBinding superclass() {
 		return this.superclass;
 
 	// finish resolving the type
-	this.superclass = (ReferenceBinding) resolveType(this.superclass, this.environment, true /* raw conversion */);
+	this.superclass = (ReferenceBinding) resolveType(java.util.Objects.requireNonNull(this.superclass) /* SIG-4 */, this.environment, true /* raw conversion */);
 	this.tagBits &= ~TagBits.HasUnresolvedSuperclass;
 	if (this.superclass.problemId() == ProblemReasons.NotFound) {
 		this.tagBits |= TagBits.HierarchyHasProblems; // propagate type inconsistency
@@ -2524,12 +2524,12 @@ public TypeVariableBinding[] typeVariables() {
 		return this.typeVariables = this.prototype.typeVariables();
 	}
  	if ((this.tagBits & TagBits.HasUnresolvedTypeVariables) == 0)
-		return this.typeVariables;
+		return java.util.Objects.requireNonNull(this.typeVariables) /* SIG-4 */;
 
  	for (int i = this.typeVariables.length; --i >= 0;)
 		this.typeVariables[i].resolve();
 	this.tagBits &= ~TagBits.HasUnresolvedTypeVariables;
-	return this.typeVariables;
+	return java.util.Objects.requireNonNull(this.typeVariables) /* SIG-4 */;
 }
 @Override
 public String toString() {
@@ -2647,7 +2647,7 @@ public TypeBinding withoutToplevelNullAnnotation() {
 		return this;
 	AnnotationBinding[] newAnnotations = this.environment.filterNullTypeAnnotations(this.typeAnnotations);
 	if (newAnnotations.length > 0)
-		return this.environment.createAnnotatedType(this.prototype, newAnnotations);
+		return java.util.Objects.requireNonNull(this.environment.createAnnotatedType(this.prototype, newAnnotations)) /* SIG-4 */;
 	return this.prototype;
 }
 @Override

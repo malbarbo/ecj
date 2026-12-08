@@ -805,7 +805,7 @@ public class Compiler implements ITypeRequestor, ProblemSeverities {
 
 		// verify inherited methods
 		if (unit.scope != null)
-			unit.scope.verifyMethods(this.lookupEnvironment.methodVerifier());
+			unit.scope.verifyMethods(java.util.Objects.requireNonNull(this.lookupEnvironment.methodVerifier()) /* SIG-4 */);
 
 		// type checking
 		unit.resolve();
@@ -969,7 +969,7 @@ public class Compiler implements ITypeRequestor, ProblemSeverities {
 				if (unit.scope != null && verifyMethods) {
 					// http://dev.eclipse.org/bugs/show_bug.cgi?id=23117
  					// verify inherited methods
-					unit.scope.verifyMethods(this.lookupEnvironment.methodVerifier());
+					unit.scope.verifyMethods(java.util.Objects.requireNonNull(this.lookupEnvironment.methodVerifier()) /* SIG-4 */);
 				}
 				// type checking
 				unit.resolve();

@@ -967,7 +967,7 @@ public TypeBinding postConversionType(Scope scope) {
 		default :
 	}
 	if ((this.implicitConversion & TypeIds.BOXING) != 0) {
-		convertedType = scope.environment().computeBoxingType(convertedType);
+		convertedType = scope.environment().computeBoxingType(java.util.Objects.requireNonNull(convertedType) /* SIG-4 */);
 	}
 	return convertedType;
 }

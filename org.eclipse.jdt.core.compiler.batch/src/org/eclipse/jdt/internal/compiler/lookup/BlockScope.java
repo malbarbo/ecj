@@ -104,7 +104,7 @@ public final void addAnonymousType(TypeDeclaration anonymousType, ReferenceBindi
 	if (anonymousType.binding == null) {
 		ClassScope anonymousClassScope = new ClassScope(this, anonymousType);
 		anonymousClassScope.buildAnonymousTypeBinding(
-				enclosingSourceType(),
+				java.util.Objects.requireNonNull(enclosingSourceType()) /* SIG-4 */,
 				superBinding);
 	}
 	/* Tag any enclosing lambdas as instance capturing. Strictly speaking they need not be, unless the local/anonymous type references enclosing instance state.
@@ -128,7 +128,7 @@ public final void addAnonymousType(TypeDeclaration anonymousType, ReferenceBindi
 public final void addLocalType(TypeDeclaration localType) {
 	ClassScope localTypeScope = new ClassScope(this, localType);
 	addSubscope(localTypeScope);
-	localTypeScope.buildLocalTypeBinding(enclosingSourceType());
+	localTypeScope.buildLocalTypeBinding(java.util.Objects.requireNonNull(enclosingSourceType()) /* SIG-4 */);
 
 	// See comment in addAnonymousType.
 	MethodScope methodScope = methodScope();
@@ -1041,7 +1041,7 @@ public void propagateInnerEmulation(ReferenceBinding targetType, boolean isEnclo
 			// need to filter out the one that could match a supplied enclosing instance
 			if (!(isEnclosingInstanceSupplied
 				&& (TypeBinding.equalsEquals(syntheticArg.type, targetType.enclosingType())))) {
-				emulateOuterAccess(syntheticArg.actualOuterLocalVariable);
+				emulateOuterAccess(java.util.Objects.requireNonNull(syntheticArg.actualOuterLocalVariable) /* SIG-4 */);
 			}
 		}
 	}
@@ -1397,7 +1397,7 @@ public void checkAppropriateMethodAgainstSupers(char[] selector, MethodBinding c
 private boolean checkAppropriate(MethodBinding compileTimeDeclaration, MethodBinding otherMethod, InvocationSite location) {
 	if (!otherMethod.isValidBinding() || otherMethod.original() == compileTimeDeclaration.original()) // NULL-6
 		return true;
-	if (MethodVerifier.doesMethodOverride(otherMethod, compileTimeDeclaration, this.environment())) {
+	if (MethodVerifier.doesMethodOverride(otherMethod, compileTimeDeclaration, java.util.Objects.requireNonNull(this.environment()) /* SIG-4 */)) {
 		problemReporter().illegalSuperCallBypassingOverride(location, compileTimeDeclaration, otherMethod.declaringClass);
 		return false;
 	}

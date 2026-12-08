@@ -30,7 +30,7 @@ public class TypeBound extends ReductionResult {
 
 	static TypeBound createBoundOrDependency(InferenceSubstitution theta, TypeBinding type, InferenceVariable variable) {
         // Part of JLS8 sect 18.1.3:
-		return new TypeBound(variable, theta.substitute(theta, type), SUBTYPE, true);
+		return new TypeBound(variable, java.util.Objects.requireNonNull(theta.substitute(theta, type)) /* SIG-4 */, SUBTYPE, true);
 	}
 
 	/** Create a true type bound or a dependency. */

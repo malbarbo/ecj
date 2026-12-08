@@ -76,7 +76,7 @@ public abstract class Annotation extends Expression {
 			private int[] computeNestingDepth(TypeReference typeReference) {
 				TypeBinding type = typeReference.resolvedType == null ? null : typeReference.resolvedType.leafComponentType();
 				int[] nestingDepths = new int[typeReference.getAnnotatableLevels()];
-				if (type != null && type.isNestedType()) {
+				if (typeReference.resolvedType != null && type.isNestedType()) {
 					int depth = 0;
 					TypeBinding currentType = type;
 					while (currentType != null) {
@@ -442,7 +442,7 @@ public abstract class Annotation extends Expression {
 				value = valueAttribute.compilerElementPair.value;
 		} else { // fetch default value  - TODO: cache it?
 			MethodBinding[] methods = annotationType.methods();
-			if (methods != null && methods.length == 1)
+			if (methods.length == 1)
 				value = methods[0].getDefaultValue();
 			else
 				tagBits |= Binding.DefaultLocationsForTrueValue; // custom unconfigurable NNBD
@@ -959,7 +959,7 @@ public abstract class Annotation extends Expression {
 				pairs[i].resolveTypeExpecting(scope, null); // resilient
 			}
 		}
-		this.compilerAnnotation = scope.environment().createAnnotation((ReferenceBinding) this.resolvedType, computeElementValuePairs());
+		this.compilerAnnotation = scope.environment().createAnnotation(java.util.Objects.requireNonNull((ReferenceBinding) this.resolvedType) /* SIG-4 */, computeElementValuePairs());
 		// recognize standard annotations ?
 		long tagBits = detectStandardAnnotation(scope, annotationType, valueAttribute);
 		int defaultNullness = (int)(tagBits & Binding.NullnessDefaultMASK);
@@ -1357,7 +1357,7 @@ public abstract class Annotation extends Expression {
 	// Check and answer if an attempt to annotate a package is being made. Error should be reported by caller.
 	public static boolean isTypeUseCompatible(TypeReference reference, Scope scope) {
 		if (reference != null && !(reference instanceof SingleTypeReference)) {
-			Binding binding = scope.getPackage(reference.getTypeName());
+			Binding binding = scope.getPackage(java.util.Objects.requireNonNull(reference.getTypeName()) /* SIG-4 */);
 			// In case of ProblemReferenceBinding, don't report additional error
 			if (binding instanceof PackageBinding) {
 				return false;

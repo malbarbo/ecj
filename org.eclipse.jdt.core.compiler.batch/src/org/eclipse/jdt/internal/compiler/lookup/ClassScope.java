@@ -142,7 +142,7 @@ public class ClassScope extends Scope {
 		buildComponents();
 		buildFieldsAndMethods();
 		anonymousType.faultInTypesForFieldsAndMethods();
-		anonymousType.verifyMethods(environment().methodVerifier());
+		anonymousType.verifyMethods(java.util.Objects.requireNonNull(environment().methodVerifier()) /* SIG-4 */);
 	}
 
 	void buildFields() {
@@ -313,7 +313,7 @@ public class ClassScope extends Scope {
 		buildFieldsAndMethods();
 		localType.faultInTypesForFieldsAndMethods();
 
-		this.referenceContext.binding.verifyMethods(environment().methodVerifier());
+		this.referenceContext.binding.verifyMethods(java.util.Objects.requireNonNull(environment().methodVerifier()) /* SIG-4 */);
 	}
 
 	private void buildMemberTypes(AccessRestriction accessRestriction) {
@@ -449,8 +449,8 @@ public class ClassScope extends Scope {
 		if (isEnum && compilerOptions().isAnnotationBasedNullAnalysisEnabled) {
 			// mark return types of values & valueOf as nonnull (needed to wait till after setMethods() to avoid reentrance):
 			LookupEnvironment environment = this.environment();
-			((SyntheticMethodBinding)methodBindings[0]).markNonNull(environment);
-			((SyntheticMethodBinding)methodBindings[1]).markNonNull(environment);
+			((SyntheticMethodBinding)methodBindings[0]).markNonNull(java.util.Objects.requireNonNull(environment) /* SIG-4 */);
+			((SyntheticMethodBinding)methodBindings[1]).markNonNull(java.util.Objects.requireNonNull(environment) /* SIG-4 */);
 		}
 	}
 
@@ -1084,7 +1084,7 @@ public class ClassScope extends Scope {
 			if (sourceType.isRecord())
 				return connectRecordSuperclass();
 			sourceType.setSuperClass(getJavaLangObject());
-			return !detectHierarchyCycle(sourceType, sourceType.superclass, null);
+			return !detectHierarchyCycle(sourceType, java.util.Objects.requireNonNull(sourceType.superclass) /* SIG-4 */, null);
 		}
 		TypeReference superclassRef = this.referenceContext.superclass;
 		ReferenceBinding superclass = findSupertype(superclassRef);
@@ -1126,7 +1126,7 @@ public class ClassScope extends Scope {
 		sourceType.tagBits |= TagBits.HierarchyHasProblems;
 		sourceType.setSuperClass(getJavaLangObject());
 		if ((sourceType.superclass.tagBits & TagBits.BeginHierarchyCheck) == 0)
-			detectHierarchyCycle(sourceType, sourceType.superclass, null);
+			detectHierarchyCycle(sourceType, java.util.Objects.requireNonNull(sourceType.superclass) /* SIG-4 */, null);
 		return false; // reported some error against the source type
 	}
 
@@ -1155,7 +1155,7 @@ public class ClassScope extends Scope {
 		ParameterizedTypeBinding  superType = environment().createParameterizedType(
 			rootEnumType,
 			new TypeBinding[]{
-				environment().convertToRawType(sourceType, false /*do not force conversion of enclosing types*/),
+				environment().convertToRawType(java.util.Objects.requireNonNull(sourceType) /* SIG-4 */, false /*do not force conversion of enclosing types*/),
 			} ,
 			null);
 		sourceType.tagBits |= (superType.tagBits & TagBits.HierarchyHasProblems); // propagate if missing supertpye

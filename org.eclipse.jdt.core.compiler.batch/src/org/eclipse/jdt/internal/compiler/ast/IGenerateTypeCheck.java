@@ -50,7 +50,7 @@ interface IGenerateTypeCheck {
 				setPatternIsTotalType();
 			}
 			case NARROWING_AND_UNBOXING_CONVERSION -> {
-				TypeBinding boxType = scope.environment().computeBoxingType(expectedTypeRef.resolvedType);
+				TypeBinding boxType = scope.environment().computeBoxingType(java.util.Objects.requireNonNull(expectedTypeRef.resolvedType) /* SIG-4 */);
 				codeStream.instance_of(expectedTypeRef, boxType);
 			}
 			case UNBOXING_CONVERSION -> {
@@ -70,7 +70,7 @@ interface IGenerateTypeCheck {
 
 				iLabel.place();
 				codeStream.checkcast(providedType);
-				TypeBinding unboxedType = scope.environment().computeBoxingType(providedType);
+				TypeBinding unboxedType = scope.environment().computeBoxingType(java.util.Objects.requireNonNull(providedType) /* SIG-4 */);
 				codeStream.generateUnboxingConversion(unboxedType.id);
 				int expectedTypeId = expectedTypeRef.resolvedType.id;
 				int unboxedProvidedTypeId = unboxedType.id;

@@ -83,7 +83,7 @@ public TypeBinding closestMatch() {
 	if (leafClosestMatch == null) {
 		return null;
 	}
-	return this.environment.createArrayType(this.leafComponentType.closestMatch(), this.dimensions);
+	return this.environment.createArrayType(java.util.Objects.requireNonNull(this.leafComponentType.closestMatch()) /* SIG-4 */, this.dimensions);
 }
 
 /**
@@ -133,7 +133,7 @@ public char[] constantPoolName() {
 
 	char[] brackets = new char[this.dimensions];
 	for (int i = this.dimensions - 1; i >= 0; i--) brackets[i] = '[';
-	return this.constantPoolName = CharOperation.concat(brackets, this.leafComponentType.signature());
+	return java.util.Objects.requireNonNull(this.constantPoolName = CharOperation.concat(brackets, this.leafComponentType.signature())) /* SIG-4 */;
 }
 @Override
 public String debugName() {
@@ -199,20 +199,20 @@ public TypeBinding elementsType() {
 public TypeBinding erasure() {
     TypeBinding erasedType = this.leafComponentType.erasure();
     if (TypeBinding.notEquals(this.leafComponentType, erasedType))
-        return this.environment.createArrayType(erasedType, this.dimensions);
+        return this.environment.createArrayType(java.util.Objects.requireNonNull(erasedType) /* SIG-4 */, this.dimensions);
     return this;
 }
 
 @Override
 public ArrayBinding upwardsProjection(Scope scope, TypeBinding[] mentionedTypeVariables) {
 	TypeBinding leafType = this.leafComponentType.upwardsProjection(scope, mentionedTypeVariables);
-	return scope.environment().createArrayType(leafType, this.dimensions, this.typeAnnotations);
+	return scope.environment().createArrayType(java.util.Objects.requireNonNull(leafType) /* SIG-4 */, this.dimensions, this.typeAnnotations);
 }
 
 @Override
 public ArrayBinding downwardsProjection(Scope scope, TypeBinding[] mentionedTypeVariables) {
 	TypeBinding leafType = this.leafComponentType.downwardsProjection(scope, mentionedTypeVariables);
-	return scope.environment().createArrayType(leafType, this.dimensions, this.typeAnnotations);
+	return scope.environment().createArrayType(java.util.Objects.requireNonNull(leafType) /* SIG-4 */, this.dimensions, this.typeAnnotations);
 }
 
 public LookupEnvironment environment() {
@@ -227,7 +227,7 @@ public char[] genericTypeSignature() {
 		for (int i = this.dimensions - 1; i >= 0; i--) brackets[i] = '[';
 		this.genericTypeSignature = CharOperation.concat(brackets, this.leafComponentType.genericTypeSignature());
     }
-    return this.genericTypeSignature;
+    return java.util.Objects.requireNonNull(this.genericTypeSignature) /* SIG-4 */;
 }
 
 @Override
@@ -537,7 +537,7 @@ public MethodBinding getCloneMethod(final MethodBinding originalMethod) {
 	method.returnType = this;
 	if (this.environment.globalOptions.isAnnotationBasedNullAnalysisEnabled) {
 		if (this.environment.usesNullTypeAnnotations())
-			method.returnType = this.environment.createNonNullAnnotatedType(method.returnType);
+			method.returnType = this.environment.createNonNullAnnotatedType(java.util.Objects.requireNonNull(method.returnType) /* SIG-4 */);
 		else
 			method.tagBits |= TagBits.AnnotationNonNull;
 	}

@@ -79,7 +79,7 @@ boolean areMethodsCompatible(MethodBinding one, MethodBinding two) {
 static boolean areMethodsCompatible(MethodBinding one, MethodBinding two, LookupEnvironment environment) {
 	// use the original methods to test compatibility, but do not check visibility, etc
 	one = one.original();
-	two = one.findOriginalInheritedMethod(two);
+	two = one.findOriginalInheritedMethod(java.util.Objects.requireNonNull(two) /* SIG-4 */);
 
 	if (two == null)
 		return false; // method's declaringClass does not inherit from inheritedMethod's
@@ -109,7 +109,7 @@ boolean canSkipInheritedMethods(MethodBinding one, MethodBinding two) {
 		|| TypeBinding.equalsEquals(one.declaringClass, two.declaringClass);
 }
 void checkAbstractMethod(MethodBinding abstractMethod) {
-	if (mustImplementAbstractMethod(abstractMethod.declaringClass)) {
+	if (mustImplementAbstractMethod(java.util.Objects.requireNonNull(abstractMethod.declaringClass) /* SIG-4 */)) {
 		TypeDeclaration typeDeclaration = this.type.scope.referenceContext;
 		if (true) { // NULL-3
 			MethodDeclaration missingAbstractMethod = typeDeclaration.addMissingAbstractMethodFor(abstractMethod);
@@ -143,7 +143,7 @@ void checkAgainstInheritedMethods(MethodBinding currentMethod, MethodBinding[] m
 				} else {
 					currentMethod.modifiers |= ExtraCompilerModifiers.AccImplementing | ExtraCompilerModifiers.AccOverriding;
 				}
-				currentMethod.verifyOverrideCompatibility(inheritedMethod, this.type.scope);
+				currentMethod.verifyOverrideCompatibility(inheritedMethod, java.util.Objects.requireNonNull(this.type.scope) /* SIG-4 */);
 //			with the above change an abstract method is tagged as implementing the inherited abstract method
 //			if (!currentMethod.isAbstract() && inheritedMethod.isAbstract()) {
 //				if ((currentMethod.modifiers & CompilerModifiers.AccOverriding) == 0)
@@ -164,7 +164,7 @@ void checkAgainstInheritedMethods(MethodBinding currentMethod, MethodBinding[] m
 						currentMethod.modifiers |= ExtraCompilerModifiers.AccImplementing;
 					else
 						currentMethod.modifiers |= ExtraCompilerModifiers.AccOverriding;
-					currentMethod.verifyOverrideCompatibility(inheritedMethod, this.type.scope);
+					currentMethod.verifyOverrideCompatibility(inheritedMethod, java.util.Objects.requireNonNull(this.type.scope) /* SIG-4 */);
 				}
 			}
 
@@ -400,7 +400,7 @@ void checkInheritedMethods(MethodBinding[] methods, int length, boolean[] isOver
 		boolean noMatch = bestAbstractMethod == null;
 		if (noMatch)
 			bestAbstractMethod = methods[0];
-		if (mustImplementAbstractMethod(bestAbstractMethod.declaringClass)) {
+		if (mustImplementAbstractMethod(java.util.Objects.requireNonNull(bestAbstractMethod.declaringClass) /* SIG-4 */)) {
 			TypeDeclaration typeDeclaration = this.type.scope.referenceContext;
 			MethodBinding superclassAbstractMethod = methods[0];
 			if (superclassAbstractMethod == bestAbstractMethod || superclassAbstractMethod.declaringClass.isInterface()) {
@@ -508,8 +508,8 @@ void computeInheritedMethods() {
 	ReferenceBinding superclass = this.type.isInterface()
 		? this.type.scope.getJavaLangObject() // check interface methods against Object
 		: this.type.superclass(); // class or enum
-	computeInheritedMethods(superclass, this.type.superInterfaces());
-	checkForRedundantSuperinterfaces(superclass, this.type.superInterfaces());
+	computeInheritedMethods(superclass, java.util.Objects.requireNonNull(this.type.superInterfaces()) /* SIG-4 */);
+	checkForRedundantSuperinterfaces(superclass, java.util.Objects.requireNonNull(this.type.superInterfaces()) /* SIG-4 */);
 }
 
 void computeInheritedMethods(ReferenceBinding superclass, ReferenceBinding[] superInterfaces) {
@@ -614,7 +614,7 @@ void computeInheritedMethods(ReferenceBinding superclass, ReferenceBinding[] sup
 	collectAllDistinctSuperInterfaces(superInterfaces, seenTypes, superIfcList);
 	ReferenceBinding currentSuper = superclass;
 	while (currentSuper != null && currentSuper.id != TypeIds.T_JavaLangObject) {
-		collectAllDistinctSuperInterfaces(currentSuper.superInterfaces(), seenTypes, superIfcList);
+		collectAllDistinctSuperInterfaces(java.util.Objects.requireNonNull(currentSuper.superInterfaces()) /* SIG-4 */, seenTypes, superIfcList);
 		currentSuper = currentSuper.superclass();
 	}
 
@@ -673,7 +673,7 @@ void collectAllDistinctSuperInterfaces(ReferenceBinding[] superInterfaces, Set s
 		ReferenceBinding superInterface = superInterfaces[i];
 		if (seen.add(superInterface)) {
 			result.add(superInterface);
-			collectAllDistinctSuperInterfaces(superInterface.superInterfaces(), seen, result);
+			collectAllDistinctSuperInterfaces(java.util.Objects.requireNonNull(superInterface.superInterfaces()) /* SIG-4 */, seen, result);
 		}
 	}
 }

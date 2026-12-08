@@ -139,7 +139,7 @@ public class ParameterizedTypeBinding extends ReferenceBinding implements Substi
 		if ((this.tagBits & TagBits.PassedBoundCheck) == 0) {
 			boolean hasErrors = false;
 			TypeVariableBinding[] typeVariables = this.type.typeVariables();
-			if (this.arguments != null && typeVariables != null) { // arguments may be null in error cases
+			if (this.arguments != null) { // arguments may be null in error cases
 				// per JLS 4.5 we should capture 'this'
 				for (int i = 0, length = typeVariables.length; i < length; i++) {
 				    BoundCheckStatus checkStatus = typeVariables[i].boundCheck(this, this.arguments[i], scope, argumentReferences[i]);
@@ -425,7 +425,7 @@ public class ParameterizedTypeBinding extends ReferenceBinding implements Substi
 				//  Let U be the upward projection of Ai. There are three cases:
 				TypeBinding u = a_i.upwardsProjection(scope, mentionedTypeVariables);
 				TypeVariableBinding[] g_vars = this.type.typeVariables();
-				if (g_vars == null || g_vars.length == 0) return this; // Careful - could be a MissingTypeBinding here
+				if (g_vars.length == 0) return this; // Careful - could be a MissingTypeBinding here
 				TypeBinding b_i = g_vars[i].upperBound();
 
 				// If U is not Object,
@@ -526,7 +526,7 @@ public class ParameterizedTypeBinding extends ReferenceBinding implements Substi
 	@Override
 	public FieldBinding[] fields() {
 		if ((this.tagBits & TagBits.AreFieldsComplete) != 0)
-			return this.fields;
+			return java.util.Objects.requireNonNull(this.fields) /* SIG-4 */;
 
 		try {
 			FieldBinding[] originalFields = this.type.fields();
@@ -542,7 +542,7 @@ public class ParameterizedTypeBinding extends ReferenceBinding implements Substi
 				this.fields = Binding.NO_FIELDS;
 			this.tagBits |= TagBits.AreFieldsComplete;
 		}
-		return this.fields;
+		return java.util.Objects.requireNonNull(this.fields) /* SIG-4 */;
 	}
 
 	/**
@@ -595,7 +595,7 @@ public class ParameterizedTypeBinding extends ReferenceBinding implements Substi
 				sig.getChars(0, sigLength, this.genericTypeSignature, 0);
 			}
 		}
-		return this.genericTypeSignature;
+		return java.util.Objects.requireNonNull(this.genericTypeSignature) /* SIG-4 */;
 	}
 
 	@Override
@@ -1086,7 +1086,7 @@ public class ParameterizedTypeBinding extends ReferenceBinding implements Substi
 					this.memberTypes = Binding.NO_MEMBER_TYPES;
 			}
 		}
-		return this.memberTypes;
+		return java.util.Objects.requireNonNull(this.memberTypes) /* SIG-4 */;
 	}
 
 	@Override
@@ -1123,7 +1123,7 @@ public class ParameterizedTypeBinding extends ReferenceBinding implements Substi
 	@Override
 	public MethodBinding[] methods() {
 		if ((this.tagBits & TagBits.AreMethodsComplete) != 0)
-			return this.methods;
+			return java.util.Objects.requireNonNull(this.methods) /* SIG-4 */;
 
 		try {
 		    MethodBinding[] originalMethods = this.type.methods();
@@ -1145,7 +1145,7 @@ public class ParameterizedTypeBinding extends ReferenceBinding implements Substi
 
 			this.tagBits |=  TagBits.AreMethodsComplete;
 		}
-		return this.methods;
+		return java.util.Objects.requireNonNull(this.methods) /* SIG-4 */;
 	}
 	/**
 	 * Define to be able to get the computeId() for the inner type binding.
@@ -1376,7 +1376,7 @@ public class ParameterizedTypeBinding extends ReferenceBinding implements Substi
 	    if (this.signature == null) {
 	        this.signature = this.type.signature();  // erasure
 	    }
-		return this.signature;
+		return java.util.Objects.requireNonNull(this.signature) /* SIG-4 */;
 	}
 
 	/**
@@ -1430,7 +1430,7 @@ public class ParameterizedTypeBinding extends ReferenceBinding implements Substi
 	        ReferenceBinding genericSuperclass = this.type.superclass();
 	        if (genericSuperclass == null) return null; // e.g. interfaces
 		    this.superclass = (ReferenceBinding) Scope.substitute(this, genericSuperclass);
-		    this.superclass = CapturingContext.maybeCapture(this.superclass);
+		    this.superclass = CapturingContext.maybeCapture(java.util.Objects.requireNonNull(this.superclass) /* SIG-4 */);
 			this.typeBits |= (this.superclass.typeBits & TypeIds.InheritableBits);
 			if ((this.typeBits & (TypeIds.BitAutoCloseable|TypeIds.BitCloseable)) != 0) // avoid the side-effects of hasTypeBit()!
 				this.typeBits |= applyCloseableWhitelists(this.environment.globalOptions);

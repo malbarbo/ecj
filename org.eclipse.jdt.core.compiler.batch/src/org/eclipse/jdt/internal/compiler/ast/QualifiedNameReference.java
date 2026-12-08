@@ -964,7 +964,7 @@ public TypeBinding postConversionType(Scope scope) {
 		default :
 	}
 	if ((this.implicitConversion & TypeIds.BOXING) != 0) {
-		convertedType = scope.environment().computeBoxingType(convertedType);
+		convertedType = scope.environment().computeBoxingType(java.util.Objects.requireNonNull(convertedType) /* SIG-4 */);
 	}
 	return convertedType;
 }
@@ -1107,7 +1107,7 @@ public TypeBinding resolveType(BlockScope scope) {
 			    TypeBinding type = (TypeBinding) this.binding;
 //					if (isTypeUseDeprecated(type, scope))
 //						scope.problemReporter().deprecatedType(type, this);
-				type = scope.environment().convertToRawType(type, false /*do not force conversion of enclosing types*/);
+				type = scope.environment().convertToRawType(java.util.Objects.requireNonNull(type) /* SIG-4 */, false /*do not force conversion of enclosing types*/);
 				return this.resolvedType = type;
 		}
 	}

@@ -436,7 +436,7 @@ public class AnnotationMirrorImpl implements AnnotationMirror, InvocationHandler
     		}
     		else if (expectedLeafType.isEnum()) {
     			Object returnVal = null;
-    	        if (jdtLeafType != null && jdtLeafType.isEnum() && jdtElementValue instanceof FieldBinding) {
+    	        if (jdtLeafType.isEnum() && jdtElementValue instanceof FieldBinding) {
     	        	FieldBinding binding = (FieldBinding)jdtElementValue;
     	        	try {
     	        		Field returnedField = null;

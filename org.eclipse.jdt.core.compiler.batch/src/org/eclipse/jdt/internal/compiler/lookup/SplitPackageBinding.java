@@ -48,11 +48,11 @@ public class SplitPackageBinding extends PackageBinding {
 		if (previous == null)
 			return null;
 		// both are valid
-		if (previous.subsumes(binding))
+		if (previous.subsumes(java.util.Objects.requireNonNull(binding) /* SIG-4 */))
 			return previous;
 		if (binding.subsumes(previous))
 			return binding;
-		SplitPackageBinding split = new SplitPackageBinding(previous, primaryModule);
+		SplitPackageBinding split = new SplitPackageBinding(previous, java.util.Objects.requireNonNull(primaryModule) /* SIG-4 */);
 		split.add(binding);
 		return split;
 	}
@@ -75,9 +75,9 @@ public class SplitPackageBinding extends PackageBinding {
 						}
 						// finally collect all relevant:
 						if (split == null)
-							split = new SplitPackageBinding(packageBinding, primaryModule);
+							split = new SplitPackageBinding(packageBinding, java.util.Objects.requireNonNull(primaryModule) /* SIG-4 */);
 						else
-							split.add(packageBinding);
+							split.add(java.util.Objects.requireNonNull(packageBinding) /* SIG-4 */);
 					}
 				}
 				if (split.incarnations.size() == 1) // we don't want singleton SplitPackageBinding
@@ -163,7 +163,7 @@ public class SplitPackageBinding extends PackageBinding {
 		if (bindings.isEmpty())
 			return childPackage;
 		bindings.add(childPackage);
-		return combineAll(bindings, primaryModule);
+		return java.util.Objects.requireNonNull(combineAll(bindings, primaryModule)) /* SIG-4 */;
 	}
 
 	@Override
@@ -227,7 +227,7 @@ public class SplitPackageBinding extends PackageBinding {
 			result = candidates.iterator().next();
 		} else if (count > 1) {
 			Iterator<PackageBinding> iterator = candidates.iterator();
-			SplitPackageBinding split = new SplitPackageBinding(iterator.next(), this.enclosingModule);
+			SplitPackageBinding split = new SplitPackageBinding(iterator.next(), java.util.Objects.requireNonNull(this.enclosingModule) /* SIG-4 */);
 			while (iterator.hasNext())
 				split.add(iterator.next());
 			result = split;

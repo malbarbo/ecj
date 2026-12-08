@@ -189,7 +189,7 @@ public class AnnotatableTypeSystem extends TypeSystem {
 
 		WildcardBinding nakedType = null;
 		boolean useDerivedTypesOfBound = bound instanceof TypeVariableBinding || (bound instanceof ParameterizedTypeBinding && !(bound instanceof RawTypeBinding)) ;
-		TypeBinding[] derivedTypes = getDerivedTypes(useDerivedTypesOfBound ? bound : genericType);
+		TypeBinding[] derivedTypes = getDerivedTypes(useDerivedTypesOfBound ? java.util.Objects.requireNonNull(bound) /* SIG-4 */ : genericType);
 		for (TypeBinding derivedType : derivedTypes) {
 			if (derivedType == null)
 				break;
@@ -300,7 +300,7 @@ public class AnnotatableTypeSystem extends TypeSystem {
 	*/
 	private TypeBinding getAnnotatedType(TypeBinding type, TypeBinding enclosingType, AnnotationBinding[] annotations) {
 		if (type.kind() == Binding.PARAMETERIZED_TYPE) {
-			return getParameterizedType(type.actualType(), type.typeArguments(), (ReferenceBinding) enclosingType, annotations);
+			return getParameterizedType(java.util.Objects.requireNonNull(type.actualType()) /* SIG-4 */, type.typeArguments(), (ReferenceBinding) enclosingType, annotations);
 		}
 		TypeBinding nakedType = null;
 		TypeBinding[] derivedTypes = getDerivedTypes(type);

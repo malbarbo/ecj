@@ -142,7 +142,7 @@ public class SwitchStatement extends Expression {
 		RNode(TypeBinding rec) {
 			super(rec); // NULL-6
 			RecordComponentBinding[] comps = rec.components();
-			int len = comps != null ? comps.length : 0;
+			int len = comps.length; // SIG-4
 			if (len > 0) {
 				RecordComponentBinding comp = comps[0];
 				if (comp != null && comp.type != null)
@@ -192,7 +192,7 @@ public class SwitchStatement extends Expression {
 			}
 			if (child == null) {
 				child = new PatternNode(childType);
-				if (this.type.isSubtypeOf(childType, false))
+				if (this.type.isSubtypeOf(java.util.Objects.requireNonNull(childType) /* SIG-4 */, false))
 					this.children.add(0, child);
 				else
 					this.children.add(child);
@@ -230,7 +230,7 @@ public class SwitchStatement extends Expression {
 		public void addPattern(RecordPattern rp, int i) {
 			TypeBinding ref = SwitchStatement.this.expression.resolvedType;
 			RecordComponentBinding[] comps = ref.components();
-			if (comps == null || comps.length <= i) // safety-net for incorrect code.
+			if (comps.length <= i) // safety-net for incorrect code.
 				return;
 			if (this.next == null)
 				this.next = new TNode(comps[i].type);
@@ -261,10 +261,10 @@ public class SwitchStatement extends Expression {
 			List<TypeBinding> availableTypes = new ArrayList<>();
 			{ // NULL-6
 				for (Node child : node.children) {
-					if (node.type.isSubtypeOf(child.type, false))
+					if (node.type.isSubtypeOf(java.util.Objects.requireNonNull(child.type) /* SIG-4 */, false))
 						this.covers = true;
 					child.traverse(this);
-					if (node.type.isSubtypeOf(child.type, false) && this.covers)
+					if (node.type.isSubtypeOf(java.util.Objects.requireNonNull(child.type) /* SIG-4 */, false) && this.covers)
 						return false; // no further visit required - covering!
 					availableTypes.add(child.type);
 				}
@@ -333,7 +333,7 @@ public class SwitchStatement extends Expression {
 				if (this.defaultCase != null)
 					this.scope.problemReporter().patternDominatedByAnother(labelExpression.expression);
 			} else {
-				TypeBinding boxedType = labelExpression.type.isBaseType() ? this.scope.environment().computeBoxingType(labelExpression.type) : labelExpression.type;
+				TypeBinding boxedType = labelExpression.type.isBaseType() ? this.scope.environment().computeBoxingType(java.util.Objects.requireNonNull(labelExpression.type) /* SIG-4 */) : labelExpression.type;
 				for (int i = 0; i < this.labelExpressionIndex; i++) {
 					if (this.labelExpressions[i].expression instanceof Pattern priorPattern) {
 						if (priorPattern.coversType(boxedType, java.util.Objects.requireNonNull(this.scope) /* SIG-3 */)) {

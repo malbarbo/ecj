@@ -108,7 +108,7 @@ public class JavadocSingleTypeReference extends SingleTypeReference implements I
 		// https://bugs.eclipse.org/bugs/show_bug.cgi?id=209936
 		// raw convert all enclosing types when dealing with Javadoc references
 		if (this.resolvedType.isGenericType() || this.resolvedType.isParameterizedType()) {
-			this.resolvedType = scope.environment().convertToRawType(this.resolvedType, true /*force the conversion of enclosing types*/);
+			this.resolvedType = scope.environment().convertToRawType(java.util.Objects.requireNonNull(this.resolvedType) /* SIG-4 */, true /*force the conversion of enclosing types*/);
 		}
 		return this.resolvedType;
 	}

@@ -280,7 +280,7 @@ public class QualifiedAllocationExpression extends AllocationExpression {
 		if (result != null && !result.isPolyType() && this.binding != null) {
 			final CompilerOptions compilerOptions = scope.compilerOptions();
 			if (compilerOptions.isAnnotationBasedNullAnalysisEnabled) {
-				ImplicitNullAnnotationVerifier.ensureNullnessIsKnown(this.binding, scope);
+				ImplicitNullAnnotationVerifier.ensureNullnessIsKnown(java.util.Objects.requireNonNull(this.binding) /* SIG-4 */, scope);
 				if (scope.environment().usesNullTypeAnnotations()) {
 					if (this.binding instanceof ParameterizedGenericMethodBinding && this.typeArguments != null) {
 						TypeVariableBinding[] typeVariables = this.binding.original().typeVariables();
@@ -288,7 +288,7 @@ public class QualifiedAllocationExpression extends AllocationExpression {
 							this.typeArguments[i].checkNullConstraints(scope, java.util.Objects.requireNonNull((ParameterizedGenericMethodBinding) this.binding) /* SIG-3 */, typeVariables, i);
 					}
 					if (this.resolvedType.isValidBinding()) {
-						this.resolvedType = scope.environment().createNonNullAnnotatedType(this.resolvedType);
+						this.resolvedType = scope.environment().createNonNullAnnotatedType(java.util.Objects.requireNonNull(this.resolvedType) /* SIG-4 */);
 					}
 				}
 			}
@@ -638,7 +638,7 @@ public class QualifiedAllocationExpression extends AllocationExpression {
 		// an anonymous class inherits from java.lang.Object when declared "after" an interface
 		ReferenceBinding anonymousSuperclass = superType.isInterface() ? scope.getJavaLangObject() : superType;
 		// insert anonymous type in scope
-		scope.addAnonymousType(this.anonymousType, superType);
+		scope.addAnonymousType(java.util.Objects.requireNonNull(this.anonymousType) /* SIG-4 */, superType);
 		this.anonymousType.resolve(scope);
 
 		// find anonymous super constructor

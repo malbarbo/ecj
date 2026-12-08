@@ -28,7 +28,7 @@ public void resolve() { // in place resolution.
 		boolean wasToleratingMissingTypeProcessingAnnotations = this.env.mayTolerateMissingType;
 		this.env.mayTolerateMissingType = true; // https://bugs.eclipse.org/bugs/show_bug.cgi?id=388042
 		try {
-			this.type = (ReferenceBinding) BinaryTypeBinding.resolveType(this.type, this.env, false /* no raw conversion for now */);
+			this.type = (ReferenceBinding) BinaryTypeBinding.resolveType(java.util.Objects.requireNonNull(this.type) /* SIG-4 */, this.env, false /* no raw conversion for now */);
 				// annotation types are never parameterized
 		} finally {
 			this.env.mayTolerateMissingType = wasToleratingMissingTypeProcessingAnnotations;

@@ -114,7 +114,7 @@ public class ExecutableElementImpl extends ElementImpl implements
 	@Override
 	public List<? extends VariableElement> getParameters() {
 		MethodBinding binding = (MethodBinding)this._binding;
-		int length = binding.parameters == null ? 0 : binding.parameters.length;
+		int length = binding.parameters.length; // SIG-4
 		if (0 != length) {
 			AbstractMethodDeclaration methodDeclaration = binding.sourceMethod();
 			List<VariableElement> params = new ArrayList<>(length);
@@ -282,7 +282,7 @@ public class ExecutableElementImpl extends ElementImpl implements
 				null == ((MethodBinding)this._binding).declaringClass.findSuperTypeOriginatingFrom(overriderContext)) {
 			return false;
 		}
-		MethodBinding overriderBinding = new MethodBinding((MethodBinding)this._binding, overriderContext);
+		MethodBinding overriderBinding = new MethodBinding(java.util.Objects.requireNonNull((MethodBinding)this._binding) /* SIG-4 */, overriderContext);
 		if (overriderBinding.isPrivate()) {
 			// a private method can never override another method.  The other method would either be
 			// private itself, in which case it would not be visible; or this would be a restriction

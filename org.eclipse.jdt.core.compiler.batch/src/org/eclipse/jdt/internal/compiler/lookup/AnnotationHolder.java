@@ -34,7 +34,7 @@ static AnnotationHolder storeAnnotations(AnnotationBinding[] annotations, Annota
 }
 
 AnnotationBinding[] getAnnotations() {
-	return this.annotations;
+	return java.util.Objects.requireNonNull(this.annotations) /* SIG-4 */;
 }
 Object getDefaultValue() {
 	return null;

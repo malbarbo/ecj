@@ -344,7 +344,7 @@ public class Javadoc extends ASTNode {
 							ReferenceBinding methodReceiverType = (ReferenceBinding) messageSend.actualReceiverType;
 							TypeBinding superType = methDecl.binding.declaringClass.findSuperTypeOriginatingFrom(methodReceiverType);
 							if (superType != null && TypeBinding.notEquals(superType.original(), methDecl.binding.declaringClass) && CharOperation.equals(messageSend.selector, methDecl.selector)) {
-								if (methScope.environment().methodVerifier().doesMethodOverride(methDecl.binding, messageSend.binding.original())) {
+								if (methScope.environment().methodVerifier().doesMethodOverride(java.util.Objects.requireNonNull(methDecl.binding) /* SIG-4 */, messageSend.binding.original())) {
 									superRef = true;
 								}
 							}
@@ -368,7 +368,7 @@ public class Javadoc extends ASTNode {
 								// work 'against' better inference in 1.8 (otherwise comparing (G<T> with G<Object>) would fail):
 								if (current.typeVariables != Binding.NO_TYPE_VARIABLES)
 								{
-									current = current.asRawMethod(methScope.environment());
+									current = current.asRawMethod(java.util.Objects.requireNonNull(methScope.environment()) /* SIG-4 */);
 								}
 								if (superConstructor.areParametersEqual(current)) {
 									superRef = true;

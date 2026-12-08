@@ -142,7 +142,7 @@ public class BinaryModuleBinding extends ModuleBinding {
 			scanForNullDefaultAnnotation(module);
 		}
 		if ((this.tagBits & TagBits.AnnotationDeprecated) != 0 || this.environment.globalOptions.storeAnnotations) {
-			this.setAnnotations(BinaryTypeBinding.createAnnotations(module.getAnnotations(), this.environment, null), true);
+			this.setAnnotations(BinaryTypeBinding.createAnnotations(module.getAnnotations(), java.util.Objects.requireNonNull(this.environment) /* SIG-4 */, null), true);
 		}
 	}
 
@@ -162,7 +162,7 @@ public class BinaryModuleBinding extends ModuleBinding {
 				int typeBit = this.environment.getAnalysisAnnotationBit(BinaryTypeBinding.signature2qualifiedTypeName(annotationTypeName));
 				if (typeBit == TypeIds.BitNonNullByDefaultAnnotation) {
 					// using NonNullByDefault we need to inspect the details of the value() attribute:
-					nullness |= BinaryTypeBinding.getNonNullByDefaultValue(annotations[i], this.environment);
+					nullness |= BinaryTypeBinding.getNonNullByDefaultValue(annotations[i], java.util.Objects.requireNonNull(this.environment) /* SIG-4 */);
 				}
 			}
 			this.defaultNullness = nullness;

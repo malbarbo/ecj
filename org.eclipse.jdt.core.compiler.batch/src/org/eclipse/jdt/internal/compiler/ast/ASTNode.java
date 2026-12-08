@@ -1185,7 +1185,7 @@ public abstract class ASTNode implements Location, TypeConstants, TypeIds {
 					break;
 			}
 			AnnotationBinding [] recipientAnnotations = recipient.getAnnotations();
-			int length = recipientAnnotations == null ? 0 : recipientAnnotations.length;
+			int length = recipientAnnotations.length;
 			int newLength = 0;
 			for (int i = 0; i < length; i++) {
 				final AnnotationBinding recipientAnnotation = recipientAnnotations[i];
@@ -1307,7 +1307,7 @@ public abstract class ASTNode implements Location, TypeConstants, TypeIds {
 			TypeBinding newLeafType = scope.environment().createAnnotatedType(oldLeafType, goodies);
 
 			if (unionRef == null) {
-				typeRef.resolvedType = existingType.isArrayType() ? scope.environment().createArrayType(newLeafType, existingType.dimensions(), existingType.getTypeAnnotations()) : newLeafType;
+				typeRef.resolvedType = existingType.isArrayType() ? scope.environment().createArrayType(java.util.Objects.requireNonNull(newLeafType) /* SIG-4 */, existingType.dimensions(), existingType.getTypeAnnotations()) : newLeafType;
 			} else {
 				unionRef.resolvedType = newLeafType;
 				unionRef.bits |= HasTypeAnnotations;
@@ -1364,7 +1364,7 @@ public abstract class ASTNode implements Location, TypeConstants, TypeIds {
 					for (int i = 0; i < length; i++) {
 						TypeReference annotationTypeRef = annotations[i].type;
 						// only resolve type name if 'NonNullByDefault' last token (or corresponding configured annotation name)
-						if (!scope.environment().isNonNullByDefaultSimpleName(annotationTypeRef.getLastToken())) continue;
+						if (!scope.environment().isNonNullByDefaultSimpleName(java.util.Objects.requireNonNull(annotationTypeRef.getLastToken()) /* SIG-4 */)) continue;
 						TypeBinding annotationType = annotations[i].type.resolveType(scope);
 						if(annotationType != null && annotationType.isValidBinding() && annotationType.hasTypeBit(TypeIds.BitNonNullByDefaultAnnotation)) {
 							annotations[i].recipient = recipient;

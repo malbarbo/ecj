@@ -176,7 +176,7 @@ public class RawTypeBinding extends ParameterizedTypeBinding {
 				sig.getChars(0, sigLength, this.genericTypeSignature, 0);
 			}
 		}
-		return this.genericTypeSignature;
+		return java.util.Objects.requireNonNull(this.genericTypeSignature) /* SIG-4 */;
 	}
 
     @Override
@@ -217,7 +217,7 @@ public class RawTypeBinding extends ParameterizedTypeBinding {
     @Override
 	public boolean isSubtypeOf(TypeBinding right, boolean simulatingBugJDK8026527) {
     	if (simulatingBugJDK8026527) {
-    		right = this.environment.convertToRawType(right.erasure(), false);
+    		right = this.environment.convertToRawType(java.util.Objects.requireNonNull(right.erasure()) /* SIG-4 */, false);
     	} else if (!right.isRawType() && TypeBinding.equalsEquals(this.type, right.erasure())) {
 			return false; // outside the scope of JDK-8026527 T#RAW should not be seen as subtype of T<X> nor T<?>
     	}
@@ -227,7 +227,7 @@ public class RawTypeBinding extends ParameterizedTypeBinding {
     @Override
 	public boolean isProperType(boolean admitCapture18) {
     	TypeBinding actualType = actualType();
-    	return actualType != null && actualType.isProperType(admitCapture18);
+    	return actualType.isProperType(admitCapture18);
     }
 
 	@Override
@@ -237,7 +237,7 @@ public class RawTypeBinding extends ParameterizedTypeBinding {
 		TypeBinding[] typeArguments = new TypeBinding[length];
 		for (int i = 0; i < length; i++) {
 			// perform raw conversion on variable upper bound - could cause infinite regression if arguments were initialized lazily
-		    typeArguments[i] = this.environment.convertToRawType(typeVariables[i].erasure(), false /*do not force conversion of enclosing types*/);
+		    typeArguments[i] = this.environment.convertToRawType(java.util.Objects.requireNonNull(typeVariables[i].erasure()) /* SIG-4 */, false /*do not force conversion of enclosing types*/);
 		}
 		this.arguments = typeArguments;
 	}

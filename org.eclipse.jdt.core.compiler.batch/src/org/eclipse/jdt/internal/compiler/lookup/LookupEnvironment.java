@@ -545,7 +545,7 @@ private ModuleBinding getModuleFromAnswer(NameEnvironmentAnswer answer) {
 
 public boolean canTypeBeAccessed(SourceTypeBinding binding, Scope scope) {
 	ModuleBinding client = scope.module();
-	return client.canAccess(binding.fPackage);
+	return client.canAccess(java.util.Objects.requireNonNull(binding.fPackage) /* SIG-4 */);
 }
 
 /* Create the initial type bindings for the compilation unit.
@@ -608,7 +608,7 @@ public void completeTypeBindings() {
 		CompleteTypeBindingsSteps next = step.next();
 		for (int i = this.lastCompletedUnitIndex + 1; i <= this.lastUnitIndex; i++) {
 			if (next != step)
-				next.perform((this.unitBeingCompleted = this.units[i]).scope);
+				next.perform(java.util.Objects.requireNonNull((this.unitBeingCompleted = this.units[i]).scope) /* SIG-4 */);
 			else
 				this.units[i] = null; // at last step clean up
 		}
@@ -645,7 +645,7 @@ public void completeTypeBindings(CompilationUnitDeclaration parsedUnit) {
 
 		for (CompleteTypeBindingsSteps step : CompleteTypeBindingsSteps.realValues) {
 			if (this.stepCompleted.compareTo(step) >= 0)
-				step.perform((this.unitBeingCompleted = parsedUnit).scope);
+				step.perform(java.util.Objects.requireNonNull((this.unitBeingCompleted = parsedUnit).scope) /* SIG-4 */);
 		}
 		this.unitBeingCompleted = null;
 	}
@@ -673,7 +673,7 @@ public void completeTypeBindings(CompilationUnitDeclaration parsedUnit, boolean 
 	CompilationUnitDeclaration previousUnitBeingCompleted = rootEnv.unitBeingCompleted;
 	for (CompleteTypeBindingsSteps step : CompleteTypeBindingsSteps.realValues) {
 		if (step.isRequired(buildFieldsAndMethods, resolveAnnotations))
-			step.perform((rootEnv.unitBeingCompleted = parsedUnit).scope);
+			step.perform(java.util.Objects.requireNonNull((rootEnv.unitBeingCompleted = parsedUnit).scope) /* SIG-4 */);
 	}
 
 	rootEnv.unitBeingCompleted = previousUnitBeingCompleted;
@@ -694,7 +694,7 @@ public void completeTypeBindings(CompilationUnitDeclaration[] parsedUnits, boole
 			CompilationUnitDeclaration parsedUnit = parsedUnits[i];
 			if (parsedUnit.scope != null)
 				if (step != CompleteTypeBindingsSteps.BUILD_FIELDS_AND_METHODS || buildFieldsAndMethods[i]) {
-					step.perform((rootEnv.unitBeingCompleted = parsedUnit).scope);
+					step.perform(java.util.Objects.requireNonNull((rootEnv.unitBeingCompleted = parsedUnit).scope) /* SIG-4 */);
 			}
 		}
 	}
@@ -958,7 +958,7 @@ public TypeBinding convertToRawType(TypeBinding type, boolean forceRawEnclosingT
 	ReferenceBinding originalEnclosing = originalType.enclosingType();
 	TypeBinding convertedType;
 	if (originalEnclosing == null) {
-		convertedType = needToConvert ? createRawType((ReferenceBinding)originalType.erasure(), null) : originalType;
+		convertedType = needToConvert ? createRawType(java.util.Objects.requireNonNull((ReferenceBinding)originalType.erasure()) /* SIG-4 */, null) : originalType;
 	} else {
 		ReferenceBinding convertedEnclosing;
 		if (!((ReferenceBinding)originalType).hasEnclosingInstanceContext()) {
@@ -977,9 +977,9 @@ public TypeBinding convertToRawType(TypeBinding type, boolean forceRawEnclosingT
 			}
 		}
 		if (needToConvert) {
-			convertedType = createRawType((ReferenceBinding) originalType.erasure(), convertedEnclosing);
+			convertedType = createRawType(java.util.Objects.requireNonNull((ReferenceBinding) originalType.erasure()) /* SIG-4 */, convertedEnclosing);
 		} else if (TypeBinding.notEquals(originalEnclosing, convertedEnclosing)) {
-			convertedType = createParameterizedType((ReferenceBinding) originalType.erasure(), null, convertedEnclosing);
+			convertedType = createParameterizedType(java.util.Objects.requireNonNull((ReferenceBinding) originalType.erasure()) /* SIG-4 */, null, convertedEnclosing);
 		} else {
 			convertedType = originalType;
 		}
@@ -999,7 +999,7 @@ public ReferenceBinding[] convertToRawTypes(ReferenceBinding[] originalTypes, bo
     ReferenceBinding[] convertedTypes = originalTypes;
     for (int i = 0, length = originalTypes.length; i < length; i++) {
         ReferenceBinding originalType = originalTypes[i];
-        ReferenceBinding convertedType = (ReferenceBinding) convertToRawType(forceErasure ? originalType.erasure() : originalType, forceRawEnclosingType);
+        ReferenceBinding convertedType = (ReferenceBinding) convertToRawType(forceErasure ? java.util.Objects.requireNonNull(originalType.erasure()) /* SIG-4 */ : originalType, forceRawEnclosingType);
         if (TypeBinding.notEquals(convertedType, originalType)) {
             if (convertedTypes == originalTypes) {
                 System.arraycopy(originalTypes, 0, convertedTypes = new ReferenceBinding[length], 0, i);
@@ -1051,7 +1051,7 @@ public TypeBinding convertUnresolvedBinaryToRawType(TypeBinding type) {
 	ReferenceBinding originalEnclosing = originalType.enclosingType();
 	TypeBinding convertedType;
 	if (originalEnclosing == null) {
-		convertedType = needToConvert ? createRawType((ReferenceBinding)originalType.erasure(), null) : originalType;
+		convertedType = needToConvert ? createRawType(java.util.Objects.requireNonNull((ReferenceBinding)originalType.erasure()) /* SIG-4 */, null) : originalType;
 	} else {
 		if (!needToConvert && originalType.isStatic())
 			return originalType;
@@ -1061,7 +1061,7 @@ public TypeBinding convertUnresolvedBinaryToRawType(TypeBinding type) {
 			needToConvert = true;
 		}
 		if (needToConvert) {
-			convertedType = createRawType((ReferenceBinding) originalType.erasure(), convertedEnclosing);
+			convertedType = createRawType(java.util.Objects.requireNonNull((ReferenceBinding) originalType.erasure()) /* SIG-4 */, convertedEnclosing);
 		} else {
 			convertedType = originalType;
 		}
@@ -1515,7 +1515,7 @@ public TypeBinding createAnnotatedType(TypeBinding type, AnnotationBinding[] new
 
 // convenience:
 public TypeBinding createNonNullAnnotatedType(TypeBinding type) {
-	return createAnnotatedType(type, new AnnotationBinding[] { getNonNullAnnotation() } );
+	return java.util.Objects.requireNonNull(createAnnotatedType(type, new AnnotationBinding[] { getNonNullAnnotation() } )) /* SIG-4 */;
 }
 
 public RawTypeBinding createRawType(ReferenceBinding genericType, ReferenceBinding enclosingType) {
@@ -1754,7 +1754,7 @@ public boolean isNonNullByDefaultSimpleName(char[] simpleName) {
 public long checkForMissingAnalysisAnnotation(TypeBinding resolvedType) {
 	if (resolvedType instanceof MissingTypeBinding missing) {
 		if (this.globalOptions.isAnnotationBasedResourceAnalysisEnabled) {
-			if ((getAnalysisAnnotationBit(missing.compoundName) & TypeIds.BitAnyOwningAnnotation) != 0)
+			if ((getAnalysisAnnotationBit(java.util.Objects.requireNonNull(missing.compoundName) /* SIG-4 */) & TypeIds.BitAnyOwningAnnotation) != 0)
 				return ExtendedTagBits.HasMissingOwningAnnotation;
 			char[] simpleName = missing.compoundName[missing.compoundName.length-1];
 			if (matchesSimpleName(simpleName, this.globalOptions.owningAnnotationName)
@@ -1982,7 +1982,7 @@ private TypeBinding[] getTypeArgumentsFromSignature(SignatureWrapper wrapper, Ty
 	List<TypeBinding> args = new ArrayList<>(2);
 	int rank = 0;
 	do {
-		args.add(getTypeFromVariantTypeSignature(wrapper, staticVariables, enclosingType, genericType, rank, missingTypeNames,
+		args.add(getTypeFromVariantTypeSignature(wrapper, staticVariables, java.util.Objects.requireNonNull(enclosingType) /* SIG-4 */, genericType, rank, missingTypeNames,
 					walker.toTypeArgument(rank++)));
 	} while (wrapper.signature[wrapper.start] != '>');
 	wrapper.start++; // skip '>'
@@ -2136,11 +2136,11 @@ TypeBinding getTypeFromSignature(char[] signature, int start, int end, boolean i
 	}
 
 	if (walker != ITypeAnnotationWalker.EMPTY_ANNOTATION_WALKER) {
-		binding = annotateType(binding, walker, missingTypeNames);
+		binding = annotateType(java.util.Objects.requireNonNull(binding) /* SIG-4 */, walker, missingTypeNames);
 	}
 
 	if (dimension != 0)
-		binding =  this.typeSystem.getArrayType(binding, dimension, AnnotatableTypeSystem.flattenedAnnotations(annotationsOnDimensions));
+		binding =  this.typeSystem.getArrayType(java.util.Objects.requireNonNull(binding) /* SIG-4 */, dimension, AnnotatableTypeSystem.flattenedAnnotations(annotationsOnDimensions));
 
 	return binding;
 }
@@ -2153,7 +2153,7 @@ private TypeBinding annotateType(TypeBinding binding, ITypeAnnotationWalker walk
 	if (depth > 1) {
 		// need to count non-static nesting levels, resolved binding required for precision
 		if (binding.isUnresolvedType())
-			binding = ((UnresolvedReferenceBinding) binding).resolve(this, true);
+			binding = java.util.Objects.requireNonNull(((UnresolvedReferenceBinding) binding).resolve(this, true)) /* SIG-4 */;
 		depth = countNonStaticNestingLevels(binding) + 1;
 	}
 	AnnotationBinding [][] annotations = null;
@@ -2167,7 +2167,7 @@ private TypeBinding annotateType(TypeBinding binding, ITypeAnnotationWalker walk
 		walker = walker.toNextNestedType();
 	}
 	if (annotations != null)
-		binding = createAnnotatedType(binding, annotations);
+		binding = java.util.Objects.requireNonNull(createAnnotatedType(binding, annotations)) /* SIG-4 */;
 	return binding;
 }
 
@@ -2253,7 +2253,7 @@ public TypeBinding getTypeFromTypeSignature(SignatureWrapper wrapper, TypeVariab
 	TypeBinding type = getTypeFromSignature(wrapper.signature, wrapper.start, wrapper.computeEnd(), isParameterized = (wrapper.end == wrapper.bracket), enclosingType, missingTypeNames, walker);
 
 	if (!isParameterized)
-		return dimension == 0 ? type : createArrayType(type, dimension, AnnotatableTypeSystem.flattenedAnnotations(annotationsOnDimensions));
+		return dimension == 0 ? java.util.Objects.requireNonNull(type) /* SIG-4 */ : createArrayType(java.util.Objects.requireNonNull(type) /* SIG-4 */, dimension, AnnotatableTypeSystem.flattenedAnnotations(annotationsOnDimensions));
 
 	// type must be a ReferenceBinding at this point, cannot be a BaseTypeBinding or ArrayTypeBinding
 	ReferenceBinding actualType = (ReferenceBinding) type;
@@ -2314,7 +2314,7 @@ public TypeBinding getTypeFromTypeSignature(SignatureWrapper wrapper, TypeVariab
 private TypeBinding getTypeFromTypeVariable(TypeVariableBinding typeVariableBinding, int dimension, AnnotationBinding [][] annotationsOnDimensions, ITypeAnnotationWalker walker, char [][][] missingTypeNames) {
 	AnnotationBinding [] annotations = BinaryTypeBinding.createAnnotations(walker.getAnnotationsAtCursor(-1, false), this, missingTypeNames);
 	if (annotations != Binding.NO_ANNOTATIONS) // NULL-4
-		typeVariableBinding = (TypeVariableBinding) createAnnotatedType(typeVariableBinding, new AnnotationBinding [][] { annotations });
+		typeVariableBinding = java.util.Objects.requireNonNull((TypeVariableBinding) createAnnotatedType(typeVariableBinding, new AnnotationBinding [][] { annotations })) /* SIG-4 */;
 
 	if (dimension == 0) {
 		return typeVariableBinding;

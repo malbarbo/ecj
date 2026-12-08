@@ -199,7 +199,7 @@ public class InferenceContext18 {
 	/** Construct an inference context for an invocation (method/constructor). */
 	public InferenceContext18(Scope scope, Expression[] arguments, InvocationSite site) {
 		this.scope = scope;
-		this.environment = scope.environment();
+		this.environment = java.util.Objects.requireNonNull(scope.environment()) /* SIG-4 */;
 		this.object = scope.getJavaLangObject();
 		this.invocationArguments = arguments;
 		this.currentInvocation = site;
@@ -209,7 +209,7 @@ public class InferenceContext18 {
 
 	public InferenceContext18(Scope scope) {
 		this.scope = scope;
-		this.environment = scope.environment();
+		this.environment = java.util.Objects.requireNonNull(scope.environment()) /* SIG-4 */;
 		this.object = scope.getJavaLangObject();
 	}
 
@@ -427,7 +427,7 @@ public class InferenceContext18 {
 				return null;
 			// 5. bullet: determine B4 from C
 			while (!c.isEmpty()) {
-				Map<InferenceVariable,Set<InferenceVariable>> dependencies = collectDependencies(this.currentBounds, false, new boolean[1]);
+				Map<InferenceVariable,Set<InferenceVariable>> dependencies = collectDependencies(java.util.Objects.requireNonNull(this.currentBounds) /* SIG-4 */, false, new boolean[1]);
 				List<Set<InferenceVariable>> components = new ArrayList<>(dependencies.values());
 				// *
 				Set<ConstraintFormula> bottomSet = findBottomSet(c, allOutputVariables(c), components);
@@ -662,7 +662,7 @@ public class InferenceContext18 {
 			ReferenceBinding t = (ReferenceBinding) substF;
 			ParameterizedTypeBinding withWildCards = InferenceContext18.parameterizedWithWildcard(t);
 			if (withWildCards != null) {
-				t = ConstraintExpressionFormula.findGroundTargetType(this, skope, lambda, withWildCards);
+				t = ConstraintExpressionFormula.findGroundTargetType(this, java.util.Objects.requireNonNull(skope) /* SIG-4 */, lambda, withWildCards);
 			}
 			MethodBinding functionType;
 			if (t != null && (functionType = t.getSingleAbstractMethod(skope, true)) != null && (lambda = lambda.resolveExpressionExpecting(t, this.scope)) != null) {
@@ -771,7 +771,7 @@ public class InferenceContext18 {
 			if (reduceWithEqualityConstraints(lambda.argumentTypes(), q)) {
 				ReferenceBinding genericType = targetTypeWithWildCards.genericType();
 				TypeBinding[] a = targetTypeWithWildCards.arguments; // a is not-null by construction of parameterizedWithWildcard()
-				TypeBinding[] aprime = getFunctionInterfaceArgumentSolutions(a);
+				TypeBinding[] aprime = getFunctionInterfaceArgumentSolutions(java.util.Objects.requireNonNull(a) /* SIG-4 */);
 				// If F<A'1, ..., A'm> is not a well-formed type, ...
 				ParameterizedTypeBinding f_aprime = blockScope.environment().createParameterizedType(genericType, aprime, targetTypeWithWildCards.enclosingType());
 				TypeVariableBinding[] vars = f_aprime.genericType().typeVariables();
@@ -861,7 +861,7 @@ public class InferenceContext18 {
 			for (int i = 0; i < numInvocArgs; i++) {
 				TypeBinding si = getParameter(s, i, isVarArgs);
 				TypeBinding ti = getParameter(t, i, isVarArgs);
-				Boolean result = moreSpecificMain(si, ti, this.invocationArguments[i]);
+				Boolean result = moreSpecificMain(java.util.Objects.requireNonNull(si) /* SIG-4 */, java.util.Objects.requireNonNull(ti) /* SIG-4 */, this.invocationArguments[i]);
 				if (result == Boolean.FALSE)
 					return false;
 				if (result == null)
@@ -1027,7 +1027,7 @@ public class InferenceContext18 {
 	 * @throws InferenceFailureException a compile error has been detected during inference
 	 */
 	public /*@Nullable*/ BoundSet solve(boolean inferringApplicability) throws InferenceFailureException {
-		return solve(inferringApplicability, this.currentInvocation);
+		return solve(inferringApplicability, java.util.Objects.requireNonNull(this.currentInvocation) /* SIG-4 */);
 	}
 	/**
 	 * Try to solve the inference problem defined by constraints and bounds previously registered.
@@ -1058,7 +1058,7 @@ public class InferenceContext18 {
 				for (ConstraintExpressionFormula constraint: this.finalConstraints) {
 					if (constraint.left.isPolyExpression())
 						continue; // avoid redundant re-inference, inner poly's own constraints get validated in its own context & poly invocation type inference proved compatibility against target.
-					constraint.applySubstitution(solution, this.inferenceVariables);
+					constraint.applySubstitution(solution, java.util.Objects.requireNonNull(this.inferenceVariables) /* SIG-4 */);
 					if (!this.currentBounds.reduceOneConstraint(this, constraint)) {
 						return null;
 					}
@@ -1167,8 +1167,8 @@ public class InferenceContext18 {
 			// find a minimal set of dependent variables:
 			Set<InferenceVariable> variableSet;
 			boolean[] hasSkippedSuperBound = { false };
-			while ((variableSet = getSmallestVariableSet(tmpBoundSet, toResolveSet, maySkipSuperBound, hasSkippedSuperBound)) != null) {
-				int oldNumUninstantiated = tmpBoundSet.numUninstantiatedVariables(this.inferenceVariables);
+			while ((variableSet = getSmallestVariableSet(java.util.Objects.requireNonNull(tmpBoundSet) /* SIG-4 */, toResolveSet, maySkipSuperBound, hasSkippedSuperBound)) != null) {
+				int oldNumUninstantiated = tmpBoundSet.numUninstantiatedVariables(java.util.Objects.requireNonNull(this.inferenceVariables) /* SIG-4 */);
 				final int numVars = variableSet.size();
 				if (numVars > 0) {
 					final InferenceVariable[] variables = variableSet.toArray(new InferenceVariable[numVars]);
@@ -1348,7 +1348,7 @@ public class InferenceContext18 {
 						toResolveSet.remove(variable);
 					}
 					if (tmpBoundSet.incorporate(this)) {
-						if (tmpBoundSet.numUninstantiatedVariables(this.inferenceVariables) == oldNumUninstantiated)
+						if (tmpBoundSet.numUninstantiatedVariables(java.util.Objects.requireNonNull(this.inferenceVariables) /* SIG-4 */) == oldNumUninstantiated)
 							return null; // abort because we made no progress
 						continue;
 					}
@@ -1869,7 +1869,7 @@ public class InferenceContext18 {
 				&& (method.returnType instanceof ReferenceBinding || method.returnType instanceof ArrayBinding)) {
 			if (!expectedType.isProperType(true))
 				return null; // not ready
-			if (this.environment.convertToRawType(method.returnType.erasure(), false).isCompatibleWith(expectedType))
+			if (this.environment.convertToRawType(java.util.Objects.requireNonNull(method.returnType.erasure()) /* SIG-4 */, false).isCompatibleWith(expectedType))
 				return method; // don't count as problem.
 		}
 		/* We used to check if expected type is null and if so return method, but that is wrong - it injects an incompatible method into overload resolution.
@@ -2091,7 +2091,7 @@ public class InferenceContext18 {
 			return null;
 		//2. Otherwise, where P1, ..., Pn (n ≥ 1) are the type parameters of R,...
 		TypeVariableBinding[] typeVariables = typeBinding.original().typeVariables();// type para
-		if (typeVariables == null)
+		if (false /* SIG-4: never null */)
 			return null;
 		// An initial bound set, B0, is generated from the declared bounds of P1, ..., Pn,
 		// as described in 18.1.3.
@@ -2283,11 +2283,11 @@ public class InferenceContext18 {
 				switch(wildcard.boundKind) {
 					case Wildcard.EXTENDS :
 						TypeBinding uTheta = Scope.substitute(theta, wildcard.allBounds());
-						bound = new TypeBound(beta[i], uTheta, ReductionResult.SUBTYPE);
+						bound = new TypeBound(beta[i], java.util.Objects.requireNonNull(uTheta) /* SIG-4 */, ReductionResult.SUBTYPE);
 						break;
 					case Wildcard.SUPER :
 						TypeBinding lTheta = Scope.substitute(theta, wildcard.bound);
-						bound = new TypeBound(beta[i], lTheta, ReductionResult.SUPERTYPE);
+						bound = new TypeBound(beta[i], java.util.Objects.requireNonNull(lTheta) /* SIG-4 */, ReductionResult.SUPERTYPE);
 						break;
 					case Wildcard.UNBOUND :
 						bound = new TypeBound(beta[i], this.object, ReductionResult.SUBTYPE);

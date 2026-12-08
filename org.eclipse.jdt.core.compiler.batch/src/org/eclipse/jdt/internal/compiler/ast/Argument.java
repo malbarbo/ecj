@@ -97,7 +97,7 @@ public class Argument extends LocalDeclaration {
 
 		// record the resolved type into the type reference
 		Binding existingVariable = scope.getBinding(this.name, Binding.VARIABLE, this, false /*do not resolve hidden field*/);
-		if (existingVariable != null && existingVariable.isValidBinding()){
+		if (existingVariable.isValidBinding()){
 			final boolean localExists = existingVariable instanceof LocalVariableBinding;
 			if (localExists && this.hiddenVariableDepth == 0) {
 				if (!this.isUnnamed(scope)) {
@@ -125,7 +125,7 @@ public class Argument extends LocalDeclaration {
 				scope.problemReporter().localVariableHiding(this, existingVariable, isSpecialArgument);
 			}
 		}
-		scope.addLocalVariable(this.binding);
+		scope.addLocalVariable(java.util.Objects.requireNonNull(this.binding) /* SIG-4 */);
 		this.binding.useFlag = used ? LocalVariableBinding.USED : LocalVariableBinding.UNUSED;
 		return newTypeBinding;
 	}
@@ -214,7 +214,7 @@ public class Argument extends LocalDeclaration {
 			}
 		}
 		Binding existingVariable = scope.getBinding(this.name, Binding.VARIABLE, this, false /*do not resolve hidden field*/);
-		if (existingVariable != null && existingVariable.isValidBinding() && !isUnnamed(scope)) {
+		if (existingVariable.isValidBinding() && !isUnnamed(scope)) {
 			if (existingVariable instanceof LocalVariableBinding && this.hiddenVariableDepth == 0) {
 				scope.problemReporter().redefineArgument(this);
 			} else {
@@ -236,7 +236,7 @@ public class Argument extends LocalDeclaration {
 			scope.problemReporter().nullAnnotationUnsupportedLocation(java.util.Objects.requireNonNull(this.type) /* SIG-3 */);
 		}
 
-		scope.addLocalVariable(this.binding);
+		scope.addLocalVariable(java.util.Objects.requireNonNull(this.binding) /* SIG-4 */);
 		this.binding.setConstant(Constant.NotAConstant);
 		if (hasError) return null;
 		return exceptionType;

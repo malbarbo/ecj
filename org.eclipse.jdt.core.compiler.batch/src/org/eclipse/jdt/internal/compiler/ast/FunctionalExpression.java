@@ -333,9 +333,9 @@ public abstract class FunctionalExpression extends Expression {
 							continue;
 						if (inheritedMethod.isStatic() || inheritedMethod.redeclaresPublicObjectMethod(this.scope))
 							continue;
-						inheritedMethod = MethodVerifier.computeSubstituteMethod(inheritedMethod, this.method, this.environment);
-						if (inheritedMethod == null || !MethodVerifier.isSubstituteParameterSubsignature(this.method, inheritedMethod, this.environment) ||
-								   !MethodVerifier.areReturnTypesCompatible(this.method, inheritedMethod, this.environment))
+						inheritedMethod = MethodVerifier.computeSubstituteMethod(inheritedMethod, java.util.Objects.requireNonNull(this.method) /* SIG-4 */, java.util.Objects.requireNonNull(this.environment) /* SIG-4 */);
+						if (inheritedMethod == null || !MethodVerifier.isSubstituteParameterSubsignature(java.util.Objects.requireNonNull(this.method) /* SIG-4 */, inheritedMethod, java.util.Objects.requireNonNull(this.environment) /* SIG-4 */) ||
+								   !MethodVerifier.areReturnTypesCompatible(java.util.Objects.requireNonNull(this.method) /* SIG-4 */, inheritedMethod, this.environment))
 							continue;
 						final MethodBinding originalInherited = inheritedMethod.original();
 						final MethodBinding originalOverride = this.method.original();

@@ -1029,7 +1029,7 @@ public TypeBinding postConversionType(Scope scope) {
 		default :
 	}
 	if ((this.implicitConversion & TypeIds.BOXING) != 0) {
-		convertedType = scope.environment().computeBoxingType(convertedType);
+		convertedType = scope.environment().computeBoxingType(java.util.Objects.requireNonNull(convertedType) /* SIG-4 */);
 	}
 	return convertedType;
 }
@@ -1105,7 +1105,7 @@ public TypeBinding resolveTypeExpecting(BlockScope scope, TypeBinding expectedTy
 	if (TypeBinding.equalsEquals(expressionType, expectedType)) return expressionType;
 
 	if (!expressionType.isCompatibleWith(expectedType)) {
-		if (scope.isBoxingCompatibleWith(expressionType, expectedType)) {
+		if (scope.isBoxingCompatibleWith(expressionType, java.util.Objects.requireNonNull(expectedType) /* SIG-4 */)) {
 			computeConversion(scope, expectedType, expressionType);
 		} else {
 			scope.problemReporter().typeMismatchError(expressionType, java.util.Objects.requireNonNull(expectedType) /* SIG-3 */, this, null);

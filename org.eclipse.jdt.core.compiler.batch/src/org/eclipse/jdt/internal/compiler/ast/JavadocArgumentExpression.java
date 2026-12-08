@@ -72,7 +72,7 @@ public class JavadocArgumentExpression extends Expression {
 				if (isTypeUseDeprecated(java.util.Objects.requireNonNull(this.resolvedType) /* SIG-3 */, scope)) {
 					scope.problemReporter().javadocDeprecatedType(java.util.Objects.requireNonNull(this.resolvedType) /* SIG-3 */, typeRef, scope.getDeclarationModifiers());
 				}
-				return this.resolvedType = scope.environment().convertToRawType(this.resolvedType,  true /*force the conversion of enclosing types*/);
+				return this.resolvedType = scope.environment().convertToRawType(java.util.Objects.requireNonNull(this.resolvedType) /* SIG-4 */,  true /*force the conversion of enclosing types*/);
 			}
 		}
 		return null;

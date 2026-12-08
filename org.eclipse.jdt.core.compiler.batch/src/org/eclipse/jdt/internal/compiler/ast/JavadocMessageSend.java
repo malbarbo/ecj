@@ -88,7 +88,7 @@ public class JavadocMessageSend extends MessageSend {
 		if (this.actualReceiverType == null) {
 			return null;
 		}
-		this.actualReceiverType = scope.environment().convertToRawType(this.receiver.resolvedType, true /*force the conversion of enclosing types*/);
+		this.actualReceiverType = scope.environment().convertToRawType(java.util.Objects.requireNonNull(this.receiver.resolvedType) /* SIG-4 */, true /*force the conversion of enclosing types*/);
 		ReferenceBinding enclosingType = scope.enclosingReceiverType();
 		if (enclosingType==null ? false : enclosingType.isCompatibleWith(this.actualReceiverType)) {
 			this.bits |= ASTNode.SuperAccess;

@@ -267,7 +267,7 @@ public FlowInfo analyseCode(BlockScope currentScope, FlowContext flowContext, Fl
 			}
 
 			Binding existingVariable = scope.getBinding(this.name, Binding.VARIABLE, this, false /*do not resolve hidden field*/);
-			if (existingVariable != null && existingVariable.isValidBinding() && !unnamedLocal) {
+			if (existingVariable.isValidBinding() && !unnamedLocal) {
 				boolean localExists = existingVariable instanceof LocalVariableBinding;
 				if (localExists && (this.bits & ASTNode.ShadowsOuterLocal) != 0 && scope.isLambdaSubscope() && this.hiddenVariableDepth == 0) {
 					scope.problemReporter().lambdaRedeclaresLocal(this);
@@ -290,7 +290,7 @@ public FlowInfo analyseCode(BlockScope currentScope, FlowContext flowContext, Fl
 		this.binding = new LocalVariableBinding(this, varTypedLocal && variableType == null ? scope.getJavaLangObject() : variableType, this.modifiers, false /*isArgument*/);
 		if (isPatternVariable)
 			this.binding.tagBits |= TagBits.IsPatternBinding;
-		scope.addLocalVariable(this.binding);
+		scope.addLocalVariable(java.util.Objects.requireNonNull(this.binding) /* SIG-4 */);
 		this.binding.setConstant(Constant.NotAConstant);
 		// allow to recursively target the binding....
 		// the correct constant is harmed if correctly computed at the end of this method

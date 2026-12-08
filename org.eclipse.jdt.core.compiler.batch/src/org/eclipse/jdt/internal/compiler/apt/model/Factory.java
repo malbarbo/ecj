@@ -879,7 +879,7 @@ public class Factory {
 				continue;
 
 			TypeBinding containeeType = value.returnType.leafComponentType();
-			if (containeeType == null || !containeeType.isAnnotationType() || !containeeType.isRepeatableAnnotationType())
+			if (!containeeType.isAnnotationType() || !containeeType.isRepeatableAnnotationType())
 				continue;
 
 			if (containeeType.containerAnnotationType() != annotationType) //$IDENTITY-COMPARISON$

@@ -472,12 +472,12 @@ public class ModuleBinding extends Binding implements IUpdatableModule {
 		ModuleBinding javaBase = this.environment.javaBaseModule();
 																			// add java.base?
 		if (!CharOperation.equals(this.moduleName, TypeConstants.JAVA_DOT_BASE)	// ... not if this *is* java.base
-				&& javaBase != null 										// ... nor when java.base is absent
+				// SIG-4: javaBase is never null 										// ... nor when java.base is absent
 				&& javaBase != this.environment.UnNamedModule)				// ..... or faked by the unnamed module
 		{
 			allRequires.add(javaBase);
 		}
-		return this.requiredModules = allRequires.size() > 0 ? allRequires.toArray(new ModuleBinding[allRequires.size()]) : Binding.NO_MODULES;
+		return java.util.Objects.requireNonNull(this.requiredModules = allRequires.size() > 0 ? allRequires.toArray(new ModuleBinding[allRequires.size()]) : Binding.NO_MODULES) /* SIG-4 */;
 	}
 
 	/** Answer the name of this module. The unnamed module is identified by {@link #UNNAMED}. */

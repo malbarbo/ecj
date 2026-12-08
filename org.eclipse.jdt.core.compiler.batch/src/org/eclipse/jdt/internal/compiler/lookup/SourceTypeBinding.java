@@ -115,7 +115,7 @@ public SourceTypeBinding(char[][] compoundName, PackageBinding fPackage, ClassSc
 	this.modifiers = scope.referenceContext.modifiers;
 	this.sourceName = scope.referenceContext.name;
 	this.scope = scope;
-	this.environment = scope.environment();
+	this.environment = java.util.Objects.requireNonNull(scope.environment()) /* SIG-4 */;
 
 	// expect the fields & methods to be initialized correctly later
 	this.fields = Binding.UNINITIALIZED_FIELDS;
@@ -1036,7 +1036,7 @@ private VariableBinding resolveTypeFor(VariableBinding variable) {
 		if (variable instanceof FieldBinding field)
 			ExternalAnnotationSuperimposer.annotateFieldBinding(field, this.externalAnnotationProvider, this.environment);
 		else if (variable instanceof RecordComponentBinding component)
-			ExternalAnnotationSuperimposer.annotateComponentBinding(component, this.externalAnnotationProvider, this.environment);
+			ExternalAnnotationSuperimposer.annotateComponentBinding(component, java.util.Objects.requireNonNull(this.externalAnnotationProvider) /* SIG-4 */, this.environment);
 	}
 	return variable;
 }
@@ -1127,8 +1127,8 @@ public char[] genericTypeSignature() {
 		return this.prototype.genericTypeSignature();
 
     if (this.genericReferenceTypeSignature == null)
-    	this.genericReferenceTypeSignature = computeGenericTypeSignature(this.typeVariables);
-    return this.genericReferenceTypeSignature;
+    	this.genericReferenceTypeSignature = computeGenericTypeSignature(java.util.Objects.requireNonNull(this.typeVariables) /* SIG-4 */);
+    return java.util.Objects.requireNonNull(this.genericReferenceTypeSignature) /* SIG-4 */;
 }
 /**{@code
  * <param1 ... paramN>superclass superinterface1 ... superinterfaceN
@@ -1696,11 +1696,11 @@ public boolean canBeSeenBy(Scope sco) {
 public ReferenceBinding[] memberTypes() {
 	if (!isPrototype()) {
 		if ((this.tagBits & TagBits.HasUnresolvedMemberTypes) == 0)
-			return sortedMemberTypes();
+			return java.util.Objects.requireNonNull(sortedMemberTypes()) /* SIG-4 */;
 		// members obtained from the prototype are already sorted so it is safe
 		// to set the sorted flag here immediately.
 		ReferenceBinding [] members = this.memberTypes = this.prototype.memberTypes();
-		int membersLength = members == null ? 0 : members.length;
+		int membersLength = members.length;
 		this.memberTypes = new ReferenceBinding[membersLength];
 		for (int i = 0; i < membersLength; i++) {
 			this.memberTypes[i] = this.environment.createMemberType(members[i], this);
@@ -1708,7 +1708,7 @@ public ReferenceBinding[] memberTypes() {
 		this.tagBits &= ~TagBits.HasUnresolvedMemberTypes;
 		this.memberTypesSorted = true;
 	}
-	return sortedMemberTypes();
+	return java.util.Objects.requireNonNull(sortedMemberTypes()) /* SIG-4 */;
 }
 
 private ReferenceBinding[] sortedMemberTypes() {
@@ -1909,19 +1909,19 @@ nextMethod:
 		}
 
 		if (CharOperation.equals(method.selector, TypeConstants.TOSTRING)) {
-			if (method.parameters == null || method.parameters.length == 0)
+			if (method.parameters.length == 0)
 				needToString = false;
 			continue;
 		}
 
 		if (CharOperation.equals(method.selector, TypeConstants.HASHCODE)) {
-			if (method.parameters == null || method.parameters.length == 0)
+			if (method.parameters.length == 0)
 				needHashCode = false;
 			continue;
 		}
 
 		if (CharOperation.equals(method.selector, TypeConstants.EQUALS)) {
-			if (method.parameters != null && method.parameters.length == 1 && TypeBinding.equalsEquals(method.parameters[0], this.scope.getJavaLangObject()))
+			if (method.parameters.length == 1 && TypeBinding.equalsEquals(method.parameters[0], this.scope.getJavaLangObject()))
 				needEquals = false;
 			// fall through and check if method is an accessor; Unlike toString and hashCode, equals is a valid component name.
 		}
@@ -1986,7 +1986,7 @@ public ReferenceBinding containerAnnotationType() {
 	if (!isPrototype()) throw new IllegalStateException();
 
 	if (this.containerAnnotationType instanceof UnresolvedReferenceBinding) {
-		this.containerAnnotationType = (ReferenceBinding)BinaryTypeBinding.resolveType(this.containerAnnotationType, this.scope.environment(), false);
+		this.containerAnnotationType = (ReferenceBinding)BinaryTypeBinding.resolveType(java.util.Objects.requireNonNull(this.containerAnnotationType) /* SIG-4 */, this.scope.environment(), false);
 	}
 	return this.containerAnnotationType;
 }
@@ -2120,8 +2120,8 @@ private MethodBinding resolveTypesWithSuspendedTempErrorHandlingPolicy(MethodBin
 					method.modifiers |= ExtraCompilerModifiers.AccGenericSignature;
 				newParameters[i] = parameterType;
 				if (checkAPIleak)
-					methodDecl.scope.detectAPILeaks(arg.type, parameterType);
-				arg.binding = new LocalVariableBinding(arg, parameterType, arg.modifiers, methodDecl.scope);
+					methodDecl.scope.detectAPILeaks(java.util.Objects.requireNonNull(arg.type) /* SIG-4 */, parameterType);
+				arg.binding = new LocalVariableBinding(arg, parameterType, arg.modifiers, java.util.Objects.requireNonNull(methodDecl.scope) /* SIG-4 */);
 			}
 		}
 		// only assign parameters if no problems are found
@@ -2273,7 +2273,7 @@ private MethodBinding resolveTypesWithSuspendedTempErrorHandlingPolicy(MethodBin
 }
 
 public void checkAndFlagHeapPollution(MethodBinding method, AbstractVariableDeclaration argument) {
-	if (method.parameters != null && method.parameters.length > 0 && method.isVarargs()) { // https://bugs.eclipse.org/bugs/show_bug.cgi?id=337795
+	if (method.parameters.length > 0 && method.isVarargs()) { // https://bugs.eclipse.org/bugs/show_bug.cgi?id=337795
 		if (!method.parameters[method.parameters.length - 1].isReifiable()) {
 			this.scope.problemReporter().possibleHeapPollutionFromVararg(argument);
 		}
@@ -2306,7 +2306,7 @@ private void createArgumentBindings(MethodBinding method, CompilerOptions compil
 			methodDecl.createArgumentBindings();
 		// add implicit annotations (inherited(?) & default):
 		if (compilerOptions.isAnnotationBasedNullAnalysisEnabled) {
-			new ImplicitNullAnnotationVerifier(this.scope.environment()).checkImplicitNullAnnotations(method, methodDecl, true, this.scope);
+			new ImplicitNullAnnotationVerifier(java.util.Objects.requireNonNull(this.scope.environment()) /* SIG-4 */).checkImplicitNullAnnotations(method, methodDecl, true, java.util.Objects.requireNonNull(this.scope) /* SIG-4 */);
 		}
 	}
 }
@@ -2844,7 +2844,7 @@ public TypeBinding withoutToplevelNullAnnotation() {
 		return this;
 	AnnotationBinding[] newAnnotations = this.environment.filterNullTypeAnnotations(this.typeAnnotations);
 	if (newAnnotations.length > 0)
-		return this.environment.createAnnotatedType(this.prototype, newAnnotations);
+		return java.util.Objects.requireNonNull(this.environment.createAnnotatedType(this.prototype, newAnnotations)) /* SIG-4 */;
 	return this.prototype;
 }
 
@@ -2918,7 +2918,7 @@ public MethodBinding getRecordComponentAccessor(char[] name) {
 	if (this.isRecord()) {
 		for (MethodBinding m : this.methods()) {
 			if (CharOperation.equals(m.selector, name)) {
-				if (m.parameters == null || m.parameters.length == 0)
+				if (m.parameters.length == 0)
 					return m;
 			}
 		}
@@ -2927,7 +2927,7 @@ public MethodBinding getRecordComponentAccessor(char[] name) {
 }
 
 public void cleanUp() {
-	if (this.environment != null) {
+	{ // SIG-4
 		// delegate so as to clean all variants of this prototype:
 		this.environment.typeSystem.cleanUp(this.id);
 	}

@@ -104,7 +104,7 @@ public class ContainerAnnotation extends SingleMemberAnnotation {
 				pair.resolveTypeExpecting(scope, method.returnType);
 			}
 		}
-		this.compilerAnnotation = scope.environment().createAnnotation((ReferenceBinding) this.resolvedType, computeElementValuePairs());
+		this.compilerAnnotation = scope.environment().createAnnotation(java.util.Objects.requireNonNull((ReferenceBinding) this.resolvedType) /* SIG-4 */, computeElementValuePairs());
 		return this.resolvedType;
 	}
 }

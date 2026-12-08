@@ -61,7 +61,7 @@ public class WildcardBinding extends ReferenceBinding implements HotSwappable{
 	    this.boundKind = boundKind;
 		this.modifiers = ClassFileConstants.AccPublic | ExtraCompilerModifiers.AccGenericSignature; // treat wildcard as public
 		this.environment = environment;
-		initialize(genericType, bound, otherBounds);
+		this.genericType = genericType; initialize(genericType, bound, otherBounds); // SIG-4
 		if (genericType instanceof UnresolvedReferenceBinding)
 			((UnresolvedReferenceBinding) genericType).addWrapper(this, environment);
 		if (bound instanceof UnresolvedReferenceBinding)
@@ -364,7 +364,7 @@ public class WildcardBinding extends ReferenceBinding implements HotSwappable{
 				    this.genericSignature = CharOperation.concat(TypeConstants.WILDCARD_MINUS, this.bound.genericTypeSignature());
             }
         }
-        return this.genericSignature;
+        return java.util.Objects.requireNonNull(this.genericSignature) /* SIG-4 */;
     }
 
 	@Override
@@ -391,7 +391,7 @@ public class WildcardBinding extends ReferenceBinding implements HotSwappable{
 		this.genericType = someGenericType;
 		this.bound = someBound;
 		this.otherBounds = someOtherBounds;
-		if (someGenericType != null) {
+		{ // SIG-4
 			this.fPackage = someGenericType.getPackage();
 		}
 		if (someBound != null) {
@@ -587,7 +587,7 @@ public class WildcardBinding extends ReferenceBinding implements HotSwappable{
 
 		switch(this.boundKind) {
 			case Wildcard.EXTENDS :
-				TypeBinding resolveType = BinaryTypeBinding.resolveType(this.bound, this.environment, true /* raw conversion */);
+				TypeBinding resolveType = BinaryTypeBinding.resolveType(java.util.Objects.requireNonNull(this.bound) /* SIG-4 */, this.environment, true /* raw conversion */);
 				this.bound = resolveType;
 				this.tagBits |= resolveType.tagBits & TagBits.ContainsNestedTypeReferences | TagBits.HasCapturedWildcard;
 				for (int i = 0, length = this.otherBounds == null ? 0 : this.otherBounds.length; i < length; i++) {
@@ -597,7 +597,7 @@ public class WildcardBinding extends ReferenceBinding implements HotSwappable{
 				}
 				break;
 			case Wildcard.SUPER :
-				resolveType = BinaryTypeBinding.resolveType(this.bound, this.environment, true /* raw conversion */);
+				resolveType = BinaryTypeBinding.resolveType(java.util.Objects.requireNonNull(this.bound) /* SIG-4 */, this.environment, true /* raw conversion */);
 				this.bound = resolveType;
 				this.tagBits |= resolveType.tagBits & TagBits.ContainsNestedTypeReferences | TagBits.HasCapturedWildcard;
 				break;
@@ -676,7 +676,7 @@ public class WildcardBinding extends ReferenceBinding implements HotSwappable{
 				: this.environment.getResolvedJavaBaseType(TypeConstants.JAVA_LANG_OBJECT, null);
 		}
 
-		return this.superclass;
+		return java.util.Objects.requireNonNull(this.superclass) /* SIG-4 */;
     }
 
     @Override
@@ -879,6 +879,6 @@ public class WildcardBinding extends ReferenceBinding implements HotSwappable{
 		AnnotationBinding[] annots = this.environment.nullAnnotationsFromTagBits(this.tagBits & TagBits.AnnotationNullMASK);
 		if (annots == null)
 			return type;
-		return this.environment.createAnnotatedType(type, annots);
+		return java.util.Objects.requireNonNull(this.environment.createAnnotatedType(type, annots)) /* SIG-4 */;
 	}
 }

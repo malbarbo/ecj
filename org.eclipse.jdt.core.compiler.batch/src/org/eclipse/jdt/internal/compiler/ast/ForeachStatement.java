@@ -118,7 +118,7 @@ public class ForeachStatement extends Statement {
 				ReferenceBinding iterator = currentScope.getJavaUtilIterator();
 				{ // NULL-6
 					MethodBinding next = iterator.getExactMethod(TypeConstants.NEXT, Binding.NO_TYPES, currentScope.compilationUnitScope);
-					ImplicitNullAnnotationVerifier.ensureNullnessIsKnown(next, currentScope);
+					ImplicitNullAnnotationVerifier.ensureNullnessIsKnown(java.util.Objects.requireNonNull(next) /* SIG-4 */, currentScope);
 					if (next != null && ((next.tagBits & TagBits.AnnotationNullMASK) != 0)) {
 						nullStatus = FlowInfo.tagBitsToNullStatus(next.tagBits);
 					}
@@ -507,7 +507,7 @@ public class ForeachStatement extends Statement {
 				this.kind = ARRAY;
 				this.collectionElementType = ((ArrayBinding) collectionType).elementsType();
 				if (!this.collectionElementType.isCompatibleWith(elementType)
-						&& !this.scope.isBoxingCompatibleWith(this.collectionElementType, elementType)) {
+						&& !this.scope.isBoxingCompatibleWith(java.util.Objects.requireNonNull(this.collectionElementType) /* SIG-4 */, elementType)) {
 					this.scope.problemReporter().notCompatibleTypesErrorInForeach(this.collection, java.util.Objects.requireNonNull(this.collectionElementType) /* SIG-3 */, elementType);
 				} else if (this.collectionElementType.needsUncheckedConversion(elementType)) { // https://bugs.eclipse.org/bugs/show_bug.cgi?id=321085
 				    this.scope.problemReporter().unsafeElementTypeConversion(this.collection, java.util.Objects.requireNonNull(this.collectionElementType) /* SIG-3 */, elementType);
@@ -517,7 +517,7 @@ public class ForeachStatement extends Statement {
 				if (elementType.isBaseType()) {
 					this.collection.computeConversion(this.scope, collectionType, collectionType);
 					if (!this.collectionElementType.isBaseType()) {
-						compileTimeTypeID = this.scope.environment().computeBoxingType(this.collectionElementType).id;
+						compileTimeTypeID = this.scope.environment().computeBoxingType(java.util.Objects.requireNonNull(this.collectionElementType) /* SIG-4 */).id;
 						this.elementVariableImplicitWidening = UNBOXING;
 						if (elementType.isBaseType()) {
 							this.elementVariableImplicitWidening |= (elementType.id << 4) + compileTimeTypeID;
@@ -528,7 +528,7 @@ public class ForeachStatement extends Statement {
 					}
 				} else if (this.collectionElementType.isBaseType()) {
 					this.collection.computeConversion(this.scope, collectionType, collectionType);
-					int boxedID = this.scope.environment().computeBoxingType(this.collectionElementType).id;
+					int boxedID = this.scope.environment().computeBoxingType(java.util.Objects.requireNonNull(this.collectionElementType) /* SIG-4 */).id;
 					this.elementVariableImplicitWidening = BOXING | (compileTimeTypeID << 4) | compileTimeTypeID; // use primitive type in implicit conversion
 					compileTimeTypeID = boxedID;
 					this.scope.problemReporter().autoboxing(java.util.Objects.requireNonNull(this.collection) /* SIG-3 */, java.util.Objects.requireNonNull(this.collectionElementType) /* SIG-3 */, elementType);
@@ -555,7 +555,7 @@ public class ForeachStatement extends Statement {
 							this.kind = RAW_ITERABLE;
 							this.collectionElementType = this.scope.getJavaLangObject();
 							if (!this.collectionElementType.isCompatibleWith(elementType)
-									&& !this.scope.isBoxingCompatibleWith(this.collectionElementType, elementType)) {
+									&& !this.scope.isBoxingCompatibleWith(java.util.Objects.requireNonNull(this.collectionElementType) /* SIG-4 */, elementType)) {
 								this.scope.problemReporter().notCompatibleTypesErrorInForeach(this.collection, java.util.Objects.requireNonNull(this.collectionElementType) /* SIG-3 */, elementType);
 							}
 							// no conversion needed as only for reference types
@@ -587,7 +587,7 @@ public class ForeachStatement extends Statement {
 					// no conversion needed as only for reference types
 					if (elementType.isBaseType()) {
 						if (!this.collectionElementType.isBaseType()) {
-							compileTimeTypeID = this.scope.environment().computeBoxingType(this.collectionElementType).id;
+							compileTimeTypeID = this.scope.environment().computeBoxingType(java.util.Objects.requireNonNull(this.collectionElementType) /* SIG-4 */).id;
 							this.elementVariableImplicitWidening = UNBOXING;
 							if (elementType.isBaseType()) {
 								this.elementVariableImplicitWidening |= (elementType.id << 4) + compileTimeTypeID;
@@ -618,7 +618,7 @@ public class ForeachStatement extends Statement {
 					} else {
 						this.collectionVariable = new LocalVariableBinding(SecretCollectionVariableName, expectedCollectionType, ClassFileConstants.AccDefault, false);
 					}
-					this.scope.addLocalVariable(this.collectionVariable);
+					this.scope.addLocalVariable(java.util.Objects.requireNonNull(this.collectionVariable) /* SIG-4 */);
 					this.collectionVariable.setConstant(Constant.NotAConstant); // not inlinable
 					break;
 				case RAW_ITERABLE :

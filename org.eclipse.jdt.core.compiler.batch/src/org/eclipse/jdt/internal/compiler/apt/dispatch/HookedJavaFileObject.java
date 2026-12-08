@@ -268,7 +268,7 @@ public class HookedJavaFileObject extends
 							if (type.isBinaryBinding()) {
 								this._filer.addNewClassFile(type);
 							} else {
-								BinaryTypeBinding binaryBinding = new BinaryTypeBinding(type.getPackage(), binaryType, this._filer._env._compiler.lookupEnvironment, true);
+								BinaryTypeBinding binaryBinding = new BinaryTypeBinding(java.util.Objects.requireNonNull(type.getPackage()) /* SIG-4 */, binaryType, this._filer._env._compiler.lookupEnvironment, true);
 								this._filer.addNewClassFile(binaryBinding);
 							}
 						}

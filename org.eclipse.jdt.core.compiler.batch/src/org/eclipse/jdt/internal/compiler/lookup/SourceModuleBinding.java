@@ -47,7 +47,7 @@ public class SourceModuleBinding extends ModuleBinding {
 	}
 
 	public void setUses(TypeBinding[] uses) {
-		this.uses = merge(this.uses, uses, null, TypeBinding[]::new);
+		this.uses = merge(java.util.Objects.requireNonNull(this.uses) /* SIG-4 */, uses, null, TypeBinding[]::new);
 	}
 
 	@Override
@@ -77,7 +77,7 @@ public class SourceModuleBinding extends ModuleBinding {
 	}
 
 	public void setServices(TypeBinding[] services) {
-		this.services = merge(this.services, services, null, TypeBinding[]::new);
+		this.services = merge(java.util.Objects.requireNonNull(this.services) /* SIG-4 */, services, null, TypeBinding[]::new);
 	}
 
 	public void setImplementations(TypeBinding infBinding, Collection<TypeBinding> resolvedImplementations) {

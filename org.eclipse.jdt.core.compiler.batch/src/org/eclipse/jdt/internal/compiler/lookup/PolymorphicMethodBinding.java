@@ -55,7 +55,7 @@ public class PolymorphicMethodBinding extends MethodBinding {
 	}
 
 	public boolean matches(TypeBinding[] matchingParameters, TypeBinding matchingReturnType) {
-		int cachedParametersLength = this.parameters == null ? 0 : this.parameters.length;
+		int cachedParametersLength = this.parameters.length;
 		int matchingParametersLength = matchingParameters == null ? 0 : matchingParameters.length;
 		if (matchingParametersLength != cachedParametersLength) {
 			return false;

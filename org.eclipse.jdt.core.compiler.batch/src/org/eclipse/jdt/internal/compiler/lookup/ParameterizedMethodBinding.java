@@ -127,10 +127,10 @@ public class ParameterizedMethodBinding extends MethodBinding {
 		}
 		if (substitution != null) {
 			this.returnType = Scope.substitute(substitution, this.returnType);
-			this.parameters = Scope.substitute(substitution, this.parameters);
-			this.thrownExceptions = Scope.substitute(substitution, this.thrownExceptions);
+			this.parameters = java.util.Objects.requireNonNull(Scope.substitute(substitution, this.parameters)) /* SIG-4 */;
+			ReferenceBinding[] exceptions = Scope.substitute(substitution, this.thrownExceptions); // SIG-4
 			// error case where exception type variable would have been substituted by a non-reference type (207573)
-			if (this.thrownExceptions == null) this.thrownExceptions = Binding.NO_EXCEPTIONS;
+			this.thrownExceptions = exceptions == null ? Binding.NO_EXCEPTIONS : exceptions; // SIG-4
 
 			// after substitution transfer nullness information from type annotations:
 			if (parameterizedDeclaringClass.environment.globalOptions.isAnnotationBasedNullAnalysisEnabled) {
@@ -266,10 +266,10 @@ public class ParameterizedMethodBinding extends MethodBinding {
 		}
 		if (substitution != null) {
 			this.returnType = Scope.substitute(substitution, this.returnType);
-			this.parameters = Scope.substitute(substitution, this.parameters);
-			this.thrownExceptions = Scope.substitute(substitution, this.thrownExceptions);
+			this.parameters = java.util.Objects.requireNonNull(Scope.substitute(substitution, this.parameters)) /* SIG-4 */;
+			ReferenceBinding[] exceptions = Scope.substitute(substitution, this.thrownExceptions); // SIG-4
 		    // error case where exception type variable would have been substituted by a non-reference type (207573)
-		    if (this.thrownExceptions == null) this.thrownExceptions = Binding.NO_EXCEPTIONS;
+		    this.thrownExceptions = exceptions == null ? Binding.NO_EXCEPTIONS : exceptions; // SIG-4
 		}
 		checkMissingType: {
 			if ((this.tagBits & TagBits.HasMissingType) != 0)
@@ -312,7 +312,7 @@ public class ParameterizedMethodBinding extends MethodBinding {
 		method.tagBits = originalMethod.tagBits;
 		ReferenceBinding genericClassType = scope.getJavaLangClass();
 		LookupEnvironment environment = scope.environment();
-		TypeBinding rawType = environment.convertToRawType(receiverType.erasure(), false /*do not force conversion of enclosing types*/);
+		TypeBinding rawType = environment.convertToRawType(java.util.Objects.requireNonNull(receiverType.erasure()) /* SIG-4 */, false /*do not force conversion of enclosing types*/);
 		if (environment.usesNullTypeAnnotations())
 			rawType = environment.createNonNullAnnotatedType(rawType);
 		method.returnType = environment.createParameterizedType(
@@ -321,7 +321,7 @@ public class ParameterizedMethodBinding extends MethodBinding {
 			null);
 		if (environment.globalOptions.isAnnotationBasedNullAnalysisEnabled) {
 			if (environment.usesNullTypeAnnotations())
-				method.returnType = environment.createNonNullAnnotatedType(method.returnType);
+				method.returnType = environment.createNonNullAnnotatedType(java.util.Objects.requireNonNull(method.returnType) /* SIG-4 */);
 			else
 				method.tagBits |= TagBits.AnnotationNonNull;
 		}

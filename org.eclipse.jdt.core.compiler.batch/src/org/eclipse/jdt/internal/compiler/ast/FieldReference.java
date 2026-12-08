@@ -62,7 +62,7 @@ public FlowInfo analyseAssignment(BlockScope currentScope, FlowContext flowConte
 	if (isCompound) { // check the variable part is initialized if blank final
 		if (this.binding.isBlankFinal()
 			&& this.receiver.isThis()
-			&& currentScope.needBlankFinalFieldInitializationCheck(this.binding)) {
+			&& currentScope.needBlankFinalFieldInitializationCheck(java.util.Objects.requireNonNull(this.binding) /* SIG-4 */)) {
 			FlowInfo fieldInits = flowContext.getInitsForFinalBlankInitializationCheck(this.binding.declaringClass.original(), flowInfo);
 			if (!fieldInits.isDefinitelyAssigned(java.util.Objects.requireNonNull(this.binding) /* SIG-3 */)) {
 				currentScope.problemReporter().uninitializedBlankFinalField(java.util.Objects.requireNonNull(this.binding) /* SIG-3 */, this);
@@ -95,7 +95,7 @@ public FlowInfo analyseAssignment(BlockScope currentScope, FlowContext flowConte
 			&& this.receiver.isThis()
 			&& !(this.receiver instanceof QualifiedThisReference)
 			&& ((this.receiver.bits & ASTNode.ParenthesizedMASK) == 0) // (this).x is forbidden
-			&& currentScope.allowBlankFinalFieldAssignment(this.binding)
+			&& currentScope.allowBlankFinalFieldAssignment(java.util.Objects.requireNonNull(this.binding) /* SIG-4 */)
 			&& (!(currentScope.methodScope().referenceContext instanceof ConstructorDeclaration cd) || !cd.isCompactConstructor())) {
 			if (flowInfo.isPotentiallyAssigned(java.util.Objects.requireNonNull(this.binding) /* SIG-3 */)) {
 				currentScope.problemReporter().duplicateInitializationOfBlankFinalField(
@@ -616,7 +616,7 @@ public TypeBinding postConversionType(Scope scope) {
 		default :
 	}
 	if ((this.implicitConversion & TypeIds.BOXING) != 0) {
-		convertedType = scope.environment().computeBoxingType(convertedType);
+		convertedType = scope.environment().computeBoxingType(java.util.Objects.requireNonNull(convertedType) /* SIG-4 */);
 	}
 	return convertedType;
 }
@@ -654,7 +654,7 @@ public TypeBinding resolveType(BlockScope scope) {
 		}
 	}
 	// the case receiverType.isArrayType and token = 'length' is handled by the scope API
-	FieldBinding fieldBinding = this.binding = scope.getField(this.actualReceiverType, this.token, this);
+	FieldBinding fieldBinding = this.binding = scope.getField(java.util.Objects.requireNonNull(this.actualReceiverType) /* SIG-4 */, this.token, this);
 	if (this.receiver instanceof ThisReference ref && ref.isThis()) {
 		checkFieldAccessInEarlyConstructionContext(scope, fieldBinding.name, fieldBinding, this.actualReceiverType);
 	}

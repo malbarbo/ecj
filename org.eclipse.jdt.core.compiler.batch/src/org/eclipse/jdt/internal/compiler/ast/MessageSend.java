@@ -738,7 +738,7 @@ public TypeBinding postConversionType(Scope scope) {
 		default :
 	}
 	if ((this.implicitConversion & TypeIds.BOXING) != 0) {
-		convertedType = scope.environment().computeBoxingType(convertedType);
+		convertedType = scope.environment().computeBoxingType(java.util.Objects.requireNonNull(convertedType) /* SIG-4 */);
 	}
 	return convertedType;
 }
@@ -831,7 +831,7 @@ public TypeBinding resolveType(BlockScope scope) {
 
 					this.binding = this.receiver.isImplicitThis() ?
 								scope.getImplicitMethod(this.selector, pseudoArgs, this) :
-									scope.findMethod((ReferenceBinding) this.actualReceiverType, this.selector, pseudoArgs, this, false);
+									scope.findMethod(java.util.Objects.requireNonNull((ReferenceBinding) this.actualReceiverType) /* SIG-4 */, this.selector, pseudoArgs, this, false);
 
 					if (this.binding != null && !this.binding.isValidBinding()) {
 						MethodBinding closestMatch = ((ProblemMethodBinding)this.binding).closestMatch;
@@ -934,7 +934,7 @@ public TypeBinding resolveType(BlockScope scope) {
 	}
 
 	if (compilerOptions.isAnnotationBasedNullAnalysisEnabled) {
-		ImplicitNullAnnotationVerifier.ensureNullnessIsKnown(this.binding, scope);
+		ImplicitNullAnnotationVerifier.ensureNullnessIsKnown(java.util.Objects.requireNonNull(this.binding) /* SIG-4 */, scope);
 		if (this.binding instanceof ParameterizedGenericMethodBinding && this.typeArguments != null) {
 			TypeVariableBinding[] typeVariables = this.binding.original().typeVariables();
 			for (int i = 0; i < this.typeArguments.length; i++)
@@ -950,7 +950,7 @@ public TypeBinding resolveType(BlockScope scope) {
 
 		if (!resultDetermined && ((this.bits & ASTNode.InsideExpressionStatement) != 0)) {
 			// we only set the return type to be void if this method invocation is used inside an expression statement
-			this.binding = scope.environment().updatePolymorphicMethodReturnType((PolymorphicMethodBinding) this.binding, TypeBinding.VOID);
+			this.binding = scope.environment().updatePolymorphicMethodReturnType(java.util.Objects.requireNonNull((PolymorphicMethodBinding) this.binding) /* SIG-4 */, TypeBinding.VOID);
 		}
 	}
 	if ((this.binding.tagBits & TagBits.HasMissingType) != 0 && isMissingTypeRelevant()) {
@@ -1012,7 +1012,7 @@ public TypeBinding resolveType(BlockScope scope) {
 		// https://bugs.eclipse.org/bugs/show_bug.cgi?id=277643, align with javac on JLS 15.12.2.6
 		returnType = this.binding.returnType;
 		if (returnType != null) {
-			returnType = scope.environment().convertToRawType(returnType.erasure(), true);
+			returnType = scope.environment().convertToRawType(java.util.Objects.requireNonNull(returnType.erasure()) /* SIG-4 */, true);
 		}
 	} else {
 		returnType = this.binding.returnType;
@@ -1064,8 +1064,8 @@ protected boolean isUnnecessaryReceiverCast(BlockScope scope, TypeBinding uncast
 		return false;
 	}
 	return otherMethod == this.binding
-			|| MethodVerifier.doesMethodOverride(this.binding, otherMethod, scope.environment())
-			|| MethodVerifier.doesMethodOverride(otherMethod, this.binding, scope.environment());
+			|| MethodVerifier.doesMethodOverride(java.util.Objects.requireNonNull(this.binding) /* SIG-4 */, otherMethod, java.util.Objects.requireNonNull(scope.environment()) /* SIG-4 */)
+			|| MethodVerifier.doesMethodOverride(otherMethod, java.util.Objects.requireNonNull(this.binding) /* SIG-4 */, java.util.Objects.requireNonNull(scope.environment()) /* SIG-4 */);
 }
 
 protected boolean isMissingTypeRelevant() {
@@ -1212,7 +1212,7 @@ public boolean isCompatibleWith(TypeBinding targetType, final Scope scope) {
 		if (method == null || !method.isValidBinding() || (returnType = method.returnType) == null || !returnType.isValidBinding())
 			return false;
 		if ((this.bits & ASTNode.Unchecked) != 0 && this.genericTypeArguments == null)
-			returnType = scope.environment().convertToRawType(returnType.erasure(), true);
+			returnType = scope.environment().convertToRawType(java.util.Objects.requireNonNull(returnType.erasure()) /* SIG-4 */, true);
 		return returnType.capture(scope, this.sourceStart, this.sourceEnd).isCompatibleWith(targetType, scope);
 	} finally {
 		this.expectedType = originalExpectedType;

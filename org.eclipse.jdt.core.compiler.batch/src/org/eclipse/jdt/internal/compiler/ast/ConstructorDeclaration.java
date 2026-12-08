@@ -148,7 +148,7 @@ public void analyseCode(ClassScope classScope, InitializationFlowContext initial
 					MethodBinding methodBinding = superClass.getExactConstructor(Binding.NO_PARAMETERS);
 					if (methodBinding == null)
 						break checkUnused;
-					if (!methodBinding.canBeSeenBy(SuperReference.implicitSuperConstructorCall(), this.scope))
+					if (!methodBinding.canBeSeenBy(SuperReference.implicitSuperConstructorCall(), java.util.Objects.requireNonNull(this.scope) /* SIG-4 */))
 						break checkUnused;
 					ReferenceBinding declaringClass = constructorBinding.declaringClass;
 					if (constructorBinding.isPublic() && constructorBinding.parameters.length == 0 &&
@@ -295,7 +295,7 @@ public void analyseCode(ClassScope classScope, InitializationFlowContext initial
 		// check unreachable catch blocks
 		constructorContext.complainIfUnusedExceptionHandlers(this);
 		// check unused parameters
-		this.scope.checkUnusedParameters(this.binding);
+		this.scope.checkUnusedParameters(java.util.Objects.requireNonNull(this.binding) /* SIG-4 */);
 		this.scope.checkUnclosedCloseables(flowInfo, null, null/*don't report against a specific location*/, null);
 	} catch (AbortMethod e) {
 		this.ignoreFurtherInvestigation = true;
@@ -753,11 +753,11 @@ public void resolve(ClassScope upperScope) {
 				upperScope.problemReporter().erasureIncompatibilityInCanonicalConstructor(this.arguments[i].type);
 		}
 
-		if (!this.binding.isAsVisible(this.binding.declaringClass))
+		if (!this.binding.isAsVisible(java.util.Objects.requireNonNull(this.binding.declaringClass) /* SIG-4 */))
 			this.scope.problemReporter().canonicalConstructorVisibilityReduced(this);
 		if (this.typeParameters != null && this.typeParameters.length > 0)
 			this.scope.problemReporter().canonicalConstructorShouldNotBeGeneric(this);
-		if (this.binding.thrownExceptions != null && this.binding.thrownExceptions.length > 0)
+		if (this.binding.thrownExceptions.length > 0)
 			this.scope.problemReporter().canonicalConstructorHasThrowsClause(this);
 		if (!this.isCompactConstructor()) {
 			for (int i = 0; i < rcbs.length; i++)

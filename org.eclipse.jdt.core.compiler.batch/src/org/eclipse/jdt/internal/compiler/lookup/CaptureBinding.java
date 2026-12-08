@@ -250,7 +250,7 @@ public class CaptureBinding extends TypeVariableBinding {
 					allBounds = Arrays.copyOf(substitutedVariableInterfaces, ifcLen + 1);
 				}
 				allBounds[ifcLen] = substitutedVariableSuperclass;
-				TypeBinding[] fullGlb = Scope.greaterLowerBound(allBounds, scope, scope.environment());
+				TypeBinding[] fullGlb = Scope.greaterLowerBound(allBounds, scope, java.util.Objects.requireNonNull(scope.environment()) /* SIG-4 */);
 				if (fullGlb != null) {
 					// optimistically split the fullGlb into one superClass plus n interfaces
 					ReferenceBinding superClass = scope.getJavaLangObject();
@@ -513,7 +513,7 @@ public class CaptureBinding extends TypeVariableBinding {
 				newCapture.superInterfaces = this.superInterfaces;
 
 				AnnotationBinding[] newAnnotations = this.environment.filterNullTypeAnnotations(this.typeAnnotations);
-				return this.environment.createAnnotatedType(newCapture, newAnnotations);
+				return java.util.Objects.requireNonNull(this.environment.createAnnotatedType(newCapture, newAnnotations)) /* SIG-4 */;
 			}
 		}
 		return super.withoutToplevelNullAnnotation();
@@ -637,7 +637,7 @@ public class CaptureBinding extends TypeVariableBinding {
 		} else {
 			this.signature = CharOperation.concat('L', constantPoolName(), ';');
 		}
-		return this.signature;
+		return java.util.Objects.requireNonNull(this.signature) /* SIG-4 */;
 
 	}
 

@@ -1554,7 +1554,7 @@ checkOuterScope:while (outerScope != null) {
 							&& outerScope.isDefinedInType((ReferenceBinding) existing2)) {
 							blockScope.problemReporter().typeCollidesWithEnclosingType(this);
 							break checkOuterScope;
-					} else if (existing2 == null) {
+					} else if (false /* SIG-4: never null */) {
 						break checkOuterScope;
 					}
 					outerScope = outerScope.parent;
@@ -1857,7 +1857,7 @@ private final void updateNestRelations() {
 		// The nest host is valid even for a transient type, but a transient type from a lambda copy is not a member of the nest host (its non-transient original is/will be)
 		this.binding.setNestHost(nestHost);
 		if (concreteType)
-			nestHost.addNestMember(this.binding);
+			nestHost.addNestMember(java.util.Objects.requireNonNull(this.binding) /* SIG-4 */);
 	}
 }
 

@@ -163,7 +163,7 @@ public class ConstraintExceptionFormula extends ConstraintFormula {
 		StringBuilder buf = new StringBuilder().append(LEFT_ANGLE_BRACKET);
 		this.left.printExpression(4, buf);
 		buf.append(" \u2286throws "); //$NON-NLS-1$
-		appendTypeName(buf, this.right);
+		appendTypeName(buf, java.util.Objects.requireNonNull(this.right) /* SIG-4 */);
 		buf.append(RIGHT_ANGLE_BRACKET);
 		return buf.toString();
 	}

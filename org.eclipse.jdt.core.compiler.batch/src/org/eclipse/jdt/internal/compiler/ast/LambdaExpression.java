@@ -1035,13 +1035,13 @@ public class LambdaExpression extends FunctionalExpression implements IPolyExpre
 		MethodBinding tSam = t.getSingleAbstractMethod(this.enclosingScope, true);
 		if (tSam == null || !tSam.isValidBinding())
 			return true; // See ORT8.test450415a for a case that slips through isCompatibleWith.
-		MethodBinding adapted = tSam.computeSubstitutedMethod(sSam, skope.environment());
+		MethodBinding adapted = tSam.computeSubstitutedMethod(sSam, java.util.Objects.requireNonNull(skope.environment()) /* SIG-4 */);
 		if (adapted == null) // not same type params
 			return false;
 		MethodBinding sSamPrime = sPrime.getSingleAbstractMethod(this.enclosingScope, true);
 		TypeBinding[] ps = adapted.parameters; // parameters of S adapted to type parameters of T
 		// parameters of S (without capture), adapted to type params of T
-		MethodBinding prime = tSam.computeSubstitutedMethod(sSamPrime, skope.environment());
+		MethodBinding prime = tSam.computeSubstitutedMethod(java.util.Objects.requireNonNull(sSamPrime) /* SIG-4 */, java.util.Objects.requireNonNull(skope.environment()) /* SIG-4 */);
 		TypeBinding[] pPrimes = prime.parameters;
 		TypeBinding[] qs = tSam.parameters;
 		for (int i = 0; i < ps.length; i++) {
@@ -1316,7 +1316,7 @@ public class LambdaExpression extends FunctionalExpression implements IPolyExpre
 				return;
 		}
 		System.arraycopy(this.outerLocalVariables, 0, this.outerLocalVariables = new SyntheticArgumentBinding[newSlot + 1], 0, newSlot);
-		this.outerLocalVariables[newSlot] = syntheticLocal = new SyntheticArgumentBinding(actualOuterLocalVariable, this.scope);
+		this.outerLocalVariables[newSlot] = syntheticLocal = new SyntheticArgumentBinding(java.util.Objects.requireNonNull(actualOuterLocalVariable) /* SIG-4 */, this.scope);
 		syntheticLocal.resolvedPosition = this.outerLocalVariablesSlotSize; // may need adjusting later if we need to generate an instance method for the lambda.
 		syntheticLocal.declaringScope = this.scope;
 		int parameterCount = this.binding.parameters.length;
@@ -1522,7 +1522,7 @@ public class LambdaExpression extends FunctionalExpression implements IPolyExpre
 				}
 				return originalType;
 			}
-			return super.substitute(substitution, originalType);
+			return super.substitute(java.util.Objects.requireNonNull(substitution) /* SIG-4 */, originalType);
 		}
 	}
 
@@ -1530,7 +1530,7 @@ public class LambdaExpression extends FunctionalExpression implements IPolyExpre
 		if (this.descriptor == null || this.localTypes == null)
 			return false;
 		LocalTypeSubstitutor substor = new LocalTypeSubstitutor(this.localTypes, null/*lambda method is never static*/);
-		NullSubstitution subst = new NullSubstitution(this.scope.environment());
+		NullSubstitution subst = new NullSubstitution(java.util.Objects.requireNonNull(this.scope.environment()) /* SIG-4 */);
 		updateLocalTypesInMethod(this.binding, substor, subst);
 		updateLocalTypesInMethod(this.descriptor, substor, subst);
 		this.resolvedType = substor.substitute(subst, this.resolvedType);
@@ -1544,7 +1544,7 @@ public class LambdaExpression extends FunctionalExpression implements IPolyExpre
 	boolean updateLocalTypesInMethod(MethodBinding method) {
 		if (this.localTypes == null)
 			return false;
-		updateLocalTypesInMethod(method, new LocalTypeSubstitutor(this.localTypes, method), new NullSubstitution(this.scope.environment()));
+		updateLocalTypesInMethod(method, new LocalTypeSubstitutor(this.localTypes, method), new NullSubstitution(java.util.Objects.requireNonNull(this.scope.environment()) /* SIG-4 */));
 		return true;
 	}
 

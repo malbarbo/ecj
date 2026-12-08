@@ -329,7 +329,7 @@ public class ParameterizedGenericMethodBinding extends ParameterizedMethodBindin
 		int length = originalVariables.length;
 		TypeBinding[] rawArguments = new TypeBinding[length];
 		for (int i = 0; i < length; i++) {
-			rawArguments[i] =  environment.convertToRawType(originalVariables[i].erasure(), false /*do not force conversion of enclosing types*/);
+			rawArguments[i] =  environment.convertToRawType(java.util.Objects.requireNonNull(originalVariables[i].erasure()) /* SIG-4 */, false /*do not force conversion of enclosing types*/);
 		}
 	    this.isRaw = true;
 	    this.tagBits = originalMethod.tagBits;
@@ -341,17 +341,17 @@ public class ParameterizedGenericMethodBinding extends ParameterizedMethodBindin
 	    this.typeArguments = rawArguments;
 	    // NULL-4: this.originalMethod written by super(originalMethod)
 		boolean ignoreRawTypeSubstitution = rawType == null || originalMethod.isStatic();
-	    this.parameters = Scope.substitute(this, ignoreRawTypeSubstitution
+	    this.parameters = java.util.Objects.requireNonNull(Scope.substitute(this, ignoreRawTypeSubstitution
 	    									? originalMethod.parameters // no substitution if original was static
-	    									: Scope.substitute(rawType, originalMethod.parameters));
-	    this.thrownExceptions = Scope.substitute(this, 	ignoreRawTypeSubstitution
+	    									: Scope.substitute(java.util.Objects.requireNonNull(rawType) /* SIG-4 */, originalMethod.parameters))) /* SIG-4 */;
+	    ReferenceBinding[] exceptions = Scope.substitute(this, 	ignoreRawTypeSubstitution
 	    									? originalMethod.thrownExceptions // no substitution if original was static
-	    									: Scope.substitute(rawType, originalMethod.thrownExceptions));
+	    									: Scope.substitute(java.util.Objects.requireNonNull(rawType) /* SIG-4 */, originalMethod.thrownExceptions));
 	    // error case where exception type variable would have been substituted by a non-reference type (207573)
-	    if (this.thrownExceptions == null) this.thrownExceptions = Binding.NO_EXCEPTIONS;
+	    this.thrownExceptions = exceptions == null ? Binding.NO_EXCEPTIONS : exceptions; // SIG-4
 	    this.returnType = Scope.substitute(this, ignoreRawTypeSubstitution
 	    									? originalMethod.returnType // no substitution if original was static
-	    									: Scope.substitute(rawType, originalMethod.returnType));
+	    									: Scope.substitute(java.util.Objects.requireNonNull(rawType) /* SIG-4 */, originalMethod.returnType));
 	    this.wasInferred = false; // not resulting from method invocation inferrence
 	    this.parameterFlowBits = originalMethod.parameterFlowBits;
 	    this.defaultNullness = originalMethod.defaultNullness;
@@ -369,14 +369,14 @@ public class ParameterizedGenericMethodBinding extends ParameterizedMethodBindin
 		this.selector = originalMethod.selector;
 		this.declaringClass = originalMethod.declaringClass;
 		if (inferredWithUncheckConversion && originalMethod.isConstructor() && this.declaringClass.isParameterizedType()) {
-			this.declaringClass = (ReferenceBinding) environment.convertToRawType(this.declaringClass.erasure(), false); // for diamond invocations
+			this.declaringClass = (ReferenceBinding) environment.convertToRawType(java.util.Objects.requireNonNull(this.declaringClass.erasure()) /* SIG-4 */, false); // for diamond invocations
 		}
 	    this.typeVariables = Binding.NO_TYPE_VARIABLES;
 	    this.typeArguments = typeArguments;
 	    this.isRaw = false;
 	    this.tagBits = originalMethod.tagBits;
 	    // NULL-4: this.originalMethod written by super(originalMethod)
-	    this.parameters = Scope.substitute(this, originalMethod.parameters);
+	    this.parameters = java.util.Objects.requireNonNull(Scope.substitute(this, originalMethod.parameters)) /* SIG-4 */;
 	    // error case where exception type variable would have been substituted by a non-reference type (207573)
 	    if (inferredWithUncheckConversion) { // JSL 18.5.2: "If unchecked conversion was necessary..."
 	    	this.returnType = getErasure18_5_2(originalMethod.returnType, environment);
@@ -386,9 +386,9 @@ public class ParameterizedGenericMethodBinding extends ParameterizedMethodBindin
 			}
 	    } else {
 	    	this.returnType = Scope.substitute(this, originalMethod.returnType);
-	    	this.thrownExceptions = Scope.substitute(this, originalMethod.thrownExceptions);
+	    	this.thrownExceptions = java.util.Objects.requireNonNullElse(Scope.substitute(this, originalMethod.thrownExceptions), Binding.NO_EXCEPTIONS); // SIG-4
 	    }
-	    if (this.thrownExceptions == null) this.thrownExceptions = Binding.NO_EXCEPTIONS;
+	    // SIG-4: never null here
 		checkMissingType: {
 			if ((this.tagBits & TagBits.HasMissingType) != 0)
 				break checkMissingType;
@@ -433,7 +433,7 @@ public class ParameterizedGenericMethodBinding extends ParameterizedMethodBindin
 		// the return type and thrown types of the invocation type of m are given by
 		// the erasure of the return type and thrown types of m's type."
 		type = Scope.substitute(this, type); // compliant with Bug JDK-8135087: Erasure for unchecked invocation happens after inference
-		return env.convertToRawType(type.erasure(), true);
+		return env.convertToRawType(java.util.Objects.requireNonNull(type.erasure()) /* SIG-4 */, true);
 	}
 
 	/*

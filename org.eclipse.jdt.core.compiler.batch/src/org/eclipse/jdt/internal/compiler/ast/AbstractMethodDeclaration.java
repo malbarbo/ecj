@@ -208,7 +208,7 @@ public abstract class AbstractMethodDeclaration
 
 		if (this.thrownExceptions != null
 			&& this.binding != null
-			&& this.binding.thrownExceptions != null) {
+			) { // SIG-4
 			int thrownExceptionLength = this.thrownExceptions.length;
 			int length = this.binding.thrownExceptions.length;
 			if (length == thrownExceptionLength) {

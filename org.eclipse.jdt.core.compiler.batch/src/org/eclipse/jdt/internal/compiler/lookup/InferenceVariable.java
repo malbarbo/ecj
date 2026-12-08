@@ -74,7 +74,7 @@ public class InferenceVariable extends TypeVariableBinding {
 		}
 		if (var == null) {
 			int newVarId = uniqueInferenceVariables.size();
-			var = new InferenceVariable(typeParameter, rank, newVarId, site, scope.environment(), object, initial);
+			var = new InferenceVariable(typeParameter, rank, newVarId, site, java.util.Objects.requireNonNull(scope.environment()) /* SIG-4 */, object, initial);
 			if (key != null)
 				uniqueInferenceVariables.put(key, var);
 		}

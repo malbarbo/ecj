@@ -209,7 +209,7 @@ public class LocalVariableBinding extends VariableBinding {
 	private void getScopeKey(BlockScope scope, StringBuilder buffer) {
 		int scopeIndex = scope.scopeIndex();
 		if (scopeIndex != -1) {
-			getScopeKey((BlockScope)scope.parent, buffer);
+			getScopeKey(java.util.Objects.requireNonNull((BlockScope)scope.parent) /* SIG-4 */, buffer);
 			buffer.append('#');
 			buffer.append(scopeIndex);
 		}

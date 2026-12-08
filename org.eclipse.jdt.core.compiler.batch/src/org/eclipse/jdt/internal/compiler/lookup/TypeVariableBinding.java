@@ -128,7 +128,7 @@ public class TypeVariableBinding extends ReferenceBinding {
 	 * @param location if non-null this may be used for reporting errors relating to null type annotations (if enabled)
 	 */
 	public TypeConstants.BoundCheckStatus boundCheck(Substitution substitution, TypeBinding argumentType, Scope scope, ASTNode location) {
-		TypeConstants.BoundCheckStatus code = internalBoundCheck(substitution, argumentType, scope, location);
+		TypeConstants.BoundCheckStatus code = internalBoundCheck(substitution, java.util.Objects.requireNonNull(argumentType) /* SIG-4 */, scope, location);
 		if (code == BoundCheckStatus.MISMATCH) {
 			if (argumentType instanceof TypeVariableBinding && scope != null) {
 				TypeBinding bound = ((TypeVariableBinding)argumentType).firstBound;
@@ -165,7 +165,7 @@ public class TypeVariableBinding extends ReferenceBinding {
 						checkedAsOK = true; // OK per JLS, but may require null checking below
 					boolean isArrayBound = wildcardBound.isArrayType();
 					if (!wildcardBound.isInterface()) {
-						TypeBinding substitutedSuperType = hasSubstitution ? Scope.substitute(substitution, this.superclass) : this.superclass;
+						TypeBinding substitutedSuperType = hasSubstitution ? Scope.substitute(java.util.Objects.requireNonNull(substitution) /* SIG-4 */, this.superclass) : this.superclass;
 						if (!checkedAsOK) {
 							if (substitutedSuperType.id != TypeIds.T_JavaLangObject) {
 								if (isArrayBound) {
@@ -209,7 +209,7 @@ public class TypeVariableBinding extends ReferenceBinding {
 					}
 					boolean mustImplement = isArrayBound || ((ReferenceBinding)wildcardBound).isFinal();
 					for (ReferenceBinding superInterface : this.superInterfaces) {
-						TypeBinding substitutedSuperType = hasSubstitution ? Scope.substitute(substitution, superInterface) : superInterface;
+						TypeBinding substitutedSuperType = hasSubstitution ? Scope.substitute(java.util.Objects.requireNonNull(substitution) /* SIG-4 */, superInterface) : superInterface;
 						if (!checkedAsOK) {
 							if (isArrayBound) {
 								if (!wildcardBound.isCompatibleWith(substitutedSuperType, scope))
@@ -256,7 +256,7 @@ public class TypeVariableBinding extends ReferenceBinding {
 		}
 		boolean unchecked = false;
 		if (this.superclass.id != TypeIds.T_JavaLangObject) {
-			TypeBinding substitutedSuperType = hasSubstitution ? Scope.substitute(substitution, this.superclass) : this.superclass;
+			TypeBinding substitutedSuperType = hasSubstitution ? Scope.substitute(java.util.Objects.requireNonNull(substitution) /* SIG-4 */, this.superclass) : this.superclass;
 	    	if (TypeBinding.notEquals(substitutedSuperType, argumentType)) {
 				if (!argumentType.isCompatibleWith(substitutedSuperType, scope)) {
 				    return BoundCheckStatus.MISMATCH;
@@ -273,7 +273,7 @@ public class TypeVariableBinding extends ReferenceBinding {
 			}
 		}
 	    for (ReferenceBinding superInterface : this.superInterfaces) {
-			TypeBinding substitutedSuperType = hasSubstitution ? Scope.substitute(substitution, superInterface) : superInterface;
+			TypeBinding substitutedSuperType = hasSubstitution ? Scope.substitute(java.util.Objects.requireNonNull(substitution) /* SIG-4 */, superInterface) : superInterface;
 	    	if (TypeBinding.notEquals(substitutedSuperType, argumentType)) {
 				if (!argumentType.isCompatibleWith(substitutedSuperType, scope)) {
 				    return BoundCheckStatus.MISMATCH;
@@ -366,7 +366,7 @@ public class TypeVariableBinding extends ReferenceBinding {
 			buffer.append(declaringClass.computeUniqueKey(false/*not a leaf*/));
 			buffer.append(':');
 			MethodBinding[] methods = declaringClass.methods();
-			if (methods != null)
+			 // SIG-4
 				for (int i = 0, length = methods.length; i < length; i++) {
 					MethodBinding binding = methods[i];
 					if (binding == methodBinding) {
@@ -468,7 +468,7 @@ public class TypeVariableBinding extends ReferenceBinding {
 	@Override
 	public char[] genericTypeSignature() {
 	    if (this.genericTypeSignature != null) return this.genericTypeSignature;
-		return this.genericTypeSignature = CharOperation.concat('T', this.sourceName, ';');
+		return java.util.Objects.requireNonNull(this.genericTypeSignature = CharOperation.concat('T', this.sourceName, ';')) /* SIG-4 */;
 	}
 
 	/**
@@ -970,7 +970,7 @@ public class TypeVariableBinding extends ReferenceBinding {
 		TypeBinding unannotated = this.environment.getUnannotatedType(this);
 		AnnotationBinding[] newAnnotations = this.environment.filterNullTypeAnnotations(this.typeAnnotations);
 		if (newAnnotations.length > 0)
-			return this.environment.createAnnotatedType(unannotated, newAnnotations);
+			return java.util.Objects.requireNonNull(this.environment.createAnnotatedType(unannotated, newAnnotations)) /* SIG-4 */;
 		return unannotated;
 	}
 	/**
@@ -1005,7 +1005,7 @@ public class TypeVariableBinding extends ReferenceBinding {
 					}
 				} else if (superNullTagBits != nullTagBits) {
 					if(parameter != null)
-						this.firstBound = nullMismatchOnBound(parameter, this.firstBound, superNullTagBits, nullTagBits, scope);
+						this.firstBound = nullMismatchOnBound(parameter, java.util.Objects.requireNonNull(this.firstBound) /* SIG-4 */, superNullTagBits, nullTagBits, scope);
 				}
 			}
 		}

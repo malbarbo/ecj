@@ -119,7 +119,7 @@ public class MethodDeclaration extends AbstractMethodDeclaration {
 				if (condition.test(this.binding.returnType, declaringClass)) {
 					referencesGenericType = true;
 				}
-				if (!referencesGenericType && this.binding.parameters != null && this.arguments != null) {
+				if (!referencesGenericType && this.arguments != null) {
 					int length = Math.min(this.binding.parameters.length, this.arguments.length);
 					for (int i = 0; i < length; i++) {
 						if (condition.test(this.binding.parameters[i], this.binding.declaringClass)) {
@@ -184,7 +184,7 @@ public class MethodDeclaration extends AbstractMethodDeclaration {
 			// check unreachable catch blocks
 			methodContext.complainIfUnusedExceptionHandlers(this);
 			// check unused parameters
-			this.scope.checkUnusedParameters(this.binding);
+			this.scope.checkUnusedParameters(java.util.Objects.requireNonNull(this.binding) /* SIG-4 */);
 			// check if the method could have been static
 			if (!this.binding.isStatic() && (this.bits & ASTNode.CanBeStatic) != 0 && !this.isDefaultMethod()) {
 				if(!this.binding.isOverriding() && !this.binding.isImplementing() && !this.binding.isSynchronized()) {

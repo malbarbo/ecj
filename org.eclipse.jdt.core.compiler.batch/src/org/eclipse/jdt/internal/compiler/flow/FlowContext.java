@@ -296,7 +296,7 @@ public void checkExceptionHandlers(TypeBinding raisedException, ASTNode location
 				FlowInfo exceptionFlow = flowInfo;
 				int state = caughtException == null
 					? Scope.EQUAL_OR_MORE_SPECIFIC /* any exception */
-				    : Scope.compareTypes(raisedException, caughtException);
+				    : Scope.compareTypes(java.util.Objects.requireNonNull(raisedException) /* SIG-4 */, caughtException);
 				if (abruptlyExitedLoops != null && caughtException != null && state != Scope.NOT_RELATED) {
 					for (Object abruptlyExitedLoop : abruptlyExitedLoops) {
 						LoopingFlowContext loop = (LoopingFlowContext) abruptlyExitedLoop;

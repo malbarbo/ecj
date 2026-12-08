@@ -57,7 +57,7 @@ void addWrapper(HotSwappable wrapper, LookupEnvironment environment) {
 	if (this.resolvedType != null) {
 		// the type reference B<B<T>.M> means a signature of <T:Ljava/lang/Object;>LB<LB<TT;>.M;>;
 		// when the ParameterizedType for Unresolved B is created with args B<T>.M, the Unresolved B is resolved before the wrapper is added
-		wrapper.swapUnresolved(this, this.resolvedType, environment);
+		wrapper.swapUnresolved(this, java.util.Objects.requireNonNull(this.resolvedType) /* SIG-4 */, java.util.Objects.requireNonNull(environment) /* SIG-4 */);
 		return;
 	}
 	if (this.wrappers == null) {
@@ -130,7 +130,7 @@ ReferenceBinding resolve(LookupEnvironment environment, boolean convertGenericTo
 					this.requestingType);
 			}
 			// create a proxy for the missing BinaryType
-			targetType = environment.createMissingType(null, this.compoundName);
+			targetType = environment.createMissingType(null, java.util.Objects.requireNonNull(this.compoundName) /* SIG-4 */);
 		}
 		setResolvedType(targetType, environment);
 	}

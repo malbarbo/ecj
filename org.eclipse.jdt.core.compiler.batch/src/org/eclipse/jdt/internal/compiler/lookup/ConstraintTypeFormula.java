@@ -109,8 +109,8 @@ class ConstraintTypeFormula extends ConstraintFormula {
 			return reduceSubType(inferenceContext.scope, this.right, this.left);
 		case SAME:
 			if (inferenceContext.environment.globalOptions.isAnnotationBasedNullAnalysisEnabled)
-				if (!checkIVFreeTVmatch(this.left, this.right))
-					checkIVFreeTVmatch(this.right, this.left);
+				if (!checkIVFreeTVmatch(java.util.Objects.requireNonNull(this.left) /* SIG-4 */, java.util.Objects.requireNonNull(this.right) /* SIG-4 */))
+					checkIVFreeTVmatch(java.util.Objects.requireNonNull(this.right) /* SIG-4 */, java.util.Objects.requireNonNull(this.left) /* SIG-4 */);
 			// 18.2.4:
 			return reduceTypeEquality(inferenceContext.object, inferenceContext);
 		case TYPE_ARGUMENT_CONTAINED:
@@ -122,7 +122,7 @@ class ConstraintTypeFormula extends ConstraintFormula {
 					// TODO: speculative addition:
 					//       see also note in BoundSet.combineSameSameWithProperType(..)
 					if (this.right instanceof InferenceVariable)
-						return new TypeBound((InferenceVariable) this.right, this.left, SAME, this.isSoft);
+						return new TypeBound(java.util.Objects.requireNonNull((InferenceVariable) this.right) /* SIG-4 */, java.util.Objects.requireNonNull(this.left) /* SIG-4 */, SAME, this.isSoft);
 					return FALSE;
 				}
 			} else {
@@ -203,10 +203,10 @@ class ConstraintTypeFormula extends ConstraintFormula {
 					return FALSE;
 				}
 				if (this.left instanceof InferenceVariable && !this.right.isPrimitiveType()) {
-					return new TypeBound((InferenceVariable) this.left, this.right, SAME, this.isSoft);
+					return new TypeBound(java.util.Objects.requireNonNull((InferenceVariable) this.left) /* SIG-4 */, java.util.Objects.requireNonNull(this.right) /* SIG-4 */, SAME, this.isSoft);
 				}
 				if (this.right instanceof InferenceVariable && !this.left.isPrimitiveType()) {
-					return new TypeBound((InferenceVariable) this.right, this.left, SAME, this.isSoft);
+					return new TypeBound(java.util.Objects.requireNonNull((InferenceVariable) this.right) /* SIG-4 */, java.util.Objects.requireNonNull(this.left) /* SIG-4 */, SAME, this.isSoft);
 				}
 				if ((this.left.isClass() || this.left.isInterface())
 						&& (this.right.isClass() || this.right.isInterface())
@@ -230,8 +230,8 @@ class ConstraintTypeFormula extends ConstraintFormula {
 						// checking dimensions in one step is an optimization over reducing one dim at a time
 						return ConstraintTypeFormula.create(this.left.leafComponentType(), this.right.leafComponentType(), SAME, this.isSoft);
 					} else if (this.left.dimensions() > 0 && this.right.dimensions() > 0) {
-						TypeBinding leftPrime = peelOneDimension(this.left, inferenceContext.environment);
-						TypeBinding rightPrime = peelOneDimension(this.right, inferenceContext.environment);
+						TypeBinding leftPrime = peelOneDimension(java.util.Objects.requireNonNull(this.left) /* SIG-4 */, inferenceContext.environment);
+						TypeBinding rightPrime = peelOneDimension(java.util.Objects.requireNonNull(this.right) /* SIG-4 */, inferenceContext.environment);
 						return ConstraintTypeFormula.create(leftPrime, rightPrime, SAME, this.isSoft);
 					}
 				}
@@ -296,7 +296,7 @@ class ConstraintTypeFormula extends ConstraintFormula {
 				case Binding.INTERSECTION_TYPE:
 					{
 						WildcardBinding intersection = (WildcardBinding) subCandidate;
-						sPrimeArray = findMostSpecificSuperArray(intersection.bound, intersection.otherBounds, intersection);
+						sPrimeArray = findMostSpecificSuperArray(intersection.bound, java.util.Objects.requireNonNull(intersection.otherBounds) /* SIG-4 */, intersection);
 						break;
 					}
 				case Binding.ARRAY_TYPE:
@@ -305,7 +305,7 @@ class ConstraintTypeFormula extends ConstraintFormula {
 				case Binding.TYPE_PARAMETER:
 					{
 						TypeVariableBinding subTVB = (TypeVariableBinding)subCandidate;
-						sPrimeArray = findMostSpecificSuperArray(subTVB.firstBound, subTVB.otherUpperBounds(), subTVB);
+						sPrimeArray = findMostSpecificSuperArray(subTVB.firstBound, java.util.Objects.requireNonNull(subTVB.otherUpperBounds()) /* SIG-4 */, subTVB);
 						break;
 					}
 				default:
@@ -433,9 +433,9 @@ class ConstraintTypeFormula extends ConstraintFormula {
 	public String toString() {
 		StringBuilder buf = new StringBuilder();
 		buf.append(LEFT_ANGLE_BRACKET);
-		appendTypeName(buf, this.left);
+		appendTypeName(buf, java.util.Objects.requireNonNull(this.left) /* SIG-4 */);
 		buf.append(relationToString(this.relation));
-		appendTypeName(buf, this.right);
+		appendTypeName(buf, java.util.Objects.requireNonNull(this.right) /* SIG-4 */);
 		buf.append(RIGHT_ANGLE_BRACKET);
 		return buf.toString();
 	}

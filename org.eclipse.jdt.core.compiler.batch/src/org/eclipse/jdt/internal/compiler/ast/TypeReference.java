@@ -695,7 +695,7 @@ protected void resolveAnnotations(Scope scope, int location) {
 			if (this.annotations != null) {
 				TypeBinding leafComponentType = this.resolvedType.leafComponentType();
 				leafComponentType = resolveAnnotations(resolutionScope, this.annotations, leafComponentType);
-				this.resolvedType = dimensions > 0 ? scope.environment().createArrayType(leafComponentType, dimensions) : leafComponentType;
+				this.resolvedType = dimensions > 0 ? scope.environment().createArrayType(java.util.Objects.requireNonNull(leafComponentType) /* SIG-4 */, dimensions) : leafComponentType;
 				// contradictory null annotations on the type are already detected in Annotation.resolveType() (SE7 treatment)
 			}
 			if (annotationsOnDimensions != null) {
@@ -730,7 +730,7 @@ protected void resolveAnnotations(Scope scope, int location) {
 			if (location == Binding.DefaultLocationTypeBound && this.resolvedType.id == TypeIds.T_JavaLangObject) {
 				scope.problemReporter().implicitObjectBoundNoNullDefault(this);
 			} else {
-				this.resolvedType = scope.environment().createNonNullAnnotatedType(this.resolvedType);
+				this.resolvedType = scope.environment().createNonNullAnnotatedType(java.util.Objects.requireNonNull(this.resolvedType) /* SIG-4 */);
 			}
 		} else if (nullTagBits == TagBits.AnnotationNonNull) {
 			if (location != Binding.DefaultLocationParameter) { // parameters are handled in MethodBinding.fillInDefaultNonNullness18()
@@ -844,8 +844,8 @@ private char[] getTypeName(int index) {
  * @return true, if source level is Java 10 or above and the type name is just 'var', false otherwise
  */
 public final boolean isTypeNameVar(Scope scope) {
-	CompilerOptions compilerOptions = scope != null ? scope.compilerOptions() : null;
-	if (compilerOptions != null && compilerOptions.sourceLevel < ClassFileConstants.JDK10) {
+	// SIG-4: the two tests in one
+	if (scope != null && scope.compilerOptions().sourceLevel < ClassFileConstants.JDK10) {
 		return false;
 	}
 	return CharOperation.equals(getTypeName(0), TypeConstants.VAR);

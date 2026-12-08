@@ -58,9 +58,9 @@ public class MethodBinding extends Binding {
 	public int modifiers;
 	public char[] selector = CharOperation.NO_CHAR; // NARROW-13: was null; every producer writes it before a read
 	public TypeBinding returnType;
-	public TypeBinding[] parameters;
+	public TypeBinding[] parameters = Binding.NO_PARAMETERS; // SIG-4
 	public TypeBinding receiver;  // JSR308 - explicit this parameter
-	public ReferenceBinding[] thrownExceptions;
+	public ReferenceBinding[] thrownExceptions = Binding.NO_EXCEPTIONS; // SIG-4
 	public ReferenceBinding declaringClass;
 	public TypeVariableBinding[] typeVariables = Binding.NO_TYPE_VARIABLES;
 	char[] signature;
@@ -239,7 +239,7 @@ private TypeBinding makeRawArgument(LookupEnvironment env, TypeVariableBinding v
 			for (int s = 1; s < superLength; s++)
 				rawOtherBounds[s - 1] = env.convertToRawType(itsSuperinterfaces[s], false);
 		} else {
-			rawFirstBound = env.convertToRawType(var.superclass(), false);
+			rawFirstBound = env.convertToRawType(java.util.Objects.requireNonNull(var.superclass()) /* SIG-4 */, false);
 			rawOtherBounds = new TypeBinding[superLength];
 			for (int s = 0; s < superLength; s++)
 				rawOtherBounds[s] = env.convertToRawType(itsSuperinterfaces[s], false);
@@ -1171,7 +1171,7 @@ public final char[] computeSignature(ClassFile classFile) {
 	this.signature = new char[nameLength];
 	buffer.getChars(0, nameLength, this.signature, 0);
 
-	return this.signature;
+	return java.util.Objects.requireNonNull(this.signature) /* SIG-4 */;
 }
 
 /*
@@ -1229,7 +1229,7 @@ public char[] signature(ClassFile classFile) {
 				}
 			}
 		}
-		return this.signature;
+		return java.util.Objects.requireNonNull(this.signature) /* SIG-4 */;
 	}
 
 	return computeSignature(classFile);
@@ -1286,7 +1286,7 @@ public String toString() {
 	output.append(" "); //$NON-NLS-1$
 	output.append(true /* NARROW-13 */ ? new String(this.selector) : "<no selector>"); //$NON-NLS-1$
 	output.append("("); //$NON-NLS-1$
-	if (this.parameters != null) {
+	if (true /* SIG-4 */) {
 		if (this.parameters != Binding.NO_PARAMETERS) {
 			for (int i = 0, length = this.parameters.length; i < length; i++) {
 				if (i  > 0)
@@ -1299,7 +1299,7 @@ public String toString() {
 	}
 	output.append(") "); //$NON-NLS-1$
 
-	if (this.thrownExceptions != null) {
+	if (true /* SIG-4 */) {
 		if (this.thrownExceptions != Binding.NO_EXCEPTIONS) {
 			output.append("throws "); //$NON-NLS-1$
 			for (int i = 0, length = this.thrownExceptions.length; i < length; i++) {
@@ -1328,7 +1328,7 @@ static int getNonNullByDefaultValue(AnnotationBinding annotation) {
 		ReferenceBinding annotationType = annotation.getAnnotationType();
 		if (annotationType == null) return 0;
 		MethodBinding[] annotationMethods = annotationType.methods();
-		if (annotationMethods != null && annotationMethods.length == 1) {
+		if (annotationMethods.length == 1) {
 			Object value = annotationMethods[0].getDefaultValue();
 			return Annotation.nullLocationBitsFromAnnotationValue(value);
 		}

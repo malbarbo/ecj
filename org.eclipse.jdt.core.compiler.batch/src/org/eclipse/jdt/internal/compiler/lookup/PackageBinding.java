@@ -105,7 +105,7 @@ void addType(ReferenceBinding element) {
 		if (element.isAnnotationType() || element instanceof UnresolvedReferenceBinding) {
 			// check if type is one of the configured null annotation types
 			// if so mark as a well known type using the corresponding typeBit:
-			element.typeBits |= this.environment.getAnalysisAnnotationBit(element.compoundName);
+			element.typeBits |= this.environment.getAnalysisAnnotationBit(java.util.Objects.requireNonNull(element.compoundName) /* SIG-4 */);
 		}
 
 	if (!element.isUnresolvedType() && this.wrappingSplitPackageBindings != null) {
@@ -255,7 +255,7 @@ public Binding getTypeOrPackage(char[] name, ModuleBinding mod, boolean splitPac
 			return new ProblemReferenceBinding(new char[][]{name}, referenceBinding, ProblemReasons.InternalNameProvided);
 		}
 		boolean isSameModule = (this instanceof SplitPackageBinding) ? referenceBinding.module() == mod : this.enclosingModule == mod;
-		if (!isSameModule && referenceBinding.isValidBinding() && !mod.canAccess(referenceBinding.fPackage)) {
+		if (!isSameModule && referenceBinding.isValidBinding() && !mod.canAccess(java.util.Objects.requireNonNull(referenceBinding.fPackage) /* SIG-4 */)) {
 			problemBinding = new ProblemReferenceBinding(referenceBinding.compoundName, referenceBinding, ProblemReasons.NotAccessible);
 			break lookForType0;
 		}
@@ -268,7 +268,7 @@ public Binding getTypeOrPackage(char[] name, ModuleBinding mod, boolean splitPac
 	PackageBinding packageBinding = getPackage0(name);
 	if (packageBinding != null && packageBinding != LookupEnvironment.TheNotFoundPackage) {
 		if (!splitPackageAllowed) {
-			return packageBinding.getVisibleFor(mod, false);
+			return packageBinding.getVisibleFor(java.util.Objects.requireNonNull(mod) /* SIG-4 */, false);
 		}
 		return packageBinding;
 	}
@@ -278,7 +278,7 @@ public Binding getTypeOrPackage(char[] name, ModuleBinding mod, boolean splitPac
 			if (referenceBinding.isNestedType()) {
 				return new ProblemReferenceBinding(new char[][]{name}, referenceBinding, ProblemReasons.InternalNameProvided);
 			}
-			if (referenceBinding.isValidBinding() && !mod.canAccess(referenceBinding.fPackage)) {
+			if (referenceBinding.isValidBinding() && !mod.canAccess(java.util.Objects.requireNonNull(referenceBinding.fPackage) /* SIG-4 */)) {
 				problemBinding = new ProblemReferenceBinding(referenceBinding.compoundName, referenceBinding, ProblemReasons.NotAccessible);
 				break lookForType;
 			} else {
@@ -292,9 +292,9 @@ public Binding getTypeOrPackage(char[] name, ModuleBinding mod, boolean splitPac
 	}
 
 	if (packageBinding == null) { // have not looked for it before
-		if ((packageBinding = findPackage(name, mod)) != null) {
+		if ((packageBinding = findPackage(name, java.util.Objects.requireNonNull(mod) /* SIG-4 */)) != null) {
 			if (!splitPackageAllowed) {
-				return packageBinding.getVisibleFor(mod, false);
+				return packageBinding.getVisibleFor(java.util.Objects.requireNonNull(mod) /* SIG-4 */, false);
 			}
 			return packageBinding;
 		}

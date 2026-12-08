@@ -107,7 +107,7 @@ void checkConcreteInheritedMethod(MethodBinding concreteMethod, MethodBinding[] 
 					this.type.addSyntheticBridgeMethod(originalInherited, concreteMethod.original());
 		}
 		if (analyseNullAnnotations && !concreteMethod.isStatic() && !abstractMethod.isStatic()) {
-			checkNullSpecInheritance(concreteMethod, srcMethod, hasReturnNonNullDefault, hasParameterNonNullDefault, true, abstractMethod, abstractMethods, this.type.scope, null);
+			checkNullSpecInheritance(concreteMethod, srcMethod, hasReturnNonNullDefault, hasParameterNonNullDefault, true, abstractMethod, abstractMethods, java.util.Objects.requireNonNull(this.type.scope) /* SIG-4 */, null);
 		}
 	}
 }
@@ -402,7 +402,7 @@ void checkAgainstInheritedMethods(MethodBinding currentMethod, MethodBinding[] m
 		ParameterNonNullDefaultProvider hasParameterNonNullDefault = currentMethod.hasNonNullDefaultForParameter(srcMethod);
 		for (int i = length; --i >= 0;)
 			if (!currentMethod.isStatic() && !methods[i].isStatic())
-				checkNullSpecInheritance(currentMethod, srcMethod, hasReturnNonNullDefault, hasParameterNonNullDefault, true, methods[i], methods, this.type.scope, null);
+				checkNullSpecInheritance(currentMethod, srcMethod, hasReturnNonNullDefault, hasParameterNonNullDefault, true, methods[i], methods, java.util.Objects.requireNonNull(this.type.scope) /* SIG-4 */, null);
 	}
 }
 
@@ -704,7 +704,7 @@ boolean isSkippableOrOverridden(MethodBinding specific, MethodBinding general, b
 			// 8.4.8: abstract and default methods are not inherited if a concrete method with a subsignature is defined or inherited in C
 			isInherited[idx] = false;
 			return true;
-		} else if (isInterfaceMethodImplemented(general, specific, general.declaringClass)) {
+		} else if (isInterfaceMethodImplemented(general, specific, java.util.Objects.requireNonNull(general.declaringClass) /* SIG-4 */)) {
 			skip[idx] = true;
 			isOverridden[idx] = true;
 			return true;

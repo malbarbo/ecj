@@ -74,20 +74,20 @@ public class JavadocAllocationExpression extends AllocationExpression {
 		if (this.resolvedType == null) {
 			return null;
 		}
-		this.resolvedType = scope.environment().convertToRawType(this.type.resolvedType,  true /*force the conversion of enclosing types*/);
+		this.resolvedType = scope.environment().convertToRawType(java.util.Objects.requireNonNull(this.type.resolvedType) /* SIG-4 */,  true /*force the conversion of enclosing types*/);
 		SourceTypeBinding enclosingType = scope.enclosingSourceType();
 		if (enclosingType == null ? false : enclosingType.isCompatibleWith(this.resolvedType)) {
 			this.bits |= ASTNode.SuperAccess;
 		}
 
 		ReferenceBinding allocationType = (ReferenceBinding) this.resolvedType;
-		this.binding = scope.getConstructor(allocationType, this.argumentTypes, this);
+		this.binding = scope.getConstructor(java.util.Objects.requireNonNull(allocationType) /* SIG-4 */, this.argumentTypes, this);
 		if (!this.binding.isValidBinding()) {
 			ReferenceBinding enclosingTypeBinding = allocationType;
 			MethodBinding contructorBinding = this.binding;
 			while (!contructorBinding.isValidBinding() && (enclosingTypeBinding.isMemberType() || enclosingTypeBinding.isLocalType())) {
 				enclosingTypeBinding = enclosingTypeBinding.enclosingType();
-				contructorBinding = scope.getConstructor(enclosingTypeBinding, this.argumentTypes, this);
+				contructorBinding = scope.getConstructor(java.util.Objects.requireNonNull(enclosingTypeBinding) /* SIG-4 */, this.argumentTypes, this);
 			}
 			if (contructorBinding.isValidBinding()) {
 				this.binding = contructorBinding;

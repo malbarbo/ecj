@@ -273,7 +273,7 @@ public class ReferenceExpression extends FunctionalExpression implements IPolyEx
 	}
 
 	private boolean descriptorEncodesIntersectionType() {
-		if (this.descriptor == null || this.descriptor.parameters == null || this.descriptor.parameters.length == 0)
+		if (this.descriptor == null || this.descriptor.parameters.length == 0)
 			return false;
 		for (TypeBinding parameter : this.descriptor.parameters) {
 			if (isIntersectionType(parameter))
@@ -345,9 +345,9 @@ public class ReferenceExpression extends FunctionalExpression implements IPolyEx
 		if (this.receiverType.isArrayType()) {
 			char [] lambdaName = CharOperation.concat(TypeConstants.ANONYMOUS_METHOD, Integer.toString(this.ordinal).toCharArray());
 			if (isConstructorReference()) {
-				this.actualMethodBinding = this.binding = sourceType.addSyntheticArrayMethod((ArrayBinding) this.receiverType, SyntheticMethodBinding.ArrayConstructor, lambdaName);
+				this.actualMethodBinding = this.binding = sourceType.addSyntheticArrayMethod(java.util.Objects.requireNonNull((ArrayBinding) this.receiverType) /* SIG-4 */, SyntheticMethodBinding.ArrayConstructor, lambdaName);
 			} else if (CharOperation.equals(this.selector, TypeConstants.CLONE)) {
-				this.actualMethodBinding = this.binding = sourceType.addSyntheticArrayMethod((ArrayBinding) this.receiverType, SyntheticMethodBinding.ArrayClone, lambdaName);
+				this.actualMethodBinding = this.binding = sourceType.addSyntheticArrayMethod(java.util.Objects.requireNonNull((ArrayBinding) this.receiverType) /* SIG-4 */, SyntheticMethodBinding.ArrayClone, lambdaName);
 			}
 		} else if (this.syntheticAccessor != null) {
 			if (this.lhs.isSuper() || isMethodReference())
@@ -413,7 +413,7 @@ public class ReferenceExpression extends FunctionalExpression implements IPolyEx
 				}
 				if (this.syntheticAccessor != null) {
 					char [] lambdaName = CharOperation.concat(TypeConstants.ANONYMOUS_METHOD, Integer.toString(this.ordinal).toCharArray());
-					this.binding = sourceType.addSyntheticFactoryMethod(this.binding, this.syntheticAccessor, enclosingInstances, lambdaName);
+					this.binding = sourceType.addSyntheticFactoryMethod(this.binding, java.util.Objects.requireNonNull(this.syntheticAccessor) /* SIG-4 */, enclosingInstances, lambdaName);
 					this.syntheticAccessor = null; // add only once
 				}
 			}
@@ -535,7 +535,7 @@ public class ReferenceExpression extends FunctionalExpression implements IPolyEx
 		}
 		CompilerOptions compilerOptions = currentScope.compilerOptions();
 		if (compilerOptions.isAnyEnabled(IrritantSet.UNLIKELY_ARGUMENT_TYPE) && this.binding.isValidBinding()
-				&& this.binding != null && this.binding.parameters != null) {
+				&& this.binding != null) { // SIG-4
 			if (this.binding.parameters.length == 1
 					&& this.descriptor.parameters.length == (this.receiverPrecedesParameters ? 2 : 1)
 					&& !this.binding.isStatic()) {
@@ -749,7 +749,7 @@ public class ReferenceExpression extends FunctionalExpression implements IPolyEx
 	        	someMethod = AllocationExpression.inferDiamondConstructor(scope, this, this.receiverType, java.util.Objects.requireNonNull(this.descriptor.parameters) /* SIG-3 */);
         	}
         	if (someMethod == null)
-        		someMethod = scope.getConstructor((ReferenceBinding) this.receiverType, descriptorParameters, this);
+        		someMethod = scope.getConstructor(java.util.Objects.requireNonNull((ReferenceBinding) this.receiverType) /* SIG-4 */, descriptorParameters, this);
         }
         int someMethodDepth = this.depth, anotherMethodDepth = 0;
     	if (someMethod != null && someMethod.isValidBinding()) {
@@ -878,7 +878,7 @@ public class ReferenceExpression extends FunctionalExpression implements IPolyEx
     			if ((this.bits & ASTNode.Unchecked) != 0 && this.resolvedTypeArguments == null) {
     				returnType = this.binding.returnType;
     				if (returnType != null) {
-    					returnType = scope.environment().convertToRawType(returnType.erasure(), true);
+    					returnType = scope.environment().convertToRawType(java.util.Objects.requireNonNull(returnType.erasure()) /* SIG-4 */, true);
     				}
     			} else {
     				returnType = this.binding.returnType;
@@ -904,7 +904,7 @@ public class ReferenceExpression extends FunctionalExpression implements IPolyEx
 		CompilerOptions compilerOptions = scope.compilerOptions();
 		if (compilerOptions.isAnnotationBasedNullAnalysisEnabled) {
         	if (this.expectedType == null || !NullAnnotationMatching.hasContradictions(this.expectedType)) { // otherwise assume it has been reported and we can do nothing here
-        		ImplicitNullAnnotationVerifier.ensureNullnessIsKnown(this.binding, scope);
+        		ImplicitNullAnnotationVerifier.ensureNullnessIsKnown(java.util.Objects.requireNonNull(this.binding) /* SIG-4 */, scope);
 	        	// TODO: simplify by using this.freeParameters?
 	        	int len;
 	        	int expectedlen = this.binding.parameters.length;
@@ -914,7 +914,7 @@ public class ReferenceExpression extends FunctionalExpression implements IPolyEx
 
 	        		TypeBinding descriptorParameter = this.descriptor.parameters[0];
 	    			if((descriptorParameter.tagBits & TagBits.AnnotationNullable) != 0) { // Note: normal dereferencing of 'unchecked' values is not reported, either
-		    			final TypeBinding receiver = scope.environment().createNonNullAnnotatedType(this.binding.declaringClass);
+		    			final TypeBinding receiver = scope.environment().createNonNullAnnotatedType(java.util.Objects.requireNonNull(this.binding.declaringClass) /* SIG-4 */);
     					scope.problemReporter().referenceExpressionArgumentNullityMismatch(this, receiver, descriptorParameter, java.util.Objects.requireNonNull(this.descriptor) /* SIG-3 */, -1, NullAnnotationMatching.NULL_ANNOTATIONS_MISMATCH);
 	    			}
 	        	}
@@ -960,7 +960,7 @@ public class ReferenceExpression extends FunctionalExpression implements IPolyEx
 
 	private TypeBinding[] descriptorParametersAsArgumentExpressions() {
 
-		if (this.descriptor == null || this.descriptor.parameters == null || this.descriptor.parameters.length == 0)
+		if (this.descriptor == null || this.descriptor.parameters.length == 0)
 			return Binding.NO_PARAMETERS;
 
 		TypeBinding[] parameters = this.descriptor.parameters;
@@ -1274,7 +1274,7 @@ public class ReferenceExpression extends FunctionalExpression implements IPolyEx
 		else if (this.receiverType.isArrayType())
 			return scope.findMethodForArray((ArrayBinding) this.receiverType, this.selector, Binding.NO_PARAMETERS, this);
 		else if (isConstructorRef)
-			return scope.getConstructor((ReferenceBinding) this.receiverType, parameters, this);
+			return scope.getConstructor(java.util.Objects.requireNonNull((ReferenceBinding) this.receiverType) /* SIG-4 */, parameters, this);
 		else
 			return scope.getMethod(this.receiverType, this.selector, parameters, this);
 	}

@@ -82,7 +82,7 @@ public class ParameterizedQualifiedTypeReference extends ArrayQualifiedTypeRefer
 			ParameterizedTypeBinding parameterizedType = (ParameterizedTypeBinding) type;
 			ReferenceBinding currentType = parameterizedType.genericType();
 			TypeVariableBinding[] typeVariables = currentType.typeVariables();
-			if (typeVariables != null) { // argTypes may be null in error cases
+			{ // argTypes may be null in error cases
 				parameterizedType.boundCheck(scope, this.typeArguments[index]);
 			}
 		}
@@ -372,7 +372,7 @@ public class ParameterizedQualifiedTypeReference extends ArrayQualifiedTypeRefer
 		if (this.dimensions > 0) {
 			if (this.dimensions > 255)
 				scope.problemReporter().tooManyDimensions(this);
-			this.resolvedType = scope.createArrayType(this.resolvedType, this.dimensions);
+			this.resolvedType = scope.createArrayType(java.util.Objects.requireNonNull(this.resolvedType) /* SIG-4 */, this.dimensions);
 		}
 	}
 
@@ -535,7 +535,7 @@ public class ParameterizedQualifiedTypeReference extends ArrayQualifiedTypeRefer
 			}
 			if (updatedLeaf != this.resolvedType.leafComponentType()) { //$IDENTITY-COMPARISON$
 				if (this.dimensions > 0 && this.dimensions <= 255) {
-					this.resolvedType = scope.createArrayType(updatedLeaf, this.dimensions);
+					this.resolvedType = scope.createArrayType(java.util.Objects.requireNonNull(updatedLeaf) /* SIG-4 */, this.dimensions);
 				} else {
 					this.resolvedType = updatedLeaf;
 				}

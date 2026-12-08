@@ -41,8 +41,8 @@ public class SyntheticFactoryMethodBinding extends MethodBinding {
 	*/
 	public ParameterizedMethodBinding applyTypeArgumentsOnConstructor(TypeBinding[] typeArguments, TypeBinding[] constructorTypeArguments, boolean inferredWithUncheckedConversion, TypeBinding targetType) {
 		ReferenceBinding parameterizedType = typeArguments == null
-				? this.environment.createRawType(this.declaringClass, this.enclosingType)
-				: this.environment.createParameterizedType(this.declaringClass, typeArguments, this.enclosingType);
+				? this.environment.createRawType(java.util.Objects.requireNonNull(this.declaringClass) /* SIG-4 */, this.enclosingType)
+				: this.environment.createParameterizedType(java.util.Objects.requireNonNull(this.declaringClass) /* SIG-4 */, typeArguments, this.enclosingType);
 		for (MethodBinding parameterizedMethod : parameterizedType.methods()) {
 			if (parameterizedMethod.original() == this.staticFactoryFor)
 				return (constructorTypeArguments.length > 0 || inferredWithUncheckedConversion)

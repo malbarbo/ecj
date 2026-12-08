@@ -465,7 +465,7 @@ public void generateArguments(MethodBinding binding, Expression[] arguments, Blo
 public abstract void generateCode(BlockScope currentScope, CodeStream codeStream);
 
 public boolean isBoxingCompatible(TypeBinding expressionType, TypeBinding targetType, Expression expression, Scope scope) {
-	if (scope.isBoxingCompatibleWith(expressionType, targetType))
+	if (scope.isBoxingCompatibleWith(expressionType, java.util.Objects.requireNonNull(targetType) /* SIG-4 */))
 		return true;
 
 	return expressionType.isBaseType()  // narrowing then boxing ? Only allowed for some target types see 362279

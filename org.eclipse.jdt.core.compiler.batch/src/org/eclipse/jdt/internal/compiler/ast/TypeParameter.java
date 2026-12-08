@@ -94,7 +94,7 @@ public class TypeParameter extends AbstractVariableDeclaration {
 	    // detect variable/type name collisions
 		if (this.binding != null) {
 			Binding existingType = scope.parent.getBinding(this.name, Binding.TYPE, this, false/*do not resolve hidden field*/);
-			if (existingType != null
+			if (true // SIG-4
 					&& this.binding != existingType
 					&& existingType.isValidBinding()
 					&& (existingType.kind() != Binding.TYPE_PARAMETER || !staticContext)) {

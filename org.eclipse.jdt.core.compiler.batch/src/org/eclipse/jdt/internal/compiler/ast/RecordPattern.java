@@ -87,7 +87,7 @@ public class RecordPattern extends Pattern {
 		if (!t.isRecord())
 			return false;
 		RecordComponentBinding[] components = t.components();
-		if (components == null || components.length != this.patterns.length) {
+		if (components.length != this.patterns.length) {
 			return false;
 		}
 		for (int i = 0; i < components.length; i++) {

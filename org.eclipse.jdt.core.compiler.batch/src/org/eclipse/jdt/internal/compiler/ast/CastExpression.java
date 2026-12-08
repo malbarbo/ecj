@@ -340,7 +340,7 @@ private static void checkAlternateBinding(BlockScope scope, Expression receiver,
 		};
 		MethodBinding bindingIfNoCast;
 		if (binding.isConstructor()) {
-			bindingIfNoCast = scope.getConstructor((ReferenceBinding)receiverType, alternateArgumentTypes, fakeInvocationSite);
+			bindingIfNoCast = scope.getConstructor(java.util.Objects.requireNonNull((ReferenceBinding)receiverType) /* SIG-4 */, alternateArgumentTypes, fakeInvocationSite);
 		} else {
 			bindingIfNoCast = receiver.isImplicitThis()
 				? scope.getImplicitMethod(binding.selector, alternateArgumentTypes, fakeInvocationSite)
@@ -452,7 +452,7 @@ public static boolean checkUnsafeCast(Expression expression, Scope scope, TypeBi
 								System.arraycopy(paramCastType.arguments, 0, alternateArguments = new TypeBinding[length], 0, length);
 								alternateArguments[i] = TypeBinding.equalsEquals(paramCastType.arguments[i], scope.getJavaLangObject()) ? scope.getJavaLangBoolean() : scope.getJavaLangObject();
 								LookupEnvironment environment = scope.environment();
-								ParameterizedTypeBinding alternateCastType = environment.createParameterizedType((ReferenceBinding)castType.erasure(), alternateArguments, castType.enclosingType());
+								ParameterizedTypeBinding alternateCastType = environment.createParameterizedType(java.util.Objects.requireNonNull((ReferenceBinding)castType.erasure()) /* SIG-4 */, alternateArguments, castType.enclosingType());
 								if (TypeBinding.equalsEquals(alternateCastType.findSuperTypeOriginatingFrom(expressionType), match)) {
 									expression.bits |= ASTNode.UnsafeCast;
 									break;

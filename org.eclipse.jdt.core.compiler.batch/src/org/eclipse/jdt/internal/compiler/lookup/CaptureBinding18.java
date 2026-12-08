@@ -267,7 +267,7 @@ public class CaptureBinding18 extends CaptureBinding {
 						return CaptureBinding18.this.environment;
 					}
 				};
-				if (currentFirstBound != null)
+				if (this.firstBound != null)
 					newCapture.firstBound = Scope.substitute(substitution, currentFirstBound);
 				newCapture.superclass = (ReferenceBinding) Scope.substitute(substitution, currentSuperclass);
 				newCapture.superInterfaces = Scope.substitute(substitution, currentSuperInterfaces);

@@ -721,7 +721,7 @@ public boolean isRecord() {
 
 public boolean isRecordWithComponents() { // do records without components make sense ??!
 	RecordComponentBinding [] components;
-	return isRecord() && (components = components()) != null && components.length > 0;
+	return isRecord() && (components = components()).length > 0;
 }
 
 /* Answer true if the receiver type can be assigned to the argument type (right)
@@ -1012,7 +1012,7 @@ public boolean isProvablyDistinct(TypeBinding otherType) {
 		            }
 		            length = paramType.arguments == null ? 0 : paramType.arguments.length;
 		            otherArguments = otherType.typeVariables();
-		            otherLength = otherArguments == null ? 0 : otherArguments.length;
+		            otherLength = otherArguments.length;
 		            if (otherLength != length)
 		                return true;
 		            for (int i = 0; i < length; i++) {
@@ -1436,7 +1436,7 @@ public boolean isTypeArgumentContainedBy(TypeBinding otherType) {
 						if (TypeBinding.notEquals(enclosing, otherEnclosing))
 							return false;
 					} else {
-						if (!enclosing.isTypeArgumentContainedBy(otherParamType.enclosingType()))
+						if (!enclosing.isTypeArgumentContainedBy(java.util.Objects.requireNonNull(otherParamType.enclosingType()) /* SIG-4 */))
 							return false;
 					}
 				}
@@ -1676,7 +1676,7 @@ public char [] signableName() {
  * NOTE: This method should only be used during/after code gen.
  */
 public char[] signature() {
-	return constantPoolName();
+	return java.util.Objects.requireNonNull(constantPoolName()) /* SIG-4 */;
 }
 
 public abstract char[] sourceName();

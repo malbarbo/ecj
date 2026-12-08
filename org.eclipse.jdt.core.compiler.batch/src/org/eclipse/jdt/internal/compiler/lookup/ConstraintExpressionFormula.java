@@ -171,7 +171,7 @@ class ConstraintExpressionFormula extends ConstraintFormula {
 				ReferenceBinding t = (ReferenceBinding) this.right;
 				ParameterizedTypeBinding withWildCards = InferenceContext18.parameterizedWithWildcard(t);
 				if (withWildCards != null) {
-					t = findGroundTargetType(inferenceContext, scope, lambda, withWildCards);
+					t = findGroundTargetType(inferenceContext, java.util.Objects.requireNonNull(scope) /* SIG-4 */, lambda, withWildCards);
 				}
 				if (t == null)
 					return FALSE;
@@ -416,7 +416,7 @@ class ConstraintExpressionFormula extends ConstraintFormula {
 				throw new InferenceFailureException("expression has no value"); //$NON-NLS-1$
 
 			if (inferenceContext.usesUncheckedConversion) {
-				TypeBinding erasure = getRealErasure(returnType, inferenceContext.environment);
+				TypeBinding erasure = getRealErasure(java.util.Objects.requireNonNull(returnType) /* SIG-4 */, inferenceContext.environment);
 				ConstraintTypeFormula newConstraint = ConstraintTypeFormula.create(erasure, targetType, COMPATIBLE);
 				return inferenceContext.reduceAndIncorporate(newConstraint);
 			}
@@ -435,10 +435,10 @@ class ConstraintExpressionFormula extends ConstraintFormula {
 							WildcardBinding wc = (WildcardBinding) arguments[i];
 							switch (wc.boundKind) {
 								case Wildcard.EXTENDS:
-									inferenceContext.currentBounds.addBound(new TypeBound(betas[i], wc.bound(), SUBTYPE), inferenceContext.environment);
+									inferenceContext.currentBounds.addBound(new TypeBound(betas[i], java.util.Objects.requireNonNull(wc.bound()) /* SIG-4 */, SUBTYPE), inferenceContext.environment);
 									break;
 								case Wildcard.SUPER:
-									inferenceContext.currentBounds.addBound(new TypeBound(betas[i], wc.bound(), SUPERTYPE), inferenceContext.environment);
+									inferenceContext.currentBounds.addBound(new TypeBound(betas[i], java.util.Objects.requireNonNull(wc.bound()) /* SIG-4 */, SUPERTYPE), inferenceContext.environment);
 									break;
 							}
 						}
@@ -502,7 +502,7 @@ class ConstraintExpressionFormula extends ConstraintFormula {
 				ReferenceBinding targetType = (ReferenceBinding) this.right;
 				ParameterizedTypeBinding withWildCards = InferenceContext18.parameterizedWithWildcard(targetType);
 				if (withWildCards != null) {
-					targetType = ConstraintExpressionFormula.findGroundTargetType(context, lambda.enclosingScope, lambda, withWildCards);
+					targetType = ConstraintExpressionFormula.findGroundTargetType(context, java.util.Objects.requireNonNull(lambda.enclosingScope) /* SIG-4 */, lambda, withWildCards);
 				}
 				if (targetType == null) {
 					return EMPTY_VARIABLE_LIST;
@@ -562,7 +562,7 @@ class ConstraintExpressionFormula extends ConstraintFormula {
 		StringBuilder buf = new StringBuilder().append(LEFT_ANGLE_BRACKET);
 		this.left.printExpression(4, buf);
 		buf.append(relationToString(this.relation));
-		appendTypeName(buf, this.right);
+		appendTypeName(buf, java.util.Objects.requireNonNull(this.right) /* SIG-4 */);
 		buf.append(RIGHT_ANGLE_BRACKET);
 		return buf.toString();
 	}

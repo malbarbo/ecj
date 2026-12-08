@@ -1007,7 +1007,7 @@ public void resolve(BlockScope upperScope) {
     BlockScope resourceManagementScope = null; // Single scope to hold all resources and additional secret variables.
 	int resourceCount = this.resources.length;
 	if (resourceCount > 0) {
-		resourceManagementScope = new BlockScope(this.scope);
+		resourceManagementScope = new BlockScope(java.util.Objects.requireNonNull(this.scope) /* SIG-4 */);
 		this.primaryExceptionVariable =
 			new LocalVariableBinding(TryStatement.SECRET_PRIMARY_EXCEPTION_VARIABLE_NAME, this.scope.getJavaLangThrowable(), ClassFileConstants.AccDefault, false);
 		resourceManagementScope.addLocalVariable(this.primaryExceptionVariable);
@@ -1075,7 +1075,7 @@ public void resolve(BlockScope upperScope) {
 			}
 		}
 	}
-	BlockScope tryScope = new BlockScope(resourceManagementScope != null ? resourceManagementScope : this.scope);
+	BlockScope tryScope = new BlockScope(resourceManagementScope != null ? resourceManagementScope : java.util.Objects.requireNonNull(this.scope) /* SIG-4 */);
 
 	if (this.finallyBlock != null) {
 		if (this.finallyBlock.isEmptyBlock()) {
@@ -1083,7 +1083,7 @@ public void resolve(BlockScope upperScope) {
 				this.scope.problemReporter().undocumentedEmptyBlock(this.finallyBlock.sourceStart, this.finallyBlock.sourceEnd);
 			}
 		} else {
-			finallyScope = new BlockScope(this.scope, false); // don't add it yet to parent scope
+			finallyScope = new BlockScope(java.util.Objects.requireNonNull(this.scope) /* SIG-4 */, false); // don't add it yet to parent scope
 
 			// provision for returning and forcing the finally block to run
 			MethodScope methodScope = this.scope.methodScope();
@@ -1129,7 +1129,7 @@ public void resolve(BlockScope upperScope) {
 		boolean containsUnionTypes = false;
 		boolean catchHasError = false;
 		for (int i = 0; i < length; i++) {
-			BlockScope catchScope = new BlockScope(this.scope);
+			BlockScope catchScope = new BlockScope(java.util.Objects.requireNonNull(this.scope) /* SIG-4 */);
 			if (finallyScope != null){
 				finallyScope.shiftScopes[i+1] = catchScope;
 			}

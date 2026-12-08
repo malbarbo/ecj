@@ -205,9 +205,9 @@ class ExternalAnnotationSuperimposer extends TypeBindingVisitor {
 				}
 				walker = walker.toNextArrayDimension();
 			}
-			TypeBinding leafComponentType = goAndSuperimpose(walker, arrayBinding.leafComponentType());
+			TypeBinding leafComponentType = goAndSuperimpose(java.util.Objects.requireNonNull(walker) /* SIG-4 */, arrayBinding.leafComponentType());
 			if (this.isReplacing) {
-				this.typeReplacement = this.environment.createArrayType(leafComponentType, dims, AnnotatableTypeSystem.flattenedAnnotations(annotsOnDims));
+				this.typeReplacement = this.environment.createArrayType(java.util.Objects.requireNonNull(leafComponentType) /* SIG-4 */, dims, AnnotatableTypeSystem.flattenedAnnotations(annotsOnDims));
 			}
 		} finally {
 			restore(memento);

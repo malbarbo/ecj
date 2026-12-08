@@ -675,7 +675,7 @@ public void checkcast(int baseId) {
 			writeUnsignedShort(this.constantPool.literalIndexForType(ConstantPool.JavaLangBooleanConstantPoolName));
 	}
 	this.operandStack.pop(OperandCategory.ONE);
-	this.operandStack.push(this.classFile.referenceBinding.scope.environment().computeBoxingType(TypeBinding.wellKnownBaseType(baseId)));
+	this.operandStack.push(this.classFile.referenceBinding.scope.environment().computeBoxingType(java.util.Objects.requireNonNull(TypeBinding.wellKnownBaseType(baseId)) /* SIG-4 */));
 }
 
 public void checkcast(TypeBinding typeBinding) {
@@ -1623,7 +1623,7 @@ public void fsub() {
 }
 
 public void generateBoxingConversion(int unboxedTypeID) {
-	TypeBinding boxedType = this.classFile.referenceBinding.scope.environment().computeBoxingType(TypeBinding.wellKnownBaseType(unboxedTypeID));
+	TypeBinding boxedType = this.classFile.referenceBinding.scope.environment().computeBoxingType(java.util.Objects.requireNonNull(TypeBinding.wellKnownBaseType(unboxedTypeID)) /* SIG-4 */);
     switch (unboxedTypeID) {
         case TypeIds.T_byte :
             // invokestatic: Byte.valueOf(byte)
@@ -3023,7 +3023,7 @@ public void generateSyntheticBodyForSwitchTable(SyntheticMethodBinding methodBin
 	nullLabel.place();
 	pop();
 	ReferenceBinding enumBinding = (ReferenceBinding) methodBinding.targetEnumType;
-	ArrayBinding arrayBinding = scope.createArrayType(enumBinding, 1);
+	ArrayBinding arrayBinding = scope.createArrayType(java.util.Objects.requireNonNull(enumBinding) /* SIG-4 */, 1);
 	invokeJavaLangEnumValues(java.util.Objects.requireNonNull(enumBinding) /* SIG-2 */, arrayBinding);
 	arraylength();
 	newarray(ClassFileConstants.INT_ARRAY);
@@ -3031,7 +3031,7 @@ public void generateSyntheticBodyForSwitchTable(SyntheticMethodBinding methodBin
 	LocalVariableBinding localVariableBinding = new LocalVariableBinding(" tab".toCharArray(), scope.createArrayType(TypeBinding.INT, 1), 0, false); //$NON-NLS-1$
 	addVariable(localVariableBinding);
 	final FieldBinding[] fields = enumBinding.fields();
-	if (fields != null) {
+	{ // SIG-4
 		for (FieldBinding fieldBinding : fields) {
 			if ((fieldBinding.getAccessFlags() & ClassFileConstants.AccEnum) != 0) {
 				final BranchLabel endLabel = new BranchLabel(this);
@@ -3129,7 +3129,7 @@ public void generateSyntheticOuterArgumentValues(BlockScope currentScope, Refere
 	if ((syntheticArguments = targetType.syntheticOuterLocalVariables()) != null) {
 		for (SyntheticArgumentBinding syntheticArgument : syntheticArguments) {
 			LocalVariableBinding targetVariable = syntheticArgument.actualOuterLocalVariable;
-			VariableBinding[] emulationPath = currentScope.getEmulationPath(targetVariable);
+			VariableBinding[] emulationPath = currentScope.getEmulationPath(java.util.Objects.requireNonNull(targetVariable) /* SIG-4 */);
 			generateOuterAccess(emulationPath, invocationSite, targetVariable, currentScope);
 		}
 	}
@@ -4218,7 +4218,7 @@ public void initializeMaxLocals(MethodBinding methodBinding) {
 		this.maxLocals += declaringClass.getOuterLocalVariablesSlotSize();
 	}
 	TypeBinding[] parameterTypes;
-	if ((parameterTypes = methodBinding.parameters) != null) {
+	parameterTypes = methodBinding.parameters; { // SIG-4
 		for (TypeBinding parameterType : parameterTypes) {
 			switch (parameterType.id) {
 				case TypeIds.T_long :

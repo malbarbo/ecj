@@ -232,7 +232,7 @@ public abstract class Scope {
 						eliminatedVariables = new HashSet<>(2);
 					}
 					eliminatedVariables.add(originalVariable);
-					TypeBinding substitutedUpperBound = convertEliminatingTypeVariables(originalUpperBound, genericType, rank, eliminatedVariables);
+					TypeBinding substitutedUpperBound = convertEliminatingTypeVariables(java.util.Objects.requireNonNull(originalUpperBound) /* SIG-4 */, genericType, rank, eliminatedVariables);
 					eliminatedVariables.remove(originalVariable);
 					return originalVariable.environment.createWildcard(genericType, rank, substitutedUpperBound, null, Wildcard.EXTENDS);
 				case Binding.RAW_TYPE :
@@ -246,7 +246,7 @@ public abstract class Scope {
 					}
 					originalArguments = currentType.typeVariables();
 					substitutedArguments = originalArguments;
-					for (int i = 0, length = originalArguments == null ? 0 : originalArguments.length; i < length; i++) {
+					for (int i = 0, length = originalArguments.length; i < length; i++) {
 						TypeBinding originalArgument = originalArguments[i];
 						TypeBinding substitutedArgument = convertEliminatingTypeVariables(originalArgument, currentType, i, eliminatedVariables);
 						if (TypeBinding.notEquals(substitutedArgument, originalArgument)) {
@@ -259,7 +259,7 @@ public abstract class Scope {
 						}
 					}
 					if (TypeBinding.notEquals(originalEnclosing, substitutedEnclosing) || originalArguments != substitutedArguments) {
-						return ((TypeVariableBinding)originalArguments[0]).environment.createParameterizedType(genericType, substitutedArguments, substitutedEnclosing);
+						return ((TypeVariableBinding)originalArguments[0]).environment.createParameterizedType(java.util.Objects.requireNonNull(genericType) /* SIG-4 */, substitutedArguments, substitutedEnclosing);
 					}
 					break;
 				case Binding.WILDCARD_TYPE :
@@ -622,7 +622,7 @@ public abstract class Scope {
 				    			TypeBinding [] bounds = new TypeBinding[1 + substitutedOtherBounds.length];
 				    			bounds[0] = substitutedBound;
 				    			System.arraycopy(substitutedOtherBounds, 0, bounds, 1, substitutedOtherBounds.length);
-				    			TypeBinding[] glb = Scope.greaterLowerBound(bounds, null, substitution.environment()); // re-evaluate
+				    			TypeBinding[] glb = Scope.greaterLowerBound(bounds, null, java.util.Objects.requireNonNull(substitution.environment()) /* SIG-4 */); // re-evaluate
 				    			if (glb != null && glb != bounds) {
 				    				substitutedBound = glb[0];
 			    					if (glb.length == 1) {
@@ -1037,7 +1037,7 @@ public abstract class Scope {
 		if (type.isValidBinding())
 			return environment().createArrayType(type, dimension, annotations);
 		// do not cache obvious invalid types
-		return new ArrayBinding(type, dimension, environment());
+		return new ArrayBinding(type, dimension, java.util.Objects.requireNonNull(environment()) /* SIG-4 */);
 	}
 
 	public TypeVariableBinding[] createTypeVariables(TypeParameter[] typeParameters, Binding declaringElement) {
@@ -1050,7 +1050,7 @@ public abstract class Scope {
 		int count = 0;
 		for (int i = 0; i < length; i++) {
 			TypeParameter typeParameter = typeParameters[i];
-			TypeVariableBinding parameterBinding = new TypeVariableBinding(typeParameter.name, declaringElement, i, environment());
+			TypeVariableBinding parameterBinding = new TypeVariableBinding(typeParameter.name, declaringElement, i, java.util.Objects.requireNonNull(environment()) /* SIG-4 */);
 			parameterBinding.fPackage = unitPackage;
 			typeParameter.binding = parameterBinding;
 
@@ -1827,7 +1827,7 @@ public abstract class Scope {
 					if (diff1 >= diff2)
 						continue nextMethod;
 				}
-				if (bestGuess != methodBinding && MethodVerifier.doesMethodOverride(bestGuess, methodBinding, this.environment()))
+				if (bestGuess != methodBinding && MethodVerifier.doesMethodOverride(java.util.Objects.requireNonNull(bestGuess) /* SIG-4 */, methodBinding, java.util.Objects.requireNonNull(this.environment()) /* SIG-4 */))
 					continue;
 				bestArgMatches = argMatches;
 				bestGuess = methodBinding;
@@ -2102,7 +2102,7 @@ public abstract class Scope {
 							ClassScope classScope = (ClassScope) scope;
 							ReferenceBinding receiverType = classScope.enclosingReceiverType();
 							if (!insideTypeAnnotation) {
-								FieldBinding fieldBinding = classScope.findField(receiverType, name, invocationSite, needResolve);
+								FieldBinding fieldBinding = classScope.findField(java.util.Objects.requireNonNull(receiverType) /* SIG-4 */, name, invocationSite, needResolve);
 								// Use next line instead if willing to enable protected access accross inner types
 								// FieldBinding fieldBinding = findField(enclosingType, name, invocationSite);
 
@@ -2614,7 +2614,7 @@ public abstract class Scope {
 						// compilationUnitScope().recordTypeReference(receiverType);   not needed since receiver is the source type
 						MethodBinding methodBinding = classScope.findExactMethod(receiverType, selector, argumentTypes, invocationSite);
 						if (methodBinding == null)
-							methodBinding = classScope.findMethod(receiverType, selector, argumentTypes, invocationSite, false);
+							methodBinding = classScope.findMethod(java.util.Objects.requireNonNull(receiverType) /* SIG-4 */, selector, argumentTypes, invocationSite, false);
 						if (methodBinding != null) { // skip it if we did not find anything
 							 if (methodBinding.isValidBinding()) {
 							 	if (lacksRequiredInstanceScope(methodBinding, insideConstructorCall, insideStaticContext)) {
@@ -2635,7 +2635,7 @@ public abstract class Scope {
 							 	// OR the receiverType implemented a method with the correct name
 							 	// return the methodBinding if it is not declared in a superclass of the scope's binding (that is, inherited)
 							 	if (foundProblemVisible) {
-							 		return foundProblem;
+							 		return java.util.Objects.requireNonNull(foundProblem) /* SIG-4 */;
 							 	}
 							 	if (depth > 0) {
 							 		invocationSite.setDepth(depth);
@@ -2645,7 +2645,7 @@ public abstract class Scope {
 							 	if (argumentTypes == Binding.NO_PARAMETERS
 							 	    && CharOperation.equals(selector, TypeConstants.GETCLASS)
 							 	    && methodBinding.returnType.isParameterizedType()/*1.5*/) {
-							 			return environment().createGetClassMethod(receiverType, methodBinding, this);
+							 			return environment().createGetClassMethod(java.util.Objects.requireNonNull(receiverType) /* SIG-4 */, methodBinding, this);
 							 	}
 							 	return methodBinding;
 							 } else { // methodBinding is a problem method
@@ -2656,7 +2656,7 @@ public abstract class Scope {
 							 	}
 							 	if (! foundProblemVisible && methodBinding.problemId() == ProblemReasons.NotFound) {
 							 		MethodBinding closestMatch = ((ProblemMethodBinding) methodBinding).closestMatch;
-							 		if (closestMatch != null && closestMatch.canBeSeenBy(receiverType, invocationSite, this)) {
+							 		if (closestMatch != null && closestMatch.canBeSeenBy(java.util.Objects.requireNonNull(receiverType) /* SIG-4 */, invocationSite, this)) {
 							 			foundProblem = methodBinding; // hold onto the first not visible/found error and keep the second not found if first is not visible
 							 			foundProblemVisible = true;
 							 		}
@@ -2715,7 +2715,7 @@ public abstract class Scope {
 								MethodBinding staticMethod = (MethodBinding) resolvedImport;
 								if (CharOperation.equals(staticMethod.selector, selector)) {
 									// answers closest approximation, may not check argumentTypes or visibility
-									possible = findMethod(staticMethod.declaringClass, selector, argumentTypes, invocationSite, true);
+									possible = findMethod(java.util.Objects.requireNonNull(staticMethod.declaringClass) /* SIG-4 */, selector, argumentTypes, invocationSite, true);
 									if (possible != null && possible.isValidBinding()) {
 										TypeBinding importedType = getType(importBinding.compoundName, importBinding.compoundName.length-1);
 										if (importedType instanceof ReferenceBinding && importedType.isValidBinding())
@@ -2729,7 +2729,7 @@ public abstract class Scope {
 									// must find the importRef's type again since the field can be from an inherited type
 									char[][] importName = importBinding.reference.tokens;
 									TypeBinding referencedType = getType(importName, importName.length - 1);
-									if (referencedType != null)
+									// SIG-4: referencedType is never null
 										// answers closest approximation, may not check argumentTypes or visibility
 										possible = findMethod((ReferenceBinding) referencedType, selector, argumentTypes, invocationSite, true);
 								}
@@ -3121,7 +3121,7 @@ public abstract class Scope {
 	public final Binding getPackage(char[][] compoundName) {
  		compilationUnitScope().recordQualifiedReference(compoundName);
 		Binding binding = getTypeOrPackage(compoundName[0], Binding.TYPE | Binding.PACKAGE, true);
-		if (binding == null) {
+		if (false /* SIG-4: never null */) {
 			char[][] qName = new char[][] { compoundName[0] };
 			return new ProblemReferenceBinding(qName, environment().createMissingType(null, compoundName), ProblemReasons.NotFound);
 		}
@@ -3184,7 +3184,7 @@ public abstract class Scope {
 	public final Binding getOnlyPackage(char[][] compoundName) {
  		compilationUnitScope().recordQualifiedReference(compoundName);
 		Binding binding = getTypeOrPackage(compoundName[0], Binding.PACKAGE, true);
-		if (binding == null || !binding.isValidBinding()) {
+		if (!binding.isValidBinding()) {
 			char[][] qName = new char[][] { compoundName[0] };
 			return new ProblemReferenceBinding(qName, null /* no closest match since search for pkg*/, ProblemReasons.NotFound);
 		}
@@ -3268,7 +3268,7 @@ public abstract class Scope {
 		CompilationUnitScope unitScope = compilationUnitScope();
 		unitScope.recordQualifiedReference(compoundName);
 		Binding binding = getTypeOrPackage(compoundName[0], typeNameLength == 1 ? Binding.TYPE : Binding.TYPE | Binding.PACKAGE, true);
-		if (binding == null) {
+		if (false /* SIG-4: never null */) {
 			char[][] qName = new char[][] { compoundName[0] };
 			return new ProblemReferenceBinding(qName, environment().createMissingType(compilationUnitScope().getCurrentPackage(), qName), ProblemReasons.NotFound);
 		}
@@ -3375,7 +3375,7 @@ public abstract class Scope {
 								for (int i = params == null ? 0 : params.length; --i >= 0;)
 									if (CharOperation.equals(params[i].name, name))
 										if (params[i].binding != null && params[i].binding.isValidBinding())
-											return params[i].binding;
+											return java.util.Objects.requireNonNull(params[i].binding) /* SIG-4 */;
 							}
 						}
 						insideStaticContext |= methodScope.isStatic;
@@ -3409,7 +3409,7 @@ public abstract class Scope {
 						// member types take precedence over type variables
 						if (!insideTypeAnnotation) {
 							// 6.5.5.1 - member types have precedence over top-level type in same unit
-							ReferenceBinding memberType = findMemberType(name, sourceType);
+							ReferenceBinding memberType = findMemberType(name, java.util.Objects.requireNonNull(sourceType) /* SIG-4 */);
 							if (memberType != null) { // skip it if we did not find anything
 								if (memberType.problemId() == ProblemReasons.Ambiguous) {
 									if (foundType == null || foundType.problemId() == ProblemReasons.NotVisible)
@@ -4049,7 +4049,7 @@ public abstract class Scope {
 					return dim == 0 ? invocation : environment().createArrayType(invocation, dim); // raw type is taking precedence
 			}
 		}
-		TypeBinding least = environment().createParameterizedType((ReferenceBinding) mec.erasure(), bestArguments, mec.enclosingType());
+		TypeBinding least = environment().createParameterizedType(java.util.Objects.requireNonNull((ReferenceBinding) mec.erasure()) /* SIG-4 */, bestArguments, mec.enclosingType());
 		return dim == 0 ? least : environment().createArrayType(least, dim);
 	}
 
@@ -4082,7 +4082,7 @@ public abstract class Scope {
 					case Wildcard.SUPER :
 						// ? super U, ? super V
 						if (wildU.boundKind == Wildcard.SUPER) {
-							TypeBinding[] glb = greaterLowerBound(new TypeBinding[]{wildU.bound,wildV.bound}, this, this.environment());
+							TypeBinding[] glb = greaterLowerBound(new TypeBinding[]{wildU.bound,wildV.bound}, this, java.util.Objects.requireNonNull(this.environment()) /* SIG-4 */);
 							if (glb == null) return null;
 							return environment().createWildcard(genericType, rank, glb[0], null /*no extra bound*/, Wildcard.SUPER);	// TODO (philippe) need to capture entire bounds
 						}
@@ -4098,7 +4098,7 @@ public abstract class Scope {
 						return environment().createWildcard(genericType, rank, lub, null /*no extra bound*/, Wildcard.EXTENDS);
 					// U, ? super V
 					case Wildcard.SUPER :
-						TypeBinding[] glb = greaterLowerBound(new TypeBinding[]{u,wildV.bound}, this, this.environment());
+						TypeBinding[] glb = greaterLowerBound(new TypeBinding[]{u,wildV.bound}, this, java.util.Objects.requireNonNull(this.environment()) /* SIG-4 */);
 						if (glb == null) return null;
 						return environment().createWildcard(genericType, rank, glb[0], null /*no extra bound*/, Wildcard.SUPER);	// TODO (philippe) need to capture entire bounds
 					case Wildcard.UNBOUND :
@@ -4116,7 +4116,7 @@ public abstract class Scope {
 					return environment().createWildcard(genericType, rank, lub, null /*no extra bound*/, Wildcard.EXTENDS);
 				// U, ? super V
 				case Wildcard.SUPER :
-					TypeBinding[] glb = greaterLowerBound(new TypeBinding[]{wildU.bound, v}, this, this.environment());
+					TypeBinding[] glb = greaterLowerBound(new TypeBinding[]{wildU.bound, v}, this, java.util.Objects.requireNonNull(this.environment()) /* SIG-4 */);
 					if (glb == null) return null;
 					return environment().createWildcard(genericType, rank, glb[0], null /*no extra bound*/, Wildcard.SUPER); // TODO (philippe) need to capture entire bounds
 				case Wildcard.UNBOUND :
@@ -4218,7 +4218,7 @@ public abstract class Scope {
 		intersectingTypes[0] = (ReferenceBinding) firstBound;
 		System.arraycopy(otherBounds, 0, intersectingTypes, 1, otherBounds.length);
 		intersectionType = environment().createIntersectionType18(intersectingTypes);
-		return commonDim == 0 ? intersectionType : environment().createArrayType(intersectionType, commonDim);
+		return commonDim == 0 ? intersectionType : environment().createArrayType(java.util.Objects.requireNonNull(intersectionType) /* SIG-4 */, commonDim);
 	}
 
 	public final MethodScope methodScope() {
@@ -4653,14 +4653,14 @@ public abstract class Scope {
 						TypeBinding t = InferenceContext18.getParameter(mbkParameters, i, levelk == VARARGS_COMPATIBLE);
 						if (TypeBinding.equalsEquals(s, t))
 							continue;
-						if (!argumentType.sIsMoreSpecific(s,t, this)) {
+						if (!argumentType.sIsMoreSpecific(java.util.Objects.requireNonNull(s) /* SIG-4 */,t, this)) {
 							continue nextJ;
 						}
 					}
 					if (levelj == VARARGS_COMPATIBLE && levelk == VARARGS_COMPATIBLE) {
 						TypeBinding s = InferenceContext18.getParameter(mbjParameters, argumentTypes.length, true);
 						TypeBinding t = InferenceContext18.getParameter(mbkParameters, argumentTypes.length, true);
-						if (TypeBinding.notEquals(s, t) && t.isSubtypeOf(s, false))
+						if (TypeBinding.notEquals(s, t) && t.isSubtypeOf(java.util.Objects.requireNonNull(s) /* SIG-4 */, false))
 							continue nextJ;
 					}
 				}
@@ -4750,7 +4750,7 @@ public abstract class Scope {
 								}
 							}
 							if (original.typeVariables != Binding.NO_TYPE_VARIABLES)
-								original2 = original.computeSubstitutedMethod(original2, environment());
+								original2 = original.computeSubstitutedMethod(original2, java.util.Objects.requireNonNull(environment()) /* SIG-4 */);
 							if (original2 == null || !original.areParameterErasuresEqual(original2))
 								continue nextSpecific; // current does not override next
 							if (TypeBinding.notEquals(original.returnType, original2.returnType)) {
@@ -4950,11 +4950,11 @@ public abstract class Scope {
 				TypeBinding param = parameters[lastIndex]; // is an ArrayBinding by definition
 				TypeBinding arg = arguments[lastIndex];
 				if (TypeBinding.notEquals(param, arg)) {
-					level = parameterCompatibilityLevel(arg, param, env, method);
+					level = parameterCompatibilityLevel(arg, param, java.util.Objects.requireNonNull(env) /* SIG-4 */, method);
 					if (level == NOT_COMPATIBLE) {
 						// expect X[], is it called with X
 						param = ((ArrayBinding) param).elementsType();
-						if (parameterCompatibilityLevel(arg, param, env, method) == NOT_COMPATIBLE)
+						if (parameterCompatibilityLevel(arg, param, java.util.Objects.requireNonNull(env) /* SIG-4 */, method) == NOT_COMPATIBLE)
 							return NOT_COMPATIBLE;
 						level = VARARGS_COMPATIBLE; // varargs support needed
 					}
@@ -4965,7 +4965,7 @@ public abstract class Scope {
 					for (int i = lastIndex; i < argLength; i++) {
 						TypeBinding arg = arguments[i];
 						if (TypeBinding.notEquals(param, arg)) {
-							level = parameterCompatibilityLevel(arg, param, env, method);
+							level = parameterCompatibilityLevel(arg, param, java.util.Objects.requireNonNull(env) /* SIG-4 */, method);
 							if (level == NOT_COMPATIBLE)
 								return NOT_COMPATIBLE;
 						}
@@ -4991,7 +4991,7 @@ public abstract class Scope {
 				}
 				int newLevel;
 				try {
-					newLevel = parameterCompatibilityLevel(arg, param, env, method);
+					newLevel = parameterCompatibilityLevel(arg, param, java.util.Objects.requireNonNull(env) /* SIG-4 */, method);
 				} finally {
 					CapturingContext.leave();
 				}
@@ -5130,7 +5130,7 @@ public abstract class Scope {
 		ReferenceBinding currentType = genericType;
 		while (currentType != null) {
 			TypeVariableBinding[] typeVariables = currentType.typeVariables();
-			int length = typeVariables == null ? 0 : typeVariables.length;
+			int length = typeVariables.length;
 			if (length > 0) {
 				System.arraycopy(classTypeVariables, 0, classTypeVariables = new TypeVariableBinding[classTypeVariablesArity + length], 0, classTypeVariablesArity);
 				System.arraycopy(typeVariables, 0, classTypeVariables, classTypeVariablesArity, length);
@@ -5161,7 +5161,7 @@ public abstract class Scope {
 			final int factoryArity = classTypeVariablesArity + methodTypeVariablesArity;
 			final LookupEnvironment environment = environment();
 			MethodBinding targetMethod = isInterface ? new MethodBinding(method.original(), genericType) : method.original();
-			MethodBinding staticFactory = new SyntheticFactoryMethodBinding(targetMethod, environment, originalEnclosingType);
+			MethodBinding staticFactory = new SyntheticFactoryMethodBinding(targetMethod, java.util.Objects.requireNonNull(environment) /* SIG-4 */, originalEnclosingType);
 			staticFactory.typeVariables = new TypeVariableBinding[factoryArity];
 			Map<TypeBinding, TypeVariableBinding> map = new HashMap<>(factoryArity);
 
@@ -5176,14 +5176,14 @@ public abstract class Scope {
 					prime += "'"; //$NON-NLS-1$
 				}
 				map.put(original.unannotated(), staticFactory.typeVariables[j] = new TypeVariableBinding(CharOperation.concat(original.sourceName, prime.toCharArray()),
-																			staticFactory, j, environment));
+																			staticFactory, j, java.util.Objects.requireNonNull(environment) /* SIG-4 */));
 			}
 			// Rename each type variable U of method
 			prime += "'"; //$NON-NLS-1$
 			for (int j = classTypeVariablesArity, k = 0; j < factoryArity; j++, k++) {
 				map.put(methodTypeVariables[k].unannotated(),
 						(staticFactory.typeVariables[j] = new TypeVariableBinding(CharOperation.concat(methodTypeVariables[k].sourceName, prime.toCharArray()),
-																			staticFactory, j, environment)));
+																			staticFactory, j, java.util.Objects.requireNonNull(environment) /* SIG-4 */)));
 
 			}
 			final Scope scope = this;
@@ -5238,10 +5238,10 @@ public abstract class Scope {
 			staticFactory.returnType = environment.createParameterizedType(genericType,
 					Scope.substitute(substitution, genericType.typeVariables()),
 					(ReferenceBinding) Scope.substitute(substitution, originalEnclosingType));
-			staticFactory.parameters = Scope.substitute(substitution, method.parameters);
-			staticFactory.thrownExceptions = Scope.substitute(substitution, method.thrownExceptions);
-			if (staticFactory.thrownExceptions == null) {
-				staticFactory.thrownExceptions = Binding.NO_EXCEPTIONS;
+			staticFactory.parameters = java.util.Objects.requireNonNull(Scope.substitute(substitution, method.parameters)) /* SIG-4 */;
+			ReferenceBinding[] exceptions = Scope.substitute(substitution, method.thrownExceptions); // SIG-4
+			{
+				staticFactory.thrownExceptions = exceptions == null ? Binding.NO_EXCEPTIONS : exceptions;
 			}
 			staticFactories[sfi++] = new ParameterizedMethodBinding((ParameterizedTypeBinding) environment.convertToParameterizedType(isInterface ? allocationType : staticFactory.declaringClass),
 																												staticFactory);

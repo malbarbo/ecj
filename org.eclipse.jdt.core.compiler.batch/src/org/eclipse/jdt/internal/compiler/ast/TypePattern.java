@@ -138,7 +138,7 @@ public class TypePattern extends Pattern implements IGenerateTypeCheck {
 				codeStream.generateImplicitConversion(this.implicitConversion);
 				break;
 			case NARROWING_AND_UNBOXING_CONVERSION:
-				TypeBinding boxType = scope.environment().computeBoxingType(expected);
+				TypeBinding boxType = scope.environment().computeBoxingType(java.util.Objects.requireNonNull(expected) /* SIG-4 */);
 				codeStream.checkcast(boxType);
 				codeStream.generateUnboxingConversion(expected.id);
 				break;
@@ -192,7 +192,7 @@ public class TypePattern extends Pattern implements IGenerateTypeCheck {
 		if (p.resolvedType == null || this.resolvedType == null)
 			return false;
 
-		if (p.resolvedType.isSubtypeOf(this.resolvedType, false))
+		if (p.resolvedType.isSubtypeOf(java.util.Objects.requireNonNull(this.resolvedType) /* SIG-4 */, false))
 			return true;
 
 		if (this.getEnclosingPattern() == null && isUnconditional(this.outerExpressionType, scope))

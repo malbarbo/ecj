@@ -152,7 +152,7 @@ public class QualifiedTypeReference extends TypeReference {
 				reportDeprecatedType(java.util.Objects.requireNonNull(this.resolvedType) /* SIG-3 */, scope, i);
 			}
 			if (isClassScope)
-				if (((ClassScope) scope).detectHierarchyCycle(this.resolvedType, this)) // must connect hierarchy to find inherited member types
+				if (((ClassScope) scope).detectHierarchyCycle(java.util.Objects.requireNonNull(this.resolvedType) /* SIG-4 */, this)) // must connect hierarchy to find inherited member types
 					return null;
 			ReferenceBinding currentType = (ReferenceBinding) this.resolvedType;
 			if (qualifiedType != null) {
@@ -170,9 +170,9 @@ public class QualifiedTypeReference extends TypeReference {
 				} else {
 					boolean rawQualified = qualifiedType.isRawType();
 					if (rawQualified) {
-						qualifiedType = scope.environment().createRawType((ReferenceBinding)currentType.erasure(), qualifiedType);
+						qualifiedType = scope.environment().createRawType(java.util.Objects.requireNonNull((ReferenceBinding)currentType.erasure()) /* SIG-4 */, qualifiedType);
 					} else if (qualifiedType.isParameterizedType() && TypeBinding.equalsEquals(qualifiedType.erasure(), currentType.enclosingType().erasure())) {
-						qualifiedType = scope.environment().createParameterizedType((ReferenceBinding)currentType.erasure(), null, qualifiedType);
+						qualifiedType = scope.environment().createParameterizedType(java.util.Objects.requireNonNull((ReferenceBinding)currentType.erasure()) /* SIG-4 */, null, qualifiedType);
 					} else {
 						qualifiedType = currentType;
 					}

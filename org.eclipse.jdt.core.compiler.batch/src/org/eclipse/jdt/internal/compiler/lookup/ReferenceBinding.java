@@ -340,7 +340,7 @@ public boolean canBeSeenBy(ReferenceBinding receiverType, ReferenceBinding invoc
 	}
 
 	if (isStatic())
-		receiverType = receiverType.actualType(); // outer generics are irrelevant
+		receiverType = java.util.Objects.requireNonNull(receiverType.actualType()) /* SIG-4 */; // outer generics are irrelevant
 
 	if (TypeBinding.equalsEquals(invocationType, this) && TypeBinding.equalsEquals(invocationType, receiverType)) return true;
 
@@ -1089,7 +1089,7 @@ public final int getAccessFlags() {
  */
 @Override
 public AnnotationBinding[] getAnnotations() {
-	return retrieveAnnotations(prototype());
+	return retrieveAnnotations(java.util.Objects.requireNonNull(prototype()) /* SIG-4 */);
 }
 /**
  * Get annotations, but request initialization only for specific ones
@@ -1111,7 +1111,7 @@ public long getAnnotationTagBits() {
 public RecordComponent getRecordComponent(char[] name) {
 	if (this.isRecord()) {
 		RecordComponentBinding [] rcbs = components();
-		int length = rcbs == null ? 0 : rcbs.length;
+		int length = rcbs.length;
 		for (int i = 0; i < length; i++)
 			if (CharOperation.equals(name, rcbs[i].name))
 				return rcbs[i].sourceRecordComponent();
@@ -1123,7 +1123,7 @@ public RecordComponent[] getRecordComponents() {
 	RecordComponent[] recordComponents = ASTNode.NO_RECORD_COMPONENTS;
 	if (this.isRecord()) {
 		RecordComponentBinding[] rcbs = components();
-		int length = rcbs == null ? 0 : rcbs.length;
+		int length = rcbs.length;
 		if (length > 0) {
 			recordComponents = new RecordComponent[length];
 			for (int i = 0; i < length; i++)
@@ -1859,10 +1859,10 @@ public TypeVariableBinding [] typeVariablesIncludingEnclosing() {
 	TypeVariableBinding [] ownVariables = typeVariables();
 	TypeVariableBinding [] outerVariables = hasEnclosingInstanceContext() && enclosingType != null ? enclosingType.typeVariablesIncludingEnclosing() : Binding.NO_TYPE_VARIABLES;
 
-	if (outerVariables == null || outerVariables == Binding.NO_TYPE_VARIABLES)
-		return ownVariables == null ? Binding.NO_TYPE_VARIABLES : ownVariables;
+	if (outerVariables == Binding.NO_TYPE_VARIABLES)
+		return ownVariables;
 
-	if (ownVariables == null || ownVariables == Binding.NO_TYPE_VARIABLES)
+	if (ownVariables == Binding.NO_TYPE_VARIABLES)
 		return outerVariables;
 
 	int outerVariablesCount = outerVariables.length;
@@ -2108,7 +2108,7 @@ public char[] signature() /* Ljava/lang/Object; */ {
 	if (this.signature != null)
 		return this.signature;
 
-	return this.signature = CharOperation.concat('L', constantPoolName(), ';');
+	return java.util.Objects.requireNonNull(this.signature = CharOperation.concat('L', constantPoolName(), ';')) /* SIG-4 */;
 }
 
 @Override
@@ -2389,7 +2389,7 @@ public MethodBinding getSingleAbstractMethod(Scope scope, boolean replaceWildcar
 		scope.compilationUnitScope().recordQualifiedReference(this.compoundName);
 	MethodBinding[] methods = null;
 	try {
-		methods = getFunctionalInterfaceAbstractContracts(scope, replaceWildcards);
+		methods = getFunctionalInterfaceAbstractContracts(java.util.Objects.requireNonNull(scope) /* SIG-4 */, replaceWildcards);
 		if (methods.length == 0) // NULL-6
 			return this.singleAbstractMethod[index] = samProblemBinding;
 		int contractParameterLength = 0;
@@ -2398,9 +2398,9 @@ public MethodBinding getSingleAbstractMethod(Scope scope, boolean replaceWildcar
 			if (method == null) continue;
 			if (contractSelector == null) {
 				contractSelector = method.selector;
-				contractParameterLength = method.parameters == null ? 0 : method.parameters.length;
+				contractParameterLength = method.parameters.length;
 			} else {
-				int methodParameterLength = method.parameters == null ? 0 : method.parameters.length;
+				int methodParameterLength = method.parameters.length;
 				if (methodParameterLength != contractParameterLength || !CharOperation.equals(method.selector, contractSelector))
 					return this.singleAbstractMethod[index] = samProblemBinding;
 			}
@@ -2451,7 +2451,7 @@ public MethodBinding getSingleAbstractMethod(Scope scope, boolean replaceWildcar
 		none:for (i = 0; i < length; i++) {
 			method = methods[i];
 			ReferenceBinding[] methodThrownExceptions = method.thrownExceptions;
-			int methodExceptionsLength = methodThrownExceptions == null ? 0: methodThrownExceptions.length;
+			int methodExceptionsLength = methodThrownExceptions.length;
 			if (methodExceptionsLength == 0) break none;
 			if (shouldAdaptThrows && method != theAbstractMethod) {
 				System.arraycopy(methodThrownExceptions, 0, methodThrownExceptions = new ReferenceBinding[methodExceptionsLength], 0, methodExceptionsLength);
@@ -2469,7 +2469,7 @@ public MethodBinding getSingleAbstractMethod(Scope scope, boolean replaceWildcar
 					if (i == k) continue;
 					otherMethod = methods[k];
 					ReferenceBinding[] otherMethodThrownExceptions = otherMethod.thrownExceptions;
-					int otherMethodExceptionsLength =  otherMethodThrownExceptions == null ? 0 : otherMethodThrownExceptions.length;
+					int otherMethodExceptionsLength =  otherMethodThrownExceptions.length;
 					if (otherMethodExceptionsLength == 0) break none;
 					if (shouldAdaptThrows && otherMethod != theAbstractMethod) {
 						System.arraycopy(otherMethodThrownExceptions,

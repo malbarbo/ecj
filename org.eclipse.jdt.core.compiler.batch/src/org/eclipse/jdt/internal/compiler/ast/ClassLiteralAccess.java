@@ -79,7 +79,7 @@ public class ClassLiteralAccess extends Expression {
 		   class literals exist only for the raw underlying type.
 		 */
 		LookupEnvironment environment = scope.environment();
-		this.targetType = environment.convertToRawType(this.targetType, true /* force conversion of enclosing types*/);
+		this.targetType = environment.convertToRawType(java.util.Objects.requireNonNull(this.targetType) /* SIG-4 */, true /* force conversion of enclosing types*/);
 
 		if (this.targetType.isArrayType()) {
 			ArrayBinding arrayBinding = (ArrayBinding) this.targetType;
@@ -99,7 +99,7 @@ public class ClassLiteralAccess extends Expression {
 		if (this.targetType.id == T_void) {
 			boxedType = environment.getResolvedJavaBaseType(JAVA_LANG_VOID, scope);
 		} else {
-			boxedType = scope.boxing(this.targetType);
+			boxedType = scope.boxing(java.util.Objects.requireNonNull(this.targetType) /* SIG-4 */);
 		}
 		if (environment.usesNullTypeAnnotations())
 			boxedType = environment.createNonNullAnnotatedType(boxedType);

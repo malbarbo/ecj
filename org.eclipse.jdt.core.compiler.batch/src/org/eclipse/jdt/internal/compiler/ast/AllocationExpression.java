@@ -449,7 +449,7 @@ public TypeBinding resolveType(BlockScope scope) {
 					for (int i = length; --i >= 0;) {
 						pseudoArgs[i] = this.argumentTypes[i] == null ? TypeBinding.NULL : this.argumentTypes[i]; // replace args with errors with null type
 					}
-					this.binding = scope.findMethod((ReferenceBinding) this.resolvedType, TypeConstants.INIT, pseudoArgs, this, false);
+					this.binding = scope.findMethod(java.util.Objects.requireNonNull((ReferenceBinding) this.resolvedType) /* SIG-4 */, TypeConstants.INIT, pseudoArgs, this, false);
 					if (this.binding != null && !this.binding.isValidBinding()) {
 						MethodBinding closestMatch = ((ProblemMethodBinding)this.binding).closestMatch;
 						// record the closest match, for clients who may still need hint about possible method match
@@ -528,14 +528,14 @@ public TypeBinding resolveType(BlockScope scope) {
  		checkTypeArgumentRedundancy(java.util.Objects.requireNonNull((ParameterizedTypeBinding) this.resolvedType) /* SIG-3 */, java.util.Objects.requireNonNull(scope) /* SIG-3 */);
  	}
 	if (compilerOptions.isAnnotationBasedNullAnalysisEnabled) {
-		ImplicitNullAnnotationVerifier.ensureNullnessIsKnown(this.binding, scope);
+		ImplicitNullAnnotationVerifier.ensureNullnessIsKnown(java.util.Objects.requireNonNull(this.binding) /* SIG-4 */, scope);
 		if (scope.environment().usesNullTypeAnnotations()) {
 			if (this.binding instanceof ParameterizedGenericMethodBinding && this.typeArguments != null) {
 				TypeVariableBinding[] typeVariables = this.binding.original().typeVariables();
 				for (int i = 0; i < this.typeArguments.length; i++)
 					this.typeArguments[i].checkNullConstraints(scope, java.util.Objects.requireNonNull((ParameterizedGenericMethodBinding) this.binding) /* SIG-3 */, typeVariables, i);
 			}
-			this.resolvedType = scope.environment().createNonNullAnnotatedType(this.resolvedType);
+			this.resolvedType = scope.environment().createNonNullAnnotatedType(java.util.Objects.requireNonNull(this.resolvedType) /* SIG-4 */);
 		}
 	}
 	if (this.binding.getTypeAnnotations() != Binding.NO_ANNOTATIONS) {

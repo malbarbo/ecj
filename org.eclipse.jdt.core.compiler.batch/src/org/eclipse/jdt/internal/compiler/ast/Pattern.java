@@ -108,7 +108,7 @@ public abstract class Pattern extends Expression {
 					break;
 			}
 		}
-		if (type.isSubtypeOf(this.resolvedType, false))
+		if (type.isSubtypeOf(java.util.Objects.requireNonNull(this.resolvedType) /* SIG-4 */, false))
 			return true;
 		return false;
 	}

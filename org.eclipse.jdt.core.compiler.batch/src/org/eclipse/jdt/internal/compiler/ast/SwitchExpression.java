@@ -107,7 +107,7 @@ public class SwitchExpression extends SwitchStatement implements IPolyExpression
 			TypeBinding [] resultReferenceTypes = new TypeBinding[this.rExpressions.size()];
 			int i = 0;
 			for (Expression rExpression : this.rExpressions)
-				resultReferenceTypes[i++] = rExpression.resolvedType.isBaseType() ? env.computeBoxingType(rExpression.resolvedType) : rExpression.resolvedType;
+				resultReferenceTypes[i++] = rExpression.resolvedType.isBaseType() ? env.computeBoxingType(java.util.Objects.requireNonNull(rExpression.resolvedType) /* SIG-4 */) : rExpression.resolvedType;
 
 			TypeBinding lub = SwitchExpression.this.scope.lowerUpperBound(resultReferenceTypes);
 			if (lub != null)

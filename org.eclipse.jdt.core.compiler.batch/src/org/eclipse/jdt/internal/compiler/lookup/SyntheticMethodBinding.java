@@ -295,7 +295,7 @@ public class SyntheticMethodBinding extends MethodBinding {
 		LookupEnvironment environment = declaringClass.scope.environment();
 	    this.thrownExceptions = Binding.NO_EXCEPTIONS;
 		if (selector == TypeConstants.VALUES) {
-		    this.returnType = environment.createArrayType(environment.convertToParameterizedType(declaringClass), 1);
+		    this.returnType = environment.createArrayType(java.util.Objects.requireNonNull(environment.convertToParameterizedType(declaringClass)) /* SIG-4 */, 1);
 		    this.parameters = Binding.NO_PARAMETERS;
 		    this.purpose = SyntheticMethodBinding.EnumValues;
 		} else if (selector == TypeConstants.VALUEOF) {
@@ -392,7 +392,7 @@ public class SyntheticMethodBinding extends MethodBinding {
 		if (environment.globalOptions.isAnnotationBasedNullAnalysisEnabled) {
 			// mark X[]::new and X[]::clone as returning 'X @NonNull' (don't wait (cf. markNonNull()), because we're called as late as codeGen):
 	    	if (environment.usesNullTypeAnnotations())
-	    		this.returnType = environment.createNonNullAnnotatedType(this.returnType);
+	    		this.returnType = environment.createNonNullAnnotatedType(java.util.Objects.requireNonNull(this.returnType) /* SIG-4 */);
 	    	else
 	    		this.tagBits |= TagBits.AnnotationNonNull;
 	    }
@@ -747,7 +747,7 @@ public class SyntheticMethodBinding extends MethodBinding {
 				return;
 			case EnumValueOf:
 				if (environment.usesNullTypeAnnotations()) {
-					method.returnType = environment.createNonNullAnnotatedType(method.returnType);
+					method.returnType = environment.createNonNullAnnotatedType(java.util.Objects.requireNonNull(method.returnType) /* SIG-4 */);
 				} else {
 					method.tagBits |= TagBits.AnnotationNonNull;
 				}

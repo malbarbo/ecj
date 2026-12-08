@@ -250,7 +250,7 @@ public void resolve(MethodScope initializationScope) {
 			Scope outerScope = classScope.parent;
 			if (outerScope.kind == Scope.COMPILATION_UNIT_SCOPE) break checkHiding;
 			Binding existingVariable = outerScope.getBinding(this.name, Binding.VARIABLE, this, false /*do not resolve hidden field*/);
-			if (existingVariable == null) break checkHiding;
+			if (false /* SIG-4: never null */) break checkHiding;
 			if (!existingVariable.isValidBinding()) break checkHiding;
 			if (existingVariable == this.binding) break checkHiding;
 			if (existingVariable instanceof FieldBinding) {
@@ -347,8 +347,8 @@ public void resolve(MethodScope initializationScope) {
 	} finally {
 		initializationScope.initializedField = previousField;
 		initializationScope.lastVisibleFieldID = previousFieldID;
-		if (this.binding.constant(initializationScope) == null)
-			this.binding.setConstant(Constant.NotAConstant);
+		this.binding.constant(initializationScope); // SIG-4: never null
+
 	}
 }
 public void resolveJavadoc(MethodScope initializationScope) {

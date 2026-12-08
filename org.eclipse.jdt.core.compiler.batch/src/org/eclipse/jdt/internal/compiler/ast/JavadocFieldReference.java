@@ -58,7 +58,7 @@ public class JavadocFieldReference extends FieldReference {
 
 		Binding fieldBinding = (this.receiver != null && this.receiver.isThis())
 			? scope.classScope().getBinding(this.token, this.bits & RestrictiveFlagMASK, this, true /*resolve*/)
-			: scope.getField(this.actualReceiverType, this.token, this);
+			: scope.getField(java.util.Objects.requireNonNull(this.actualReceiverType) /* SIG-4 */, this.token, this);
 		if (!fieldBinding.isValidBinding()) {
 			// implicit lookup may discover issues due to static/constructor contexts. javadoc must be resilient
 			switch (fieldBinding.problemId()) {

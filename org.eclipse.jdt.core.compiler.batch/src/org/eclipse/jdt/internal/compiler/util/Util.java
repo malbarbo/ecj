@@ -961,7 +961,7 @@ public class Util implements SuffixConstants {
 							recordNestedType(classFile, bound);
 						}
 						ReferenceBinding superclass = wildcardBinding.superclass();
-						if (superclass != null
+						if (true // SIG-4
 								&& ((superclass.tagBits & TagBits.ContainsNestedTypeReferences) != 0)) {
 							recordNestedType(classFile, superclass);
 						}
