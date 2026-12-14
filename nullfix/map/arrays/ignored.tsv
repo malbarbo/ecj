@@ -1,0 +1,24 @@
+count	problem	message
+1	IllegalReturnNullityRedefinitionFreeTypeVariable	The return type is incompatible with the free type variable '_' returned from CharArrayMapper<P>.get(char[]) (mismatching null constraints)
+3	IllegalReturnNullityRedefinitionFreeTypeVariable	The return type is incompatible with the free type variable '_' returned from Element.getAnnotation(Class<A>) (mismatching null constraints)
+3	IllegalReturnNullityRedefinitionFreeTypeVariable	The return type is incompatible with the free type variable '_' returned from TypeMirror.getAnnotation(Class<A>) (mismatching null constraints)
+1	IllegalReturnNullityRedefinitionFreeTypeVariable	The return type is incompatible with the free type variable '_' returned from Types.stripAnnotations(T) (mismatching null constraints)
+1	NullLocalVariableComparisonYieldsFalse	Null comparison always yields false: The variable captureSourceType can only be null at this location
+1	NullLocalVariableComparisonYieldsFalse	Null comparison always yields false: The variable enclosingFinallyInfo can only be null at this location
+1	NullLocalVariableComparisonYieldsFalse	Null comparison always yields false: The variable lowerBound1 can only be null at this location
+1	NullLocalVariableComparisonYieldsFalse	Null comparison always yields false: The variable lowerBound2 can only be null at this location
+3	NullLocalVariableComparisonYieldsFalse	Null comparison always yields false: The variable simpleUpper can only be null at this location
+1	NullLocalVariableComparisonYieldsFalse	Null comparison always yields false: The variable upperBound1 can only be null at this location
+1	NullLocalVariableComparisonYieldsFalse	Null comparison always yields false: The variable upperBound2 can only be null at this location
+3416	NullityUncheckedTypeAnnotation	Null type safety (type annotations): The expression of type '_' needs unchecked conversion to conform to '_'
+157	NullityUncheckedTypeAnnotationDetail	Null type safety (type annotations): The expression of type '_' needs unchecked conversion to conform to '_'
+27	NullityUncheckedTypeAnnotationDetailSuperHint	Null type safety (type annotations): The expression of type '_' needs unchecked conversion to conform to '_', corresponding supertype is '_'
+1	RedundantNullCheckOnNullLocalVariable	Redundant null check: The variable enclosingFinallyInfo can only be null at this location
+2	ReferenceExpressionParameterNullityMismatch	Null type mismatch at parameter '_': required '_' but provided '_' via method descriptor Predicate<TypeBinding>.test(TypeBinding)
+1	ReferenceExpressionParameterNullityMismatch	Null type mismatch at parameter 1: required '_' but provided '_' via method descriptor Function<SourceTypeBinding,SyntheticArgumentBinding>.apply(SourceTypeBinding)
+1	ReferenceExpressionReturnNullRedefUnchecked	Null type safety at method return type: Method descriptor Function<capture#145-of ? extends Path,File>.apply(capture#145-of ? extends Path) promises '_' but referenced method provides '_'
+2	ReferenceExpressionReturnNullRedefUnchecked	Null type safety at method return type: Method descriptor IntFunction<ModuleBinding[]>.apply(int) promises '_' but referenced method provides '_'
+2	ReferenceExpressionReturnNullRedefUnchecked	Null type safety at method return type: Method descriptor IntFunction<TypeBinding[]>.apply(int) promises '_' but referenced method provides '_'
+1	UnsafeNullnessCast	Null type safety: Unchecked cast from Object[] to @NonNull String []
+1	UnsafeNullnessCast	Null type safety: Unchecked cast from Object[] to @Nullable ASTNode []
+1	UnsafeNullnessCast	Null type safety: Unchecked cast from Object[] to @Nullable ReferenceBinding []

@@ -1,0 +1,7 @@
+class java/util/Queue
+poll
+ ()TE;
+ ()T0E;
+peek
+ ()TE;
+ ()T0E;

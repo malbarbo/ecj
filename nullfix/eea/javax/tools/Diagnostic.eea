@@ -1,0 +1,4 @@
+class javax/tools/Diagnostic
+getSource
+ ()TS;
+ ()T0S;

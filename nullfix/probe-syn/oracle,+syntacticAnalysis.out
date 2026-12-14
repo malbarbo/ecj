@@ -1,0 +1,18 @@
+----------
+1. WARNING in probe-syn/src/p/U.java (at line 7)
+	void l1() { Object x = this.b ? new Object() : this.b ? new Object() : null; x.toString(); }
+	                                                                             ^
+Potential null pointer access: The variable x may be null at this location
+----------
+----------
+2. WARNING in probe-syn/src/p/T.java (at line 8)
+	Object m2() { return this.f != null ? this.f : null; }
+	                                               ^^^^
+Null type mismatch: required '@NonNull Object' but the provided value is null
+----------
+3. WARNING in probe-syn/src/p/T.java (at line 9)
+	Object m3() { return this.b ? new Object() : null; }
+	                                             ^^^^
+Null type mismatch: required '@NonNull Object' but the provided value is null
+----------
+3 problems (3 warnings)

@@ -1,0 +1,7 @@
+class java/util/PriorityQueue
+poll
+ ()TE;
+ ()T0E;
+peek
+ ()TE;
+ ()T0E;

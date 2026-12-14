@@ -1,0 +1,38 @@
+count	why
+48	already-nullable:IllegalParameterNullityRedefinition
+50	already-nullable:IllegalReturnNullityRedefinition
+2	already-nullable:NullityMismatchingTypeAnnotation
+9	already-nullable:RedundantNullCheckAgainstNonNullType
+1	already-nullable:RedundantNullCheckOnField
+21	already-nullable:RedundantNullCheckOnNonNullLocalVariable
+3	already-nullable:RequiredNonNullButProvidedNull
+1	already-nullable:RequiredNonNullButProvidedPotentialNull
+1	generic:unlocated java.util.LinkedHashSet<E>#<init>(Collection<? extends E>)
+1	generic:unlocated java.util.stream.Stream<T>#collect(Collector<? super T,A,R>)
+2	generic:unlocated java.util.stream.Stream<T>#of(T[])
+12	implement:no-type
+92	mismatch:unlocated
+5	override:none-source
+47	receiver:local
+83	receiver:no-match
+1	return:binary java.util.Arrays#copyOf(T[], int)
+1	return:binary java.util.Collection<E>#iterator()
+1	return:binary java.util.List<E>#toArray()
+2	return:binary java.util.Map<K,V>#values()
+3	return:binary java.util.Set<E>#toArray()
+1	return:binary javax.annotation.processing.ProcessingEnvironment#getOptions()
+1	return:binary javax.lang.model.SourceVersion#valueOf(String)
+5	return:binary javax.lang.model.element.Element#getModifiers()
+1	return:binary javax.tools.JavaFileManager#list(JavaFileManager.Location, String, Set<JavaFileObject.Kind>, boolean)
+1	return:binary javax.tools.JavaFileManager#listLocationsForModules(JavaFileManager.Location)
+1	return:binary javax.tools.Tool#getSourceVersions()
+91	typed:ArrayAllocationExpression
+1	typevar:this-receiver
+12	unresolved:CannotImplementIncompatibleNullness
+5	unresolved:IllegalReturnNullityRedefinition
+194	unresolved:NullityMismatchingTypeAnnotation
+1	unresolved:NullityMismatchingTypeAnnotationSuperHint
+1	unresolved:RedundantNullCheckAgainstNonNullType
+3	unresolved:RedundantNullCheckOnNonNullLocalVariable
+20	unresolved:RequiredNonNullButProvidedNull
+11	unresolved:RequiredNonNullButProvidedPotentialNull

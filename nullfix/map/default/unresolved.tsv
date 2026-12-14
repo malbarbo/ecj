@@ -1,0 +1,28 @@
+count	why
+17	already-nullable:IllegalParameterNullityRedefinition
+6	already-nullable:IllegalReturnNullityRedefinition
+1	already-nullable:RedundantNullCheckOnField
+1	already-nullable:RedundantNullCheckOnNonNullLocalVariable
+1	already-nullable:RequiredNonNullButProvidedNull
+1	already-nullable:RequiredNonNullButProvidedPotentialNull
+1	generic:unlocated java.util.LinkedHashSet<E>#<init>(Collection<? extends E>)
+5	override:none-source
+11	receiver:local
+3	receiver:no-match
+1	return:binary java.util.Collection<E>#iterator()
+1	return:binary java.util.List<E>#toArray()
+2	return:binary java.util.Map<K,V>#values()
+3	return:binary java.util.Set<E>#toArray()
+1	return:binary javax.annotation.processing.ProcessingEnvironment#getOptions()
+1	return:binary javax.lang.model.SourceVersion#valueOf(String)
+5	return:binary javax.lang.model.element.Element#getModifiers()
+1	return:binary javax.tools.JavaFileManager#list(JavaFileManager.Location, String, Set<JavaFileObject.Kind>, boolean)
+1	return:binary javax.tools.JavaFileManager#listLocationsForModules(JavaFileManager.Location)
+1	return:binary javax.tools.Tool#getSourceVersions()
+1	typevar:this-receiver
+5	unresolved:IllegalReturnNullityRedefinition
+3	unresolved:NullityMismatchingTypeAnnotation
+1	unresolved:NullityMismatchingTypeAnnotationSuperHint
+1	unresolved:RedundantNullCheckAgainstNonNullType
+3	unresolved:RedundantNullCheckOnNonNullLocalVariable
+11	unresolved:RequiredNonNullButProvidedNull

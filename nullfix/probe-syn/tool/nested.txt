@@ -1,0 +1,15 @@
+ast/ASTNode.java:726
+ast/CompilationUnitDeclaration.java:554
+ast/CompilationUnitDeclaration.java:555
+ast/InstanceOfExpression.java:175
+ast/JavadocReturnStatement.java:36
+ast/ReturnStatement.java:322
+ast/ReturnStatement.java:323
+ast/SwitchStatement.java:1033
+ast/TryStatement.java:1099
+ast/TryStatement.java:896
+ast/TryStatement.java:903
+ast/TryStatement.java:904
+batch/ClasspathDirectory.java:158
+lookup/SourceTypeBinding.java:2662
+parser/RecoveredAnnotation.java:150

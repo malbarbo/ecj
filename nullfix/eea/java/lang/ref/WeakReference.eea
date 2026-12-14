@@ -1,0 +1,4 @@
+class java/lang/ref/WeakReference
+get
+ ()TT;
+ ()T0T;
